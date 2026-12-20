@@ -657,7 +657,24 @@ jobs:
       - if: matrix.info.prepare_ohos_package != null
         name: Generate OHOS scaffold for integration scenario
         run: ./frb_internal generate-run-frb-codegen-command-integrate --package ${{ matrix.info.prepare_ohos_package }} --include-ohos
-      - run: ./frb_internal build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
+      - if: matrix.info.target != 'android-apk'
+        run: ./frb_internal build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
+      - if: matrix.info.target == 'android-apk'
+        name: Build Android APK
+        shell: bash
+        env:
+          PACKAGE: ${{ matrix.info.package }}
+        run: |
+          log="$RUNNER_TEMP/android-apk.log"
+          for attempt in 1 2 3; do
+            if ./frb_internal build-flutter --package "$PACKAGE" --target android-apk 2>&1 | tee "$log"; then
+              exit 0
+            fi
+            if [[ $attempt == 3 ]] || ! grep -qE 'HTTP 429|status code 429' "$log"; then
+              exit 1
+            fi
+            sleep "$((30 * attempt))"
+          done
 
       # report
       - uses: actions/upload-artifact@v4
@@ -822,6 +839,13 @@ jobs:
           sdk: ${{ env.FRB_MAIN_DART_VERSION }}
           architecture: x64
       - run: cargo install cargo-llvm-cov --version 0.6.24 --locked
+
+      - name: Shorten Windows build-script paths
+        if: runner.os == 'Windows' && matrix.package == 'frb_example--dart_build_rs'
+        shell: pwsh
+        run: |
+          $buildDir = (Join-Path $env:RUNNER_TEMP 'frb-cargo/{workspace-path-hash}').Replace('\', '/')
+          "NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS=--config build.build-dir='$buildDir'" >> $env:GITHUB_ENV
 
       - name: Allow Chrome sandbox user namespaces
         if: runner.os == 'Linux' && matrix.package == 'frb_utils'

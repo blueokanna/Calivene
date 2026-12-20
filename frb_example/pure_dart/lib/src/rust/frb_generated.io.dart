@@ -26288,6 +26288,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_enum_opaque_twin_moi>
   cst_encode_box_autoadd_enum_opaque_twin_moi(EnumOpaqueTwinMoi raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    if (raw is EnumOpaqueTwinMoi_Struct) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinMoi_Primitive) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinMoi_TraitObj) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinMoi_Mutex) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinMoi_RwLock) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
     final ptr = wire.cst_new_box_autoadd_enum_opaque_twin_moi();
     cst_api_fill_to_wire_enum_opaque_twin_moi(raw, ptr.ref);
     return ptr;
@@ -26297,6 +26312,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_enum_opaque_twin_normal>
   cst_encode_box_autoadd_enum_opaque_twin_normal(EnumOpaqueTwinNormal raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    if (raw is EnumOpaqueTwinNormal_Struct) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinNormal_Primitive) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinNormal_TraitObj) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinNormal_Mutex) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinNormal_RwLock) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
     final ptr = wire.cst_new_box_autoadd_enum_opaque_twin_normal();
     cst_api_fill_to_wire_enum_opaque_twin_normal(raw, ptr.ref);
     return ptr;
@@ -26308,6 +26338,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     EnumOpaqueTwinRustAsync raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    if (raw is EnumOpaqueTwinRustAsync_Struct) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsync_Primitive) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsync_TraitObj) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsync_Mutex) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsync_RwLock) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
     final ptr = wire.cst_new_box_autoadd_enum_opaque_twin_rust_async();
     cst_api_fill_to_wire_enum_opaque_twin_rust_async(raw, ptr.ref);
     return ptr;
@@ -26319,6 +26364,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     EnumOpaqueTwinRustAsyncMoi raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    if (raw is EnumOpaqueTwinRustAsyncMoi_Struct) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsyncMoi_Primitive) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsyncMoi_TraitObj) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsyncMoi_Mutex) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinRustAsyncMoi_RwLock) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
     final ptr = wire.cst_new_box_autoadd_enum_opaque_twin_rust_async_moi();
     cst_api_fill_to_wire_enum_opaque_twin_rust_async_moi(raw, ptr.ref);
     return ptr;
@@ -26328,6 +26388,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_enum_opaque_twin_sync>
   cst_encode_box_autoadd_enum_opaque_twin_sync(EnumOpaqueTwinSync raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    if (raw is EnumOpaqueTwinSync_Struct) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSync_Primitive) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSync_TraitObj) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSync_Mutex) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSync_RwLock) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
     final ptr = wire.cst_new_box_autoadd_enum_opaque_twin_sync();
     cst_api_fill_to_wire_enum_opaque_twin_sync(raw, ptr.ref);
     return ptr;
@@ -26337,6 +26412,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_enum_opaque_twin_sync_moi>
   cst_encode_box_autoadd_enum_opaque_twin_sync_moi(EnumOpaqueTwinSyncMoi raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    if (raw is EnumOpaqueTwinSyncMoi_Struct) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSyncMoi_Primitive) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSyncMoi_TraitObj) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSyncMoi_Mutex) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
+    if (raw is EnumOpaqueTwinSyncMoi_RwLock) {
+      RustOpaque.frbInternalValidateCstHandles([raw.field0]);
+    }
     final ptr = wire.cst_new_box_autoadd_enum_opaque_twin_sync_moi();
     cst_api_fill_to_wire_enum_opaque_twin_sync_moi(raw, ptr.ref);
     return ptr;
@@ -28774,6 +28864,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_list_RustOpaque_HideDataTwinMoi>
   cst_encode_list_RustOpaque_HideDataTwinMoi(List<HideDataTwinMoi> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles(raw);
     final ans = wire.cst_new_list_RustOpaque_HideDataTwinMoi(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       ans.ref.ptr[i] = cst_encode_RustOpaque_HideDataTwinMoi(raw[i]);
@@ -28785,6 +28876,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_list_RustOpaque_HideDataTwinNormal>
   cst_encode_list_RustOpaque_HideDataTwinNormal(List<HideDataTwinNormal> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles(raw);
     final ans = wire.cst_new_list_RustOpaque_HideDataTwinNormal(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       ans.ref.ptr[i] = cst_encode_RustOpaque_HideDataTwinNormal(raw[i]);
@@ -28798,6 +28890,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     List<HideDataTwinRustAsync> raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles(raw);
     final ans = wire.cst_new_list_RustOpaque_HideDataTwinRustAsync(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       ans.ref.ptr[i] = cst_encode_RustOpaque_HideDataTwinRustAsync(raw[i]);
@@ -28811,6 +28904,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     List<HideDataTwinRustAsyncMoi> raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles(raw);
     final ans = wire.cst_new_list_RustOpaque_HideDataTwinRustAsyncMoi(
       raw.length,
     );
@@ -28824,6 +28918,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_list_RustOpaque_HideDataTwinSync>
   cst_encode_list_RustOpaque_HideDataTwinSync(List<HideDataTwinSync> raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles(raw);
     final ans = wire.cst_new_list_RustOpaque_HideDataTwinSync(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       ans.ref.ptr[i] = cst_encode_RustOpaque_HideDataTwinSync(raw[i]);
@@ -28837,6 +28932,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     List<HideDataTwinSyncMoi> raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles(raw);
     final ans = wire.cst_new_list_RustOpaque_HideDataTwinSyncMoi(raw.length);
     for (var i = 0; i < raw.length; ++i) {
       ans.ref.ptr[i] = cst_encode_RustOpaque_HideDataTwinSyncMoi(raw[i]);

@@ -3,6 +3,7 @@ use crate::codegen::generator::misc::is_js_value;
 use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::*;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
+use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::enumeration::validate_cst_enum_handles;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::primitive::dart_native_type_of_primitive;
 use crate::codegen::generator::wire::rust::spec_generator::codec::cst::base::WireRustCodecCstGenerator;
 use crate::codegen::ir::mir::ty::MirType::StructRef;
@@ -33,8 +34,14 @@ impl WireDartCodecCstGeneratorEncoderTrait for BoxedWireDartCodecCstGenerator<'_
                 } else if self.mir.inner.is_array() {
                     format!("return cst_encode_{inner_safe_ident}(raw);")
                 } else {
+                    let validate = match self.mir.inner.as_ref() {
+                        MirType::EnumRef(enumeration) => validate_cst_enum_handles(
+                            enumeration.get(self.context.mir_pack).variants(),
+                        ),
+                        _ => String::new(),
+                    };
                     format!(
-                        "final ptr = wire.cst_new_{mir_safe_ident}();
+                        "{validate}final ptr = wire.cst_new_{mir_safe_ident}();
                     {}
                     return ptr;",
                         if empty_struct {

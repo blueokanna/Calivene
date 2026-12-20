@@ -10,10 +10,17 @@ impl WireDartCodecCstGeneratorEncoderTrait for GeneralListWireDartCodecCstGenera
         // NOTE the memory strategy is same as PrimitiveList, see comments there.
         let ident = self.mir.safe_ident();
         let inner = self.mir.inner.safe_ident();
+        // Reject invalid handles before allocating the native buffer or moving
+        // an earlier handle. Rust never receives the buffer if encoding throws.
+        let validate = if matches!(*self.mir.inner, MirType::RustOpaque(_)) {
+            "RustOpaque.frbInternalValidateCstHandles(raw);\n"
+        } else {
+            ""
+        };
 
         Acc {
             io: Some(format!(
-                "final ans = wire.cst_new_{ident}(raw.length);
+                "{validate}final ans = wire.cst_new_{ident}(raw.length);
                 for (var i = 0; i < raw.length; ++i) {{
                     {}
                 }}

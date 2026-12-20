@@ -471,8 +471,9 @@ Future<void> testDartNative(TestDartNativeConfig config) async {
           '${_testCommand(dartMode)} $extraFlags ${config.coverage ? ' --coverage="coverage"' : ""}',
           relativePwd: config.package,
           extraEnv: {
-            // Deliberately do not provide backtrace env to see whether the test_utils work
-            // ...kEnvEnableRustBacktrace,
+            if (config.package == 'frb_example/pure_dart' ||
+                config.package == 'frb_example/pure_dart_pde')
+              ...kEnvEnableRustBacktrace,
             ...rustEnvMap,
           },
         );
