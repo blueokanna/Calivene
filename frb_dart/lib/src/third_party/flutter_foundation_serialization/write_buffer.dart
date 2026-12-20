@@ -17,6 +17,9 @@ import 'package:flutter_rust_bridge/src/generalized_uint8list/generalized_uint8l
 ///
 /// The byte order used is [Endian.host] throughout.
 class WriteBuffer {
+  // Buffer and payload lengths cross the native and Wasm FFI as signed i32.
+  static const _maxCapacity = 0x7fffffff;
+
   /// Creates an interface for incrementally building a [ByteData] instance.
   /// [startCapacity] determines the start size of the [WriteBuffer] in bytes.
   /// The closer that value is to the real size used, the better the
@@ -25,7 +28,12 @@ class WriteBuffer {
     int startCapacity = 8,
     required GeneralizedFrbRustBinding binding,
   }) {
-    assert(startCapacity > 0);
+    RangeError.checkValueInInterval(
+      startCapacity,
+      1,
+      _maxCapacity,
+      'startCapacity',
+    );
     final ByteData eightBytes = ByteData(8);
     final Uint8List eightBytesAsList = eightBytes.buffer.asUint8List();
     return WriteBuffer._(
@@ -53,18 +61,8 @@ class WriteBuffer {
     _currentSize += 1;
   }
 
-  void _append(Uint8List other) {
-    final int newSize = _currentSize + other.length;
-    if (newSize > _buffer.length) {
-      _resize(newSize);
-    }
-    _buffer.setRange(_currentSize, newSize, other);
-    _currentSize += other.length;
-  }
-
-  void _addAll(Uint8List data, [int start = 0, int? end]) {
-    final int newEnd = end ?? _eightBytesAsList.length;
-    final int newSize = _currentSize + (newEnd - start);
+  void _append(Uint8List data, [int? length]) {
+    final int newSize = _currentSize + (length ?? data.length);
     if (newSize > _buffer.length) {
       _resize(newSize);
     }
@@ -73,8 +71,10 @@ class WriteBuffer {
   }
 
   void _resize([int? requiredLength]) {
-    final int doubleLength = _buffer.length * 2;
-    final int newLength = math.max(requiredLength ?? 0, doubleLength);
+    final minimum = requiredLength ?? _currentSize + 1;
+    RangeError.checkValueInInterval(minimum, 1, _maxCapacity, 'requiredLength');
+    final doubleLength = math.min(_buffer.length * 2, _maxCapacity);
+    final newLength = math.max(minimum, doubleLength);
     // NOTE MODIFIED Originally it creates a new list, but here we directly resize
     // since Rust's Vec has good resize feature
     _buffer.resize(newLength);
@@ -90,14 +90,14 @@ class WriteBuffer {
   void putUint16(int value, {Endian? endian}) {
     assert(!_isDone);
     _eightBytes.setUint16(0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 2);
+    _append(_eightBytesAsList, 2);
   }
 
   /// Write a Uint32 into the buffer.
   void putUint32(int value, {Endian? endian}) {
     assert(!_isDone);
     _eightBytes.setUint32(0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 4);
+    _append(_eightBytesAsList, 4);
   }
 
   // /// Write a Uint64 into the buffer.
@@ -109,28 +109,24 @@ class WriteBuffer {
   void putBigUint64(BigInt value, {Endian? endian}) {
     assert(!_isDone);
     byteDataSetUint64(_eightBytes, 0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 8);
+    _append(_eightBytesAsList);
   }
 
   /// Write an Int8 into the buffer.
-  void putInt8(int value) {
-    assert(!_isDone);
-    _eightBytes.setInt8(0, value);
-    _addAll(_eightBytesAsList, 0, 1);
-  }
+  void putInt8(int value) => putUint8(value);
 
   /// Write an Int16 into the buffer.
   void putInt16(int value, {Endian? endian}) {
     assert(!_isDone);
     _eightBytes.setInt16(0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 2);
+    _append(_eightBytesAsList, 2);
   }
 
   /// Write an Int32 into the buffer.
   void putInt32(int value, {Endian? endian}) {
     assert(!_isDone);
     _eightBytes.setInt32(0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 4);
+    _append(_eightBytesAsList, 4);
   }
 
   /// Write an Int64 into the buffer.
@@ -142,7 +138,7 @@ class WriteBuffer {
   void putBigInt64(BigInt value, {Endian? endian}) {
     assert(!_isDone);
     byteDataSetInt64(_eightBytes, 0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 8);
+    _append(_eightBytesAsList);
   }
 
   // NOTE ADD by mimic the 64bit counterpart
@@ -151,7 +147,7 @@ class WriteBuffer {
     assert(!_isDone);
     // _alignTo(4);
     _eightBytes.setFloat32(0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList, 0, 4);
+    _append(_eightBytesAsList, 4);
   }
 
   /// Write an Float64 into the buffer.
@@ -159,7 +155,7 @@ class WriteBuffer {
     assert(!_isDone);
     // _alignTo(8);
     _eightBytes.setFloat64(0, value, endian ?? Endian.host);
-    _addAll(_eightBytesAsList);
+    _append(_eightBytesAsList);
   }
 
   /// Write all the values from a [Uint8List] into the buffer.

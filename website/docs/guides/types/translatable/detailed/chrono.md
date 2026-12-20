@@ -1,21 +1,20 @@
-# DateTime (Chrono)
+# Date and time with Tzcraft
 
-Codegen optionally support [chrono crate](https://docs.rs/chrono) with feature `chrono`.
+Use qualified types from `flutter_rust_bridge::tzcraft` in bridge signatures.
 
-| :crab: Rust       | :dart: Dart                   |
-| -----------       | -----------                   |
-| `DateTime<Utc>`   | `DateTime` *utc*              |
-| `DateTime<Local>` | `DateTime` *local timezone*   |
-| `NaiveDateTime`   | `DateTime` *utc assumed*      |
-| `Duration`        | `Duration`                    |
+| Rust | Dart |
+| --- | --- |
+| `tzcraft::Ticks` | `DateTime` in UTC |
+| `tzcraft::CivilDateTime` | `DateTime` using UTC for the civil fields |
+| `tzcraft::Date` | `DateTime` at midnight UTC |
+| `tzcraft::Duration` | `Duration` |
 
-You can also use nullable values through `Option`, for example: `Option<NaiveDateTime>`.
+```rust
+use flutter_rust_bridge::tzcraft;
 
-:warning: Please note that:
+pub fn echo_time(value: Option<tzcraft::Ticks>) -> Option<tzcraft::Ticks> {
+    value
+}
+```
 
-- on native platforms, *microseconds* unit is used.
-- on web platform, *milliseconds* unit is used (due to JS limitation with dates).
-
-:bulb: Also a `DateTime<Local>` will always be translated into local time of the device, which might not be what you want if you expect them to be sent *as-is*.
-
-> In that case, you could implement it in your codebase by sending a `u32` (timezone offset) alongside the `i64` (timestamp) over the wire, or open a issue / PR here to further discuss it. The reason why this choice was originally made is to have all `DateTime<Utc>`, `DateTime<Local>` and `NaiveDateTime` been represented by a single `i64`.
+Convert returned instants to local time with Dart's `toLocal()`. Include an explicit offset field if the API needs to preserve an input offset. Native codecs and SSE transfer microseconds. CST and DCO use milliseconds on Web.

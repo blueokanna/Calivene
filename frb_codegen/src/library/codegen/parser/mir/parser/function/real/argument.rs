@@ -2,10 +2,10 @@ use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
 use crate::codegen::ir::mir::func::{MirFuncInput, MirFuncOwnerInfo};
 use crate::codegen::ir::mir::func::{MirFuncOwnerInfoMethod, OwnershipMode};
 use crate::codegen::ir::mir::ident::MirIdent;
-use crate::codegen::ir::mir::ty::boxed::MirTypeBoxed;
-use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegateProxyEnum};
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::MirType::Boxed;
+use crate::codegen::ir::mir::ty::boxed::MirTypeBoxed;
+use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegateProxyEnum};
 use crate::codegen::ir::misc::skip::IrSkipReason;
 use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
 use crate::codegen::parser::mir::parser::function::real::{FunctionParser, FunctionPartialInfo};
@@ -80,8 +80,8 @@ pub(crate) fn parse_argument_ty_and_name(
     owner: &MirFuncOwnerInfo,
 ) -> anyhow::Result<(Type, String)> {
     Ok(match sig_input {
-        FnArg::Typed(ref pat_type) => (*pat_type.ty.clone(), parse_name_from_pat_type(pat_type)?),
-        FnArg::Receiver(ref receiver) => {
+        FnArg::Typed(pat_type) => (*pat_type.ty.clone(), parse_name_from_pat_type(pat_type)?),
+        FnArg::Receiver(receiver) => {
             let method = if_then_some!(let MirFuncOwnerInfo::Method(method) = owner, method)
                 .context("`self` must happen within methods")?;
             (
@@ -187,8 +187,8 @@ mod tests {
     use crate::codegen::ir::mir::func::{
         MirFuncOwnerInfo, MirFuncOwnerInfoMethod, MirFuncOwnerInfoMethodMode, OwnershipMode,
     };
-    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::MirType;
+    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use quote::quote;
     use syn::FnArg;
 
@@ -239,9 +239,11 @@ mod tests {
         let error = parse_argument_ty_and_name(&receiver, &MirFuncOwnerInfo::Function)
             .expect_err("free functions cannot have receivers");
 
-        assert!(error
-            .to_string()
-            .contains("self` must happen within methods"));
+        assert!(
+            error
+                .to_string()
+                .contains("self` must happen within methods")
+        );
         Ok(())
     }
 

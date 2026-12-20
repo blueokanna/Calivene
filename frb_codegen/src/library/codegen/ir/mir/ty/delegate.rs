@@ -1,7 +1,7 @@
 use crate::codegen::generator::codec::structs::CodecMode;
 use crate::codegen::ir::mir::custom_ser_des::MirCustomSerDes;
 use crate::codegen::ir::mir::ty::enumeration::{MirEnumIdent, MirTypeEnumRef};
-use crate::codegen::ir::mir::ty::general_list::{mir_list, MirTypeGeneralList};
+use crate::codegen::ir::mir::ty::general_list::{MirTypeGeneralList, mir_list};
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::primitive_list::MirTypePrimitiveList;
 use crate::codegen::ir::mir::ty::record::MirTypeRecord;
@@ -25,7 +25,7 @@ pub enum MirTypeDelegate {
     // TimeList(MirTypeDelegateTime),// TODO avoid this special case?
     Uuid,
     // Uuids,// TODO avoid this special case?
-    SerdeJsonValue,
+    JsonValue,
     Backtrace,
     AnyhowException,
     Map(MirTypeDelegateMap),
@@ -60,10 +60,9 @@ pub struct MirTypeDelegatePrimitiveEnum {
 
 #[derive(Copy, strum_macros::Display)]
 pub enum MirTypeDelegateTime {
-    Local,
-    Utc,
-    NaiveDate,
-    NaiveDateTime,
+    Ticks,
+    Date,
+    CivilDateTime,
     Duration,
 }
 
@@ -175,11 +174,10 @@ impl MirTypeTrait for MirTypeDelegate {
             //     "ZeroCopyBuffer_".to_owned() + &self.get_delegate().safe_ident()
             // }
             MirTypeDelegate::PrimitiveEnum(mir) => mir.mir.safe_ident(),
-            MirTypeDelegate::Time(mir) => format!("Chrono_{mir}"),
-            // MirTypeDelegate::TimeList(mir) => format!("Chrono_{}List", mir),
+            MirTypeDelegate::Time(mir) => format!("Tzcraft_{mir}"),
             MirTypeDelegate::Uuid => "Uuid".to_owned(),
             // MirTypeDelegate::Uuids => "Uuids".to_owned(),
-            MirTypeDelegate::SerdeJsonValue => "SerdeJsonValue".to_owned(),
+            MirTypeDelegate::JsonValue => "JsonValue".to_owned(),
             MirTypeDelegate::Backtrace => "Backtrace".to_owned(),
             MirTypeDelegate::AnyhowException => "AnyhowException".to_owned(),
             MirTypeDelegate::Map(mir) => {
@@ -250,24 +248,10 @@ impl MirTypeTrait for MirTypeDelegate {
             MirTypeDelegate::PrimitiveEnum(MirTypeDelegatePrimitiveEnum { mir, .. }) => {
                 mir.rust_api_type()
             }
-            MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::NaiveDate => "chrono::NaiveDate",
-                MirTypeDelegateTime::NaiveDateTime => "chrono::NaiveDateTime",
-                MirTypeDelegateTime::Local => "chrono::DateTime::<chrono::Local>",
-                MirTypeDelegateTime::Utc => "chrono::DateTime::<chrono::Utc>",
-                MirTypeDelegateTime::Duration => "chrono::Duration",
-            }
-            .to_owned(),
-            // MirTypeDelegate::TimeList(mir) => match mir {
-            //     MirTypeDelegateTime::Naive => "Vec<chrono::NaiveDateTime>",
-            //     MirTypeDelegateTime::Local => "Vec<chrono::DateTime::<chrono::Local>>",
-            //     MirTypeDelegateTime::Utc => "Vec<chrono::DateTime::<chrono::Utc>>",
-            //     MirTypeDelegateTime::Duration => "Vec<chrono::Duration>",
-            // }
-            // .to_owned(),
+            MirTypeDelegate::Time(mir) => format!("flutter_rust_bridge::tzcraft::{mir}"),
             MirTypeDelegate::Uuid => "uuid::Uuid".to_owned(),
             // MirTypeDelegate::Uuids => "Vec<uuid::Uuid>".to_owned(),
-            MirTypeDelegate::SerdeJsonValue => "serde_json::Value".to_owned(),
+            MirTypeDelegate::JsonValue => "flutter_rust_bridge::nextjson::Value".to_owned(),
             MirTypeDelegate::Backtrace => "backtrace::Backtrace".to_owned(),
             MirTypeDelegate::AnyhowException => {
                 "flutter_rust_bridge::for_generated::anyhow::Error".to_owned()
@@ -347,7 +331,7 @@ impl MirTypeTrait for MirTypeDelegate {
                 | MirTypeDelegate::Char
                 | MirTypeDelegate::PrimitiveEnum(_)
                 | MirTypeDelegate::BigPrimitive(_)
-                | MirTypeDelegate::SerdeJsonValue
+                | MirTypeDelegate::JsonValue
                 | MirTypeDelegate::CastedPrimitive(_)
                 | MirTypeDelegate::RustAutoOpaqueExplicit(_)
         )
@@ -381,7 +365,7 @@ impl MirTypeDelegate {
             // MirTypeDelegate::Uuids => MirType::PrimitiveList(MirTypePrimitiveList {
             //     primitive: MirTypePrimitive::U8,
             // }),
-            MirTypeDelegate::SerdeJsonValue => MirType::Delegate(MirTypeDelegate::String),
+            MirTypeDelegate::JsonValue => MirType::Delegate(MirTypeDelegate::String),
             MirTypeDelegate::Backtrace => MirType::Delegate(MirTypeDelegate::String),
             MirTypeDelegate::AnyhowException => MirType::Delegate(MirTypeDelegate::String),
             MirTypeDelegate::Map(mir) => {

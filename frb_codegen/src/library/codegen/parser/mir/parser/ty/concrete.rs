@@ -1,5 +1,7 @@
 use crate::codegen::generator::codec::structs::CodecMode;
 use crate::codegen::ir::mir::func::MirFuncOwnerInfo;
+use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::MirType::{Boxed, DartOpaque, Delegate, Dynamic};
 use crate::codegen::ir::mir::ty::boxed::MirTypeBoxed;
 use crate::codegen::ir::mir::ty::dart_opaque::MirTypeDartOpaque;
 use crate::codegen::ir::mir::ty::delegate::{
@@ -8,15 +10,13 @@ use crate::codegen::ir::mir::ty::delegate::{
 };
 use crate::codegen::ir::mir::ty::dynamic::MirTypeDynamic;
 use crate::codegen::ir::mir::ty::general_list::mir_list;
-use crate::codegen::ir::mir::ty::MirType;
-use crate::codegen::ir::mir::ty::MirType::{Boxed, DartOpaque, Delegate, Dynamic};
-use crate::codegen::parser::mir::parser::ty::path_data::extract_path_data;
-use crate::codegen::parser::mir::parser::ty::unencodable::{splay_segments, SplayedSegment};
 use crate::codegen::parser::mir::parser::ty::TypeParserWithContext;
+use crate::codegen::parser::mir::parser::ty::path_data::extract_path_data;
+use crate::codegen::parser::mir::parser::ty::unencodable::SplayedSegment;
 use crate::if_then_some;
-use anyhow::{bail, Context};
+use anyhow::{Context, bail};
 use itertools::Itertools;
-use syn::{parse_str, Type};
+use syn::{Type, parse_str};
 
 impl TypeParserWithContext<'_, '_, '_> {
     pub(crate) fn parse_type_path_data_concrete(
@@ -29,17 +29,31 @@ impl TypeParserWithContext<'_, '_, '_> {
             .join("::");
         let check_prefix =
             |matcher: &str| non_last_segments == matcher || non_last_segments.is_empty();
+        let is_bridge_dependency = |name: &str| {
+            non_last_segments == name
+                || non_last_segments.strip_prefix("flutter_rust_bridge::") == Some(name)
+        };
 
         Ok(Some(match last_segment {
             ("Self", []) => self.parse_type_self()?,
 
-            ("Duration", []) if check_prefix("chrono") => Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Duration)),
-            ("NaiveDate", []) if check_prefix("chrono") => Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::NaiveDate)),
-            ("NaiveDateTime", []) if check_prefix("chrono") => Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::NaiveDateTime)),
-            ("DateTime", args) if check_prefix("chrono") => self.parse_datetime(args)?,
+            ("Duration", []) if is_bridge_dependency("tzcraft") => {
+                Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Duration))
+            }
+            ("Date", []) if is_bridge_dependency("tzcraft") => {
+                Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Date))
+            }
+            ("CivilDateTime", []) if is_bridge_dependency("tzcraft") => {
+                Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::CivilDateTime))
+            }
+            ("Ticks", []) if is_bridge_dependency("tzcraft") => {
+                Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Ticks))
+            }
 
             ("Uuid", []) if check_prefix("uuid") => Delegate(MirTypeDelegate::Uuid),
-            ("Value", []) if check_prefix("serde_json") => Delegate(MirTypeDelegate::SerdeJsonValue),
+            ("Value", []) if is_bridge_dependency("nextjson") => {
+                Delegate(MirTypeDelegate::JsonValue)
+            }
             ("String", []) | ("str", []) => Delegate(MirTypeDelegate::String),
             ("char", []) => Delegate(MirTypeDelegate::Char),
             ("Backtrace", []) => Delegate(MirTypeDelegate::Backtrace),
@@ -49,49 +63,51 @@ impl TypeParserWithContext<'_, '_, '_> {
 
             ("DartOpaque", []) => DartOpaque(MirTypeDartOpaque {}),
 
-            ("ZeroCopyBuffer", _) => bail!("`ZeroCopyBuffer<T>` is no longer needed, since zero-copy is automatically utilized, just directly use `T` instead."),
+            ("ZeroCopyBuffer", _) => bail!(
+                "`ZeroCopyBuffer<T>` is no longer needed, since zero-copy is automatically utilized, just directly use `T` instead."
+            ),
             // (
             //     "ZeroCopyBuffer",
             //     Some(Generic([PrimitiveList(MirTypePrimitiveList { primitive })])),
             // ) => Delegate(MirTypeDelegate::ZeroCopyBufferVecPrimitive(
             //     primitive.clone(),
             // )),
-
             ("Box", [inner]) => {
                 let inner = self.parse_type(inner)?;
                 match inner {
-                    MirType::RustAutoOpaqueImplicit(ty_raw) => self.transform_rust_auto_opaque(
-                        &ty_raw,
-                        |raw| format!("Box<{raw}>"),
-                    )?,
+                    MirType::RustAutoOpaqueImplicit(ty_raw) => {
+                        self.transform_rust_auto_opaque(&ty_raw, |raw| format!("Box<{raw}>"))?
+                    }
                     _ => Boxed(MirTypeBoxed {
                         exist_in_real_api: true,
                         inner: Box::new(inner),
-                    })
+                    }),
                 }
-            },
+            }
 
             ("Vec", [element]) => mir_list(self.parse_type(element)?, true),
 
-            ("HashMap", [key, value]) => {
-                self.parse_mir_hash_map(key, value, None)?
-            },
+            ("HashMap", [key, value]) => self.parse_mir_hash_map(key, value, None)?,
             ("HashMap", [key, value, hasher]) => {
                 self.parse_mir_hash_map(key, value, Some(hasher))?
-            },
+            }
             ("HashSet", [inner]) => self.parse_mir_hash_set(inner, None)?,
             ("HashSet", [inner, hasher]) => self.parse_mir_hash_set(inner, Some(hasher))?,
 
-            ("StreamSink", [inner ]) => Delegate(MirTypeDelegate::StreamSink(MirTypeDelegateStreamSink {
-                inner_ok: Box::new(self.parse_type(inner)?),
-                inner_err: stream_sink_err_type(),
-                codec: self.context.default_stream_sink_codec,
-            })),
-            ("StreamSink", [inner, codec ]) => Delegate(MirTypeDelegate::StreamSink(MirTypeDelegateStreamSink {
-                inner_ok: Box::new(self.parse_type(inner)?),
-                inner_err: stream_sink_err_type(),
-                codec: parse_stream_sink_codec(codec)?,
-            })),
+            ("StreamSink", [inner]) => {
+                Delegate(MirTypeDelegate::StreamSink(MirTypeDelegateStreamSink {
+                    inner_ok: Box::new(self.parse_type(inner)?),
+                    inner_err: stream_sink_err_type(),
+                    codec: self.context.default_stream_sink_codec,
+                }))
+            }
+            ("StreamSink", [inner, codec]) => {
+                Delegate(MirTypeDelegate::StreamSink(MirTypeDelegateStreamSink {
+                    inner_ok: Box::new(self.parse_type(inner)?),
+                    inner_err: stream_sink_err_type(),
+                    codec: parse_stream_sink_codec(codec)?,
+                }))
+            }
 
             _ => return Ok(None),
         }))
@@ -137,24 +153,6 @@ impl TypeParserWithContext<'_, '_, '_> {
             info.owner_ty_name().context("owner_ty_name is null")?.name.clone()
         ).context("name is null")?;
         self.parse_type(&parse_str::<Type>(&enum_or_struct_name)?)
-    }
-
-    // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
-    fn parse_datetime(&mut self, args: &[Type]) -> anyhow::Result<MirType> {
-        // frb-coverage:ignore-end
-        let inner = self.parse_type(&args[0])?;
-        if let MirType::RustAutoOpaqueImplicit(inner) = &inner {
-            return Ok(match splay_segments(&inner.raw.segments).last().unwrap() {
-                ("Utc", []) => Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Utc)),
-                ("Local", []) => Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Local)),
-                // This will stop the whole generator and tell the users, so we do not care about testing it
-                // frb-coverage:ignore-start
-                _ => bail!("Invalid DateTime generic: {args:?}"),
-            });
-        }
-        bail!("Invalid DateTime generic: {args:?}")
-        // frb-coverage:ignore-end
     }
 }
 

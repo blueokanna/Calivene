@@ -126,6 +126,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
 
 [[package]]
+name = "calivene_core"
+version = "1.0.0"
+dependencies = [
+ "nextjson",
+ "rustbinary",
+ "tzcraft",
+]
+
+[[package]]
 name = "cc"
 version = "1.0.83"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -222,7 +231,7 @@ dependencies = [
 
 [[package]]
 name = "flutter_rust_bridge"
-version = "2.14.0-beta.2"
+version = "1.0.0"
 dependencies = [
  "allo-isolate",
  "android_logger",
@@ -230,6 +239,7 @@ dependencies = [
  "build-target",
  "bytemuck",
  "byteorder",
+ "calivene_core",
  "console_error_panic_hook",
  "dart-sys",
  "delegate-attr",
@@ -249,7 +259,7 @@ dependencies = [
 
 [[package]]
 name = "flutter_rust_bridge_macros"
-version = "2.14.0-beta.2"
+version = "1.0.0"
 dependencies = [
  "hex",
  "md-5",
@@ -443,6 +453,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "nextjson"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d0ac432bd34fc857966e98226291a072b408976141ac33810fcf36d07aac9903"
+
+[[package]]
 name = "num_cpus"
 version = "1.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -566,6 +582,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08c74e62047bb2de4ff487b251e4a92e24f48745648451635cec7d591162d9f"
 
 [[package]]
+name = "rustbinary"
+version = "0.1.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9043ba0f2a82503efa22293821db461b45de3813b6e5a04de4595729fd159231"
+dependencies = [
+ "nextjson",
+]
+
+[[package]]
 name = "rustc-demangle"
 version = "0.1.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -628,6 +653,12 @@ name = "typenum"
 version = "1.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "42ff0bf0c66b8238c6f3b578df37d0b7848e55df8577b3f74f92a69acceeb825"
+
+[[package]]
+name = "tzcraft"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cec9458ae44ab93f5dfbbea23325c6dfef65cf1723358894785721e363e41635"
 
 [[package]]
 name = "unicode-ident"

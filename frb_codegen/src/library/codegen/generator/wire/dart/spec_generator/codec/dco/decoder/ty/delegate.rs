@@ -52,10 +52,7 @@ impl WireDartCodecDcoGeneratorDecoderTrait for DelegateWireDartCodecDcoGenerator
                 if mir == &MirTypeDelegateTime::Duration {
                     "return dcoDecodeDuration(dco_decode_i_64(raw).toInt());".to_owned()
                 } else {
-                    format!(
-                        "return dcoDecodeTimestamp(ts: dco_decode_i_64(raw).toInt(), isUtc: {is_utc});",
-                        is_utc = matches!(mir, MirTypeDelegateTime::NaiveDateTime | MirTypeDelegateTime::NaiveDate | MirTypeDelegateTime::Utc)
-                    )
+                    "return dcoDecodeTimestamp(ts: dco_decode_i_64(raw).toInt(), isUtc: true);".to_owned()
                 }
             }
             // MirTypeDelegate::TimeList(t) => {
@@ -67,7 +64,7 @@ impl WireDartCodecDcoGeneratorDecoderTrait for DelegateWireDartCodecDcoGenerator
             MirTypeDelegate::Uuid => {
                 "return UuidValue.fromByteList(dco_decode_list_prim_u_8_strict(raw));".to_owned()
             }
-            MirTypeDelegate::SerdeJsonValue => {
+            MirTypeDelegate::JsonValue => {
                 "return jsonDecode(dcoDecodeString(raw));".to_owned()
             }
             // MirTypeDelegate::Uuids => ...,
@@ -127,7 +124,7 @@ mod tests {
                 "return dcoDecodeDuration(dco_decode_i_64(raw).toInt());",
             ),
             (
-                MirTypeDelegate::Time(MirTypeDelegateTime::Utc),
+                MirTypeDelegate::Time(MirTypeDelegateTime::Ticks),
                 "return dcoDecodeTimestamp(ts: dco_decode_i_64(raw).toInt(), isUtc: true);",
             ),
             (
@@ -135,7 +132,7 @@ mod tests {
                 "return UuidValue.fromByteList(dco_decode_list_prim_u_8_strict(raw));",
             ),
             (
-                MirTypeDelegate::SerdeJsonValue,
+                MirTypeDelegate::JsonValue,
                 "return jsonDecode(dcoDecodeString(raw));",
             ),
         ] {

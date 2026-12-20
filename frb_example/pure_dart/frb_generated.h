@@ -1335,25 +1335,25 @@ typedef struct wire_cst_customized_twin_sync {
   struct wire_cst_list_prim_u_8_strict *non_final_field;
 } wire_cst_customized_twin_sync;
 
-typedef struct wire_cst_list_Chrono_Duration {
+typedef struct wire_cst_list_Tzcraft_Duration {
   int64_t *ptr;
   int32_t len;
-} wire_cst_list_Chrono_Duration;
+} wire_cst_list_Tzcraft_Duration;
 
 typedef struct wire_cst_list_my_size {
   struct wire_cst_my_size *ptr;
   int32_t len;
 } wire_cst_list_my_size;
 
-typedef struct wire_cst_record_string_serde_json_value {
+typedef struct wire_cst_record_string_json_value {
   struct wire_cst_list_prim_u_8_strict *field0;
   struct wire_cst_list_prim_u_8_strict *field1;
-} wire_cst_record_string_serde_json_value;
+} wire_cst_record_string_json_value;
 
-typedef struct wire_cst_list_record_string_serde_json_value {
-  struct wire_cst_record_string_serde_json_value *ptr;
+typedef struct wire_cst_list_record_string_json_value {
+  struct wire_cst_record_string_json_value *ptr;
   int32_t len;
-} wire_cst_list_record_string_serde_json_value;
+} wire_cst_list_record_string_json_value;
 
 typedef struct wire_cst_feature_serde_json_twin_normal {
   struct wire_cst_list_prim_u_8_strict *data;
@@ -1517,10 +1517,10 @@ typedef struct wire_cst_exotic_optionals_twin_sync {
   struct wire_cst_new_type_int_twin_sync *newtypeint;
 } wire_cst_exotic_optionals_twin_sync;
 
-typedef struct wire_cst_list_Chrono_NaiveDateTime {
+typedef struct wire_cst_list_Tzcraft_CivilDateTime {
   int64_t *ptr;
   int32_t len;
-} wire_cst_list_Chrono_NaiveDateTime;
+} wire_cst_list_Tzcraft_CivilDateTime;
 
 typedef struct wire_cst_list_Uuid {
   struct wire_cst_list_prim_u_8_strict **ptr;
@@ -1578,10 +1578,10 @@ typedef struct wire_cst_opt_vecs_twin_sync {
   struct wire_cst_list_opt_list_prim_i_32_strict *buffers;
 } wire_cst_opt_vecs_twin_sync;
 
-typedef struct wire_cst_list_SerdeJsonValue {
+typedef struct wire_cst_list_JsonValue {
   struct wire_cst_list_prim_u_8_strict **ptr;
   int32_t len;
-} wire_cst_list_SerdeJsonValue;
+} wire_cst_list_JsonValue;
 
 typedef struct wire_cst_feature_chrono_twin_normal {
   int64_t utc;
@@ -2816,10 +2816,10 @@ typedef struct wire_cst_simple_trait_for_dyn_twin_normal_implementor {
   union SimpleTraitForDynTwinNormalImplementorKind kind;
 } wire_cst_simple_trait_for_dyn_twin_normal_implementor;
 
-typedef struct wire_cst_list_Chrono_Local {
+typedef struct wire_cst_list_Tzcraft_Ticks {
   int64_t *ptr;
   int32_t len;
-} wire_cst_list_Chrono_Local;
+} wire_cst_list_Tzcraft_Ticks;
 
 typedef struct wire_cst_list_application_mode {
   int32_t *ptr;
@@ -9297,11 +9297,11 @@ WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manua
                                                                                                                                                    int32_t data_len_);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__chrono_type__handle_durations_twin_normal(int64_t port_,
-                                                                                              struct wire_cst_list_Chrono_Duration *durations,
+                                                                                              struct wire_cst_list_Tzcraft_Duration *durations,
                                                                                               int64_t since);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_rust_async__handle_durations_twin_rust_async(int64_t port_,
-                                                                                                                                 struct wire_cst_list_Chrono_Duration *durations,
+                                                                                                                                 struct wire_cst_list_Tzcraft_Duration *durations,
                                                                                                                                  int64_t since);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_rust_async_sse__handle_durations_twin_rust_async_sse(int64_t port_,
@@ -9314,7 +9314,7 @@ void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_t
                                                                                                                    int32_t rust_vec_len_,
                                                                                                                    int32_t data_len_);
 
-WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_sync__handle_durations_twin_sync(struct wire_cst_list_Chrono_Duration *durations,
+WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_sync__handle_durations_twin_sync(struct wire_cst_list_Tzcraft_Duration *durations,
                                                                                                                                      int64_t since);
 
 WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_sync_sse__handle_durations_twin_sync_sse(uint8_t *ptr_,
@@ -9410,10 +9410,10 @@ WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manua
                                                                                                                                                 int32_t data_len_);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__serde_json_type__handle_map_serde_json_value_twin_normal(int64_t port_,
-                                                                                                             struct wire_cst_list_record_string_serde_json_value *val);
+                                                                                                             struct wire_cst_list_record_string_json_value *val);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_rust_async__handle_map_serde_json_value_twin_rust_async(int64_t port_,
-                                                                                                                                                struct wire_cst_list_record_string_serde_json_value *val);
+                                                                                                                                                struct wire_cst_list_record_string_json_value *val);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_rust_async_sse__handle_map_serde_json_value_twin_rust_async_sse(int64_t port_,
                                                                                                                                                         uint8_t *ptr_,
@@ -9425,7 +9425,7 @@ void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_ty
                                                                                                                                   int32_t rust_vec_len_,
                                                                                                                                   int32_t data_len_);
 
-WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_sync__handle_map_serde_json_value_twin_sync(struct wire_cst_list_record_string_serde_json_value *val);
+WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_sync__handle_map_serde_json_value_twin_sync(struct wire_cst_list_record_string_json_value *val);
 
 WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_sync_sse__handle_map_serde_json_value_twin_sync_sse(uint8_t *ptr_,
                                                                                                                                                             int32_t rust_vec_len_,
@@ -9840,11 +9840,11 @@ WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manua
                                                                                                                                            int32_t data_len_);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__chrono_type__handle_timestamps_twin_normal(int64_t port_,
-                                                                                               struct wire_cst_list_Chrono_NaiveDateTime *timestamps,
+                                                                                               struct wire_cst_list_Tzcraft_CivilDateTime *timestamps,
                                                                                                int64_t epoch);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_rust_async__handle_timestamps_twin_rust_async(int64_t port_,
-                                                                                                                                  struct wire_cst_list_Chrono_NaiveDateTime *timestamps,
+                                                                                                                                  struct wire_cst_list_Tzcraft_CivilDateTime *timestamps,
                                                                                                                                   int64_t epoch);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_rust_async_sse__handle_timestamps_twin_rust_async_sse(int64_t port_,
@@ -9857,7 +9857,7 @@ void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_t
                                                                                                                     int32_t rust_vec_len_,
                                                                                                                     int32_t data_len_);
 
-WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_sync__handle_timestamps_twin_sync(struct wire_cst_list_Chrono_NaiveDateTime *timestamps,
+WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_sync__handle_timestamps_twin_sync(struct wire_cst_list_Tzcraft_CivilDateTime *timestamps,
                                                                                                                                       int64_t epoch);
 
 WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__chrono_type_twin_sync_sse__handle_timestamps_twin_sync_sse(uint8_t *ptr_,
@@ -10019,10 +10019,10 @@ WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manua
                                                                                                                                                             int32_t data_len_);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__serde_json_type__handle_vec_serde_json_value_twin_normal(int64_t port_,
-                                                                                                             struct wire_cst_list_SerdeJsonValue *val);
+                                                                                                             struct wire_cst_list_JsonValue *val);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_rust_async__handle_vec_serde_json_value_twin_rust_async(int64_t port_,
-                                                                                                                                                struct wire_cst_list_SerdeJsonValue *val);
+                                                                                                                                                struct wire_cst_list_JsonValue *val);
 
 void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_rust_async_sse__handle_vec_serde_json_value_twin_rust_async_sse(int64_t port_,
                                                                                                                                                         uint8_t *ptr_,
@@ -10034,7 +10034,7 @@ void frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_ty
                                                                                                                                   int32_t rust_vec_len_,
                                                                                                                                   int32_t data_len_);
 
-WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_sync__handle_vec_serde_json_value_twin_sync(struct wire_cst_list_SerdeJsonValue *val);
+WireSyncRust2DartDco frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_sync__handle_vec_serde_json_value_twin_sync(struct wire_cst_list_JsonValue *val);
 
 WireSyncRust2DartSse frbgen_frb_example_pure_dart_wire__crate__api__pseudo_manual__serde_json_type_twin_sync_sse__handle_vec_serde_json_value_twin_sync_sse(uint8_t *ptr_,
                                                                                                                                                             int32_t rust_vec_len_,
@@ -15294,14 +15294,6 @@ uintptr_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Auto_Owned_RustOpaqu
 
 uintptr_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNonCloneSimpleTwinSyncMoi(uintptr_t value);
 
-int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_Duration(int64_t value);
-
-int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_NaiveDate(int64_t value);
-
-int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_NaiveDateTime(int64_t value);
-
-int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_Utc(int64_t value);
-
 const void **frbgen_frb_example_pure_dart_cst_new_box_autoadd_DartOpaque(const void *value);
 
 uintptr_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataAnotherTwinMoi(uintptr_t value);
@@ -15319,6 +15311,14 @@ uintptr_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataT
 uintptr_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataTwinSync(uintptr_t value);
 
 uintptr_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataTwinSyncMoi(uintptr_t value);
+
+int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_CivilDateTime(int64_t value);
+
+int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_Date(int64_t value);
+
+int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_Duration(int64_t value);
+
+int64_t *frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_Ticks(int64_t value);
 
 struct wire_cst_a_twin_normal *frbgen_frb_example_pure_dart_cst_new_box_autoadd_a_twin_normal(void);
 
@@ -15886,13 +15886,9 @@ struct wire_cst_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustA
 
 struct wire_cst_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOpaqueItemTwinNormal *frbgen_frb_example_pure_dart_cst_new_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOpaqueItemTwinNormal(int32_t len);
 
-struct wire_cst_list_Chrono_Duration *frbgen_frb_example_pure_dart_cst_new_list_Chrono_Duration(int32_t len);
-
-struct wire_cst_list_Chrono_Local *frbgen_frb_example_pure_dart_cst_new_list_Chrono_Local(int32_t len);
-
-struct wire_cst_list_Chrono_NaiveDateTime *frbgen_frb_example_pure_dart_cst_new_list_Chrono_NaiveDateTime(int32_t len);
-
 struct wire_cst_list_DartOpaque *frbgen_frb_example_pure_dart_cst_new_list_DartOpaque(int32_t len);
+
+struct wire_cst_list_JsonValue *frbgen_frb_example_pure_dart_cst_new_list_JsonValue(int32_t len);
 
 struct wire_cst_list_RustOpaque_HideDataTwinMoi *frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi(int32_t len);
 
@@ -15906,11 +15902,15 @@ struct wire_cst_list_RustOpaque_HideDataTwinSync *frbgen_frb_example_pure_dart_c
 
 struct wire_cst_list_RustOpaque_HideDataTwinSyncMoi *frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinSyncMoi(int32_t len);
 
-struct wire_cst_list_SerdeJsonValue *frbgen_frb_example_pure_dart_cst_new_list_SerdeJsonValue(int32_t len);
-
 struct wire_cst_list_StreamSink_i_32_Dco *frbgen_frb_example_pure_dart_cst_new_list_StreamSink_i_32_Dco(int32_t len);
 
 struct wire_cst_list_String *frbgen_frb_example_pure_dart_cst_new_list_String(int32_t len);
+
+struct wire_cst_list_Tzcraft_CivilDateTime *frbgen_frb_example_pure_dart_cst_new_list_Tzcraft_CivilDateTime(int32_t len);
+
+struct wire_cst_list_Tzcraft_Duration *frbgen_frb_example_pure_dart_cst_new_list_Tzcraft_Duration(int32_t len);
+
+struct wire_cst_list_Tzcraft_Ticks *frbgen_frb_example_pure_dart_cst_new_list_Tzcraft_Ticks(int32_t len);
 
 struct wire_cst_list_Uuid *frbgen_frb_example_pure_dart_cst_new_list_Uuid(int32_t len);
 
@@ -16116,6 +16116,8 @@ struct wire_cst_list_record_string_hash_map_value *frbgen_frb_example_pure_dart_
 
 struct wire_cst_list_record_string_i_32 *frbgen_frb_example_pure_dart_cst_new_list_record_string_i_32(int32_t len);
 
+struct wire_cst_list_record_string_json_value *frbgen_frb_example_pure_dart_cst_new_list_record_string_json_value(int32_t len);
+
 struct wire_cst_list_record_string_kitchen_sink_twin_normal *frbgen_frb_example_pure_dart_cst_new_list_record_string_kitchen_sink_twin_normal(int32_t len);
 
 struct wire_cst_list_record_string_kitchen_sink_twin_rust_async *frbgen_frb_example_pure_dart_cst_new_list_record_string_kitchen_sink_twin_rust_async(int32_t len);
@@ -16125,8 +16127,6 @@ struct wire_cst_list_record_string_kitchen_sink_twin_sync *frbgen_frb_example_pu
 struct wire_cst_list_record_string_list_prim_u_8_strict *frbgen_frb_example_pure_dart_cst_new_list_record_string_list_prim_u_8_strict(int32_t len);
 
 struct wire_cst_list_record_string_my_size *frbgen_frb_example_pure_dart_cst_new_list_record_string_my_size(int32_t len);
-
-struct wire_cst_list_record_string_serde_json_value *frbgen_frb_example_pure_dart_cst_new_list_record_string_serde_json_value(int32_t len);
 
 struct wire_cst_list_record_string_string *frbgen_frb_example_pure_dart_cst_new_list_record_string_string(int32_t len);
 
@@ -16164,10 +16164,6 @@ static int64_t dummy_method_to_enforce_bundling(void) {
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNonCloneSimpleTwinRustAsyncMoi);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNonCloneSimpleTwinSync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNonCloneSimpleTwinSyncMoi);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_Duration);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_NaiveDate);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_NaiveDateTime);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Chrono_Utc);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_DartOpaque);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataAnotherTwinMoi);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataAnotherTwinNormal);
@@ -16177,6 +16173,10 @@ static int64_t dummy_method_to_enforce_bundling(void) {
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataTwinRustAsyncMoi);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataTwinSync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_RustOpaque_HideDataTwinSyncMoi);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_CivilDateTime);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_Date);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_Duration);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_Tzcraft_Ticks);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_a_twin_normal);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_a_twin_rust_async);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_box_autoadd_a_twin_sync);
@@ -16460,19 +16460,19 @@ static int64_t dummy_method_to_enforce_bundling(void) {
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNonCloneSimpleTwinSync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNonCloneSimpleTwinSyncMoi);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOpaqueItemTwinNormal);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Chrono_Duration);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Chrono_Local);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Chrono_NaiveDateTime);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_DartOpaque);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_JsonValue);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinNormal);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinRustAsync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinRustAsyncMoi);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinSync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinSyncMoi);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_SerdeJsonValue);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_StreamSink_i_32_Dco);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_String);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Tzcraft_CivilDateTime);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Tzcraft_Duration);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Tzcraft_Ticks);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_Uuid);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_application_env_var);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_application_mode);
@@ -16575,12 +16575,12 @@ static int64_t dummy_method_to_enforce_bundling(void) {
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_enum_simple_twin_sync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_hash_map_value);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_i_32);
+    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_json_value);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_kitchen_sink_twin_normal);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_kitchen_sink_twin_rust_async);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_kitchen_sink_twin_sync);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_list_prim_u_8_strict);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_my_size);
-    dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_serde_json_value);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_string_string);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_record_u_8_application_mode);
     dummy_var ^= ((int64_t) (void*) frbgen_frb_example_pure_dart_cst_new_list_simple_struct_twin_normal);

@@ -1,11 +1,11 @@
-use serde::Deserialize;
-use std::collections::HashMap;
+use nextjson::NsonDeserialize;
+use std::collections::BTreeMap;
 
 /// The `pubspec.yaml` in a Dart/Flutter repository
-#[derive(Debug, Deserialize)]
+#[derive(Debug, NsonDeserialize)]
 pub(crate) struct PubspecYaml {
-    pub dependencies: Option<HashMap<String, Option<PubspecYamlDependencyVersion>>>,
-    pub dev_dependencies: Option<HashMap<String, Option<PubspecYamlDependencyVersion>>>,
+    pub dependencies: Option<BTreeMap<String, Option<PubspecYamlDependencyVersion>>>,
+    pub dev_dependencies: Option<BTreeMap<String, Option<PubspecYamlDependencyVersion>>>,
     pub resolution: Option<String>,
     pub workspace: Option<Vec<String>>,
 }
@@ -19,8 +19,8 @@ pub(crate) struct PubspecYaml {
 /// freezed:
 ///   version: ^3.0.6
 /// ```
-#[derive(Debug, Deserialize, PartialEq, Eq)]
-#[serde(untagged)]
+#[derive(Debug, NsonDeserialize, PartialEq, Eq)]
+#[njson(untagged)]
 pub(crate) enum PubspecYamlDependencyVersion {
     Inline(DartDependencyVersion),
     Multiline {
@@ -29,31 +29,32 @@ pub(crate) enum PubspecYamlDependencyVersion {
 }
 
 /// The `pubspec.lock` in a Dart/Flutter repository
-#[derive(Debug, Deserialize)]
+#[derive(Debug, NsonDeserialize)]
 pub(crate) struct PubspecLock {
-    pub packages: HashMap<String, PubspecLockPackage>,
+    pub packages: BTreeMap<String, PubspecLockPackage>,
 }
 
 /// represents a dependency from pubspec.lock
-#[derive(Debug, Deserialize)]
+#[derive(Debug, NsonDeserialize)]
 pub(crate) struct PubspecLockPackage {
     pub dependency: String,
     pub version: DartDependencyVersion,
 }
 
-#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
-#[serde(transparent)]
+#[derive(Debug, Clone, NsonDeserialize, PartialEq, Eq)]
+#[njson(transparent)]
 pub(crate) struct DartDependencyVersion(pub String);
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::utils::dart_repository::decode_project_yaml;
 
     #[test]
     /// Deserializes inline, multiline, and unspecified dependency versions.
     fn deserializes_pubspec_dependency_version_forms() {
-        let pubspec: PubspecYaml = serde_yaml::from_str(
-            "dependencies:\n  inline: ^1.2.3\n  multiline:\n    version: 2.0.0\n  no_version:\n    git: https://example.com/package.git\n  absent:\n",
+        let pubspec: PubspecYaml = decode_project_yaml(
+            b"dependencies:\n  inline: ^1.2.3\n  multiline:\n    version: 2.0.0\n  no_version:\n    git: https://example.com/package.git\n  absent:\n",
         )
         .unwrap();
 
@@ -82,8 +83,8 @@ mod tests {
     #[test]
     /// Deserializes optional pubspec sections when they are present.
     fn deserializes_optional_pubspec_sections() {
-        let pubspec: PubspecYaml = serde_yaml::from_str(
-            "dev_dependencies:\n  test: any\nresolution: workspace\nworkspace:\n  - packages/one\n  - packages/two\n",
+        let pubspec: PubspecYaml = decode_project_yaml(
+            b"dev_dependencies:\n  test: any\nresolution: workspace\nworkspace:\n  - packages/one\n  - packages/two\n",
         )
         .unwrap();
 
@@ -103,8 +104,8 @@ mod tests {
     #[test]
     /// Deserializes lock packages with their dependency class and version.
     fn deserializes_lock_packages() {
-        let lock: PubspecLock = serde_yaml::from_str(
-            "packages:\n  collection:\n    dependency: transitive\n    version: 1.19.0\n",
+        let lock: PubspecLock = decode_project_yaml(
+            b"packages:\n  collection:\n    dependency: transitive\n    version: 1.19.0\n",
         )
         .unwrap();
 

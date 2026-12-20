@@ -20,11 +20,13 @@ pub async fn benchmark_output_bytes_twin_rust_async(size: i32) -> Vec<u8> {
     vec![0; size as usize]
 }
 
-// The `serde` is only used for comparison test
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
 pub struct BenchmarkBinaryTreeTwinRustAsync {
     pub name: String,
+    // Custom encoding marks the recursive fields as opaque to the schema derive.
+    #[njson(serialize_with = "nextjson::NsonSerialize::nextencode")]
     pub left: Option<Box<BenchmarkBinaryTreeTwinRustAsync>>,
+    #[njson(serialize_with = "nextjson::NsonSerialize::nextencode")]
     pub right: Option<Box<BenchmarkBinaryTreeTwinRustAsync>>,
 }
 
@@ -101,16 +103,15 @@ pub async fn benchmark_binary_tree_output_protobuf_twin_rust_async(depth: i32) -
 }
 
 pub async fn benchmark_binary_tree_input_json_twin_rust_async(raw: String) {
-    let obj: BenchmarkBinaryTreeTwinRustAsync = serde_json::from_str(&raw).unwrap();
+    let obj: BenchmarkBinaryTreeTwinRustAsync = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
 pub async fn benchmark_binary_tree_output_json_twin_rust_async(depth: i32) -> String {
-    serde_json::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
+    nextjson::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
 }
 
-// The `serde` is only used for comparison test
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
 pub struct BenchmarkBlobTwinRustAsync {
     pub first: Vec<u8>,
     pub second: Vec<u8>,
@@ -151,10 +152,10 @@ pub async fn benchmark_blob_output_protobuf_twin_rust_async(size: i32) -> Vec<u8
 }
 
 pub async fn benchmark_blob_input_json_twin_rust_async(raw: String) {
-    let obj: BenchmarkBlobTwinRustAsync = serde_json::from_str(&raw).unwrap();
+    let obj: BenchmarkBlobTwinRustAsync = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
 pub async fn benchmark_blob_output_json_twin_rust_async(size: i32) -> String {
-    serde_json::to_string(&create_blob(size)).unwrap()
+    nextjson::to_string(&create_blob(size)).unwrap()
 }

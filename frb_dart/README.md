@@ -1,201 +1,63 @@
-# [flutter_rust_bridge v2](https://github.com/fzyzcjy/flutter_rust_bridge): Flutter/Dart <-> Rust binding generator, feature-rich, but seamless and simple.
+# Calivene
 
-[![Rust Package](https://img.shields.io/crates/v/flutter_rust_bridge.svg?color=blue)](https://crates.io/crates/flutter_rust_bridge)
-[![Flutter Package](https://img.shields.io/pub/v/flutter_rust_bridge.svg?include_prereleases&color=blue)](https://pub.dev/packages/flutter_rust_bridge)
-[![Stars](https://img.shields.io/github/stars/fzyzcjy/flutter_rust_bridge?logo=github&style=flat)](https://github.com/fzyzcjy/flutter_rust_bridge)
-[![CI](https://github.com/fzyzcjy/flutter_rust_bridge/actions/workflows/ci.yaml/badge.svg)](https://github.com/fzyzcjy/flutter_rust_bridge/actions/workflows/ci.yaml)
-[![Post-Release](https://github.com/fzyzcjy/flutter_rust_bridge/actions/workflows/post_release.yaml/badge.svg)](https://github.com/fzyzcjy/flutter_rust_bridge/actions/workflows/ci.yaml)
-[![codecov](https://codecov.io/gh/fzyzcjy/flutter_rust_bridge/graph/badge.svg?token=Q7EUTZMDIF)](https://codecov.io/gh/fzyzcjy/flutter_rust_bridge)
-[![All Contributors](https://img.shields.io/badge/all_contributors-140-orange.svg?style=flat-square)](#contributors-)
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/6afbdad19e7245adbf9e9771777be3d7)](https://app.codacy.com/gh/fzyzcjy/flutter_rust_bridge?utm_source=github.com&utm_medium=referral&utm_content=fzyzcjy/flutter_rust_bridge&utm_campaign=Badge_Grade_Settings)
+![Calivene](../website/static/calivene-mark.svg)
 
-[<img src="https://github.com/fzyzcjy/flutter_rust_bridge/raw/master/website/misc/flutter_favorite.png" width="200" />](https://flutter.dev/docs/development/packages-and-plugins/favorites)
+[简体中文](../README.zh-CN.md)
 
-![Logo](https://github.com/fzyzcjy/flutter_rust_bridge/raw/master/website/misc/logo.png)
+Calivene generates Dart bindings for Rust APIs. The workspace contains the binding generator, the Rust and Dart runtimes, build integration for Flutter, and a portable Rust library for application data contracts.
 
-## What's new in V2
+## Build from source
 
-<details>
-<summary>Tap to expand</summary>
+Use Rust 1.88 or later for the Edition 2024 workspace. Use a Flutter SDK that supports the application’s target and `cargo-expand` for binding generation. The Dart runtime requires Dart 3.9.2 or later.
 
-* From 1.x to 2.0.0-dev.0:
-    * **Rapid setup**: Only a one-liner command to integrate into your project.
-    * **Arbitrary types**: Use arbitrary Rust and Dart types without manual intervention, even if they are not serializable or non-clone (previously need some manual intervention).
-    * **Async Rust**: Support asynchronous Rust (`async fn`), in addition to sync Rust / async Dart / sync Dart.
-    * **Rust call Dart**: Allow Rust to call Dart functions (previously only allow Dart to call Rust).
-    * **Support whole folders as inputs**: Previously only support one single file (e.g. `api.rs`).
-    * **Use libraries/tools in Flutter/Rust**: All existing libraries, Flutter debuggers, ... Nothing to stop you from using them.
-* From 2.0.0-dev.0 to 2.0.0:
-    * **Parsing third-party packages**: Scan and use existing Rust packages in Dart (experimental).
-    * **Lifetimes**: Support returning types with lifetime specifiers (experimental).
-    * **Traits**: Support traits as base classes and trait objects.
-    * **New codec**: A new codec, `SSE`, which is several times faster under some workloads.
-    * **Others (>200 PRs)**: Auto and manual accessors, object proxies, user-defined serializers, developer experience, deadlock-free auto locking, Rust initializers, included batteries, renaming and ignoring, improving streams, more types, ...
-
-Please visit [this page](https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new) for more information and update guide.
-
-</details>
-
-## 🍀 What's this?
-
-* Just write down ***normal*** Rust code (even with arbitrary types, closure, `&mut`, async, traits, etc)
-* And call it from Flutter, as if Rust code is ***normal*** Flutter code
-* The bridge will generate all glues in between
-
-## 📚 Quickstart
-
-Create a working Flutter + Rust app and see it live, by running:
-
-```shell
-cargo install flutter_rust_bridge_codegen && flutter_rust_bridge_codegen create my_app && cd my_app && flutter run
+```sh
+cargo +1.88.0 check --workspace --locked
+cargo +1.88.0 install --path frb_codegen --locked
 ```
 
-<details>
-<summary>Expand optional steps</summary>
+CargoKit files are part of the generator’s integration templates. Initialize the declared submodules when building from a Git checkout.
 
-**(Optional)** Edit `rust/src/api/simple.rs` (e.g. `Hello` -> `Hi`), then see the change by:
+For source-local scaffolding, run `flutter_rust_bridge_codegen create my_app --local` from `frb_example`. The generated project resolves the Calivene runtime from this checkout.
 
-```shell
-flutter_rust_bridge_codegen generate && flutter run
+## HarmonyOS
+
+Use an OHOS-enabled Flutter distribution, DevEco Studio, and the OpenHarmony native SDK. Set `OHOS_SDK_HOME` to the SDK directory that contains `llvm` and `sysroot`. The CargoKit integration maps `arm64-v8a` and `x86_64` to their Rust OHOS targets and stages the corresponding `.so` for HAP packaging.
+
+```sh
+rustup target add aarch64-unknown-linux-ohos x86_64-unknown-linux-ohos
+cd frb_example/flutter_via_create
+flutter pub get
+flutter build hap --target-platform ohos-arm64 --no-codesign
 ```
 
-</details>
+Use a locally signed HAP for device deployment. The OHOS path in this workspace uses CargoKit. The Native Assets hook is maintained for the platforms supported by its upstream build tool. [HarmonyOS setup](../website/docs/guides/miscellaneous/harmony-os.md) · [Device smoke test](../tools/manual_tests/ohos-device-smoke.md)
 
-For more elaborated quickstart, please visit [this page](https://fzyzcjy.github.io/flutter_rust_bridge/quickstart).
+## Runtime and data contracts
 
-## 🚀 Advantages
+| Component | Responsibility |
+| --- | --- |
+| `frb_codegen` | Parses the Rust API, reads project configuration, and emits Dart and Rust bindings. NextJson decodes configuration and pubspec schemas. |
+| `frb_rust` and `frb_dart` | Provide the FFI boundary, task execution, streams, and the platform transport. |
+| `calivene_core` | Exposes Tzcraft calendar types, NextJson data contracts, and the bounded RustBinary codec without the Rust standard library. |
 
-<img width="360" align="right" src="https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/website/misc/advantages.png?raw=true" />
+The Rust builder and runtime use the `flutter_rust_bridge` package identifiers. Use `flutter_rust_bridge::tzcraft::{Ticks, Date, CivilDateTime, Duration}` for time values and `flutter_rust_bridge::nextjson::Value` for JSON values. Regenerate bindings after migrating signatures from Chrono or Serde JSON. Timestamp results use UTC in Dart, where callers can use `toLocal()` for display. Host-side code generation still uses Serde for diagnostics and through Cargo tooling dependencies.
 
-### 1. Officially `Flutter Favorite`
+Use `flutter_rust_bridge::wire::BinaryCodec` for typed binary payloads. The encoder writes into a caller-owned slice. The decoder supports borrowed values and accepts explicit limits for message size, collection length, nesting, values, and decode work. Asynchronous SSE byte-list results share their backing message buffer. Synchronous typed-list results are copied before Rust reclaims its FFI buffer. Wider lists also require a copy when the payload starts at an unaligned offset.
 
-This package is [officially Flutter Favorite](https://medium.com/flutter/progress-of-the-flutter-package-ecosystem-17cded9a0703), and is in the first batch of 7 packages at its rebooting. ([another link](https://medium.com/flutter/whats-new-in-flutter-3-16-dba6cb1015d1))
+## Verification
 
-### 2. Simplicity
-
-<details>
-<summary>(Tap to expand) Rapid setup, Write your code naturally, Use libraries/tools in Flutter/Rust, Battery included</summary>
-
-* **Rapid setup**: Only a one-liner command to integrate into your project.
-* **Write your code naturally**: Use your intuition and write the code you want. The bridge understands many advanced grammars (see below), allowing seamless calling Rust from Dart.
-* **Use libraries/tools in Flutter/Rust**: All existing libraries, Flutter debuggers, ... Nothing to stop you from using them.
-* **Battery included**: Even small things like logging and enable backtraces are configured in the starter kit.
-
-</details>
-
-### 3. Powerfulness
-
-<details>
-<summary>(Tap to expand) Arbitrary types, Async & sync, Two-way road, Auto-translatable types, Parsing third-party packages, Auto safety, Customizable & bare-metal mode, Cross-platform, ...</summary>
-
-* **Arbitrary types**: Use arbitrary Rust and Dart types without manual intervention, even if they are not serializable or non-clone.
-* **Async & sync** x Rust & Dart: Multi modes for various needs - Async Dart to avoid blocking the main thread, sync Dart for places needed (e.g. Widget.build); async Rust for IO bound tasks, thread pools for CPU-heavy computations.
-* **Two-way road**: Not only can Dart call Rust - Rust can also call Dart.
-* **Auto-translatable types**: Lots of types can be further translated to Dart native types, e.g. complex `enum`s and `struct`s, zero-copy big arrays, errors (`Result`), and `Stream`s (iterator).
-* **Parsing third-party packages**: Scan and use existing Rust packages in Dart (experimental).
-* **Auto safety**: Focus on your code, and forget memory safety, malloc/free, or undefined behavior completely.
-* **Customizable & bare-metal mode**: Provide sensible defaults, but everything (loader, handler, ...) can be customized. You can even throw all away and only use the bare minimum calling.
-* **Cross-platform**: Support Android, iOS, Windows, Linux, MacOS, and Web (both JavaScript and WebAssembly).
-* Other features, e.g. support whole folders as input, pure-Dart compatible, instance and static methods, ...
-
-</details>
-
-### 4. Reliability
-
-<details>
-<summary>(Tap to expand) Solid CI, Used by many people, Easy to review, Fast, Hackable, Ask questions</summary>
-
-* **Solid CI**: Valgrind & sanitizers (ASAN/MSAN/LSAN) for memory/UB-related bugs, testing per platform per mode, benchmarking, test coverage, post-release, etc, all guaranteed by CI.
-* **Used by many people**: See [here](https://fzyzcjy.github.io/flutter_rust_bridge/guides/users) for an incomplete list.
-* **Easy to code-review & convince yourself**: This package simply simulates how humans write boilerplate code. If you want to convince yourself (or your team) that it is safe, there is not much code to track.
-* **Fast**: It is only a thin (though feature-rich) wrapper, benchmarked on CI, and even has multiple codecs for best performance under different workloads.
-* **Hackable**: If (for whatever reason) you want to hack the source, there are contributor guides, code is modular, and the execution logic is intuitive.
-* **Ask questions**: Feel free to ask questions in the issue tracker, and I usually reply within hours (if not sleeping).
-
-</details>
-
-### Why Flutter + Rust?
-
-<details>
-<summary>Tap to expand</summary>
-
-Firstly, super briefly introduce each component (you can find much more in a lot of blogs and posts):
-
-* **[Flutter](https://flutter.dev/)**: Cross-platform, hot-reload, rapid-development, flexible UI toolkit.
-  * "The most popular cross-platform mobile SDK" (by StackOverflow [[1]](https://stackoverflow.blog/2022/02/21/why-flutter-is-the-most-popular-cross-platform-mobile-sdk/)[[2]](https://survey.stackoverflow.co/2023/#technology-most-popular-technologies)).
-* **[Rust](https://www.rust-lang.org/)**: Highly efficient and performant, reliable, productive.
-  * "The most desired programming language" for 8 years (by StackOverflow and GitHub [[1]](https://github.blog/2023-08-30-why-rust-is-the-most-admired-language-among-developers/)[[2]](https://survey.stackoverflow.co/2023/#section-admired-and-desired-programming-scripting-and-markup-languages)).
-
-Typical scenarios to combine them include:
-
-* **UI framework for Rust**: When you want a UI framework for your Rust system.
-* **Use arbitrary Rust libraries in Flutter**: When the desired functionality only has a library in Rust, not Dart (Flutter).
-* **Need high-performance code for Flutter**: Rust makes it easy and performant to write multi-thread code, algorithms, data-intensive operations, SIMD code, etc.
-* ...
-
-</details>
-
-## ✨ Show me the code
-
-### Example 1
-
-Simple Rust...
-
-```rust
-fn f(a: String, b: Vec<MyEnum>) -> MyStruct { ... }
+```sh
+cargo +1.88.0 test --workspace --all-features --lib --locked
+rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
+cargo +1.88.0 check --locked -p calivene_core --target thumbv6m-none-eabi
+cd frb_dart
+dart pub get
+dart test
 ```
 
-...called from Dart, without manual intervention.
+Calivene is distributed under the MIT license and derives from flutter_rust_bridge. [License](../LICENSE) · [Upstream project](https://github.com/fzyzcjy/flutter_rust_bridge)
 
-```dart
-print(f(a: 'Hello', b: [MyEnum.c('Tom')]));
-```
-
-### Example 2
-
-Suppose we implement a word dictionary in Rust:
-
-```rust
-// ↱ Arbitrarily fancy Rust types
-pub struct WordDict { .. }
-
-// ↱ Support functions & methods
-impl WordDict {
-    //          ↱ Can call Dart back                 ↱ Translate errors
-    pub fn open(chooser: impl Fn(String) -> bool) -> Result<WordDict> { .. }
-
-    // ↱ Support async & sync Dart; property getter
-    #[frb(sync, getter)]
-    //          ↱ Support T/&T/&mut T
-    pub fn size(&self) -> u32 { .. }
-
-    //  ↱ Allow async & sync                    ↱ Support stream (iterator)
-    pub async fn search(&self, keyword: String, sink: StreamSink<String>) { .. }
-}
-```
-
-Still seamlessly call in Dart:
-
-```dart
-final dict = await WordDict.open((situation) => true);
-print(dict.size);
-await for (final value in dict.search('something')) { print(value); }
-```
-
-There are still many features not covered here, such as parsing third party packages, lifetimes, traits, auto accessors, proxies, etc.
-
-## 💡 Documentation
-
-Check out [the documentation](https://fzyzcjy.github.io/flutter_rust_bridge/) for [quickstart](https://fzyzcjy.github.io/flutter_rust_bridge/quickstart), [full guides](https://fzyzcjy.github.io/flutter_rust_bridge/guides) and more.
-
-## 📎 P.S. Achieve ~60 FPS, no matter how janky the Flutter app was due to build/layout
-Here is my other open-source library :) https://github.com/fzyzcjy/flutter_smooth.
-
-## ✨ Acknowledgments and contributors
-
-Firstly, I want to sincerely thank Dart, Flutter and Rust (alphabetical order). Dart provides a solid foundation for productive UI development, Flutter enables developers to make cross-platform apps with ease, and Rust empowers everyone to build reliable and efficient software. Without the languages and frameworks, this bridge connects absolutely nothing. Besides, I also want to express my thanks for conferring the official [Flutter Favorite](https://docs.flutter.dev/packages-and-plugins/favorites) honor to the package. In addition, I also want to say thanks to the Dart, Flutter and Rust team members as well as community members, who have helped me during the development of flutter_rust_bridge by valuable discussions, insights, and actions.
-
-Secondly, thanks goes to these wonderful contributors ([emoji key](https://allcontributors.org/en/reference/emoji-key/) following [all-contributors](https://github.com/all-contributors/all-contributors) specification):
+## Upstream contributors
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->

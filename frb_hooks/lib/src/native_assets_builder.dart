@@ -123,13 +123,12 @@ Future<T> _withOutputDirectoryBuildLock<T>(
     '${Platform.pathSeparator}.flutter_rust_bridge_native_assets_build.lock',
   );
   await lockFile.create(recursive: true);
-  final lock = await lockFile.open(mode: FileMode.write);
+  final lock = await lockFile.open(mode: FileMode.append);
 
   try {
-    await lock.lock(FileLock.exclusive);
+    await lock.lock(FileLock.blockingExclusive);
     return await action();
   } finally {
-    await lock.unlock();
     await lock.close();
   }
 }

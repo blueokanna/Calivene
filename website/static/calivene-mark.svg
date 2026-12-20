@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Calivene</title>
+  <rect width="96" height="96" rx="21" fill="#101B2C"/>
+  <path fill="#FDB580" d="M20 38 39 19h24l13 13-9 9-9-9H44L33 43v12l-13-8z"/>
+  <path fill="#63E6D2" d="M20 45h13v8l11 11h14l9-9 9 9-13 13H39L20 58z"/>
+  <path fill="#E5F8F5" d="M33 43h20l5 5-5 5H33z"/>
+</svg>

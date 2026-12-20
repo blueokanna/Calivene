@@ -4,18 +4,80 @@
 //! and beware that Cargo and Dart interpret semantic versioning differently:
 //! see this [discussion](https://github.com/fzyzcjy/flutter_rust_bridge/pull/605#discussion_r935180160) for more information.
 
-use anyhow::Context;
-use serde_json::Value;
+use anyhow::{Context, anyhow, bail};
+use nextjson::formats::{Yaml, decode_with};
+use nextjson::{Map, NsonDeserialize, Number, Value};
 use std::fs;
 use std::path::Path;
+use yaml_rust2::{Yaml as YamlNode, YamlLoader};
 
 pub(crate) mod dart_repo;
 pub(crate) mod dart_toolchain;
 pub(crate) mod pubspec;
 pub(crate) mod version_converter;
 
+pub(crate) fn decode_project_yaml<T: for<'de> NsonDeserialize<'de>>(
+    source: &[u8],
+) -> anyhow::Result<T> {
+    // NextJson 0.1.6 rejects some valid YAML layout, including a final key
+    // with an implicit null value. Keep the YAML front end compatible with
+    // existing Dart projects while decoding the application schema in NextJson.
+    match decode_with::<T, _>(source, Yaml) {
+        Ok(value) => Ok(value),
+        Err(nextjson_error) => {
+            let source = std::str::from_utf8(source)?;
+            let documents =
+                YamlLoader::load_from_str(source).map_err(|_| anyhow!("{nextjson_error}"))?;
+            let value = match documents.as_slice() {
+                [] => Value::Null,
+                [document] => yaml_to_value(document)?,
+                _ => bail!("expected one YAML document"),
+            };
+            nextjson::from_value(value).map_err(|error| anyhow!("{error}"))
+        }
+    }
+}
+
+fn yaml_to_value(node: &YamlNode) -> anyhow::Result<Value> {
+    Ok(match node {
+        YamlNode::Null => Value::Null,
+        YamlNode::Boolean(value) => Value::Bool(*value),
+        YamlNode::Integer(value) => Value::Number((*value).into()),
+        YamlNode::Real(_) => node
+            .as_f64()
+            .and_then(Number::from_f64)
+            .map_or(Value::Null, Value::Number),
+        YamlNode::String(value) => Value::String(value.clone()),
+        YamlNode::Array(values) => Value::Array(
+            values
+                .iter()
+                .map(yaml_to_value)
+                .collect::<anyhow::Result<_>>()?,
+        ),
+        YamlNode::Hash(mapping) => {
+            let mut object = Map::with_capacity(mapping.len());
+            for (key, value) in mapping {
+                let key = match key {
+                    YamlNode::String(key) => key.clone(),
+                    YamlNode::Boolean(key) => key.to_string(),
+                    YamlNode::Integer(key) => key.to_string(),
+                    YamlNode::Real(key) => key.clone(),
+                    _ => bail!("YAML mapping keys must be strings or scalar values"),
+                };
+                if object.insert(key, yaml_to_value(value)?).is_some() {
+                    bail!("duplicate YAML mapping key after conversion to a string");
+                }
+            }
+            Value::Object(object)
+        }
+        YamlNode::Alias(_) | YamlNode::BadValue => bail!("invalid YAML value"),
+    })
+}
+
 pub(crate) fn get_dart_package_name(dart_root: &Path) -> anyhow::Result<String> {
-    let pubspec_yaml: Value = serde_yaml::from_slice(&fs::read(dart_root.join("pubspec.yaml"))?)?;
+    let pubspec_path = dart_root.join("pubspec.yaml");
+    let pubspec_yaml: Value = decode_project_yaml(&fs::read(&pubspec_path)?)
+        .with_context(|| format!("Cannot parse {}", pubspec_path.display()))?;
     Ok(pubspec_yaml
         .get("name")
         .context("no name field")?
@@ -40,7 +102,7 @@ mod tests {
     use lazy_static::lazy_static;
     use semver::Op;
     use std::{
-        collections::HashMap,
+        collections::BTreeMap,
         fs,
         path::{Path, PathBuf},
     };
@@ -111,8 +173,8 @@ mod tests {
                 other_package:
         ";
         let pubspec: PubspecYaml =
-            serde_yaml::from_str(yaml).expect("Failed to parse pubspec.yaml");
-        let mut expected = HashMap::new();
+            super::decode_project_yaml(yaml.as_bytes()).expect("Failed to parse pubspec.yaml");
+        let mut expected = BTreeMap::new();
         expected.insert(
             "this_package".to_string(),
             Some(PubspecYamlDependencyVersion::Inline(DartDependencyVersion(
@@ -161,31 +223,51 @@ mod tests {
         let sub_project_dir = ws_dir.join("sub_project");
         let sub_project_repo = DartRepository::from_path(&sub_project_dir)
             .expect("Failed to load dart repository in workspace");
-        assert!(sub_project_repo
-            .has_specified_and_installed("test_dep", DartDependencyMode::Main, &gt_eq_ver_one)
-            .is_ok());
-        assert!(sub_project_repo
-            .has_specified_and_installed("test_dev_dep", DartDependencyMode::Dev, &gt_eq_ver_one)
-            .is_ok());
+        assert!(
+            sub_project_repo
+                .has_specified_and_installed("test_dep", DartDependencyMode::Main, &gt_eq_ver_one)
+                .is_ok()
+        );
+        assert!(
+            sub_project_repo
+                .has_specified_and_installed(
+                    "test_dev_dep",
+                    DartDependencyMode::Dev,
+                    &gt_eq_ver_one
+                )
+                .is_ok()
+        );
 
         // The sub-project does not directly specify the "test_dep_root" and "test_dev_dep_root"
         // dependencies, so it should not have it specified, but it should still have it installed
-        assert!(sub_project_repo
-            .has_specified_and_installed("test_dep_root", DartDependencyMode::Main, &gt_eq_ver_one)
-            .is_err());
-        assert!(sub_project_repo
-            .has_installed("test_dep_root", DartDependencyMode::Main, &gt_eq_ver_one)
-            .is_ok());
-        assert!(sub_project_repo
-            .has_specified_and_installed(
-                "test_dev_dep_root",
-                DartDependencyMode::Dev,
-                &gt_eq_ver_one
-            )
-            .is_err());
-        assert!(sub_project_repo
-            .has_installed("test_dev_dep_root", DartDependencyMode::Dev, &gt_eq_ver_one)
-            .is_ok());
+        assert!(
+            sub_project_repo
+                .has_specified_and_installed(
+                    "test_dep_root",
+                    DartDependencyMode::Main,
+                    &gt_eq_ver_one
+                )
+                .is_err()
+        );
+        assert!(
+            sub_project_repo
+                .has_installed("test_dep_root", DartDependencyMode::Main, &gt_eq_ver_one)
+                .is_ok()
+        );
+        assert!(
+            sub_project_repo
+                .has_specified_and_installed(
+                    "test_dev_dep_root",
+                    DartDependencyMode::Dev,
+                    &gt_eq_ver_one
+                )
+                .is_err()
+        );
+        assert!(
+            sub_project_repo
+                .has_installed("test_dev_dep_root", DartDependencyMode::Dev, &gt_eq_ver_one)
+                .is_ok()
+        );
 
         let ws_repo = DartRepository::from_path(&ws_dir)
             .expect("Failed to load dart repository at workspace root");
@@ -193,31 +275,51 @@ mod tests {
         assert_eq!(ws_repo.workspace_root, ws_dir);
 
         // The workspace specifies the "test_dep_root" and "test_dev_dep_root" dependencies, so it should have it specified
-        assert!(ws_repo
-            .has_specified_and_installed("test_dep_root", DartDependencyMode::Main, &gt_eq_ver_one)
-            .is_ok());
-        assert!(ws_repo
-            .has_specified_and_installed(
-                "test_dev_dep_root",
-                DartDependencyMode::Dev,
-                &gt_eq_ver_one
-            )
-            .is_ok());
+        assert!(
+            ws_repo
+                .has_specified_and_installed(
+                    "test_dep_root",
+                    DartDependencyMode::Main,
+                    &gt_eq_ver_one
+                )
+                .is_ok()
+        );
+        assert!(
+            ws_repo
+                .has_specified_and_installed(
+                    "test_dev_dep_root",
+                    DartDependencyMode::Dev,
+                    &gt_eq_ver_one
+                )
+                .is_ok()
+        );
 
         // The workspace root does not specify the "test_dep" and "test_dev_dep" dependencies,
         // so it should not have it specified, but it should still have it installed
-        assert!(ws_repo
-            .has_specified_and_installed("test_dep", DartDependencyMode::Main, &gt_eq_ver_one)
-            .is_err());
-        assert!(ws_repo
-            .has_installed("test_dep", DartDependencyMode::Main, &gt_eq_ver_one)
-            .is_ok());
-        assert!(ws_repo
-            .has_specified_and_installed("test_dev_dep", DartDependencyMode::Dev, &gt_eq_ver_one)
-            .is_err());
-        assert!(ws_repo
-            .has_installed("test_dev_dep", DartDependencyMode::Dev, &gt_eq_ver_one)
-            .is_ok());
+        assert!(
+            ws_repo
+                .has_specified_and_installed("test_dep", DartDependencyMode::Main, &gt_eq_ver_one)
+                .is_err()
+        );
+        assert!(
+            ws_repo
+                .has_installed("test_dep", DartDependencyMode::Main, &gt_eq_ver_one)
+                .is_ok()
+        );
+        assert!(
+            ws_repo
+                .has_specified_and_installed(
+                    "test_dev_dep",
+                    DartDependencyMode::Dev,
+                    &gt_eq_ver_one
+                )
+                .is_err()
+        );
+        assert!(
+            ws_repo
+                .has_installed("test_dev_dep", DartDependencyMode::Dev, &gt_eq_ver_one)
+                .is_ok()
+        );
     }
 
     /// Reads a package name from the repository manifest.

@@ -2,7 +2,7 @@ use crate::codec::BaseCodec;
 use crate::for_generated::{BaseArc, StreamSinkBase};
 use crate::generalized_isolate::{IntoDart, ZeroCopyBuffer};
 #[cfg(feature = "rust-async")]
-use crate::rust_auto_opaque::{inner::RustAutoOpaqueInner, RustAutoOpaqueBase};
+use crate::rust_auto_opaque::{RustAutoOpaqueBase, inner::RustAutoOpaqueInner};
 use crate::rust_opaque::RustOpaqueBase;
 use std::collections::{HashMap, HashSet};
 
@@ -204,11 +204,10 @@ impl_into_into_dart_by_self!(allo_isolate::ffi::DartCObject);
 impl_into_into_dart_by_self!(wasm_bindgen::JsValue);
 #[cfg(feature = "uuid")]
 impl_into_into_dart_by_self!(uuid::Uuid);
-#[cfg(feature = "serde_json")]
-impl IntoIntoDart<String> for serde_json::Value {
+impl IntoIntoDart<String> for crate::nextjson::Value {
     #[inline(always)]
     fn into_into_dart(self) -> String {
-        serde_json::to_string(&self).expect("Failed to serialize serde_json::Value")
+        crate::nextjson::to_string(&self).expect("Failed to serialize JSON value")
     }
 }
 #[cfg(feature = "backtrace")]
@@ -218,12 +217,11 @@ impl_into_into_dart_by_self!(anyhow::Error);
 // TODO await upstream
 // impl_into_into_dart_by_self!(std::backtrace::Backtrace);
 
-#[cfg(feature = "chrono")]
-mod chrono_impls {
+mod time_impls {
     use super::IntoIntoDart;
-    use chrono::{Local, Utc};
+    use crate::tzcraft::{CivilDateTime, Date, Duration, Ticks};
 
-    impl IntoIntoDart<i64> for chrono::Duration {
+    impl IntoIntoDart<i64> for Duration {
         fn into_into_dart(self) -> i64 {
             #[cfg(not(target_family = "wasm"))]
             {
@@ -234,49 +232,39 @@ mod chrono_impls {
             #[cfg(target_family = "wasm")]
             {
                 self.num_milliseconds()
+                    .expect("duration exceeds the bridge's millisecond range")
             }
         }
     }
 
-    impl IntoIntoDart<i64> for chrono::NaiveDate {
+    impl IntoIntoDart<i64> for Date {
         fn into_into_dart(self) -> i64 {
-            self.and_hms_opt(0, 0, 0)
-                .expect("Out of range time")
-                .and_utc()
+            self.and_hms(0, 0, 0)
+                .expect("invalid date")
                 .into_into_dart()
         }
     }
 
-    impl IntoIntoDart<i64> for chrono::NaiveDateTime {
+    impl IntoIntoDart<i64> for CivilDateTime {
         fn into_into_dart(self) -> i64 {
-            self.and_utc().into_into_dart()
+            self.to_ticks_utc()
+                .expect("invalid civil time")
+                .into_into_dart()
         }
     }
 
-    impl IntoIntoDart<i64> for chrono::DateTime<Local> {
+    impl IntoIntoDart<i64> for Ticks {
         fn into_into_dart(self) -> i64 {
             #[cfg(not(target_family = "wasm"))]
             {
                 self.timestamp_micros()
+                    .expect("timestamp exceeds the bridge's microsecond range")
             }
 
             #[cfg(target_family = "wasm")]
             {
                 self.timestamp_millis()
-            }
-        }
-    }
-
-    impl IntoIntoDart<i64> for chrono::DateTime<Utc> {
-        fn into_into_dart(self) -> i64 {
-            #[cfg(not(target_family = "wasm"))]
-            {
-                self.timestamp_micros()
-            }
-
-            #[cfg(target_family = "wasm")]
-            {
-                self.timestamp_millis()
+                    .expect("timestamp exceeds the bridge's millisecond range")
             }
         }
     }

@@ -24,9 +24,11 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(resp.microsecondsSinceEpoch, date.microsecondsSinceEpoch);
   });
 
-  test('DateTime<Local>', () async {
+  test('Local DateTime maps to a UTC instant', () async {
     final date = DateTime(2022, 09, 10, 20, 48, 53, 123, 0);
-    final resp = await datetimeLocalTwinSync(d: date);
+    final utc = await datetimeLocalTwinSync(d: date);
+    expect(utc.isUtc, isTrue);
+    final resp = utc.toLocal();
     expect(resp.year, date.year);
     expect(resp.month, date.month);
     expect(resp.day, date.day);
@@ -102,7 +104,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
     final now = DateTime.now();
     final result =
         await handleDurationsTwinSync(durations: expected, since: now);
-    expect(result, expected.map(now.subtract));
+    expect(result, expected.map((duration) => now.subtract(duration).toUtc()));
   });
 
   test('Combined Chrono types', () async {

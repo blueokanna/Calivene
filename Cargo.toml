@@ -1,8 +1,6 @@
 [workspace]
-members = ["frb_codegen", "frb_macros", "frb_rust"]
+members = ["calivene_core", "frb_codegen", "frb_macros", "frb_rust"]
 exclude = [
-    # Exclude example packages to ensure the example mimics how a typical user will use it.
-    # For example, the `target` directory is different with and without workspaces.
     "frb_example/dart_minimal/rust",
     "frb_example/native_symbol_prefix/rust",
     "frb_example/deliberate_bad/rust",
@@ -20,12 +18,12 @@ exclude = [
     "frb_example/rust_ui_counter",
     "frb_example/rust_ui_todo_list",
 ]
-resolver = "2"
+resolver = "3"
 
 [workspace.package]
-version = "2.14.0-beta.2"
-edition = "2021"
-rust-version = "1.78"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
 license = "MIT"
 description = "Flutter/Dart <-> Rust binding generator, feature-rich, but seamless and simple"
 repository = "https://github.com/fzyzcjy/flutter_rust_bridge"
@@ -33,19 +31,21 @@ keywords = ["flutter", "dart", "ffi", "code-generation", "bindings"]
 categories = ["development-tools::ffi"]
 
 [workspace.dependencies]
-allo-isolate = { version = "0.1.26", features = ["anyhow"] }
+allo-isolate = { version = "0.1.27", features = ["anyhow"] }
 #allo-isolate = { git = "https://github.com/shekohex/allo-isolate", features = ["anyhow"] }
 anyhow = "1.0.103"
-chrono = "0.4.30"
 lazy_static = "1.4.0"
-serde_json = "1.0"
-uuid = "1.1.2"
+uuid = "1.26.1"
 thiserror = "1.0"
-backtrace = "0.3.68"
+backtrace = "0.3.77"
+calivene_core = { path = "calivene_core", version = "=1.0.0" }
+nextjson = { version = "0.1.6", default-features = false }
+rustbinary = { version = "0.1.10", default-features = false }
+tzcraft = { version = "0.1.2", default-features = false }
 
-flutter_rust_bridge_macros = { path = "frb_macros", version = "=2.14.0-beta.2" }
-flutter_rust_bridge = { path = "frb_rust", default-features = false, version = "=2.14.0-beta.2" }
-flutter_rust_bridge_codegen = { path = "frb_codegen", version = "=2.14.0-beta.2" }
+flutter_rust_bridge_macros = { path = "frb_macros", version = "=1.0.0" }
+flutter_rust_bridge = { path = "frb_rust", default-features = false, version = "=1.0.0" }
+flutter_rust_bridge_codegen = { path = "frb_codegen", version = "=1.0.0" }
 
 [profile.release.package.flutter_rust_bridge_codegen]
 strip = "debuginfo"

@@ -32,7 +32,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for GeneralListWireDartCodecCstGenera
                             | MirType::Delegate(MirTypeDelegate::StreamSink(_))
                             | MirType::Delegate(MirTypeDelegate::Time(_))
                             | MirType::Delegate(MirTypeDelegate::Uuid)
-                            | MirType::Delegate(MirTypeDelegate::SerdeJsonValue)
+                            | MirType::Delegate(MirTypeDelegate::JsonValue)
                     )
                 {
                     format!("ans.ref.ptr[i] = cst_encode_{inner}(raw[i]);")

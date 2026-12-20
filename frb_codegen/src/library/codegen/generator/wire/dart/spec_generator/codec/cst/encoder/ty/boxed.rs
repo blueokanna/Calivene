@@ -2,11 +2,11 @@ use crate::codegen::generator::acc::Acc;
 use crate::codegen::generator::misc::is_js_value;
 use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::*;
-use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::primitive::dart_native_type_of_primitive;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
+use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::primitive::dart_native_type_of_primitive;
 use crate::codegen::generator::wire::rust::spec_generator::codec::cst::base::WireRustCodecCstGenerator;
-use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use crate::codegen::ir::mir::ty::MirType::StructRef;
+use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use crate::codegen::ir::mir::ty::{MirType, MirTypeTrait};
 use crate::library::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::ty::WireRustCodecCstGeneratorDecoderTrait;
 
@@ -117,7 +117,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for BoxedWireDartCodecCstGenerator<'_
 // frb-coverage:ignore-start
 fn is_empty_struct(ty: &BoxedWireDartCodecCstGenerator) -> bool {
     // frb-coverage:ignore-end
-    if let StructRef(ref s) = ty.mir.inner.as_ref() {
+    if let StructRef(s) = ty.mir.inner.as_ref() {
         s.get(ty.context.mir_pack).fields.is_empty()
     } else {
         false

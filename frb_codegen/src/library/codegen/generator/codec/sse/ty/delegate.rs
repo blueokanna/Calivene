@@ -30,10 +30,9 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     generate_set_to_list(mir, self.context.as_api_dart_context(), "self")
                 }
                 MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::Utc
-                    | MirTypeDelegateTime::Local
-                    | MirTypeDelegateTime::NaiveDate
-                    | MirTypeDelegateTime::NaiveDateTime => {
+                    MirTypeDelegateTime::Ticks
+                    | MirTypeDelegateTime::Date
+                    | MirTypeDelegateTime::CivilDateTime => {
                         "PlatformInt64Util.from(self.microsecondsSinceEpoch)".to_owned()
                     }
                     MirTypeDelegateTime::Duration => {
@@ -41,7 +40,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     }
                 },
                 MirTypeDelegate::Uuid => "self.toBytes()".to_owned(),
-                MirTypeDelegate::SerdeJsonValue => "jsonEncode(self)".to_owned(),
+                MirTypeDelegate::JsonValue => "jsonEncode(self)".to_owned(),
                 MirTypeDelegate::StreamSink(mir) => {
                     generate_stream_sink_setup_and_serialize(mir, "self")
                 }
@@ -95,23 +94,23 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 MirTypeDelegate::Map(_) => "self.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Set(_) => "self.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::Utc | MirTypeDelegateTime::Local => {
-                        "self.timestamp_micros()".to_owned()
+                    MirTypeDelegateTime::Ticks => {
+                        r#"self.timestamp_micros().expect("timestamp exceeds the bridge's microsecond range")"#.to_owned()
                     }
-                    MirTypeDelegateTime::NaiveDate => {
-                        "self.and_hms_opt(0, 0, 0).expect(\"Out of range time\").and_utc().timestamp_micros()".to_owned()
+                    MirTypeDelegateTime::Date => {
+                        r#"self.and_hms(0, 0, 0).and_then(|date| date.to_ticks_utc()).and_then(|ticks| ticks.timestamp_micros()).expect("date exceeds the bridge's microsecond range")"#.to_owned()
                     }
-                    MirTypeDelegateTime::NaiveDateTime => {
-                        "self.and_utc().timestamp_micros()".to_owned()
+                    MirTypeDelegateTime::CivilDateTime => {
+                        r#"self.to_ticks_utc().and_then(|ticks| ticks.timestamp_micros()).expect("civil time exceeds the bridge's microsecond range")"#.to_owned()
                     }
                     MirTypeDelegateTime::Duration => {
-                        r#"self.num_microseconds().expect("cannot get microseconds from time")"#
+                        r#"self.num_microseconds().expect("duration exceeds the bridge's microsecond range")"#
                             .to_owned()
                     }
                 },
                 MirTypeDelegate::Uuid => "self.as_bytes().to_vec()".to_owned(),
-                MirTypeDelegate::SerdeJsonValue => {
-                    "serde_json::to_string(&self).expect(\"Failed to serialize serde_json::Value\")"
+                MirTypeDelegate::JsonValue => {
+                    "flutter_rust_bridge::nextjson::to_string(&self).expect(\"Failed to serialize JSON value\")"
                         .to_owned()
                 }
                 MirTypeDelegate::StreamSink(_) => return Some(lang.throw_unimplemented("")),
@@ -165,22 +164,17 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     }
                     MirTypeDelegate::Set(_) => "Set.from(inner)".to_owned(),
                     MirTypeDelegate::Time(mir) => match mir {
-                        MirTypeDelegateTime::Utc
-                        | MirTypeDelegateTime::Local
-                        | MirTypeDelegateTime::NaiveDate
-                        | MirTypeDelegateTime::NaiveDateTime => {
-                            format!(
-                            "DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: {is_utc})",
-                            is_utc =
-                                matches!(mir, MirTypeDelegateTime::NaiveDateTime | MirTypeDelegateTime::NaiveDate | MirTypeDelegateTime::Utc),
-                        )
+                        MirTypeDelegateTime::Ticks
+                        | MirTypeDelegateTime::Date
+                        | MirTypeDelegateTime::CivilDateTime => {
+                            "DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: true)".to_owned()
                         }
                         MirTypeDelegateTime::Duration => {
                             "Duration(microseconds: inner.toInt())".to_owned()
                         }
                     },
                     MirTypeDelegate::Uuid => "UuidValue.fromByteList(inner)".to_owned(),
-                    MirTypeDelegate::SerdeJsonValue => "jsonDecode(inner)".to_owned(),
+                    MirTypeDelegate::JsonValue => "jsonDecode(inner)".to_owned(),
                     MirTypeDelegate::StreamSink(_)
                     | MirTypeDelegate::ProxyVariant(_)
                     | MirTypeDelegate::ProxyEnum(_) => {
@@ -215,27 +209,18 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 }
                 MirTypeDelegate::Map(_) => "inner.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Set(_) => "inner.into_iter().collect()".to_owned(),
-                MirTypeDelegate::Time(mir) => {
-                    let naive_date_time = "chrono::DateTime::from_timestamp_micros(inner).expect(\"invalid or out-of-range datetime\").naive_utc()";
-                    let naive_date = format!("{naive_date_time}.date()");
-                    let utc = format!("chrono::DateTime::<chrono::Utc>::from_naive_utc_and_offset({naive_date_time}, chrono::Utc)");
-                    match mir {
-                        MirTypeDelegateTime::NaiveDate => naive_date.to_owned(),
-                        MirTypeDelegateTime::NaiveDateTime => naive_date_time.to_owned(),
-                        MirTypeDelegateTime::Utc => utc,
-                        MirTypeDelegateTime::Local => {
-                            format!("chrono::DateTime::<chrono::Local>::from({utc})")
-                        }
-                        MirTypeDelegateTime::Duration => {
-                            "chrono::Duration::microseconds(inner)".to_owned()
-                        }
+                MirTypeDelegate::Time(mir) => match mir {
+                    MirTypeDelegateTime::Duration => "flutter_rust_bridge::tzcraft::Duration::microseconds(inner)".to_owned(),
+                    MirTypeDelegateTime::Date => r#"flutter_rust_bridge::tzcraft::CivilDateTime::from_timestamp_micros(inner).expect("invalid date").date()"#.to_owned(),
+                    MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
+                        format!(r#"flutter_rust_bridge::tzcraft::{mir}::from_timestamp_micros(inner).expect("invalid timestamp")"#)
                     }
-                }
+                },
                 MirTypeDelegate::Uuid => {
                     r#"uuid::Uuid::from_slice(&inner).expect("fail to decode uuid")"#.to_owned()
                 }
-                MirTypeDelegate::SerdeJsonValue => {
-                    r#"serde_json::from_str(&inner).expect("Failed to deserialize serde_json::Value")"#.to_owned()
+                MirTypeDelegate::JsonValue => {
+                    r#"flutter_rust_bridge::nextjson::from_str(&inner).expect("Failed to deserialize JSON value")"#.to_owned()
                 }
                 MirTypeDelegate::StreamSink(_) => "StreamSink::deserialize(inner)".to_owned(),
                 MirTypeDelegate::BigPrimitive(_) => "inner.parse().unwrap()".to_owned(),
@@ -300,7 +285,9 @@ pub(crate) fn rust_decode_primitive_enum(
 }
 
 pub(crate) fn generate_unimplemented_in_sse_message(mir: &MirType) -> String {
-    format!("The type {mir:?} is not yet supported in serialized mode, please use full_dep mode, and feel free to create an issue")
+    format!(
+        "The type {mir:?} is not yet supported in serialized mode, please use full_dep mode, and feel free to create an issue"
+    )
 }
 
 pub(crate) fn generate_set_to_list(

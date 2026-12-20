@@ -153,18 +153,6 @@ List<String> validateOhosSdkHomeForTesting({
   }
 
   final errors = <String>[];
-  if (RegExp(r'\s').hasMatch(sdkHome)) {
-    errors.add(
-      '`OHOS_SDK_HOME` contains whitespace: $sdkHome. Move the SDK to a '
-      'path without spaces or other whitespace.',
-    );
-  }
-  if (sdkHome.runes.any((character) => character > 0x7f)) {
-    errors.add(
-      '`OHOS_SDK_HOME` contains non-ASCII characters: $sdkHome. Move the SDK '
-      'to a plain ASCII path.',
-    );
-  }
   if (!pathExists(sdkHome)) {
     errors.add(
       '`OHOS_SDK_HOME` does not exist: $sdkHome. Point it to the installed '

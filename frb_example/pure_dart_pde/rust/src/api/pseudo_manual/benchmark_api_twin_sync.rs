@@ -23,11 +23,13 @@ pub fn benchmark_output_bytes_twin_sync(size: i32) -> Vec<u8> {
     vec![0; size as usize]
 }
 
-// The `serde` is only used for comparison test
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
 pub struct BenchmarkBinaryTreeTwinSync {
     pub name: String,
+    // Custom encoding marks the recursive fields as opaque to the schema derive.
+    #[njson(serialize_with = "nextjson::NsonSerialize::nextencode")]
     pub left: Option<Box<BenchmarkBinaryTreeTwinSync>>,
+    #[njson(serialize_with = "nextjson::NsonSerialize::nextencode")]
     pub right: Option<Box<BenchmarkBinaryTreeTwinSync>>,
 }
 
@@ -107,17 +109,16 @@ pub fn benchmark_binary_tree_output_protobuf_twin_sync(depth: i32) -> Vec<u8> {
 
 #[flutter_rust_bridge::frb(sync)]
 pub fn benchmark_binary_tree_input_json_twin_sync(raw: String) {
-    let obj: BenchmarkBinaryTreeTwinSync = serde_json::from_str(&raw).unwrap();
+    let obj: BenchmarkBinaryTreeTwinSync = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
 #[flutter_rust_bridge::frb(sync)]
 pub fn benchmark_binary_tree_output_json_twin_sync(depth: i32) -> String {
-    serde_json::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
+    nextjson::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
 }
 
-// The `serde` is only used for comparison test
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
 pub struct BenchmarkBlobTwinSync {
     pub first: Vec<u8>,
     pub second: Vec<u8>,
@@ -163,11 +164,11 @@ pub fn benchmark_blob_output_protobuf_twin_sync(size: i32) -> Vec<u8> {
 
 #[flutter_rust_bridge::frb(sync)]
 pub fn benchmark_blob_input_json_twin_sync(raw: String) {
-    let obj: BenchmarkBlobTwinSync = serde_json::from_str(&raw).unwrap();
+    let obj: BenchmarkBlobTwinSync = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
 #[flutter_rust_bridge::frb(sync)]
 pub fn benchmark_blob_output_json_twin_sync(size: i32) -> String {
-    serde_json::to_string(&create_blob(size)).unwrap()
+    nextjson::to_string(&create_blob(size)).unwrap()
 }

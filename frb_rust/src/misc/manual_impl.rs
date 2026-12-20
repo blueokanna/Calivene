@@ -1,4 +1,3 @@
-#[cfg(feature = "chrono")]
 #[inline]
 pub fn decode_timestamp(ts: i64) -> Timestamp {
     #[cfg(target_family = "wasm")]
@@ -6,13 +5,12 @@ pub fn decode_timestamp(ts: i64) -> Timestamp {
     #[cfg(not(target_family = "wasm"))]
     const PRECISION: i64 = 1_000_000;
 
-    let s = ts / PRECISION;
+    let s = ts.div_euclid(PRECISION);
     let ns = (ts.rem_euclid(PRECISION) * (1_000_000_000 / PRECISION)) as u32;
     Timestamp { s, ns }
 }
 
 /// a timestamp with microseconds precision on native and milliseconds precision on web
-#[cfg(feature = "chrono")]
 pub struct Timestamp {
     /// seconds
     pub s: i64,
@@ -49,7 +47,6 @@ pub fn decode_uuid(id: Vec<u8>) -> uuid::Uuid {
 // }
 
 #[cfg(test)]
-#[cfg(feature = "chrono")]
 mod tests {
     /// Decodes positive and negative timestamps at the platform precision.
     #[test]
@@ -73,7 +70,7 @@ mod tests {
         }
 
         let super::Timestamp { s, ns } = super::decode_timestamp(-1);
-        assert_eq!(s, 0);
+        assert_eq!(s, -1);
         #[cfg(not(target_family = "wasm"))]
         assert_eq!(ns, 999_999_000);
         #[cfg(target_family = "wasm")]

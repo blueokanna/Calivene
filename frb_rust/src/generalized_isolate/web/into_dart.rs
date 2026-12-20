@@ -2,7 +2,7 @@ use crate::for_generated::BaseArc;
 use crate::generalized_isolate::ZeroCopyBuffer;
 use crate::platform_types::DartAbi;
 #[cfg(feature = "rust-async")]
-use crate::rust_auto_opaque::{inner::RustAutoOpaqueInner, RustAutoOpaqueBase};
+use crate::rust_auto_opaque::{RustAutoOpaqueBase, inner::RustAutoOpaqueInner};
 use crate::rust_opaque::RustOpaqueBase;
 use js_sys::Array;
 use std::collections::{HashMap, HashSet};
@@ -30,76 +30,6 @@ impl IntoDart for () {
         JsValue::undefined()
     }
 }
-#[cfg(feature = "chrono")]
-impl<Tz: chrono::TimeZone> IntoDart for chrono::DateTime<Tz> {
-    #[inline]
-    fn into_dart(self) -> DartAbi {
-        self.timestamp_millis().into_dart()
-    }
-}
-#[cfg(feature = "chrono")]
-impl IntoDart for chrono::NaiveDate {
-    #[inline]
-    fn into_dart(self) -> DartAbi {
-        self.and_hms_opt(0, 0, 0)
-            .expect("Time out of range")
-            .and_utc()
-            .timestamp_millis()
-            .into_dart()
-    }
-}
-#[cfg(feature = "chrono")]
-impl IntoDart for chrono::NaiveDateTime {
-    #[inline]
-    fn into_dart(self) -> DartAbi {
-        self.and_utc().timestamp_millis().into_dart()
-    }
-}
-#[cfg(feature = "chrono")]
-impl IntoDart for chrono::Duration {
-    #[inline]
-    fn into_dart(self) -> DartAbi {
-        self.num_milliseconds().into_dart()
-    }
-}
-#[cfg(feature = "chrono")]
-impl<Tz: chrono::TimeZone> IntoDart for Vec<chrono::DateTime<Tz>> {
-    fn into_dart(self) -> DartAbi {
-        self.into_iter()
-            .map(IntoDart::into_dart)
-            .collect::<Vec<_>>()
-            .into_dart()
-    }
-}
-#[cfg(feature = "chrono")]
-impl IntoDart for Vec<chrono::NaiveDateTime> {
-    fn into_dart(self) -> DartAbi {
-        self.into_iter()
-            .map(IntoDart::into_dart)
-            .collect::<Vec<_>>()
-            .into_dart()
-    }
-}
-#[cfg(feature = "chrono")]
-impl IntoDart for Vec<chrono::Duration> {
-    fn into_dart(self) -> DartAbi {
-        self.into_iter()
-            .map(IntoDart::into_dart)
-            .collect::<Vec<_>>()
-            .into_dart()
-    }
-}
-
-#[cfg(feature = "serde_json")]
-impl IntoDart for serde_json::Value {
-    #[inline]
-    fn into_dart(self) -> DartAbi {
-        serde_json::to_string(&self)
-            .expect("Failed to serialize serde_json::Value")
-            .into_dart()
-    }
-}
-
 #[cfg(feature = "uuid")]
 impl IntoDart for uuid::Uuid {
     #[inline]

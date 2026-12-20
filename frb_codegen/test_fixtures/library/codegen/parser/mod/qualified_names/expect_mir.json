@@ -34,7 +34,7 @@
             "is_rust_public": null,
             "name": {
               "dart_style": null,
-              "rust_style": "chrono_duration"
+              "rust_style": "tzcraft_duration"
             },
             "settings": {
               "is_in_mirrored_enum": false,
@@ -44,7 +44,7 @@
               "data": {
                 "Time": "Duration"
               },
-              "safe_ident": "Chrono_Duration",
+              "safe_ident": "Tzcraft_Duration",
               "type": "Delegate"
             }
           },

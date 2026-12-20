@@ -1,22 +1,20 @@
 use crate::utils::dart_repository::dart_toolchain::DartToolchain;
+use crate::utils::dart_repository::decode_project_yaml;
 use crate::utils::dart_repository::pubspec::*;
-use anyhow::{anyhow, bail, Context};
+use anyhow::{Context, anyhow, bail};
 use cargo_metadata::{Version, VersionReq};
 use log::{debug, warn};
+use nextjson::NsonDeserialize;
 use semver::{Comparator, Op};
-use serde::de::DeserializeOwned;
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::convert::TryFrom;
 use std::fmt::Display;
-use std::hash::Hash;
 use std::path::{Path, PathBuf};
 
 /// represents a dart / flutter repository
 pub(crate) struct DartRepository {
-    /// Where the dart repository is located
     pub(crate) at: PathBuf,
     pub(crate) toolchain: DartToolchain,
-    /// This is the root of the workspace.
     pub(crate) workspace_root: PathBuf,
     pub(crate) is_workspace: bool,
 }
@@ -29,7 +27,7 @@ impl DartRepository {
         let manifest_path = path.join(filename).to_owned();
         let manifest_file: PubspecYaml = read_file_and_parse_yaml(path, filename)?;
 
-        let toolchain = if option_hash_map_contains(
+        let toolchain = if option_map_contains(
             &manifest_file.dependencies,
             &DartToolchain::Flutter.to_string(),
         ) {
@@ -38,15 +36,12 @@ impl DartRepository {
             DartToolchain::Dart
         };
 
-        // If we don't find a workspace, assume we are the root
         let workspace_root = determine_workspace_root(&manifest_file, manifest_path.as_path())
             .unwrap_or(path.to_owned());
 
         let is_workspace = if workspace_root != path {
             true
         } else {
-            // If we are already the root, perform a sanity check that at least have
-            // a workspace list (even if empty) meaning we have the `workspace:` field.
             manifest_file.workspace.is_some()
         };
 
@@ -99,10 +94,7 @@ impl DartRepository {
             DartDependencyMode::Dev => manifest_file.dev_dependencies.unwrap_or_default(),
         };
         if !deps.contains_key(package) {
-            // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
             Err(error_missing_dep(package, manager, requirement))?;
-            // frb-coverage:ignore-end
         }
         Ok(())
     }
@@ -114,14 +106,7 @@ impl DartRepository {
         manager: DartDependencyMode,
         requirement: &VersionReq,
     ) -> anyhow::Result<()> {
-        // The pubspec.lock modes are different than the pubspec.yaml dependency categories
         let lock_manager: DartDependencyLockMode = manager.into();
-
-        // If we are a workspace, dev dependencies are commonly saved
-        // as transitive in the root pubspec.lock, since the root pubspec.yaml
-        // does not directly list the dependency, but the child package does.
-        // So we need to check for both direct dev and transitive if we are a
-        // workspace.
         let workspace_lock_manager = if self.is_workspace {
             Some(DartDependencyLockMode::Transitive)
         } else {
@@ -143,23 +128,19 @@ impl DartRepository {
         };
         debug!("Checking presence of {package} locked as {locked_as_string} at {at:?}");
 
-        // We do not care about this branch
-        // frb-coverage:ignore-start
         if !at.join(filename).exists() {
-            log::warn!("Skip checking presence of {package} locked as {locked_as_string} at {at:?} since {filename} does not exist. Please check manually.");
+            log::warn!(
+                "Skip checking presence of {package} locked as {locked_as_string} at {at:?} since {filename} does not exist. Please check manually."
+            );
             return Ok(());
         }
-        // frb-coverage:ignore-end
 
         let lock_file: PubspecLock = read_file_and_parse_yaml(at, filename)?;
         let dependency = lock_file.packages.get(package);
         let version = match dependency {
             Some(dependency) => {
                 let pm = dependency.installed_in();
-
                 let satisfies_lock = if let Some(locked_mode) = pm {
-                    // We satisfy the lock mode if it matches the requested lock mode,
-                    // or if we are a workspace and the locked mode is transitive
                     locked_mode == lock_manager
                         || workspace_lock_manager.is_some_and(|m| m == locked_mode)
                 } else {
@@ -167,41 +148,28 @@ impl DartRepository {
                 };
 
                 if !satisfies_lock {
-                    // This will stop the whole generator and tell the users, so we do not care about testing it
-                    // frb-coverage:ignore-start
                     return Err(error_invalid_dep(package, manager, requirement));
-                    // frb-coverage:ignore-end
                 }
                 DartPackageVersion::try_from(dependency).map_err(|e| {
-                    // This will stop the whole generator and tell the users, so we do not care about testing it
-                    // frb-coverage:ignore-start
                     anyhow::Error::msg(format!(
                         "unable to parse {package} version in {filename}: {e:#}"
                     ))
                     // frb-coverage:ignore-end
                 })?
             }
-            // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
             None => return Err(error_missing_dep(package, manager, requirement)),
-            // frb-coverage:ignore-end
         };
 
         match version {
             DartPackageVersion::Exact(_) if version.matches_requirement(requirement) => Ok(()),
-            // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
             DartPackageVersion::Range(_) => {
                 bail!("unexpected version range for {package} in {}", filename)
             }
             _ => Err(error_invalid_dep(package, manager, requirement)),
-            // frb-coverage:ignore-end
         }
     }
 
     pub(crate) fn command_extra_args(&self) -> Vec<String> {
-        // native-assets experiment was stabilized in Dart 3.10, so we no longer need
-        // the --enable-experiment flag. For Dart < 3.10, users would need to upgrade.
         vec![]
     }
 }
@@ -342,24 +310,20 @@ fn prerelease_is_after_stable_lower_bound(version: &Version, comparator: &Compar
 fn read_file(at: &Path, filename: &str) -> anyhow::Result<String> {
     let file = at.join(filename);
     if !file.exists() {
-        // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
         bail!("missing {filename} in {at:?}");
-        // frb-coverage:ignore-end
     }
     let content = std::fs::read_to_string(file)
         .with_context(|| format!("unable to read {filename} in {at:?}"))?;
     Ok(content)
 }
 
-fn read_file_and_parse_yaml<T: DeserializeOwned>(at: &Path, filename: &str) -> anyhow::Result<T> {
+fn read_file_and_parse_yaml<T: for<'de> NsonDeserialize<'de>>(
+    at: &Path,
+    filename: &str,
+) -> anyhow::Result<T> {
     let file = read_file(at, filename)?;
-    let file: T = serde_yaml::from_str(&file).map_err(|e| {
-        // frb-coverage:ignore-start
-        // This will stop the whole generator and tell the users, so we do not care about testing it
-        anyhow!("Unable to parse {filename} in {at:?}: {e:#}")
-        // frb-coverage:ignore-end
-    })?;
+    let file: T = decode_project_yaml(file.as_bytes())
+        .map_err(|e| anyhow!("Unable to parse {filename} in {at:?}: {e:#}"))?;
     Ok(file)
 }
 
@@ -367,8 +331,6 @@ fn determine_workspace_root(manifest_file: &PubspecYaml, manifest_path: &Path) -
     debug!("Checking if {manifest_path:?} is a workspace root pubspec...");
     match manifest_file.resolution.as_deref() {
         Some("workspace") => {
-            // Should be able to assume this path points to the manifest's dir,
-            // but make sure we are robust to different inputs
             let parent_dir = if manifest_path.is_dir() {
                 manifest_path.parent()
             } else {
@@ -380,13 +342,13 @@ fn determine_workspace_root(manifest_file: &PubspecYaml, manifest_path: &Path) -
             if let Some((parent_yaml, parent_manifest_path)) = parent_pubspec {
                 determine_workspace_root(&parent_yaml, &parent_manifest_path)
             } else {
-                warn!("The pubspec {manifest_path:?} had resolution: workspace but no workspace root pubspec was found!");
+                warn!(
+                    "The pubspec {manifest_path:?} had resolution: workspace but no workspace root pubspec was found!"
+                );
                 None
             }
         }
         Some(_) => None,
-        // If the manifest we are currently reading has no `resolution: ...` then it
-        // is considered the root, per: https://github.com/dart-lang/pub/blob/06e1960de9d54a6b6dce8d9a999892ef6257cda2/lib/src/entrypoint.dart#L61-L64
         None => Some(manifest_path.parent().unwrap().to_owned()),
     }
 }
@@ -404,12 +366,11 @@ fn search_for_pubspec_starting_at(in_dir: &Path) -> Option<(PubspecYaml, PathBuf
             }
         }
     } else {
-        // Search all the way up recursively
         in_dir.parent().and_then(search_for_pubspec_starting_at)
     }
 }
 
-fn option_hash_map_contains<K: Hash + Eq, V: Eq>(map: &Option<HashMap<K, V>>, key: &K) -> bool {
+fn option_map_contains<K: Ord, V>(map: &Option<BTreeMap<K, V>>, key: &K) -> bool {
     if let Some(map) = map.as_ref() {
         map.contains_key(key)
     } else {
@@ -562,15 +523,21 @@ mod tests {
         let repository = DartRepository::from_path(repository.path()).unwrap();
         let requirement = version_requirement(">=1.0.0");
 
-        assert!(repository
-            .has_specified("main", DartDependencyMode::Main, &requirement)
-            .is_ok());
-        assert!(repository
-            .has_specified("main", DartDependencyMode::Dev, &requirement)
-            .is_err());
-        assert!(repository
-            .has_specified("missing", DartDependencyMode::Main, &requirement)
-            .is_err());
+        assert!(
+            repository
+                .has_specified("main", DartDependencyMode::Main, &requirement)
+                .is_ok()
+        );
+        assert!(
+            repository
+                .has_specified("main", DartDependencyMode::Dev, &requirement)
+                .is_err()
+        );
+        assert!(
+            repository
+                .has_specified("missing", DartDependencyMode::Main, &requirement)
+                .is_err()
+        );
     }
 
     /// Accepts matching direct lock-file dependencies and skips absent lock files.
@@ -581,23 +548,27 @@ mod tests {
             Some("packages:\n  main:\n    dependency: direct main\n    version: 1.2.3\n"),
         );
         let repository = DartRepository::from_path(repository.path()).unwrap();
-        assert!(repository
-            .has_installed(
-                "main",
-                DartDependencyMode::Main,
-                &version_requirement("^1.2.0")
-            )
-            .is_ok());
+        assert!(
+            repository
+                .has_installed(
+                    "main",
+                    DartDependencyMode::Main,
+                    &version_requirement("^1.2.0")
+                )
+                .is_ok()
+        );
 
         let without_lock = create_repository("name: package\n", None);
         let without_lock = DartRepository::from_path(without_lock.path()).unwrap();
-        assert!(without_lock
-            .has_installed(
-                "anything",
-                DartDependencyMode::Dev,
-                &version_requirement("^1.0.0")
-            )
-            .is_ok());
+        assert!(
+            without_lock
+                .has_installed(
+                    "anything",
+                    DartDependencyMode::Dev,
+                    &version_requirement("^1.0.0")
+                )
+                .is_ok()
+        );
     }
 
     /// Rejects missing, mismatched, ranged, and invalid-version locked dependencies.
@@ -617,16 +588,20 @@ mod tests {
                 )),
             );
             let repository = DartRepository::from_path(repository.path()).unwrap();
-            assert!(repository
-                .has_installed(package, DartDependencyMode::Main, &requirement)
-                .is_err());
+            assert!(
+                repository
+                    .has_installed(package, DartDependencyMode::Main, &requirement)
+                    .is_err()
+            );
         }
 
         let repository = create_repository("name: package\n", Some("packages: {}\n"));
         let repository = DartRepository::from_path(repository.path()).unwrap();
-        assert!(repository
-            .has_installed("missing", DartDependencyMode::Main, &requirement)
-            .is_err());
+        assert!(
+            repository
+                .has_installed("missing", DartDependencyMode::Main, &requirement)
+                .is_err()
+        );
     }
 
     /// Reports syntactically malformed lock files instead of accepting their dependencies.
@@ -635,12 +610,14 @@ mod tests {
         let repository = create_repository("name: package\n", Some("packages: [\n"));
         let repository = DartRepository::from_path(repository.path()).unwrap();
 
-        assert!(repository
-            .has_installed(
-                "main",
-                DartDependencyMode::Main,
-                &version_requirement("^1.0.0")
-            )
-            .is_err());
+        assert!(
+            repository
+                .has_installed(
+                    "main",
+                    DartDependencyMode::Main,
+                    &version_requirement("^1.0.0")
+                )
+                .is_err()
+        );
     }
 }

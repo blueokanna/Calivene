@@ -247,14 +247,23 @@ class RustBuilder {
     final targetEnvName = target.rust.toUpperCase().replaceAll('-', '_');
     final linkerEnvVar = 'CARGO_TARGET_${targetEnvName}_LINKER';
     final rustFlagsEnvVar = 'CARGO_TARGET_${targetEnvName}_RUSTFLAGS';
-    final rustFlags = '-C link-arg=--target=$clangTarget '
-        '-C link-arg=-fuse-ld=lld '
-        '-C link-arg=--sysroot=$sysroot '
-        '-C link-arg=-D__MUSL__';
+    const separator = '\u001f';
+    final inherited = Platform.environment;
+    final inheritedRustFlags =
+        inherited['CARGO_ENCODED_RUSTFLAGS']?.split(separator) ??
+            (inherited['RUSTFLAGS'] ?? inherited[rustFlagsEnvVar] ?? '')
+                .split(RegExp(r'\s+'));
+    final rustFlags = [
+      ...inheritedRustFlags,
+      '-Clink-arg=--target=$clangTarget',
+      '-Clink-arg=-fuse-ld=lld',
+      '-Clink-arg=--sysroot=$sysroot',
+    ].where((flag) => flag.isNotEmpty).join(separator);
     return {
-      rustFlagsEnvVar: rustFlags,
+      'CARGO_ENCODED_RUSTFLAGS': rustFlags,
       linkerEnvVar: clangPath,
       'CC_${target.rust}': clangPath,
+      'CXX_${target.rust}': path.join(sdkPath, 'llvm', 'bin', 'clang++$exe'),
       'AR_${target.rust}': path.join(sdkPath, 'llvm', 'bin', 'llvm-ar$exe'),
     };
   }

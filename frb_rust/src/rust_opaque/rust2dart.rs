@@ -26,8 +26,9 @@ impl<T, A: BaseArc<T>> From<RustOpaqueBase<T, A>> for DartAbi {
 
 #[cfg(test)]
 mod tests {
-    use crate::for_generated::decode_rust_opaque_nom;
     use crate::RustOpaqueNom;
+    use crate::for_generated::decode_rust_opaque_nom;
+    use core::mem::size_of;
 
     /// Transfers a non-null raw pointer with the original value size.
     #[test]

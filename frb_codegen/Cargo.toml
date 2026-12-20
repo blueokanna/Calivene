@@ -25,14 +25,15 @@ enum_dispatch = "0.3.8"
 itertools = "0.10.3"
 lazy_static = { workspace = true }
 log = "0.4"
-fern = { version = "0.6.0", features = ["date-based", "colored"] }
-chrono = "0.4"
+fern = { version = "0.6.0", features = ["colored"] }
+tzcraft = { workspace = true, features = ["std"] }
 pathdiff = "0.2.1"
 quote = "1.0"
-regex = "1.5.4"
+regex = "1.13.2"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0.157"
-serde_yaml = "0.9"
+nextjson = { workspace = true, features = ["derive"] }
+yaml-rust2 = { version = "0.13.2", default-features = false }
 strum = "0.26.3"
 strum_macros = "0.26.4"
 syn = { version = "2.0.26", features = ["full", "extra-traits", "visit-mut"] }

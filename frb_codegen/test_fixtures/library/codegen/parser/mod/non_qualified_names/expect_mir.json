@@ -44,7 +44,7 @@
               "data": {
                 "Time": "Duration"
               },
-              "safe_ident": "Chrono_Duration",
+              "safe_ident": "Tzcraft_Duration",
               "type": "Delegate"
             }
           },

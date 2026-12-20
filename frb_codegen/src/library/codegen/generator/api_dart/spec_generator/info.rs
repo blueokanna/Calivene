@@ -51,27 +51,18 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
             MirTypeDelegate::Array(array) => array.dart_api_type(self.context),
             MirTypeDelegate::String => "String".to_string(),
             MirTypeDelegate::Char => "String".to_string(),
-            // MirTypeDelegate::StringList => "List<String>".to_owned(),
-            // MirTypeDelegate::ZeroCopyBufferVecPrimitive(_) => {
-            //     ApiDartGenerator::new(self.mir.get_delegate(), self.context).dart_api_type()
-            // }
             MirTypeDelegate::PrimitiveEnum(MirTypeDelegatePrimitiveEnum { mir, .. }) => {
                 ApiDartGenerator::new(MirType::EnumRef(mir.clone()), self.context).dart_api_type()
             }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::Local
-                | MirTypeDelegateTime::Utc
-                | MirTypeDelegateTime::NaiveDate
-                | MirTypeDelegateTime::NaiveDateTime => "DateTime".to_string(),
+                MirTypeDelegateTime::Ticks
+                | MirTypeDelegateTime::Date
+                | MirTypeDelegateTime::CivilDateTime => "DateTime".to_string(),
                 MirTypeDelegateTime::Duration => "Duration".to_string(),
             },
-            // MirTypeDelegate::TimeList(
-            //     MirTypeDelegateTime::Local | MirTypeDelegateTime::Utc | MirTypeDelegateTime::Naive,
-            // ) => "List<DateTime>".to_string(),
-            // MirTypeDelegate::TimeList(MirTypeDelegateTime::Duration) => "List<Duration>".to_string(),
             MirTypeDelegate::Uuid => "UuidValue".to_owned(),
             // MirTypeDelegate::Uuids => "List<UuidValue>".to_owned(),
-            MirTypeDelegate::SerdeJsonValue => "Object?".to_owned(),
+            MirTypeDelegate::JsonValue => "Object?".to_owned(),
             MirTypeDelegate::Backtrace => "String".to_string(),
             MirTypeDelegate::AnyhowException => "AnyhowException".to_string(),
             MirTypeDelegate::Map(mir) => format!(
@@ -93,7 +84,6 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
                 | MirTypePrimitive::I64
                 | MirTypePrimitive::Usize
                 | MirTypePrimitive::Isize => "int".to_owned(),
-                // frb-coverage:ignore-start
                 _ => unreachable!(),
                 // frb-coverage:ignore-end
             },
@@ -119,7 +109,7 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
             MirTypeDelegate::Uuid /*| MirTypeDelegate::Uuids*/ => {
                 Some("import 'package:uuid/uuid.dart';".to_owned())
             }
-            MirTypeDelegate::SerdeJsonValue => {
+            MirTypeDelegate::JsonValue => {
                 Some("import 'dart:convert';".to_owned())
             }
             _ => None,

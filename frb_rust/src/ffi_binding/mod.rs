@@ -12,24 +12,24 @@ mod web;
 #[allow(unused)]
 pub use web::*;
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_rust_vec_u8_new(len: i32) -> *mut u8 {
     new_leak_vec_ptr::<u8>(0, len)
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_rust_vec_u8_resize(
     ptr: *mut u8,
     old_len: i32,
     new_len: i32,
 ) -> *mut u8 {
-    let mut vec = vec_from_leak_ptr(ptr, old_len);
+    let mut vec = unsafe { vec_from_leak_ptr(ptr, old_len) };
     vec_resize(&mut vec, new_len);
     into_leak_vec_ptr(vec).0
 }
 
 fn vec_resize(vec: &mut Vec<u8>, new_len: i32) {
-    let new_len = new_len as usize;
+    let new_len = usize::try_from(new_len).expect("negative FFI vector length");
     if new_len > vec.len() {
         vec.reserve_exact(new_len - vec.len());
     }
@@ -40,9 +40,9 @@ fn vec_resize(vec: &mut Vec<u8>, new_len: i32) {
     // frb-coverage:ignore-end
 }
 
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_rust_vec_u8_free(ptr: *mut u8, len: i32) {
-    vec_from_leak_ptr(ptr, len);
+    drop(unsafe { vec_from_leak_ptr(ptr, len) });
 }
 
 #[cfg(test)]

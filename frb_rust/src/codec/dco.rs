@@ -43,7 +43,7 @@ impl Rust2DartMessageTrait for Rust2DartMessageDco {
 
     unsafe fn from_raw_wire_sync(raw: Self::WireSyncRust2DartType) -> Self {
         #[cfg(not(target_family = "wasm"))]
-        return Self(*crate::for_generated::box_from_leak_ptr(raw));
+        return Self(*unsafe { crate::for_generated::box_from_leak_ptr(raw) });
 
         #[cfg(target_family = "wasm")]
         return Self(raw);
@@ -77,7 +77,7 @@ where
 
 #[cfg(test)]
 mod tests {
-    use super::{transform_result_dco, DcoCodec, Rust2DartMessageDco};
+    use super::{DcoCodec, Rust2DartMessageDco, transform_result_dco};
     use crate::codec::{BaseCodec, Rust2DartMessageTrait};
     use crate::for_generated::{Rust2DartAction, WireSyncRust2DartDco};
 

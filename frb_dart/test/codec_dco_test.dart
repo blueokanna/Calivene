@@ -63,15 +63,15 @@ void main() {
   test('DcoCodec rejects malformed two-item action framing', () {
     expect(
       () => codec.decodeObject(<dynamic>[0]),
-      throwsA(isA<AssertionError>()),
+      throwsA(isA<FormatException>()),
     );
     expect(
       () => codec.decodeObject(<dynamic>[1]),
-      throwsA(isA<AssertionError>()),
+      throwsA(isA<FormatException>()),
     );
     expect(
       () => codec.decodeObject(<dynamic>[3]),
-      throwsA(isA<AssertionError>()),
+      throwsA(isA<FormatException>()),
     );
   });
 }

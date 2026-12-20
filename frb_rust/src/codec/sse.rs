@@ -64,7 +64,7 @@ impl Rust2DartMessageTrait for Rust2DartMessageSse {
         #[cfg(not(target_family = "wasm"))]
         {
             let WireSyncRust2DartSse { ptr, len } = raw;
-            Self(crate::for_generated::vec_from_leak_ptr(ptr, len))
+            Self(unsafe { crate::for_generated::vec_from_leak_ptr(ptr, len) })
         }
 
         #[cfg(target_family = "wasm")]
@@ -100,7 +100,7 @@ impl Dart2RustMessageSse {
         data_len: i32,
     ) -> Self {
         #[cfg(not(target_family = "wasm"))]
-        let vec = crate::for_generated::vec_from_leak_ptr(ptr, rust_vec_len);
+        let vec = unsafe { crate::for_generated::vec_from_leak_ptr(ptr, rust_vec_len) };
         #[cfg(target_family = "wasm")]
         let vec = js_sys::Uint8Array::new(&ptr).to_vec();
 
@@ -121,7 +121,10 @@ impl SseDeserializer {
         let data_len = usize::try_from(message.data_len).expect("negative SSE payload length");
         assert!(data_len <= data.len(), "SSE payload exceeds its buffer");
         data.truncate(data_len);
-        Self { cursor: Cursor::new(data), data_len: message.data_len }
+        Self {
+            cursor: Cursor::new(data),
+            data_len: message.data_len,
+        }
     }
 
     pub fn end(self) {

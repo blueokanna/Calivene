@@ -11,8 +11,8 @@ mod polisher;
 mod preparer;
 
 use crate::codegen::config::internal_config::InternalConfig;
-use crate::codegen::dumper::internal_config::ConfigDumpContent::Config as ContentConfig;
 use crate::codegen::dumper::Dumper;
+use crate::codegen::dumper::internal_config::ConfigDumpContent::Config as ContentConfig;
 use crate::codegen::misc::GeneratorProgressBarPack;
 use crate::misc::{FvmInstallMode, ToolInstallMode};
 pub use config::config::{Config, MetaConfig};
@@ -76,30 +76,31 @@ pub fn generate_with_install_modes(
 
 #[cfg(test)]
 mod tests {
-    use super::{generate, Config, MetaConfig};
+    use super::{Config, MetaConfig, generate};
     use crate::library::commands::cargo_expand::CODEGEN_RUNNING_ENV;
-    use serial_test::serial;
-    use std::ffi::OsString;
-
-    struct RunningGuard(Option<OsString>);
-
-    impl Drop for RunningGuard {
-        fn drop(&mut self) {
-            match &self.0 {
-                Some(value) => std::env::set_var(CODEGEN_RUNNING_ENV, value),
-                None => std::env::remove_var(CODEGEN_RUNNING_ENV),
-            }
-        }
-    }
+    use std::process::Command;
 
     /// Nested expansion skips generation before parsing even an invalid configuration.
     #[test]
-    #[serial]
     fn test_nested_expansion_skips_generation() {
-        let _guard = RunningGuard(std::env::var_os(CODEGEN_RUNNING_ENV));
-        std::env::set_var(CODEGEN_RUNNING_ENV, "1");
-
-        generate(Config::default(), MetaConfig::default()).unwrap();
+        if std::env::var_os(CODEGEN_RUNNING_ENV).is_some() {
+            generate(Config::default(), MetaConfig::default()).unwrap();
+            return;
+        }
+        let child = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "library::codegen::tests::test_nested_expansion_skips_generation",
+            ])
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
+            .env(CODEGEN_RUNNING_ENV, "1")
+            .output()
+            .unwrap();
+        assert!(
+            child.status.success(),
+            "{}",
+            String::from_utf8_lossy(&child.stdout)
+        );
     }
 }
 

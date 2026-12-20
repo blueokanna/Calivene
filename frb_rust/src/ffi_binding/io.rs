@@ -1,6 +1,6 @@
+use crate::codec::Rust2DartMessageTrait;
 use crate::codec::dco::Rust2DartMessageDco;
 use crate::codec::sse::Rust2DartMessageSse;
-use crate::codec::Rust2DartMessageTrait;
 use crate::platform_types::{WireSyncRust2DartDco, WireSyncRust2DartSse};
 use allo_isolate::{
     ffi::{DartCObject, DartPort},
@@ -12,10 +12,10 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 /// # Safety
 ///
 /// This function should never be called manually.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_init_frb_dart_api_dl(data: *mut std::ffi::c_void) -> isize {
     #[cfg(feature = "dart-opaque")]
-    return dart_sys::Dart_InitializeApiDL(data);
+    return unsafe { dart_sys::Dart_InitializeApiDL(data) };
     #[cfg(not(feature = "dart-opaque"))]
     return 0;
 }
@@ -23,17 +23,17 @@ pub unsafe extern "C" fn frb_init_frb_dart_api_dl(data: *mut std::ffi::c_void) -
 /// # Safety
 ///
 /// This function should never be called manually.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_free_wire_sync_rust2dart_dco(value: WireSyncRust2DartDco) {
-    let _ = Rust2DartMessageDco::from_raw_wire_sync(value);
+    let _ = unsafe { Rust2DartMessageDco::from_raw_wire_sync(value) };
 }
 
 /// # Safety
 ///
 /// This function should never be called manually.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_free_wire_sync_rust2dart_sse(value: WireSyncRust2DartSse) {
-    let _ = Rust2DartMessageSse::from_raw_wire_sync(value);
+    let _ = unsafe { Rust2DartMessageSse::from_raw_wire_sync(value) };
 }
 
 /// How many isolates hold a shutdown callback. Locked, so that no isolate is
@@ -68,7 +68,7 @@ impl IsolateCount {
 /// # Safety
 ///
 /// This function should never be called manually.
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_create_shutdown_callback() -> unsafe extern "C" fn(*mut c_void) {
     /// Counter for how many active shutdown callbacks there are.
     ///
@@ -97,7 +97,7 @@ pub unsafe extern "C" fn frb_create_shutdown_callback() -> unsafe extern "C" fn(
             // `Dart_Cleanup` has been called
             // For more information refer to:
             // https://github.com/dart-lang/native/issues/2079
-            store_dart_post_cobject(devnull);
+            unsafe { store_dart_post_cobject(devnull) };
         });
     }
 
@@ -108,7 +108,7 @@ pub unsafe extern "C" fn frb_create_shutdown_callback() -> unsafe extern "C" fn(
 mod tests {
     use super::IsolateCount;
     use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-    use std::sync::{mpsc, Arc, TryLockError};
+    use std::sync::{Arc, TryLockError, mpsc};
     use std::thread;
     use std::time::Duration;
 

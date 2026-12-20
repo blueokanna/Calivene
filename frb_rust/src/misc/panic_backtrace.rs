@@ -2,6 +2,7 @@ use std::any::Any;
 use std::backtrace::Backtrace;
 use std::cell::RefCell;
 use std::panic::UnwindSafe;
+use std::sync::Once;
 
 thread_local! {
     static BACKTRACE: RefCell<Option<Backtrace>> = const { RefCell::new(None) };
@@ -15,13 +16,23 @@ pub struct PanicBacktrace;
 
 impl PanicBacktrace {
     pub fn setup() {
-        let old_hook = std::panic::take_hook();
-        std::panic::set_hook(Box::new(move |arg| {
-            let trace = Backtrace::capture();
-            BACKTRACE.with(move |b| b.borrow_mut().replace(trace));
+        static INSTALLED: Once = Once::new();
+        INSTALLED.call_once(|| {
+            let old_hook = std::panic::take_hook();
+            let capture_by_default = cfg!(not(target_family = "wasm"))
+                && std::env::var_os("RUST_LIB_BACKTRACE").is_none()
+                && std::env::var_os("RUST_BACKTRACE").is_none();
+            std::panic::set_hook(Box::new(move |arg| {
+                let trace = if capture_by_default {
+                    Backtrace::force_capture()
+                } else {
+                    Backtrace::capture()
+                };
+                BACKTRACE.with(move |b| b.borrow_mut().replace(trace));
 
-            old_hook(arg);
-        }));
+                old_hook(arg);
+            }));
+        });
     }
 
     pub fn catch_unwind<F: FnOnce() -> R + UnwindSafe, R>(

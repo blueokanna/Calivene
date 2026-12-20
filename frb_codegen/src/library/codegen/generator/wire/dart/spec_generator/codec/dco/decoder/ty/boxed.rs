@@ -32,12 +32,12 @@ impl WireDartCodecDcoGeneratorDecoderTrait for BoxedWireDartCodecDcoGenerator<'_
                 | MirTypePrimitive::U32
                 | MirTypePrimitive::I32,
             )
-            | Delegate(MirTypeDelegate::Array(_) | MirTypeDelegate::PrimitiveEnum { .. }) => {
+            | Delegate(
+                MirTypeDelegate::Array(_)
+                | MirTypeDelegate::PrimitiveEnum { .. }
+                | MirTypeDelegate::Time(_),
+            ) => {
                 format!("return dco_decode_{}(raw);", self.mir.inner.safe_ident())
-            }
-            // TODO merge with above
-            Delegate(MirTypeDelegate::Time(time)) => {
-                format!("return dco_decode_Chrono_{time}(raw);")
             }
             _ => gen_decode_simple_type_cast(self.mir.clone().into(), self.context),
         }
@@ -49,6 +49,7 @@ mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::ty::test_utils;
     use crate::codegen::ir::mir::ty::boxed::MirTypeBoxed;
+    use crate::codegen::ir::mir::ty::delegate::MirTypeDelegateTime;
 
     /// Delegates boxed 64-bit integers to their dedicated decoder.
     #[test]
@@ -67,5 +68,22 @@ mod tests {
             generator.generate_impl_decode_body(),
             "return dco_decode_i_64(raw);"
         );
+    }
+
+    #[test]
+    fn boxed_decoder_uses_the_time_types_generated_identifier() {
+        let pack = test_utils::pack();
+        let config = test_utils::config();
+        let inner = MirType::Delegate(MirTypeDelegate::Time(MirTypeDelegateTime::Ticks));
+        let expected = format!("return dco_decode_{}(raw);", inner.safe_ident());
+        let generator = BoxedWireDartCodecDcoGenerator::new(
+            MirTypeBoxed {
+                exist_in_real_api: true,
+                inner: Box::new(inner),
+            },
+            test_utils::context(&pack, &config),
+        );
+
+        assert_eq!(generator.generate_impl_decode_body(), expected);
     }
 }

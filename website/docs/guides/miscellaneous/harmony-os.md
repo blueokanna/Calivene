@@ -32,13 +32,11 @@ The repository's CI baseline is:
 | Integration backend | CargoKit |
 | Required ABI/build mode | arm64 release (`ohos-arm64` / `arm64-v8a`) |
 
-The CI workflow pins these values instead of following the latest OHOS SDK or
-Flutter fork automatically. Other toolchain combinations can work, but are not
-release-gated yet. x86_64, armv7, profile, Native Assets, plugin consumption,
-and CI-controlled real-device execution remain experimental or unverified until
-their test matrix is added. A dedicated test entrypoint provides a deterministic
-synchronous Dart-to-Rust device smoke marker; broader FRB API coverage is not
-yet a release gate.
+The CI workflow pins these values. Calivene 1.0.0 also built unsigned arm64 and
+x86_64 release HAPs locally on Windows using Rust 1.88.0 and Flutter
+`3.41.9+ohos-1.0.4`. Archive inspection confirmed the Flutter engine, app library,
+and Rust library for each selected ABI, along with the Rust FFI exports. Device
+execution requires a signed HAP and a device visible to `hdc`.
 
 Use the CargoKit backend for OHOS builds. The Native Assets path still depends
 on `native_toolchain_rust` target mappings that do not cover OHOS, so selecting
@@ -64,15 +62,9 @@ terminal:
 export OHOS_SDK_HOME=/opt/Huawei/SDK/18/native
 ```
 
-The `OHOS_SDK_HOME` path must not contain Chinese characters, spaces, or other
-whitespace characters. Otherwise the Rust build invoked by CargoKit may fail
-before or during native compilation.
-
-This is especially important when using the SDK bundled with DevEco Studio:
-some default DevEco Studio installation paths contain spaces, and the bundled
-SDK inherits that path. Install or move DevEco Studio and the SDK to a directory
-whose full path is plain ASCII without whitespace, or configure DevEco Studio to
-use an SDK directory such as `D:\Huawei\SDK\18\native`.
+CargoKit passes the SDK sysroot to Cargo as a single argument, including when
+the path contains spaces. On Windows, place the OHOS Flutter SDK checkout on
+the same drive as the app so Hvigor can resolve relative plugin paths.
 
 Restart your terminal and IDE after changing the environment variable, then
 confirm the value before building:
@@ -88,7 +80,7 @@ echo $env:OHOS_SDK_HOME
 ```
 
 The repository's OHOS build gate runs an environment preflight before invoking
-Flutter. It rejects a missing or unsafe `OHOS_SDK_HOME`, checks for
+Flutter. It validates `OHOS_SDK_HOME` and checks for
 `llvm/bin/clang`, `llvm/bin/llvm-ar`, and `sysroot`, confirms that the active
 Flutter SDK advertises the `ohos` platform, and verifies that JDK's `jar` tool is
 available or that `unzip` can be used as a HAP inspection fallback. The

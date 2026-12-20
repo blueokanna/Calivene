@@ -23,7 +23,19 @@ pub struct MirTypeRustOpaque {
 pub struct MirRustOpaqueInner(pub MirLifetimeAwareType);
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Hash, Display, EnumIter)]
+#[derive(
+    Clone,
+    Copy,
+    Debug,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    nextjson::NsonDeserialize,
+    Hash,
+    Display,
+    EnumIter,
+)]
 pub enum RustOpaqueCodecMode {
     Nom,
     Moi,
@@ -157,7 +169,13 @@ mod tests {
             ),
             "AnotherOpaqueType"
         );
-        assert_eq!(&rust_type_to_sanitized_type("flutter_rust_bridge::for_generated::rust_async::RwLock<(crate::api::simple::MyOpaqueType,crate::api::simple::AnotherOpaqueType,)>", true), "MyOpaqueTypeAnotherOpaqueType");
+        assert_eq!(
+            &rust_type_to_sanitized_type(
+                "flutter_rust_bridge::for_generated::rust_async::RwLock<(crate::api::simple::MyOpaqueType,crate::api::simple::AnotherOpaqueType,)>",
+                true
+            ),
+            "MyOpaqueTypeAnotherOpaqueType"
+        );
     }
 
     /// Keeps codec-specific wrapper and unsafe requirements aligned.

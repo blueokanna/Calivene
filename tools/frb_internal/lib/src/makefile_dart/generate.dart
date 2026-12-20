@@ -354,7 +354,10 @@ Future<void> generateInternalReadme(GenerateConfig config) async {
 
     _writeGeneratedDocumentationFile(
       path: '${rootPath}frb_dart/README.md',
-      text: readmeText,
+      text: readmeText.replaceAllMapped(
+        RegExp(r'\]\((website/|tools/|README\.zh-CN\.md\)|LICENSE\))'),
+        (match) => '](../${match[1]}',
+      ),
     );
 
     final changelogText = File('${rootPath}CHANGELOG.md').readAsStringSync();
@@ -381,7 +384,14 @@ hide_title: true
       // <ShowMeTheCode/>
       // ''';
 
-      final text = kPrelude + readmeText;
+      final text =
+          kPrelude +
+          readmeText
+              .replaceAll('](website/static/', '](../static/')
+              .replaceAll('](website/docs/', '](')
+              .replaceAll('](tools/', '](../../tools/')
+              .replaceAll('](README.zh-CN.md)', '](../../README.zh-CN.md)')
+              .replaceAll('](LICENSE)', '](../../LICENSE)');
       // simpleReplaceSection(
       //   readmeText,
       //   prelude: '<!-- SHOW-ME-THE-CODE:START -->',

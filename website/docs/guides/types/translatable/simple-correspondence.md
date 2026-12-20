@@ -32,9 +32,7 @@ pointing to more detailed explanations.
 | `type A = B`                                               | [type alias](detailed/alias)                              |
 | [`(T, U, ..)`](detailed/tuple)                             | [`(T, U, ..)`](https://dart.dev/language/records)         |
 
-Types from `chrono` crate are supported as a feature, see [here](detailed/chrono).
-Types from `uuid` crate are supported as a feature, see [here](detailed/uuid).
-Types from `serde_json` crate are supported as a feature, see [here](detailed/serde_json).
+The bridge also maps Tzcraft dates and times, UUIDs, and NextJson values. [Tzcraft](detailed/chrono) · [UUID](detailed/uuid) · [NextJson](detailed/serde_json)
 
 Raw strings are supported for struct field names. For example, you can have `struct S { r#type: i32 }`. In dart,
 the `r#` prefix will be correctly removed. They are not yet supported for function arguments.

@@ -22,6 +22,9 @@ class DcoCodec<S, E extends Object>
   @override
   S decodeObject(dynamic raw) {
     final rawList = dcoDecodeList(raw);
+    if (rawList.isEmpty) {
+      throw const FormatException('Missing DCO action');
+    }
     return _DcoSimpleDecoder(
       this,
       rawList,
@@ -45,15 +48,19 @@ class _DcoSimpleDecoder<S, E extends Object> extends SimpleDecoder<S, E> {
 
   _DcoSimpleDecoder(this.codec, this.rawList);
 
-  @override
-  S decodeSuccess() {
-    assert(rawList.length == 2);
-    return codec.decodeSuccessData(rawList[1]);
+  dynamic get _payload {
+    if (rawList.length != 2) {
+      throw const FormatException('Invalid DCO payload length');
+    }
+    return rawList[1];
   }
 
   @override
+  S decodeSuccess() => codec.decodeSuccessData(_payload);
+
+  @override
   E decodeError() {
-    assert(rawList.length == 2);
+    final payload = _payload;
     final decodeErrorData = codec.decodeErrorData;
     if (decodeErrorData == null) {
       throw Exception(
@@ -61,12 +68,9 @@ class _DcoSimpleDecoder<S, E extends Object> extends SimpleDecoder<S, E> {
         'Raw data: $rawList',
       );
     }
-    return decodeErrorData(rawList[1]);
+    return decodeErrorData(payload);
   }
 
   @override
-  Object decodePanic() {
-    assert(rawList.length == 2);
-    return dcoDecodePanicError(rawList[1]);
-  }
+  Object decodePanic() => dcoDecodePanicError(_payload);
 }

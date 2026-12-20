@@ -10,7 +10,17 @@ pub(crate) struct DumperInternalConfig {
 }
 
 #[derive(
-    Debug, PartialEq, Eq, Clone, Copy, Serialize, Deserialize, ValueEnum, EnumIter, Display,
+    Debug,
+    PartialEq,
+    Eq,
+    Clone,
+    Copy,
+    Serialize,
+    Deserialize,
+    nextjson::NsonDeserialize,
+    ValueEnum,
+    EnumIter,
+    Display,
 )]
 #[serde(rename_all = "snake_case")]
 pub enum ConfigDumpContent {

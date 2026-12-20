@@ -23,11 +23,13 @@ pub async fn benchmark_output_bytes_twin_rust_async_sse(size: i32) -> Vec<u8> {
     vec![0; size as usize]
 }
 
-// The `serde` is only used for comparison test
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
 pub struct BenchmarkBinaryTreeTwinRustAsyncSse {
     pub name: String,
+    // Custom encoding marks the recursive fields as opaque to the schema derive.
+    #[njson(serialize_with = "nextjson::NsonSerialize::nextencode")]
     pub left: Option<Box<BenchmarkBinaryTreeTwinRustAsyncSse>>,
+    #[njson(serialize_with = "nextjson::NsonSerialize::nextencode")]
     pub right: Option<Box<BenchmarkBinaryTreeTwinRustAsyncSse>>,
 }
 
@@ -111,17 +113,16 @@ pub async fn benchmark_binary_tree_output_protobuf_twin_rust_async_sse(depth: i3
 
 #[flutter_rust_bridge::frb(serialize)]
 pub async fn benchmark_binary_tree_input_json_twin_rust_async_sse(raw: String) {
-    let obj: BenchmarkBinaryTreeTwinRustAsyncSse = serde_json::from_str(&raw).unwrap();
+    let obj: BenchmarkBinaryTreeTwinRustAsyncSse = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
 #[flutter_rust_bridge::frb(serialize)]
 pub async fn benchmark_binary_tree_output_json_twin_rust_async_sse(depth: i32) -> String {
-    serde_json::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
+    nextjson::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
 }
 
-// The `serde` is only used for comparison test
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
 pub struct BenchmarkBlobTwinRustAsyncSse {
     pub first: Vec<u8>,
     pub second: Vec<u8>,
@@ -167,11 +168,11 @@ pub async fn benchmark_blob_output_protobuf_twin_rust_async_sse(size: i32) -> Ve
 
 #[flutter_rust_bridge::frb(serialize)]
 pub async fn benchmark_blob_input_json_twin_rust_async_sse(raw: String) {
-    let obj: BenchmarkBlobTwinRustAsyncSse = serde_json::from_str(&raw).unwrap();
+    let obj: BenchmarkBlobTwinRustAsyncSse = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
 #[flutter_rust_bridge::frb(serialize)]
 pub async fn benchmark_blob_output_json_twin_rust_async_sse(size: i32) -> String {
-    serde_json::to_string(&create_blob(size)).unwrap()
+    nextjson::to_string(&create_blob(size)).unwrap()
 }

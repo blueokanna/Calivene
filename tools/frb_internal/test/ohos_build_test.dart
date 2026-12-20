@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_rust_bridge_internal/src/makefile_dart/ohos_build.dart';
+import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 
 void main() {
@@ -31,8 +32,11 @@ void main() {
 
   test('OHOS HAP validation searches Flutter and Hvigor output locations', () {
     final directories = ohosHapOutputDirectoriesForTesting('/tmp/example');
-    expect(directories.first.path, endsWith('/build/ohos/hap'));
-    expect(directories.last.path, endsWith('/ohos/entry/build'));
+    expect(directories.first.path, endsWith(path.join('build', 'ohos', 'hap')));
+    expect(
+      directories.last.path,
+      endsWith(path.join('ohos', 'entry', 'build')),
+    );
   });
 
   test('OHOS HAP output is normalized for artifact copying', () {
@@ -49,7 +53,7 @@ void main() {
         temporaryDirectory.path,
       );
 
-      expect(canonical.path, endsWith('/build/ohos/hap'));
+      expect(canonical.path, endsWith(path.join('build', 'ohos', 'hap')));
       expect(
         File('${canonical.path}/entry-default.hap').readAsStringSync(),
         'hap',
@@ -83,22 +87,21 @@ crate-type = ["cdylib"]
   });
 
   test('OHOS HAP validation resolves app and plugin Rust manifests', () {
-    expect(
-      ohosRustCargoTomlPathForTesting(
-        packageDir: '/workspace/app',
-        fileExists: (candidate) =>
-            candidate == '/workspace/app/rust/Cargo.toml',
-      ),
-      '/workspace/app/rust/Cargo.toml',
-    );
-    expect(
-      ohosRustCargoTomlPathForTesting(
-        packageDir: '/workspace/plugin/example',
-        fileExists: (candidate) =>
-            candidate == '/workspace/plugin/rust/Cargo.toml',
-      ),
-      '/workspace/plugin/rust/Cargo.toml',
-    );
+    final appRoot = path.join('workspace', 'app');
+    final pluginRoot = path.join('workspace', 'plugin');
+    for (final (packageDir, rustRoot) in [
+      (appRoot, appRoot),
+      (path.join(pluginRoot, 'example'), pluginRoot),
+    ]) {
+      final manifest = path.join(rustRoot, 'rust', 'Cargo.toml');
+      expect(
+        ohosRustCargoTomlPathForTesting(
+          packageDir: packageDir,
+          fileExists: (candidate) => candidate == manifest,
+        ),
+        manifest,
+      );
+    }
   });
 
   test('OHOS HAP validation rejects any archive missing the Rust library', () {
@@ -243,24 +246,26 @@ crate-type = ["cdylib"]
     );
   });
 
-  test('OHOS SDK preflight rejects missing and unsafe SDK paths', () {
-    expect(
-      validateOhosSdkHomeForTesting(
-        sdkHome: null,
-        isWindows: false,
-        pathExists: (_) => false,
-      ).single,
-      contains('is not set'),
-    );
+  test(
+    'OHOS SDK preflight accepts an installed SDK with spaces in its path',
+    () {
+      expect(
+        validateOhosSdkHomeForTesting(
+          sdkHome: null,
+          isWindows: false,
+          pathExists: (_) => false,
+        ).single,
+        contains('is not set'),
+      );
 
-    final errors = validateOhosSdkHomeForTesting(
-      sdkHome: '/opt/鸿蒙 sdk/native',
-      isWindows: false,
-      pathExists: (_) => true,
-    );
-    expect(errors, contains(contains('contains whitespace')));
-    expect(errors, contains(contains('contains non-ASCII')));
-  });
+      final errors = validateOhosSdkHomeForTesting(
+        sdkHome: '/opt/鸿蒙 sdk/native',
+        isWindows: false,
+        pathExists: (_) => true,
+      );
+      expect(errors, isEmpty);
+    },
+  );
 
   test('OHOS Flutter preflight only accepts ohos in platforms help', () {
     expect(

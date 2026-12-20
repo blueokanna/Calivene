@@ -1,8 +1,8 @@
 use crate::utils::console::println_over_progress;
 use crate::utils::path_utils::{normalize_windows_unc_path, path_to_string};
-use anyhow::{bail, Context};
+use anyhow::{Context, bail};
 use itertools::Itertools;
-use log::{debug, warn, LevelFilter};
+use log::{LevelFilter, debug, warn};
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
@@ -217,7 +217,10 @@ pub(crate) fn execute_command<'a>(
         if stdout.contains("fatal error") {
             // We do not care about details of this message
             // frb-coverage:ignore-start
-            warn!("See keywords such as `error` in command output. Maybe there is a problem? command={:?} stdout={:?}", cmd, stdout);
+            warn!(
+                "See keywords such as `error` in command output. Maybe there is a problem? command={:?} stdout={:?}",
+                cmd, stdout
+            );
             // frb-coverage:ignore-end
         }
     } else if options.log_when_error.unwrap_or(true) && !stream_output {
@@ -523,7 +526,13 @@ mod tests {
             } else {
                 ("sh", cmd_args(&["-c", "read frb_input || true"]))
             };
-            let output = execute_command(bin, args.iter(), None, streaming_options()).unwrap();
+            let output = execute_command(
+                bin,
+                args.iter(),
+                Some(Path::new(env!("CARGO_MANIFEST_DIR"))),
+                streaming_options(),
+            )
+            .unwrap();
             assert!(output.status.success());
             std::process::exit(42);
         }
@@ -535,6 +544,7 @@ mod tests {
                 "--nocapture",
             ])
             .env(STREAMING_STDIN_TEST_CHILD, "1")
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .stdin(Stdio::piped())
             .stdout(Stdio::null())
             .stderr(Stdio::null())

@@ -32,31 +32,21 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                     ..Default::default()
                 }
             },
-            // MirTypeDelegate::ZeroCopyBufferVecPrimitive(_) => {
-            //     Acc::distribute(Some("flutter_rust_bridge::ZeroCopyBuffer(self.cst_decode())".into()))
-            // },
-            // MirTypeDelegate::StringList => general_list_impl_decode_body(),
             MirTypeDelegate::PrimitiveEnum (inner) => rust_decode_primitive_enum(inner, self.context.mir_pack, "self").into(),
             MirTypeDelegate::Time(mir) => {
                 if mir == &MirTypeDelegateTime::Duration {
                     return Acc {
-                        io: Some("chrono::Duration::microseconds(self)".into()),
+                        io: Some("flutter_rust_bridge::tzcraft::Duration::microseconds(self)".into()),
                         web: None,
                         ..Default::default()
                     };
                 }
                 let codegen_timestamp = "let flutter_rust_bridge::for_generated::Timestamp { s, ns } = flutter_rust_bridge::for_generated::decode_timestamp(self);";
-                let codegen_naive_date_time =
-                    "chrono::DateTime::from_timestamp(s, ns).expect(\"invalid or out-of-range datetime\").naive_utc()";
-                let codegen_naive_date =
-                    format!("{codegen_naive_date_time}.date()");
-                let codegen_utc = format!("chrono::DateTime::<chrono::Utc>::from_naive_utc_and_offset({codegen_naive_date_time}, chrono::Utc)");
-                let codegen_local = format!("chrono::DateTime::<chrono::Local>::from({codegen_utc})");
                 let codegen_conversion = match mir {
-                    MirTypeDelegateTime::NaiveDate => codegen_naive_date.as_str(),
-                    MirTypeDelegateTime::NaiveDateTime => codegen_naive_date_time,
-                    MirTypeDelegateTime::Utc => codegen_utc.as_str(),
-                    MirTypeDelegateTime::Local => codegen_local.as_str(),
+                    MirTypeDelegateTime::Date => r#"flutter_rust_bridge::tzcraft::CivilDateTime::from_timestamp(s, ns).expect("invalid date").date()"#.to_owned(),
+                    MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
+                        format!(r#"flutter_rust_bridge::tzcraft::{mir}::from_timestamp(s, ns).expect("invalid timestamp")"#)
+                    }
                     // frb-coverage:ignore-start
                     MirTypeDelegateTime::Duration => unreachable!(),
                     // frb-coverage:ignore-end
@@ -78,9 +68,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                     "let single: Vec<u8> = self.cst_decode(); flutter_rust_bridge::for_generated::decode_uuid(single)".into(),
                 ),
             ),
-            MirTypeDelegate::SerdeJsonValue => Acc::distribute(
+            MirTypeDelegate::JsonValue => Acc::distribute(
                 Some(
-                    r#"let s: String = self.cst_decode(); serde_json::from_str(&s).expect("Failed to deserialize serde_json::Value")"#.into(),
+                    r#"let s: String = self.cst_decode(); flutter_rust_bridge::nextjson::from_str(&s).expect("Failed to deserialize JSON value")"#.into(),
                 ),
             ),
             // MirTypeDelegate::Uuids => Acc::distribute(
@@ -140,7 +130,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             //     "flutter_rust_bridge::ZeroCopyBuffer(self.cst_decode())".into()
             // }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::Duration => "chrono::Duration::milliseconds(CstDecode::<i64>::cst_decode(self))".into(),
+                MirTypeDelegateTime::Duration => "flutter_rust_bridge::tzcraft::Duration::milliseconds(CstDecode::<i64>::cst_decode(self))".into(),
                 _ => "CstDecode::<i64>::cst_decode(self).cst_decode()".into(),
             },
             // MirTypeDelegate::TimeList(_) =>
@@ -149,8 +139,8 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                 "self.unchecked_into::<flutter_rust_bridge::for_generated::js_sys::Uint8Array>().to_vec().into_boxed_slice().cst_decode()"
                     .into()
             }
-            MirTypeDelegate::SerdeJsonValue => {
-                r#"serde_json::from_str(&CstDecode::<String>::cst_decode(self)).expect("Failed to deserialize serde_json::Value")"#.into()
+            MirTypeDelegate::JsonValue => {
+                r#"flutter_rust_bridge::nextjson::from_str(&CstDecode::<String>::cst_decode(self)).expect("Failed to deserialize JSON value")"#.into()
             }
             MirTypeDelegate::Backtrace | MirTypeDelegate::AnyhowException | MirTypeDelegate::DynTrait(_) => "unimplemented!()".into(),
             MirTypeDelegate::Array(array) => generate_decode_array(array)
@@ -161,8 +151,6 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             MirTypeDelegate::BigPrimitive(_) => "CstDecode::<String>::cst_decode(self).parse().unwrap()".into(),
             MirTypeDelegate::RustAutoOpaqueExplicit(_) =>
                 "flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(self.cst_decode())".into(),
-            // Do not care about these unimplemented things
-            // frb-coverage:ignore-start
             MirTypeDelegate::ProxyVariant(_) | MirTypeDelegate::ProxyEnum(_) =>
                 r#"unimplemented!("Not implemented in this codec, please use the other one")"#.into(),
             MirTypeDelegate::CastedPrimitive(_)
@@ -182,8 +170,6 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
         // frb-coverage:ignore-end
         match (&self.mir, target) {
             (MirTypeDelegate::String, Target::Web) => "String".into(),
-            // (MirTypeDelegate::StringList, Target::Io) => "wire_cst_StringList".to_owned(),
-            // (MirTypeDelegate::StringList, Target::Web) => JS_VALUE.into(),
             _ => WireRustCodecCstGenerator::new(self.mir.get_delegate(), self.context)
                 .rust_wire_type(target),
         }

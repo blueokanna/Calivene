@@ -1,5 +1,5 @@
 use super::{DartOpaque, GeneralizedDartHandle};
-use crate::platform_types::{message_port_to_handle, MessagePort};
+use crate::platform_types::{MessagePort, message_port_to_handle};
 #[cfg(target_family = "wasm")]
 use wasm_bindgen::prelude::*;
 
@@ -13,7 +13,7 @@ pub unsafe fn cst_decode_dart_opaque(raw: wasm_bindgen::JsValue) -> DartOpaque {
         compile_error!("64-bit pointers are not supported.");
     }
 
-    DartOpaque::from_raw((raw.as_f64().unwrap() as usize) as _)
+    unsafe { DartOpaque::from_raw((raw.as_f64().unwrap() as usize) as _) }
 }
 
 /// # Safety
@@ -21,14 +21,14 @@ pub unsafe fn cst_decode_dart_opaque(raw: wasm_bindgen::JsValue) -> DartOpaque {
 /// This should never be called manually.
 #[cfg(not(target_family = "wasm"))]
 pub unsafe fn cst_decode_dart_opaque(raw: usize) -> DartOpaque {
-    DartOpaque::from_raw(raw as _)
+    unsafe { DartOpaque::from_raw(raw as _) }
 }
 
 /// # Safety
 ///
 /// This should never be called manually.
 pub unsafe fn sse_decode_dart_opaque(raw: usize) -> DartOpaque {
-    DartOpaque::from_raw(raw as _)
+    unsafe { DartOpaque::from_raw(raw as _) }
 }
 
 /// # Safety
@@ -47,7 +47,7 @@ pub unsafe fn frb_dart_opaque_dart2rust_encode(
 ///
 /// This should never be called manually.
 #[cfg(not(target_family = "wasm"))]
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub unsafe extern "C" fn frb_dart_opaque_dart2rust_encode(
     handle: GeneralizedDartHandle,
     dart_handler_port: MessagePort,
@@ -55,7 +55,7 @@ pub unsafe extern "C" fn frb_dart_opaque_dart2rust_encode(
     frb_dart_opaque_dart2rust_encode_inner(handle, dart_handler_port)
 }
 
-unsafe fn frb_dart_opaque_dart2rust_encode_inner(
+fn frb_dart_opaque_dart2rust_encode_inner(
     handle: GeneralizedDartHandle,
     dart_handler_port: MessagePort,
 ) -> *const std::ffi::c_void {

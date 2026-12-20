@@ -80,7 +80,6 @@ function(apply_cargokit target manifest_dir lib_name any_symbol_name)
     elseif (CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-arm64"
              OR CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-arm"
              OR CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-x64")
-             set(SOURCE_LIB "../../ohos/.cxx/default/default/debug/${OHOS_ARCH}/lib${PROJECT_NAME}.so")
              set(DEST_LIB "${TARGET_LIB_DIR}/lib${PROJECT_NAME}.so")
              add_custom_command(
                  OUTPUT
@@ -88,7 +87,8 @@ function(apply_cargokit target manifest_dir lib_name any_symbol_name)
                  "${CMAKE_CURRENT_BINARY_DIR}/_phony_"
                  COMMAND ${CMAKE_COMMAND} -E env ${CARGOKIT_ENV}
                  "${cargokit_cmake_root}/run_build_tool${SCRIPT_EXTENSION}" build-cmake
-                 COMMAND ${CMAKE_COMMAND} -E copy ${OUTPUT_LIB} ${DEST_LIB}
+                 COMMAND ${CMAKE_COMMAND} -E make_directory "${TARGET_LIB_DIR}"
+                 COMMAND ${CMAKE_COMMAND} -E copy_if_different "${OUTPUT_LIB}" "${DEST_LIB}"
                  COMMENT "Building and copying ${OUTPUT_LIB} to ${DEST_LIB}"
                  VERBATIM
                )

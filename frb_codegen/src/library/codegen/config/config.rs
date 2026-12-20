@@ -1,11 +1,12 @@
-use crate::codegen::{dumper::internal_config::ConfigDumpContent, RustOpaqueCodecMode};
-use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use crate::codegen::{RustOpaqueCodecMode, dumper::internal_config::ConfigDumpContent};
+use nextjson::{FormatDecoder, NsonDeserialize};
+use serde::Serialize;
+use std::collections::{BTreeMap, HashMap};
 
 /// Configuration for code generation
 /// Refer to `GenerateCommandArgs` for documentations
-#[derive(Debug, Serialize, Deserialize, Default)]
-#[serde(deny_unknown_fields)]
+#[derive(Debug, Serialize, NsonDeserialize, Default)]
+#[njson(deny_unknown_fields)]
 pub struct Config {
     pub base_dir: Option<String>,
     pub rust_input: Option<String>,
@@ -36,6 +37,7 @@ pub struct Config {
     pub local: Option<bool>,
     pub default_external_library_loader_web_prefix: Option<String>,
     pub wasm_bindgen_name: Option<String>,
+    #[njson(deserialize_with = "decode_dart_type_rename")]
     pub dart_type_rename: Option<HashMap<String, String>>,
     pub enable_lifetime: Option<bool>,
     pub type_64bit_int: Option<bool>,
@@ -51,7 +53,14 @@ pub struct Config {
     pub rust_features: Option<Vec<String>>,
 }
 
-#[derive(Debug, Serialize, Deserialize, Default)]
+fn decode_dart_type_rename<'de, D: FormatDecoder<'de>>(
+    decoder: &mut D,
+) -> Result<Option<HashMap<String, String>>, D::Error> {
+    Option::<BTreeMap<String, String>>::nextdecode(decoder)
+        .map(|map| map.map(|entries| entries.into_iter().collect()))
+}
+
+#[derive(Debug, Serialize, NsonDeserialize, Default)]
 pub struct MetaConfig {
     pub watch: bool,
 }
@@ -167,8 +176,11 @@ mod tests {
     /// Rejects misspelled configuration fields during deserialization.
     #[test]
     fn rejects_unknown_configuration_fields() {
-        let error = serde_yaml::from_str::<Config>("rust_input: crate::api\nmisspelled: true\n")
-            .unwrap_err();
+        let error = nextjson::formats::decode_with::<Config, _>(
+            b"rust_input: crate::api\nmisspelled: true\n",
+            nextjson::formats::Yaml,
+        )
+        .unwrap_err();
 
         assert!(error.to_string().contains("misspelled"));
     }

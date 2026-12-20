@@ -1,8 +1,9 @@
 use super::IntegrateConfig;
 use crate::integration::utils::{overlay_dir, replace_file_content};
 use crate::misc::{IntegrationBackend, Template};
-use anyhow::Result;
-use include_dir::{include_dir, Dir};
+use crate::utils::dart_repository::decode_project_yaml;
+use anyhow::{Context, Result};
+use include_dir::{Dir, include_dir};
 use itertools::Itertools;
 use log::warn;
 use std::collections::HashMap;
@@ -26,8 +27,9 @@ pub(super) fn material_import_for_project(
         Template::App => dart_root.to_owned(),
         Template::Plugin => dart_root.join("example"),
     };
-    let pubspec: serde_json::Value =
-        serde_yaml::from_slice(&std::fs::read(app_root.join("pubspec.yaml"))?)?;
+    let pubspec_path = app_root.join("pubspec.yaml");
+    let pubspec: nextjson::Value = decode_project_yaml(&std::fs::read(&pubspec_path)?)
+        .with_context(|| format!("Cannot parse {}", pubspec_path.display()))?;
     if pubspec["dependencies"].get("material_ui").is_some() {
         return Ok("import 'package:material_ui/material_ui.dart';");
     }
@@ -246,7 +248,9 @@ fn compute_existing_file_warning(path: &Path, integration_backend: IntegrationBa
         return "Native Assets integration did not modify the existing hook/build.dart. Add FlutterRustBridgeNativeAssetsBuilder to your build hook manually; see https://cjycode.com/flutter_rust_bridge/manual/integrate/03-native-assets/.".to_owned();
     }
 
-    format!("Skip writing to {path:?} because file already exists. It is suggested to remove that file before running this command to apply the full template.")
+    format!(
+        "Skip writing to {path:?} because file already exists. It is suggested to remove that file before running this command to apply the full template."
+    )
 }
 
 fn filter_file(
@@ -454,16 +458,18 @@ mod tests {
     /// Keeps an existing non-commented file unchanged instead of overwriting it.
     #[test]
     fn modify_file_skips_existing_file_without_commenting_rule() {
-        assert!(modify_file(
-            PathBuf::from("lib/existing.dart"),
-            b"template",
-            Some(b"existing".to_vec()),
-            &HashMap::new(),
-            false,
-            IntegrationBackend::Cargokit,
-            None,
-        )
-        .is_none());
+        assert!(
+            modify_file(
+                PathBuf::from("lib/existing.dart"),
+                b"template",
+                Some(b"existing".to_vec()),
+                &HashMap::new(),
+                false,
+                IntegrationBackend::Cargokit,
+                None,
+            )
+            .is_none()
+        );
     }
 
     /// Comments an existing selected file before appending its generated template.
@@ -481,9 +487,11 @@ mod tests {
         .unwrap();
 
         assert_eq!(actual.0, PathBuf::from("lib/main.dart"));
-        assert!(String::from_utf8(actual.1)
-            .unwrap()
-            .contains("// void main() {}"));
+        assert!(
+            String::from_utf8(actual.1)
+                .unwrap()
+                .contains("// void main() {}")
+        );
     }
 
     /// Adds Cargokit's prelude only to comment-compatible copied files.
@@ -499,9 +507,11 @@ mod tests {
             None,
         )
         .unwrap();
-        assert!(String::from_utf8(dart.1)
-            .unwrap()
-            .starts_with("/// This is copied from Cargokit"));
+        assert!(
+            String::from_utf8(dart.1)
+                .unwrap()
+                .starts_with("/// This is copied from Cargokit")
+        );
 
         let shell = modify_file(
             PathBuf::from("cargokit/build_pod.sh"),

@@ -1,9 +1,11 @@
 use crate::codegen::config::config::Config;
+use crate::utils::dart_repository::decode_project_yaml;
 use crate::utils::path_utils::path_to_string;
-use anyhow::{Context, Error};
+use anyhow::{Context, anyhow};
 use log::debug;
 use std::fs;
-use std::path::PathBuf;
+use std::io;
+use std::path::Path;
 
 impl Config {
     pub fn from_files_auto() -> anyhow::Result<Self> {
@@ -47,41 +49,42 @@ impl Config {
     }
 
     pub fn from_config_file(location: &str) -> anyhow::Result<Option<Self>> {
-        if let Ok(file) = fs::File::open(location) {
-            debug!("Found config file {location}");
-            let raw: Config = serde_yaml::from_reader(file)
-                .with_context(|| format!("Could not parse {location}"))?;
-            let base_dir = path_to_string(PathBuf::from(location).parent().context("no parent")?)?;
-            return Ok(Some(raw.with_base_dir(base_dir)));
-        }
-
-        Ok(None)
+        let path = Path::new(location);
+        let Some(bytes) = read_optional_config(path)? else {
+            return Ok(None);
+        };
+        debug!("Found config file {location}");
+        let raw: Config = decode_project_yaml(&bytes)
+            .map_err(|error| anyhow!("Could not parse {location}: {error:#}"))?;
+        let base_dir = path_to_string(path.parent().context("no parent")?)?;
+        Ok(Some(raw.with_base_dir(base_dir)))
     }
 
     /// Loads the [`Config`] from a specified `pubspec.yaml` file.
     ///
     /// Returns [`None`] if it doesn't contain the `flutter_rust_bridge` section somewhere in the file.
     pub fn from_pubspec_yaml(location: &str) -> anyhow::Result<Option<Self>> {
-        #[derive(serde::Deserialize)]
+        #[derive(nextjson::NsonDeserialize)]
         struct Needle {
-            #[serde(rename = "flutter_rust_bridge")]
+            #[njson(rename = "flutter_rust_bridge")]
             data: Option<Config>,
         }
 
-        if let Ok(pubspec) = fs::File::open(location) {
-            return match serde_yaml::from_reader(pubspec) {
-                Ok(Needle { data: Some(data) }) => Ok(Some(data)),
-                // This will stop the whole generator and tell the users, so we do not care about testing it
-                // frb-coverage:ignore-start
-                Ok(Needle { data: None }) => Ok(None),
-                Err(err) => Err(Error::new(err).context(format!(
-                    "Could not parse the 'flutter_rust_bridge' entry in {location}"
-                ))),
-            };
-        }
+        let Some(bytes) = read_optional_config(Path::new(location))? else {
+            return Ok(None);
+        };
+        let needle: Needle = decode_project_yaml(&bytes).map_err(|error| {
+            anyhow!("Could not parse the 'flutter_rust_bridge' entry in {location}: {error:#}")
+        })?;
+        Ok(needle.data)
+    }
+}
 
-        Ok(None)
-        // frb-coverage:ignore-end
+fn read_optional_config(path: &Path) -> anyhow::Result<Option<Vec<u8>>> {
+    match fs::read(path) {
+        Ok(bytes) => Ok(Some(bytes)),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error).with_context(|| format!("Could not read {}", path.display())),
     }
 }
 
@@ -236,9 +239,11 @@ mod tests {
 
         assert!(error.to_string().contains("Could not parse"));
         assert!(error.to_string().contains(config_path.as_ref()));
-        assert!(error
-            .chain()
-            .any(|cause| cause.to_string().contains("misspelled_dart3")));
+        assert!(
+            error
+                .chain()
+                .any(|cause| cause.to_string().contains("misspelled_dart3"))
+        );
         Ok(())
     }
 
@@ -287,9 +292,11 @@ mod tests {
         let error = Config::from_pubspec_yaml(&pubspec.to_string_lossy()).unwrap_err();
 
         assert!(error.to_string().contains("flutter_rust_bridge"));
-        assert!(error
-            .chain()
-            .any(|cause| cause.to_string().contains("misspelled_dart3")));
+        assert!(
+            error
+                .chain()
+                .any(|cause| cause.to_string().contains("misspelled_dart3"))
+        );
         Ok(())
     }
 
@@ -313,9 +320,11 @@ mod tests {
 
         let error = Config::from_files_auto().unwrap_err();
 
-        assert!(error
-            .to_string()
-            .contains("Fail to find any configuration file"));
+        assert!(
+            error
+                .to_string()
+                .contains("Fail to find any configuration file")
+        );
         Ok(())
     }
 }

@@ -15,7 +15,8 @@ pub fn into_leak_vec_ptr<T>(v: Vec<T>) -> (*mut T, i32) {
 /// returned exactly once.
 pub unsafe fn vec_from_leak_ptr<T>(ptr: *mut T, len: i32) -> Vec<T> {
     let len = usize::try_from(len).expect("negative FFI vector length");
-    Box::from_raw(core::ptr::slice_from_raw_parts_mut(ptr, len)).into_vec()
+    // SAFETY: The caller returns the unique pointer to the boxed slice and its original length.
+    unsafe { Box::from_raw(core::ptr::slice_from_raw_parts_mut(ptr, len)) }.into_vec()
 }
 
 /// Convert `Vec<T>` to array length `N`.
@@ -37,7 +38,7 @@ pub fn new_leak_box_ptr<T>(t: T) -> *mut T {
 /// # Safety
 /// Use it in pair with [new_leak_box_ptr].
 pub unsafe fn box_from_leak_ptr<T>(ptr: *mut T) -> Box<T> {
-    Box::from_raw(ptr)
+    unsafe { Box::from_raw(ptr) }
 }
 
 #[cfg(test)]

@@ -6,7 +6,7 @@ const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-    title: 'flutter_rust_bridge',
+    title: 'Calivene',
     tagline: '', // TODO
     url: 'https://cjycode.com',
     baseUrl: '/flutter_rust_bridge/',
@@ -74,11 +74,10 @@ const config = {
                 },
             },
             navbar: {
-                title: 'Flutter Rust Bridge',
+                title: 'Calivene',
                 logo: {
-                    alt: 'Logo',
-                    src: 'logo.png',
-                    srcDark: 'logo_dark.png',
+                    alt: 'Calivene',
+                    src: 'calivene-mark.svg',
                 },
                 items: [
                     // TODO

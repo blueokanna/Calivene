@@ -3,11 +3,11 @@ use crate::command_run;
 use crate::commands::command_runner::call_shell;
 use crate::library::commands::command_runner::ExecuteCommandOptions;
 use crate::utils::dart_repository::dart_repo::DartRepository;
-use anyhow::bail;
+use anyhow::{anyhow, bail};
 use itertools::Itertools;
 use log::{debug, warn};
-use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use nextjson::{FormatEncoder, FormatError, NsonSerialize};
+use std::collections::{BTreeMap, HashMap};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -71,7 +71,8 @@ fn ffigen_to_file(args: FfigenToFileArgs) -> anyhow::Result<()> {
 }
 
 pub(crate) fn ffigen_raw(config: &FfigenCommandConfig, dart_root: &Path) -> anyhow::Result<()> {
-    let config = serde_json::to_string(config)?;
+    let config = nextjson::to_string(config)
+        .map_err(|error| anyhow!("Cannot encode ffigen configuration: {error}"))?;
 
     let mut config_file = tempfile::NamedTempFile::new()?;
     config_file.write_all(config.as_bytes())?;
@@ -169,7 +170,9 @@ fn parse_config(args: &FfigenToFileArgs) -> FfigenCommandConfig {
         llvm_path: args.llvm_path.to_owned(),
         compiler_opts: llvm_compiler_opts_list,
         functions: FfigenCommandConfigFunctions {
-            rename: args.function_rename.cloned(),
+             rename: args.function_rename.map(|entries| {
+                 entries.iter().map(|(key, value)| (key.clone(), value.clone())).collect()
+             }),
         },
         // Otherwise, e.g. on MacOS, we see a ton of warnings like:
         // `/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:239:6: warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [Nullability Issue]`
@@ -178,34 +181,53 @@ fn parse_config(args: &FfigenToFileArgs) -> FfigenCommandConfig {
     }
 }
 
-#[derive(Default, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Default, Clone, NsonSerialize)]
+#[njson(rename_all = "kebab-case")]
 pub(crate) struct FfigenCommandConfig {
+    #[njson(serialize_with = "encode_path")]
     pub output: PathBuf,
     pub name: String,
     pub description: String,
     pub headers: FfigenCommandConfigHeaders,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[njson(skip_serializing_if = "Option::is_none")]
     pub comments: Option<bool>,
     pub preamble: String,
+    #[njson(serialize_with = "encode_paths")]
     pub llvm_path: Vec<PathBuf>,
     pub compiler_opts: Vec<String>,
     pub functions: FfigenCommandConfigFunctions,
     pub ignore_source_errors: bool,
 }
 
-#[derive(Default, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Default, Clone, NsonSerialize)]
+#[njson(rename_all = "kebab-case")]
 pub(crate) struct FfigenCommandConfigHeaders {
+    #[njson(serialize_with = "encode_paths")]
     pub entry_points: Vec<PathBuf>,
+    #[njson(serialize_with = "encode_paths")]
     pub include_directives: Vec<PathBuf>,
 }
 
-#[derive(Default, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Default, Clone, NsonSerialize)]
 pub(crate) struct FfigenCommandConfigFunctions {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rename: Option<HashMap<String, String>>,
+    #[njson(skip_serializing_if = "Option::is_none")]
+    pub rename: Option<BTreeMap<String, String>>,
+}
+
+fn encode_path<E: FormatEncoder>(path: &Path, encoder: &mut E) -> Result<(), E::Error> {
+    let path = path
+        .to_str()
+        .ok_or_else(|| E::Error::custom("ffigen paths must be Unicode"))?;
+    encoder.write_str(path)
+}
+
+fn encode_paths<E: FormatEncoder>(paths: &[PathBuf], encoder: &mut E) -> Result<(), E::Error> {
+    encoder.begin_array_len(paths.len())?;
+    for path in paths {
+        encoder.separator()?;
+        encode_path(path, encoder)?;
+    }
+    encoder.end_array()
 }
 
 #[cfg(test)]
@@ -239,10 +261,12 @@ mod tests {
     #[test]
     fn test_handle_output_when_has_severe_should_warn() {
         let result = handle_output(true, "One line\n[SEVERE] Something\nAnother line", "");
-        assert!(result
-            .unwrap()
-            .unwrap()
-            .contains("The `ffigen` command emitted a SEVERE error."));
+        assert!(
+            result
+                .unwrap()
+                .unwrap()
+                .contains("The `ffigen` command emitted a SEVERE error.")
+        );
     }
 
     /// Ignores ffigen's known benign severe diagnostics.
@@ -268,10 +292,12 @@ Another line", "");
 Another line"#,
             "",
         );
-        assert!(result
-            .unwrap()
-            .unwrap()
-            .contains("The `ffigen` command emitted a SEVERE error."));
+        assert!(
+            result
+                .unwrap()
+                .unwrap()
+                .contains("The `ffigen` command emitted a SEVERE error.")
+        );
     }
 
     /// Explains the LLVM lookup failure distinctly from generic ffigen errors.
@@ -282,11 +308,13 @@ Another line"#,
             "One line\nCouldn't find dynamic library in default locations.\nAnother line",
             "",
         );
-        assert!(result
-            .err()
-            .unwrap()
-            .to_string()
-            .contains("ffigen could not find LLVM"));
+        assert!(
+            result
+                .err()
+                .unwrap()
+                .to_string()
+                .contains("ffigen could not find LLVM")
+        );
     }
 
     /// Builds the complete default ffigen configuration without launching Dart.
@@ -310,16 +338,21 @@ Another line"#,
         assert_eq!(config.functions.rename, None);
         assert!(config.ignore_source_errors);
 
-        let value = serde_json::to_value(config).unwrap();
-        assert_eq!(value["output"], "/tmp/bindings.dart");
-        assert_eq!(value["headers"]["entry-points"][0], "/tmp/header.h");
-        assert_eq!(value["llvm-path"][1], "/llvm/two");
-        assert_eq!(value["comments"], false);
+        let value = nextjson::to_value(&config).unwrap();
+        assert_eq!(value["output"].as_str(), Some("/tmp/bindings.dart"));
         assert_eq!(
-            value["preamble"],
-            "// ignore_for_file: camel_case_types, non_constant_identifier_names, avoid_positional_boolean_parameters, annotate_overrides, constant_identifier_names"
+            value["headers"]["entry-points"][0].as_str(),
+            Some("/tmp/header.h")
         );
-        assert_eq!(value["ignore-source-errors"], true);
+        assert_eq!(value["llvm-path"][1].as_str(), Some("/llvm/two"));
+        assert_eq!(value["comments"].as_bool(), Some(false));
+        assert_eq!(
+            value["preamble"].as_str(),
+            Some(
+                "// ignore_for_file: camel_case_types, non_constant_identifier_names, avoid_positional_boolean_parameters, annotate_overrides, constant_identifier_names"
+            )
+        );
+        assert_eq!(value["ignore-source-errors"].as_bool(), Some(true));
         assert!(value.get("ignore_source_errors").is_none());
     }
 
@@ -330,9 +363,11 @@ Another line"#,
         let config = parse_test_config("-DTEST=1", Some(&renames));
 
         assert_eq!(config.compiler_opts, vec!["-DTEST=1"]);
-        assert_eq!(config.functions.rename, Some(renames));
-        let value = serde_json::to_value(config).unwrap();
-        assert_eq!(value["compiler-opts"][0], "-DTEST=1");
-        assert_eq!(value["functions"]["rename"]["old_name"], "newName");
+        let value = nextjson::to_value(&config).unwrap();
+        assert_eq!(value["compiler-opts"][0].as_str(), Some("-DTEST=1"));
+        assert_eq!(
+            value["functions"]["rename"]["old_name"].as_str(),
+            Some("newName")
+        );
     }
 }

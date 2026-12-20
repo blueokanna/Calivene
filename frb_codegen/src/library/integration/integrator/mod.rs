@@ -117,7 +117,11 @@ pub fn integrate(config: IntegrateConfig) -> Result<()> {
 }
 
 fn maybe_refresh_cargo_lock_ordering(dart_root: &Path, rust_crate_dir: &str) -> Result<()> {
-    if !should_refresh_cargo_lock_ordering() {
+    if !should_refresh_cargo_lock_ordering(
+        env::var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR)
+            .ok()
+            .as_deref(),
+    ) {
         debug!(
             "Skip Cargo.lock ordering refresh; set {REFRESH_CARGO_LOCK_ORDERING_ENV_VAR}=1 to enable"
         );
@@ -127,8 +131,8 @@ fn maybe_refresh_cargo_lock_ordering(dart_root: &Path, rust_crate_dir: &str) -> 
     refresh_cargo_lock_ordering(dart_root, rust_crate_dir)
 }
 
-fn should_refresh_cargo_lock_ordering() -> bool {
-    env::var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR).unwrap_or_default() == "1"
+fn should_refresh_cargo_lock_ordering(value: Option<&str>) -> bool {
+    value == Some("1")
 }
 
 fn refresh_cargo_lock_ordering(dart_root: &Path, rust_crate_dir: &str) -> Result<()> {
@@ -138,11 +142,7 @@ fn refresh_cargo_lock_ordering(dart_root: &Path, rust_crate_dir: &str) -> Result
 
 #[cfg(test)]
 mod tests {
-    use super::{
-        maybe_refresh_cargo_lock_ordering, refresh_cargo_lock_ordering,
-        should_refresh_cargo_lock_ordering, REFRESH_CARGO_LOCK_ORDERING_ENV_VAR,
-    };
-    use serial_test::serial;
+    use super::{refresh_cargo_lock_ordering, should_refresh_cargo_lock_ordering};
     use std::fs;
 
     #[test]
@@ -165,31 +165,10 @@ mod tests {
     }
 
     #[test]
-    #[serial]
     fn test_should_refresh_cargo_lock_ordering_only_when_env_var_is_one() {
-        std::env::remove_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR);
-        assert!(!should_refresh_cargo_lock_ordering());
-
-        std::env::set_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR, "true");
-        assert!(!should_refresh_cargo_lock_ordering());
-
-        std::env::set_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR, "1");
-        assert!(should_refresh_cargo_lock_ordering());
-
-        std::env::remove_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR);
-    }
-
-    #[test]
-    #[serial]
-    fn test_maybe_refresh_cargo_lock_ordering_skips_when_env_var_is_not_one() {
-        std::env::remove_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR);
-
-        let temp_dir = tempfile::tempdir().unwrap();
-        maybe_refresh_cargo_lock_ordering(temp_dir.path(), "does-not-need-to-exist").unwrap();
-
-        std::env::set_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR, "0");
-        maybe_refresh_cargo_lock_ordering(temp_dir.path(), "still-not-used").unwrap();
-
-        std::env::remove_var(REFRESH_CARGO_LOCK_ORDERING_ENV_VAR);
+        assert!(!should_refresh_cargo_lock_ordering(None));
+        assert!(!should_refresh_cargo_lock_ordering(Some("true")));
+        assert!(!should_refresh_cargo_lock_ordering(Some("0")));
+        assert!(should_refresh_cargo_lock_ordering(Some("1")));
     }
 }
