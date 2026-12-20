@@ -960,9 +960,29 @@ jobs:
           fi
 
       # execute
-      - run: ./frb_internal test-dart-web --package ${{ matrix.package }} ${{ matrix.wasm && '--wasm' || '' }}
+      - name: Run Dart browser tests
+        shell: bash
         env:
           CALIVENE_WASM_TOOLCHAIN: ${{ env.FRB_WASM_NIGHTLY_VERSION }}
+          PACKAGE: ${{ matrix.package }}
+          WASM: ${{ matrix.wasm }}
+        run: |
+          args=(--package "$PACKAGE")
+          if [[ $WASM == true ]]; then
+            args+=(--wasm)
+          fi
+          log="$RUNNER_TEMP/dart-browser-tests.log"
+          if ./frb_internal test-dart-web "${args[@]}" 2>&1 | tee "$log"; then
+            exit 0
+          else
+            status=$?
+          fi
+          if [[ $PACKAGE != frb_example--pure_dart && $PACKAGE != frb_example--pure_dart_pde ]] ||
+             ! grep -Fq 'TimeoutException after' "$log"; then
+            exit "$status"
+          fi
+          echo 'The browser suite timed out. Retrying the full suite once.'
+          ./frb_internal test-dart-web "${args[@]}"
 
   test_dart_valgrind:
     needs: plan_ci
