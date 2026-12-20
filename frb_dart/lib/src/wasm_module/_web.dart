@@ -21,7 +21,8 @@ Future<void> initializeWasmModule({
 
   final jsObject = web.window.getProperty(wasmBindgenName.toJS) as JSObject;
   final wasmBindgen = _JSWasmBindgen(jsObject);
-  final options = JSObject()..setProperty('module_or_path'.toJS, '${root}_bg.wasm'.toJS);
+  final options = JSObject()
+    ..setProperty('module_or_path'.toJS, '${root}_bg.wasm'.toJS);
   await wasmBindgen(options).toDart;
 }
 

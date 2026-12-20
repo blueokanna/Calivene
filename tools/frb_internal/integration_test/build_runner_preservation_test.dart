@@ -148,8 +148,7 @@ class _Fixture {
     expect(_plain.readAsStringSync(), _originalPlain);
   }
 
-  Future<String> _generate() =>
-      _run('calivene_codegen', ['generate']);
+  Future<String> _generate() => _run('calivene_codegen', ['generate']);
 
   Future<String> _run(
     String executable,

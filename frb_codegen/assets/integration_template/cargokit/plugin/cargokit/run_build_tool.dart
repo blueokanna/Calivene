@@ -36,7 +36,8 @@ String _inputs() {
   for (final name in ['lib/', 'calivene_config/lib/']) {
     final dir = Directory.fromUri(_tool.uri.resolve(name));
     for (final file in dir.listSync(recursive: true, followLinks: false)) {
-      if (file is File && (file.path.endsWith('.dart') || file.path.endsWith('.wasm'))) {
+      if (file is File &&
+          (file.path.endsWith('.dart') || file.path.endsWith('.wasm'))) {
         files.add(file);
       }
     }
@@ -77,9 +78,17 @@ import 'package:build_tool/build_tool.dart' as tool;
 Future<void> main(List<String> args) => tool.runMain(args);
 ''');
   await _require(['pub', 'get']);
-  final status = await _run(_dart, ['compile', 'exe', entry, '-o', _runner.path]);
+  final status = await _run(_dart, [
+    'compile',
+    'exe',
+    entry,
+    '-o',
+    _runner.path,
+  ]);
   if (status == 0) {
-    File.fromUri(_tool.uri.resolve('calivene_config/lib/calivene_config.wasm')).copySync(_module.path);
+    File.fromUri(
+      _tool.uri.resolve('calivene_config/lib/calivene_config.wasm'),
+    ).copySync(_module.path);
   } else {
     if (_runner.existsSync()) _runner.deleteSync();
     stderr.writeln('AOT compilation failed. Using the Dart kernel runner.');
@@ -91,10 +100,15 @@ Future<void> main(List<String> args) => tool.runMain(args);
 
 Future<void> _require(List<String> args) async {
   final status = await _run(_dart, args);
-  if (status != 0) throw ProcessException(_dart, args, 'CargoKit bootstrap failed', status);
+  if (status != 0)
+    throw ProcessException(_dart, args, 'CargoKit bootstrap failed', status);
 }
 
 Future<int> _run(String executable, List<String> args) async {
-  final process = await Process.start(executable, args, mode: ProcessStartMode.inheritStdio);
+  final process = await Process.start(
+    executable,
+    args,
+    mode: ProcessStartMode.inheritStdio,
+  );
   return process.exitCode;
 }

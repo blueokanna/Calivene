@@ -92,11 +92,11 @@ Future<void> _hammer(SendPort messages) async {
   final library = await loadExternalLibrary(
     RustLib.kDefaultExternalLibraryLoaderConfig,
   );
-  final create = library.ffiDynamicLibrary.lookupFunction<
-      Pointer<NativeFunction<_ShutdownCallback>> Function(),
-      Pointer<NativeFunction<_ShutdownCallback>> Function()>(
-    'frb_create_shutdown_callback',
-  );
+  final create = library.ffiDynamicLibrary
+      .lookupFunction<
+        Pointer<NativeFunction<_ShutdownCallback>> Function(),
+        Pointer<NativeFunction<_ShutdownCallback>> Function()
+      >('frb_create_shutdown_callback');
   final shutdown = create().asFunction<void Function(Pointer<Void>)>();
   shutdown(nullptr);
 

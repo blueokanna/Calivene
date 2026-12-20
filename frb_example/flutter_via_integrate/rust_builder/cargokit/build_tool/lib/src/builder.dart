@@ -219,7 +219,9 @@ class RustBuilder {
     final sdkPath =
         environment.ohosSdkHome ?? Platform.environment['OHOS_SDK_HOME'];
     if (sdkPath == null || sdkPath.trim().isEmpty) {
-      throw BuildException('Set OHOS_SDK_HOME to the OHOS SDK native directory.');
+      throw BuildException(
+        'Set OHOS_SDK_HOME to the OHOS SDK native directory.',
+      );
     }
     final exe = Platform.isWindows ? '.exe' : '';
     String tool(String name) => path.join(sdkPath, 'llvm', 'bin', '$name$exe');

@@ -32,23 +32,19 @@ Future<void> main({
         );
       });
 
-      test(
-        'after call, the object cannot be used again',
-        () async {
-          final obj = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 100);
-          await futurizeVoidTwinSyncSseMoi(
-            rustAutoOpaqueArgOwnTwinSyncSseMoi(arg: obj, expect: 100),
-          );
+      test('after call, the object cannot be used again', () async {
+        final obj = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 100);
+        await futurizeVoidTwinSyncSseMoi(
+          rustAutoOpaqueArgOwnTwinSyncSseMoi(arg: obj, expect: 100),
+        );
 
-          expect(obj.isDisposed, true);
+        expect(obj.isDisposed, true);
 
-          await expectLater(
-            () => rustAutoOpaqueArgBorrowTwinSyncSseMoi(arg: obj, expect: 100),
-            throwsA(isA<DroppableDisposedException>()),
-          );
-        },
-        skip: skipDisposedRustAutoOpaqueArgumentTest,
-      );
+        await expectLater(
+          () => rustAutoOpaqueArgBorrowTwinSyncSseMoi(arg: obj, expect: 100),
+          throwsA(isA<DroppableDisposedException>()),
+        );
+      }, skip: skipDisposedRustAutoOpaqueArgumentTest);
     });
 
     group('arg ref', () {
@@ -79,7 +75,10 @@ Future<void> main({
         final obj = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 100);
         await futurizeVoidTwinSyncSseMoi(
           rustAutoOpaqueArgMutBorrowTwinSyncSseMoi(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
         expect(obj.isDisposed, false);
       });
@@ -88,7 +87,10 @@ Future<void> main({
         final obj = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 100);
         await futurizeVoidTwinSyncSseMoi(
           rustAutoOpaqueArgMutBorrowTwinSyncSseMoi(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
 
         expect(obj.isDisposed, false);
@@ -117,7 +119,10 @@ Future<void> main({
 
         await futurizeVoidTwinSyncSseMoi(
           rustAutoOpaqueArgMutBorrowTwinSyncSseMoi(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
 
         // expect internal data to change
@@ -197,7 +202,8 @@ Future<void> main({
       final b = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 20);
 
       await futurizeVoidTwinSyncSseMoi(
-          rustAutoOpaqueTwoArgsTwinSyncSseMoi(a: a, b: b));
+        rustAutoOpaqueTwoArgsTwinSyncSseMoi(a: a, b: b),
+      );
     });
 
     test('call rustAutoOpaqueNormalAndOpaqueArgTwinSyncSseMoi', () async {
@@ -247,15 +253,17 @@ Future<void> main({
   // });
 
   test('static method', () async {
-    final obj = await NonCloneSimpleTwinSyncSseMoi
-        .staticMethodReturnOwnTwinSyncSseMoi();
+    final obj =
+        await NonCloneSimpleTwinSyncSseMoi.staticMethodReturnOwnTwinSyncSseMoi();
     await futurizeVoidTwinSyncSseMoi(
       NonCloneSimpleTwinSyncSseMoi.staticMethodArgBorrowTwinSyncSseMoi(
-          arg: obj),
+        arg: obj,
+      ),
     );
     await futurizeVoidTwinSyncSseMoi(
       NonCloneSimpleTwinSyncSseMoi.staticMethodArgMutBorrowTwinSyncSseMoi(
-          arg: obj),
+        arg: obj,
+      ),
     );
     await futurizeVoidTwinSyncSseMoi(
       NonCloneSimpleTwinSyncSseMoi.staticMethodArgOwnTwinSyncSseMoi(arg: obj),
@@ -265,18 +273,22 @@ Future<void> main({
   test('instance method', () async {
     final obj = await NonCloneSimpleTwinSyncSseMoi.newTwinSyncSseMoi();
     await futurizeVoidTwinSyncSseMoi(
-        obj.instanceMethodArgBorrowTwinSyncSseMoi());
+      obj.instanceMethodArgBorrowTwinSyncSseMoi(),
+    );
     await futurizeVoidTwinSyncSseMoi(
-        obj.instanceMethodArgMutBorrowTwinSyncSseMoi());
+      obj.instanceMethodArgMutBorrowTwinSyncSseMoi(),
+    );
     await futurizeVoidTwinSyncSseMoi(
-        obj.instanceMethodReturnOwnTwinSyncSseMoi());
+      obj.instanceMethodReturnOwnTwinSyncSseMoi(),
+    );
     await futurizeVoidTwinSyncSseMoi(obj.instanceMethodArgOwnTwinSyncSseMoi());
   });
   test('instance newWithResult', () async {
     final obj =
         await NonCloneSimpleTwinSyncSseMoi.newWithResultTwinSyncSseMoi();
     await futurizeVoidTwinSyncSseMoi(
-        obj.instanceMethodArgBorrowTwinSyncSseMoi());
+      obj.instanceMethodArgBorrowTwinSyncSseMoi(),
+    );
   });
 
   test('getter', () async {
@@ -323,18 +335,21 @@ Future<void> main({
     );
   });
 
-  test('stream sink',
-      skip: skipWebStreamFlake(
-        twin: 'TwinSyncSseMoi',
-        jsModes: ['Normal', 'Moi', 'SseMoi'],
-        pde: null,
-      ), () async {
-    final stream = rustAutoOpaqueStreamSinkTwinSyncSseMoi();
-    final obj = (await stream.toList()).single;
-    await futurizeVoidTwinSyncSseMoi(
-      rustAutoOpaqueArgBorrowTwinSyncSseMoi(arg: obj, expect: 42),
-    );
-  });
+  test(
+    'stream sink',
+    skip: skipWebStreamFlake(
+      twin: 'TwinSyncSseMoi',
+      jsModes: ['Normal', 'Moi', 'SseMoi'],
+      pde: null,
+    ),
+    () async {
+      final stream = rustAutoOpaqueStreamSinkTwinSyncSseMoi();
+      final obj = (await stream.toList()).single;
+      await futurizeVoidTwinSyncSseMoi(
+        rustAutoOpaqueArgBorrowTwinSyncSseMoi(arg: obj, expect: 42),
+      );
+    },
+  );
 
   test('vec of opaque', () async {
     final vec = await rustAutoOpaqueReturnVecOwnTwinSyncSseMoi();
@@ -354,16 +369,18 @@ Future<void> main({
 
   group('Explicit rust-auto-opaque types', () {
     test('it can be created and used', () async {
-      final obj =
-          await rustAutoOpaqueExplicitReturnTwinSyncSseMoi(initial: 100);
+      final obj = await rustAutoOpaqueExplicitReturnTwinSyncSseMoi(
+        initial: 100,
+      );
       await futurizeVoidTwinSyncSseMoi(
         rustAutoOpaqueExplicitArgTwinSyncSseMoi(arg: obj, expect: 100),
       );
     });
 
     test('it can be inside a struct used as argument', () async {
-      final obj =
-          await rustAutoOpaqueExplicitReturnTwinSyncSseMoi(initial: 100);
+      final obj = await rustAutoOpaqueExplicitReturnTwinSyncSseMoi(
+        initial: 100,
+      );
       await futurizeVoidTwinSyncSseMoi(
         rustAutoOpaqueExplicitStructTwinSyncSseMoi(
           arg: StructWithExplicitAutoOpaqueFieldTwinSyncSseMoi(
@@ -383,8 +400,9 @@ Future<void> main({
 
     group('it can be used with automatic (implicit) ones', () {
       test('create by explicit, use by implicit', () async {
-        final obj =
-            await rustAutoOpaqueExplicitReturnTwinSyncSseMoi(initial: 100);
+        final obj = await rustAutoOpaqueExplicitReturnTwinSyncSseMoi(
+          initial: 100,
+        );
         await futurizeVoidTwinSyncSseMoi(
           rustAutoOpaqueArgOwnTwinSyncSseMoi(arg: obj, expect: 100),
         );
@@ -438,7 +456,9 @@ Future<void> main({
       final a = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 100);
       final b = await rustAutoOpaqueReturnOwnTwinSyncSseMoi(initial: 200);
       expect(
-          await rustAutoOpaqueBorrowAndBorrowTwinSyncSseMoi(a: a, b: b), 300);
+        await rustAutoOpaqueBorrowAndBorrowTwinSyncSseMoi(a: a, b: b),
+        300,
+      );
     });
   });
 

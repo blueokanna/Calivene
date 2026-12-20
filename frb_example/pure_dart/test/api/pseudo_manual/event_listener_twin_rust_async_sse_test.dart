@@ -55,8 +55,10 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
     await subscription.cancel().timeout(cancellationTimeout);
 
-    final sent =
-        await tryCreateEventTwinRustAsyncSse(address: 'after', payload: '');
+    final sent = await tryCreateEventTwinRustAsyncSse(
+      address: 'after',
+      payload: '',
+    );
     if (!kIsWeb) expect(sent, isFalse);
   });
 
@@ -77,31 +79,30 @@ Future<void> main({bool skipRustLibInit = false}) async {
     await subscription.cancel().timeout(cancellationTimeout);
   });
 
-  test('event listener subscription cancels inside onData',
-      skip: skipWebStreamFlake(
-        twin: 'TwinRustAsyncSse',
-        jsModes: ['Sse'],
-      ), () async {
-    final stream = await registerEventListenerTwinRustAsyncSse();
-    addTearDown(closeEventListenerTwinRustAsyncSse);
-    final cancelled = Completer<void>();
-    late final StreamSubscription<EventTwinRustAsyncSse> subscription;
-    subscription = stream.listen((_) {
-      unawaited(
-        _cancelAndComplete(
-          subscription: subscription,
-          completer: cancelled,
-        ),
+  test(
+    'event listener subscription cancels inside onData',
+    skip: skipWebStreamFlake(twin: 'TwinRustAsyncSse', jsModes: ['Sse']),
+    () async {
+      final stream = await registerEventListenerTwinRustAsyncSse();
+      addTearDown(closeEventListenerTwinRustAsyncSse);
+      final cancelled = Completer<void>();
+      late final StreamSubscription<EventTwinRustAsyncSse> subscription;
+      subscription = stream.listen((_) {
+        unawaited(
+          _cancelAndComplete(subscription: subscription, completer: cancelled),
+        );
+      });
+
+      await createEventTwinRustAsyncSse(address: 'first', payload: '');
+      await cancelled.future.timeout(cancellationTimeout);
+
+      final sent = await tryCreateEventTwinRustAsyncSse(
+        address: 'after',
+        payload: '',
       );
-    });
-
-    await createEventTwinRustAsyncSse(address: 'first', payload: '');
-    await cancelled.future.timeout(cancellationTimeout);
-
-    final sent =
-        await tryCreateEventTwinRustAsyncSse(address: 'after', payload: '');
-    if (!kIsWeb) expect(sent, isFalse);
-  });
+      if (!kIsWeb) expect(sent, isFalse);
+    },
+  );
 
   test('paused event listener buffers data until resume', () async {
     final stream = await registerEventListenerTwinRustAsyncSse();
@@ -135,23 +136,24 @@ Future<void> main({bool skipRustLibInit = false}) async {
     await subscription.cancel().timeout(cancellationTimeout);
   }, skip: kIsWeb);
 
-  test('new event listener works after previous subscription cancels',
-      () async {
-    final firstStream = await registerEventListenerTwinRustAsyncSse();
-    addTearDown(closeEventListenerTwinRustAsyncSse);
-    final firstSubscription = firstStream.listen((_) {});
-    await firstSubscription.cancel().timeout(cancellationTimeout);
+  test(
+    'new event listener works after previous subscription cancels',
+    () async {
+      final firstStream = await registerEventListenerTwinRustAsyncSse();
+      addTearDown(closeEventListenerTwinRustAsyncSse);
+      final firstSubscription = firstStream.listen((_) {});
+      await firstSubscription.cancel().timeout(cancellationTimeout);
 
-    final secondStream = await registerEventListenerTwinRustAsyncSse();
-    final secondEvents = secondStream.toList();
-    await createEventTwinRustAsyncSse(address: 'new', payload: 'listener');
-    await closeEventListenerTwinRustAsyncSse();
+      final secondStream = await registerEventListenerTwinRustAsyncSse();
+      final secondEvents = secondStream.toList();
+      await createEventTwinRustAsyncSse(address: 'new', payload: 'listener');
+      await closeEventListenerTwinRustAsyncSse();
 
-    expect(
-      await secondEvents.timeout(cancellationTimeout),
-      [EventTwinRustAsyncSse(address: 'new', payload: 'listener')],
-    );
-  });
+      expect(await secondEvents.timeout(cancellationTimeout), [
+        EventTwinRustAsyncSse(address: 'new', payload: 'listener'),
+      ]);
+    },
+  );
 
   test('event listener supports repeated register and cancel cycles', () async {
     addTearDown(closeEventListenerTwinRustAsyncSse);

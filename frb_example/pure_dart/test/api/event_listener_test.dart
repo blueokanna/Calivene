@@ -87,30 +87,30 @@ Future<void> main({bool skipRustLibInit = false}) async {
     await subscription.cancel().timeout(cancellationTimeout);
   });
 
-  test('event listener subscription cancels inside onData',
-      skip: skipWebStreamFlake(
-        twin: 'TwinNormal',
-        jsModes: ['Sse'],
-      ), () async {
-    final stream = await registerEventListenerTwinNormal();
-    addTearDown(closeEventListenerTwinNormal);
-    final cancelled = Completer<void>();
-    late final StreamSubscription<EventTwinNormal> subscription;
-    subscription = stream.listen((_) {
-      unawaited(
-        _cancelAndComplete(
-          subscription: subscription,
-          completer: cancelled,
-        ),
+  test(
+    'event listener subscription cancels inside onData',
+    skip: skipWebStreamFlake(twin: 'TwinNormal', jsModes: ['Sse']),
+    () async {
+      final stream = await registerEventListenerTwinNormal();
+      addTearDown(closeEventListenerTwinNormal);
+      final cancelled = Completer<void>();
+      late final StreamSubscription<EventTwinNormal> subscription;
+      subscription = stream.listen((_) {
+        unawaited(
+          _cancelAndComplete(subscription: subscription, completer: cancelled),
+        );
+      });
+
+      await createEventTwinNormal(address: 'first', payload: '');
+      await cancelled.future.timeout(cancellationTimeout);
+
+      final sent = await tryCreateEventTwinNormal(
+        address: 'after',
+        payload: '',
       );
-    });
-
-    await createEventTwinNormal(address: 'first', payload: '');
-    await cancelled.future.timeout(cancellationTimeout);
-
-    final sent = await tryCreateEventTwinNormal(address: 'after', payload: '');
-    if (!kIsWeb) expect(sent, isFalse);
-  });
+      if (!kIsWeb) expect(sent, isFalse);
+    },
+  );
 
   test('paused event listener buffers data until resume', () async {
     final stream = await registerEventListenerTwinNormal();
@@ -144,23 +144,24 @@ Future<void> main({bool skipRustLibInit = false}) async {
     await subscription.cancel().timeout(cancellationTimeout);
   }, skip: kIsWeb);
 
-  test('new event listener works after previous subscription cancels',
-      () async {
-    final firstStream = await registerEventListenerTwinNormal();
-    addTearDown(closeEventListenerTwinNormal);
-    final firstSubscription = firstStream.listen((_) {});
-    await firstSubscription.cancel().timeout(cancellationTimeout);
+  test(
+    'new event listener works after previous subscription cancels',
+    () async {
+      final firstStream = await registerEventListenerTwinNormal();
+      addTearDown(closeEventListenerTwinNormal);
+      final firstSubscription = firstStream.listen((_) {});
+      await firstSubscription.cancel().timeout(cancellationTimeout);
 
-    final secondStream = await registerEventListenerTwinNormal();
-    final secondEvents = secondStream.toList();
-    await createEventTwinNormal(address: 'new', payload: 'listener');
-    await closeEventListenerTwinNormal();
+      final secondStream = await registerEventListenerTwinNormal();
+      final secondEvents = secondStream.toList();
+      await createEventTwinNormal(address: 'new', payload: 'listener');
+      await closeEventListenerTwinNormal();
 
-    expect(
-      await secondEvents.timeout(cancellationTimeout),
-      [EventTwinNormal(address: 'new', payload: 'listener')],
-    );
-  });
+      expect(await secondEvents.timeout(cancellationTimeout), [
+        EventTwinNormal(address: 'new', payload: 'listener'),
+      ]);
+    },
+  );
 
   test('event listener supports repeated register and cancel cycles', () async {
     addTearDown(closeEventListenerTwinNormal);

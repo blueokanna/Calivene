@@ -52,19 +52,19 @@ Future<void> main({bool skipRustLibInit = false}) async {
     _testAppSettings(settings[1]);
   });
 
-  test('dart call mirror_struct_stream',
-      skip: skipWebStreamFlake(
-        twin: 'TwinSync',
-        wasmModes: ['Sse'],
-      ), () async {
-    final ret = await mirrorStructStreamTwinSync().first;
-    _testAppSettings(ret.a);
-    expect(ret.b.content, true);
-    expect(ret.c[0], MyEnum.true_);
-    expect(ret.c[1], MyEnum.false_);
-    _testAppSettings(ret.d[0]);
-    _testAppSettings(ret.d[1]);
-  });
+  test(
+    'dart call mirror_struct_stream',
+    skip: skipWebStreamFlake(twin: 'TwinSync', wasmModes: ['Sse']),
+    () async {
+      final ret = await mirrorStructStreamTwinSync().first;
+      _testAppSettings(ret.a);
+      expect(ret.b.content, true);
+      expect(ret.c[0], MyEnum.true_);
+      expect(ret.c[1], MyEnum.false_);
+      _testAppSettings(ret.d[0]);
+      _testAppSettings(ret.d[1]);
+    },
+  );
 
   test('dart call mirror_tuple_stream', () async {
     final (settings, rawStringEnum) = await mirrorTupleStreamTwinSync().first;

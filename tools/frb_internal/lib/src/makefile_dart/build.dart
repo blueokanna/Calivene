@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_print
 
+import 'dart:ffi' show Abi;
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
@@ -56,7 +57,7 @@ Future<void> buildFlutter(BuildFlutterConfig config) async {
         'flutter build windows --verbose',
         relativePwd: config.package,
       );
-      copyArtifacts(['build/windows/x64/runner/Release']);
+      copyArtifacts([windowsBuildBundlePath(Abi.current())]);
 
     case BuildTarget.macos:
       // https://docs.flutter.dev/deployment/macos
@@ -99,6 +100,12 @@ Future<void> buildFlutter(BuildFlutterConfig config) async {
       copyArtifacts(['build/ohos/hap']);
   }
 }
+
+String windowsBuildBundlePath(Abi abi) => switch (abi) {
+  Abi.windowsX64 => 'build/windows/x64/runner/Release',
+  Abi.windowsArm64 => 'build/windows/arm64/runner/Release',
+  _ => throw UnsupportedError('Unsupported Windows ABI: $abi'),
+};
 
 String linuxBuildBundlePathForTesting({required String machineArchitecture}) =>
     'build/linux/${_linuxFlutterArchitecture(machineArchitecture)}/release/bundle';

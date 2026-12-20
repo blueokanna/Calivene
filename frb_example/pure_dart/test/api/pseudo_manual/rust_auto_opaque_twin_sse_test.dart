@@ -32,23 +32,19 @@ Future<void> main({
         );
       });
 
-      test(
-        'after call, the object cannot be used again',
-        () async {
-          final obj = await rustAutoOpaqueReturnOwnTwinSse(initial: 100);
-          await futurizeVoidTwinSse(
-            rustAutoOpaqueArgOwnTwinSse(arg: obj, expect: 100),
-          );
+      test('after call, the object cannot be used again', () async {
+        final obj = await rustAutoOpaqueReturnOwnTwinSse(initial: 100);
+        await futurizeVoidTwinSse(
+          rustAutoOpaqueArgOwnTwinSse(arg: obj, expect: 100),
+        );
 
-          expect(obj.isDisposed, true);
+        expect(obj.isDisposed, true);
 
-          await expectLater(
-            () => rustAutoOpaqueArgBorrowTwinSse(arg: obj, expect: 100),
-            throwsA(isA<DroppableDisposedException>()),
-          );
-        },
-        skip: skipDisposedRustAutoOpaqueArgumentTest,
-      );
+        await expectLater(
+          () => rustAutoOpaqueArgBorrowTwinSse(arg: obj, expect: 100),
+          throwsA(isA<DroppableDisposedException>()),
+        );
+      }, skip: skipDisposedRustAutoOpaqueArgumentTest);
     });
 
     group('arg ref', () {
@@ -92,11 +88,7 @@ Future<void> main({
         expect(obj.isDisposed, false);
 
         await futurizeVoidTwinSse(
-          rustAutoOpaqueArgMutBorrowTwinSse(
-            arg: obj,
-            expect: 101,
-            adder: 10,
-          ),
+          rustAutoOpaqueArgMutBorrowTwinSse(arg: obj, expect: 101, adder: 10),
         );
 
         expect(obj.isDisposed, false);
@@ -208,16 +200,12 @@ Future<void> main({
   group('complex type signatures', () {
     test('plus sign', () async {
       final obj = await rustAutoOpaquePlusSignReturnTwinSse();
-      await futurizeVoidTwinSse(
-        rustAutoOpaquePlusSignArgTwinSse(arg: obj),
-      );
+      await futurizeVoidTwinSse(rustAutoOpaquePlusSignArgTwinSse(arg: obj));
     });
 
     test('callable', () async {
       final obj = await rustAutoOpaqueCallableReturnTwinSse();
-      await futurizeVoidTwinSse(
-        rustAutoOpaqueCallableArgTwinSse(arg: obj),
-      );
+      await futurizeVoidTwinSse(rustAutoOpaqueCallableArgTwinSse(arg: obj));
     });
   });
 
@@ -306,23 +294,24 @@ Future<void> main({
 
   test('enum opaque type', () async {
     final obj = await rustAutoOpaqueEnumReturnOwnTwinSse();
-    await futurizeVoidTwinSse(
-      rustAutoOpaqueEnumArgBorrowTwinSse(arg: obj),
-    );
+    await futurizeVoidTwinSse(rustAutoOpaqueEnumArgBorrowTwinSse(arg: obj));
   });
 
-  test('stream sink',
-      skip: skipWebStreamFlake(
-        twin: 'TwinSse',
-        jsModes: ['Normal', 'Moi', 'SseMoi'],
-        pde: null,
-      ), () async {
-    final stream = rustAutoOpaqueStreamSinkTwinSse();
-    final obj = (await stream.toList()).single;
-    await futurizeVoidTwinSse(
-      rustAutoOpaqueArgBorrowTwinSse(arg: obj, expect: 42),
-    );
-  });
+  test(
+    'stream sink',
+    skip: skipWebStreamFlake(
+      twin: 'TwinSse',
+      jsModes: ['Normal', 'Moi', 'SseMoi'],
+      pde: null,
+    ),
+    () async {
+      final stream = rustAutoOpaqueStreamSinkTwinSse();
+      final obj = (await stream.toList()).single;
+      await futurizeVoidTwinSse(
+        rustAutoOpaqueArgBorrowTwinSse(arg: obj, expect: 42),
+      );
+    },
+  );
 
   test('vec of opaque', () async {
     final vec = await rustAutoOpaqueReturnVecOwnTwinSse();
@@ -362,9 +351,7 @@ Future<void> main({
 
     test('it can be inside a struct used as return type', () async {
       final obj = await rustAutoOpaqueExplicitReturnStructTwinSse();
-      await futurizeVoidTwinSse(
-        rustAutoOpaqueExplicitStructTwinSse(arg: obj),
-      );
+      await futurizeVoidTwinSse(rustAutoOpaqueExplicitStructTwinSse(arg: obj));
     });
 
     group('it can be used with automatic (implicit) ones', () {
@@ -401,10 +388,7 @@ Future<void> main({
       final a = await rustAutoOpaqueReturnOwnTwinSse(initial: 100);
       final b = await rustAutoOpaqueReturnOwnTwinSse(initial: 200);
       expect(
-        await rustAutoOpaqueBorrowAndMutBorrowTwinSse(
-          borrow: a,
-          mutBorrow: b,
-        ),
+        await rustAutoOpaqueBorrowAndMutBorrowTwinSse(borrow: a, mutBorrow: b),
         300,
       );
     });
@@ -413,10 +397,7 @@ Future<void> main({
   group('borrow + borrow', () {
     test('when same object', () async {
       final obj = await rustAutoOpaqueReturnOwnTwinSse(initial: 100);
-      expect(
-        await rustAutoOpaqueBorrowAndBorrowTwinSse(a: obj, b: obj),
-        200,
-      );
+      expect(await rustAutoOpaqueBorrowAndBorrowTwinSse(a: obj, b: obj), 200);
     });
 
     test('when different object', () async {

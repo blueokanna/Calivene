@@ -40,8 +40,9 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
     });
 
-    addTestsIdentityFunctionCall(
-        customEnumErrorReturnOkTwinRustAsyncSse, [100]);
+    addTestsIdentityFunctionCall(customEnumErrorReturnOkTwinRustAsyncSse, [
+      100,
+    ]);
     test('call customEnumErrorPanicTwinRustAsyncSse', () async {
       await expectRustPanic(
         () async => customEnumErrorPanicTwinRustAsyncSse(),
@@ -64,34 +65,28 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
     });
 
-    addTestsErrorFunctionCall(
-        customNestedErrorReturnErrorTwinRustAsyncSse,
-        [
-          const CustomNestedErrorOuterTwinRustAsyncSse.one('hello'),
-          const CustomNestedErrorOuterTwinRustAsyncSse.two(
-            CustomNestedErrorInnerTwinRustAsyncSse.three('hello'),
-          ),
-          const CustomNestedErrorOuterTwinRustAsyncSse.two(
-            CustomNestedErrorInnerTwinRustAsyncSse.four(42),
-          ),
-        ],
-        (value) => allOf(isA<FrbException>(), equals(value)));
+    addTestsErrorFunctionCall(customNestedErrorReturnErrorTwinRustAsyncSse, [
+      const CustomNestedErrorOuterTwinRustAsyncSse.one('hello'),
+      const CustomNestedErrorOuterTwinRustAsyncSse.two(
+        CustomNestedErrorInnerTwinRustAsyncSse.three('hello'),
+      ),
+      const CustomNestedErrorOuterTwinRustAsyncSse.two(
+        CustomNestedErrorInnerTwinRustAsyncSse.four(42),
+      ),
+    ], (value) => allOf(isA<FrbException>(), equals(value)));
 
     addTestsErrorFunctionCall(
-        customStructErrorReturnErrorTwinRustAsyncSse,
-        [
-          const CustomStructErrorTwinRustAsyncSse(a: 'hello'),
-        ],
-        (value) => allOf(
-              isA<FrbException>(),
-              equals(value),
-              predicate(
-                (e) =>
-                    e.toString() ==
-                    'CustomStructErrorTwinRustAsyncSse(a: hello)',
-                'has field-based toString',
-              ),
-            ));
+      customStructErrorReturnErrorTwinRustAsyncSse,
+      [const CustomStructErrorTwinRustAsyncSse(a: 'hello')],
+      (value) => allOf(
+        isA<FrbException>(),
+        equals(value),
+        predicate(
+          (e) => e.toString() == 'CustomStructErrorTwinRustAsyncSse(a: hello)',
+          'has field-based toString',
+        ),
+      ),
+    );
   });
 
   group('example-based tests', () {
@@ -132,27 +127,26 @@ Future<void> main({bool skipRustLibInit = false}) async {
       });
 
       test('Do not throw CustomStructError non static method', () async {
-        final value = CustomStructTwinRustAsyncSse(
-          message: "hello",
-        );
+        final value = CustomStructTwinRustAsyncSse(message: "hello");
 
         expect(
-            value.toString(), 'CustomStructTwinRustAsyncSse(message: hello)');
+          value.toString(),
+          'CustomStructTwinRustAsyncSse(message: hello)',
+        );
         expect(await value.nonstaticReturnCustomStructOkTwinRustAsyncSse(), 3);
       });
 
       test('Throw CustomStructError static method', () async {
         await expectLater(
-          () async => CustomStructTwinRustAsyncSse
-              .staticReturnCustomStructErrorTwinRustAsyncSse(),
+          () async =>
+              CustomStructTwinRustAsyncSse.staticReturnCustomStructErrorTwinRustAsyncSse(),
           throwsA(isA<CustomStructErrorAnotherTwinRustAsyncSse>()),
         );
       });
 
       test('Do not throw CustomStructError static method', () async {
         expect(
-          await CustomStructTwinRustAsyncSse
-              .staticReturnCustomStructOkTwinRustAsyncSse(),
+          await CustomStructTwinRustAsyncSse.staticReturnCustomStructOkTwinRustAsyncSse(),
           3,
         );
       });
@@ -202,27 +196,23 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
       test('Throw CustomError static method', () async {
         await expectLater(
-          () async => SomeStructTwinRustAsyncSse
-              .staticReturnErrCustomErrorTwinRustAsyncSse(),
+          () async =>
+              SomeStructTwinRustAsyncSse.staticReturnErrCustomErrorTwinRustAsyncSse(),
           throwsA(isA<CustomErrorTwinRustAsyncSse>()),
         );
       });
 
-      test(
-        'Throw CustomError static method, verifies implements Frb',
-        () async {
-          await expectLater(
-            () async => SomeStructTwinRustAsyncSse
-                .staticReturnErrCustomErrorTwinRustAsyncSse(),
-            throwsA(isA<FrbException>()),
-          );
-        },
-      );
+      test('Throw CustomError static method, verifies implements Frb', () async {
+        await expectLater(
+          () async =>
+              SomeStructTwinRustAsyncSse.staticReturnErrCustomErrorTwinRustAsyncSse(),
+          throwsA(isA<FrbException>()),
+        );
+      });
 
       test('Do not throw CustomError static method', () async {
         expect(
-          await SomeStructTwinRustAsyncSse
-              .staticReturnOkCustomErrorTwinRustAsyncSse(),
+          await SomeStructTwinRustAsyncSse.staticReturnOkCustomErrorTwinRustAsyncSse(),
           3,
         );
       });

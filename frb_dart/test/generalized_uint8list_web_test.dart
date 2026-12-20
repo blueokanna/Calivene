@@ -51,10 +51,13 @@ void main() {
     // This test runs only where the platform buffer pointer is a JSUint8Array.
     // ignore: invalid_runtime_check_with_js_interop_types
     final ptr = raw.ptr as JSUint8Array;
-    expect(
-      wireSyncRust2DartSseAsUint8ListView(ptr).sublist(0, raw.dataLen),
-      [17, ...bytes, ...bytes, ...bytes, ...bytes],
-    );
+    expect(wireSyncRust2DartSseAsUint8ListView(ptr).sublist(0, raw.dataLen), [
+      17,
+      ...bytes,
+      ...bytes,
+      ...bytes,
+      ...bytes,
+    ]);
   });
 }
 

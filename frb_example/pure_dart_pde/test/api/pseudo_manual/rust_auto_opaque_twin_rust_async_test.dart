@@ -34,23 +34,19 @@ Future<void> main({
         );
       });
 
-      test(
-        'after call, the object cannot be used again',
-        () async {
-          final obj = await rustAutoOpaqueReturnOwnTwinRustAsync(initial: 100);
-          await futurizeVoidTwinRustAsync(
-            rustAutoOpaqueArgOwnTwinRustAsync(arg: obj, expect: 100),
-          );
+      test('after call, the object cannot be used again', () async {
+        final obj = await rustAutoOpaqueReturnOwnTwinRustAsync(initial: 100);
+        await futurizeVoidTwinRustAsync(
+          rustAutoOpaqueArgOwnTwinRustAsync(arg: obj, expect: 100),
+        );
 
-          expect(obj.isDisposed, true);
+        expect(obj.isDisposed, true);
 
-          await expectLater(
-            () => rustAutoOpaqueArgBorrowTwinRustAsync(arg: obj, expect: 100),
-            throwsA(isA<DroppableDisposedException>()),
-          );
-        },
-        skip: skipDisposedRustAutoOpaqueArgumentTest,
-      );
+        await expectLater(
+          () => rustAutoOpaqueArgBorrowTwinRustAsync(arg: obj, expect: 100),
+          throwsA(isA<DroppableDisposedException>()),
+        );
+      }, skip: skipDisposedRustAutoOpaqueArgumentTest);
     });
 
     group('arg ref', () {
@@ -81,7 +77,10 @@ Future<void> main({
         final obj = await rustAutoOpaqueReturnOwnTwinRustAsync(initial: 100);
         await futurizeVoidTwinRustAsync(
           rustAutoOpaqueArgMutBorrowTwinRustAsync(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
         expect(obj.isDisposed, false);
       });
@@ -90,7 +89,10 @@ Future<void> main({
         final obj = await rustAutoOpaqueReturnOwnTwinRustAsync(initial: 100);
         await futurizeVoidTwinRustAsync(
           rustAutoOpaqueArgMutBorrowTwinRustAsync(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
 
         expect(obj.isDisposed, false);
@@ -119,7 +121,10 @@ Future<void> main({
 
         await futurizeVoidTwinRustAsync(
           rustAutoOpaqueArgMutBorrowTwinRustAsync(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
 
         // expect internal data to change
@@ -199,7 +204,8 @@ Future<void> main({
       final b = await rustAutoOpaqueReturnOwnTwinRustAsync(initial: 20);
 
       await futurizeVoidTwinRustAsync(
-          rustAutoOpaqueTwoArgsTwinRustAsync(a: a, b: b));
+        rustAutoOpaqueTwoArgsTwinRustAsync(a: a, b: b),
+      );
     });
 
     test('call rustAutoOpaqueNormalAndOpaqueArgTwinRustAsync', () async {
@@ -256,7 +262,8 @@ Future<void> main({
     );
     await futurizeVoidTwinRustAsync(
       NonCloneSimpleTwinRustAsync.staticMethodArgMutBorrowTwinRustAsync(
-          arg: obj),
+        arg: obj,
+      ),
     );
     await futurizeVoidTwinRustAsync(
       NonCloneSimpleTwinRustAsync.staticMethodArgOwnTwinRustAsync(arg: obj),
@@ -267,7 +274,8 @@ Future<void> main({
     final obj = await NonCloneSimpleTwinRustAsync.newTwinRustAsync();
     await futurizeVoidTwinRustAsync(obj.instanceMethodArgBorrowTwinRustAsync());
     await futurizeVoidTwinRustAsync(
-        obj.instanceMethodArgMutBorrowTwinRustAsync());
+      obj.instanceMethodArgMutBorrowTwinRustAsync(),
+    );
     await futurizeVoidTwinRustAsync(obj.instanceMethodReturnOwnTwinRustAsync());
     await futurizeVoidTwinRustAsync(obj.instanceMethodArgOwnTwinRustAsync());
   });
@@ -320,18 +328,21 @@ Future<void> main({
     );
   });
 
-  test('stream sink',
-      skip: skipWebStreamFlake(
-        twin: 'TwinRustAsync',
-        jsModes: ['Normal', 'Moi', 'SseMoi'],
-        pde: null,
-      ), () async {
-    final stream = rustAutoOpaqueStreamSinkTwinRustAsync();
-    final obj = (await stream.toList()).single;
-    await futurizeVoidTwinRustAsync(
-      rustAutoOpaqueArgBorrowTwinRustAsync(arg: obj, expect: 42),
-    );
-  });
+  test(
+    'stream sink',
+    skip: skipWebStreamFlake(
+      twin: 'TwinRustAsync',
+      jsModes: ['Normal', 'Moi', 'SseMoi'],
+      pde: null,
+    ),
+    () async {
+      final stream = rustAutoOpaqueStreamSinkTwinRustAsync();
+      final obj = (await stream.toList()).single;
+      await futurizeVoidTwinRustAsync(
+        rustAutoOpaqueArgBorrowTwinRustAsync(arg: obj, expect: 42),
+      );
+    },
+  );
 
   test('vec of opaque', () async {
     final vec = await rustAutoOpaqueReturnVecOwnTwinRustAsync();
@@ -378,8 +389,9 @@ Future<void> main({
 
     group('it can be used with automatic (implicit) ones', () {
       test('create by explicit, use by implicit', () async {
-        final obj =
-            await rustAutoOpaqueExplicitReturnTwinRustAsync(initial: 100);
+        final obj = await rustAutoOpaqueExplicitReturnTwinRustAsync(
+          initial: 100,
+        );
         await futurizeVoidTwinRustAsync(
           rustAutoOpaqueArgOwnTwinRustAsync(arg: obj, expect: 100),
         );

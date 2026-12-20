@@ -62,13 +62,11 @@ jobs:
         with:
           toolchain: stable
           target: ${{ matrix.target }}
+      - name: Install cross
+        if: runner.os == 'Linux'
+        uses: taiki-e/install-action@cross
       - name: Build
-        uses: actions-rs/cargo@v1
-        with:
-          command: build
-          args: |
-            --release --target ${{ matrix.target }} --manifest-path frb_codegen/Cargo.toml
-          use-cross: ${{ matrix.os == 'ubuntu-latest' }}
+        run: ${{ runner.os == 'Linux' && 'cross' || 'cargo' }} build --release --target ${{ matrix.target }} --manifest-path frb_codegen/Cargo.toml
       - name: Post-build (Windows)
         if: matrix.os == 'windows-latest'
         run: |
@@ -91,6 +89,8 @@ jobs:
     name: Add Build Artifacts to Release
     needs: build-upload
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v5

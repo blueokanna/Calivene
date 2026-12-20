@@ -59,32 +59,28 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
     });
 
-    addTestsErrorFunctionCall(
-        customNestedErrorReturnErrorTwinNormal,
-        [
-          const CustomNestedErrorOuterTwinNormal.one('hello'),
-          const CustomNestedErrorOuterTwinNormal.two(
-            CustomNestedErrorInnerTwinNormal.three('hello'),
-          ),
-          const CustomNestedErrorOuterTwinNormal.two(
-            CustomNestedErrorInnerTwinNormal.four(42),
-          ),
-        ],
-        (value) => allOf(isA<FrbException>(), equals(value)));
+    addTestsErrorFunctionCall(customNestedErrorReturnErrorTwinNormal, [
+      const CustomNestedErrorOuterTwinNormal.one('hello'),
+      const CustomNestedErrorOuterTwinNormal.two(
+        CustomNestedErrorInnerTwinNormal.three('hello'),
+      ),
+      const CustomNestedErrorOuterTwinNormal.two(
+        CustomNestedErrorInnerTwinNormal.four(42),
+      ),
+    ], (value) => allOf(isA<FrbException>(), equals(value)));
 
     addTestsErrorFunctionCall(
-        customStructErrorReturnErrorTwinNormal,
-        [
-          const CustomStructErrorTwinNormal(a: 'hello'),
-        ],
-        (value) => allOf(
-              isA<FrbException>(),
-              equals(value),
-              predicate(
-                (e) => e.toString() == 'CustomStructErrorTwinNormal(a: hello)',
-                'has field-based toString',
-              ),
-            ));
+      customStructErrorReturnErrorTwinNormal,
+      [const CustomStructErrorTwinNormal(a: 'hello')],
+      (value) => allOf(
+        isA<FrbException>(),
+        equals(value),
+        predicate(
+          (e) => e.toString() == 'CustomStructErrorTwinNormal(a: hello)',
+          'has field-based toString',
+        ),
+      ),
+    );
   });
 
   group('example-based tests', () {
@@ -125,9 +121,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       });
 
       test('Do not throw CustomStructError non static method', () async {
-        final value = CustomStructTwinNormal(
-          message: "hello",
-        );
+        final value = CustomStructTwinNormal(message: "hello");
 
         expect(value.toString(), 'CustomStructTwinNormal(message: hello)');
         expect(await value.nonstaticReturnCustomStructOkTwinNormal(), 3);

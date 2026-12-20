@@ -11,8 +11,8 @@ The [Dart package](frb_internal/pubspec.yaml) is named `calivene_internal` and r
 Use the [Bash launcher](../frb_internal) with `readlink -f` support. The second command prints the plan for one CI job on Ubuntu without dispatching a workflow.
 
 ```bash
-bash ./frb_internal --help
-bash ./frb_internal plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=tools--frb_internal]'
+./frb_internal --help
+./frb_internal plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=tools--frb_internal]'
 ```
 
 On Windows, use the [batch launcher](../frb_internal.bat) from PowerShell.
@@ -32,6 +32,10 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 ```
 
 See the [test guide](frb_internal/test/README.md) for discovery, fixtures and the separate integration test. Browse the [command implementations](frb_internal/lib/src/makefile_dart/) before running generation, autofix or release commands. They can rewrite the checkout, commit, push or publish packages.
+
+## CI development image
+
+The [Docker workflow](../.github/workflows/publish_dev_docker.yaml) builds and smoke tests AMD64 and ARM64 images on matching pushes and pull requests without Docker Hub credentials. To publish, set the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets, then run the workflow manually from the latest `main` commit with `publish` checked.
 
 ## Configuration codec
 

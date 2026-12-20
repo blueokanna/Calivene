@@ -290,7 +290,9 @@ Future<void> _executeWasmPack(
 @visibleForTesting
 String resolveWasmToolchain(String? argument, Map<String, String> environment) {
   final toolchain = argument ?? environment['CALIVENE_WASM_TOOLCHAIN'];
-  return toolchain == null || toolchain.trim().isEmpty ? 'nightly' : toolchain.trim();
+  return toolchain == null || toolchain.trim().isEmpty
+      ? 'nightly'
+      : toolchain.trim();
 }
 
 /// Resolved WebAssembly rustflags for a `wasm-pack` invocation.

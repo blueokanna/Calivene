@@ -27,8 +27,9 @@ Future<void> main({bool skipRustLibInit = false}) async {
   });
 
   test('disposed opaque encoding releases the serializer allocation', () async {
-    final probe =
-        await LtOwnedStructTwinNormal.createTwinNormal(value: 'probe');
+    final probe = await LtOwnedStructTwinNormal.createTwinNormal(
+      value: 'probe',
+    );
     probe.dispose();
     final binding = _AllocationBinding();
     final api = _RecordingApi(binding);
@@ -36,7 +37,8 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(
       () => api
           .crateApiLifetimeableLtOwnedStructTwinNormalComputeTypeWithLifetimeTwinNormal(
-              that: probe),
+            that: probe,
+          ),
       throwsA(isA<DroppableDisposedException>()),
     );
     expect(binding.freedLength, 8);
@@ -56,30 +58,32 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(binding.freeCount, 1);
   });
 
-  test('transferring a serializer prevents Dart from freeing Rust ownership',
-      () {
-    final binding = _AllocationBinding();
-    final serializer = SseSerializer(binding);
+  test(
+    'transferring a serializer prevents Dart from freeing Rust ownership',
+    () {
+      final binding = _AllocationBinding();
+      final serializer = SseSerializer(binding);
 
-    final raw = serializer.intoRaw();
+      final raw = serializer.intoRaw();
 
-    expect(raw.ptr, binding.pointer);
-    expect(raw.rustVecLen, 8);
-    expect(raw.dataLen, 0);
-    expect(serializer.dispose, throwsStateError);
-    expect(serializer.intoRaw, throwsStateError);
-    expect(binding.freeCount, 0);
-  });
+      expect(raw.ptr, binding.pointer);
+      expect(raw.rustVecLen, 8);
+      expect(raw.dataLen, 0);
+      expect(serializer.dispose, throwsStateError);
+      expect(serializer.intoRaw, throwsStateError);
+      expect(binding.freeCount, 0);
+    },
+  );
 }
 
 class _RecordingApi extends RustLibApiImpl {
   _RecordingApi(GeneralizedFrbRustBinding binding)
-      : super(
-          handler: BaseHandler(),
-          wire: RustLibWire(DynamicLibrary.process()),
-          generalizedFrbRustBinding: binding,
-          portManager: PortManager(binding, BaseHandler()),
-        );
+    : super(
+        handler: BaseHandler(),
+        wire: RustLibWire(DynamicLibrary.process()),
+        generalizedFrbRustBinding: binding,
+        portManager: PortManager(binding, BaseHandler()),
+      );
 }
 
 class _AllocationBinding implements GeneralizedFrbRustBinding {

@@ -1,3 +1,4 @@
+import 'dart:ffi' show Abi;
 import 'dart:io';
 
 import 'package:calivene_internal/src/frb_example_pure_dart_generator/generator.dart';
@@ -152,7 +153,9 @@ void main() {
         'thread:frb_example_pure_dart_pde::api::async_spawn::'
         'simple_use_async_spawn_blocking::';
     expect(
-      File('../../tools/dart_tsan_pde.supp').readAsStringSync().replaceAll('\r\n', '\n'),
+      File('../../tools/dart_tsan_pde.supp')
+          .readAsStringSync()
+          .replaceAll('\r\n', '\n'),
       '$rule\n',
     );
     const report =
@@ -183,7 +186,9 @@ void main() {
         'thread:frb_example_pure_dart::api::async_spawn::'
         'simple_use_async_spawn_blocking::';
     expect(
-      File('../../tools/dart_tsan_pure.supp').readAsStringSync().replaceAll('\r\n', '\n'),
+      File('../../tools/dart_tsan_pure.supp')
+          .readAsStringSync()
+          .replaceAll('\r\n', '\n'),
       '$rule\n',
     );
     const report =
@@ -285,10 +290,25 @@ void main() {
   test('sanitized Dart cache path remains outside the repository', () {
     expect(
       sanitizedDartCacheRelativePathForTesting(
-        repoRootPath: path.absolute('home', 'runner', 'work', 'calivene', 'calivene'),
+        repoRootPath: path.absolute(
+          'home',
+          'runner',
+          'work',
+          'calivene',
+          'calivene',
+        ),
         cacheRootPath: path.absolute('tmp', 'frb_sanitized_dart', 'release'),
       ),
-      path.join('..', '..', '..', '..', '..', 'tmp', 'frb_sanitized_dart', 'release'),
+      path.join(
+        '..',
+        '..',
+        '..',
+        '..',
+        '..',
+        'tmp',
+        'frb_sanitized_dart',
+        'release',
+      ),
     );
   });
 
@@ -441,6 +461,17 @@ void main() {
     }
   });
 
+  test('Windows artifacts follow the Flutter SDK architecture', () {
+    expect(
+      windowsBuildBundlePath(Abi.windowsX64),
+      'build/windows/x64/runner/Release',
+    );
+    expect(
+      windowsBuildBundlePath(Abi.windowsArm64),
+      'build/windows/arm64/runner/Release',
+    );
+  });
+
   test('linux build bundle path follows the current machine architecture', () {
     expect(
       linuxBuildBundlePathForTesting(machineArchitecture: 'x86_64'),
@@ -587,34 +618,37 @@ late final callback = ptr.asFunction<voidFunction(ffi.Pointer<ffi.Void>)>();
     );
   });
 
-  test('integrate Cargo.lock source of truth keeps local crate after calivene', () {
-    for (final (package, crateName) in [
-      (
-        'frb_example/flutter_via_create/rust/Cargo.lock',
-        'rust_lib_flutter_via_create',
-      ),
-      (
-        'frb_example/flutter_via_integrate/rust/Cargo.lock',
-        'rust_lib_flutter_via_integrate',
-      ),
-      (
-        'frb_example/flutter_via_create_native_assets/rust/Cargo.lock',
-        'rust_lib_flutter_via_create_native_assets',
-      ),
-      (
-        'frb_example/flutter_via_integrate_native_assets/rust/Cargo.lock',
-        'rust_lib_flutter_via_integrate_native_assets',
-      ),
-    ]) {
-      final content = File('../../$package').readAsStringSync();
-      final localCrateIndex = content.indexOf('name = "$crateName"');
-      final frbIndex = content.indexOf('name = "calivene"');
+  test(
+    'integrate Cargo.lock source of truth keeps local crate after calivene',
+    () {
+      for (final (package, crateName) in [
+        (
+          'frb_example/flutter_via_create/rust/Cargo.lock',
+          'rust_lib_flutter_via_create',
+        ),
+        (
+          'frb_example/flutter_via_integrate/rust/Cargo.lock',
+          'rust_lib_flutter_via_integrate',
+        ),
+        (
+          'frb_example/flutter_via_create_native_assets/rust/Cargo.lock',
+          'rust_lib_flutter_via_create_native_assets',
+        ),
+        (
+          'frb_example/flutter_via_integrate_native_assets/rust/Cargo.lock',
+          'rust_lib_flutter_via_integrate_native_assets',
+        ),
+      ]) {
+        final content = File('../../$package').readAsStringSync();
+        final localCrateIndex = content.indexOf('name = "$crateName"');
+        final frbIndex = content.indexOf('name = "calivene"');
 
-      expect(localCrateIndex, greaterThanOrEqualTo(0), reason: package);
-      expect(frbIndex, greaterThanOrEqualTo(0), reason: package);
-      expect(localCrateIndex, greaterThan(frbIndex), reason: package);
-    }
-  });
+        expect(localCrateIndex, greaterThanOrEqualTo(0), reason: package);
+        expect(frbIndex, greaterThanOrEqualTo(0), reason: package);
+        expect(localCrateIndex, greaterThan(frbIndex), reason: package);
+      }
+    },
+  );
 
   test('resolveBuildWebPackage uses replacement package for flutter package example', () {
     expect(
@@ -832,10 +866,12 @@ dev_dependencies:
   test('quickstart smoke resolves package from repo root instead of cwd', () {
     final root = path.absolute('workspace', 'calivene');
     expect(
-      path.normalize(quickstartSmokePackagePathForTesting(
-        'frb_example/flutter_via_create',
-        repoRootPath: '$root${path.separator}',
-      )),
+      path.normalize(
+        quickstartSmokePackagePathForTesting(
+          'frb_example/flutter_via_create',
+          repoRootPath: '$root${path.separator}',
+        ),
+      ),
       path.join(root, 'frb_example', 'flutter_via_create'),
     );
   });
@@ -1270,10 +1306,7 @@ version: 9.9.8
         expect(pubDevStatuses, hasLength(2));
         expect(
           pubDevStatuses.map((status) => (status.name, status.manifestVersion)),
-          [
-            ('calivene', '9.9.9'),
-            ('calivene_hooks', '9.9.8'),
-          ],
+          [('calivene', '9.9.9'), ('calivene_hooks', '9.9.8')],
         );
         expect(
           pubDevStatuses.map((status) => status.isReleased),

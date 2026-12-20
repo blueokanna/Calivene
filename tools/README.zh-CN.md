@@ -11,8 +11,8 @@
 使用 [Bash 启动脚本](../frb_internal)时，系统需要支持 `readlink -f`。第二条命令会打印一个 Ubuntu CI 任务的执行计划，不会触发工作流。
 
 ```bash
-bash ./frb_internal --help
-bash ./frb_internal plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=tools--frb_internal]'
+./frb_internal --help
+./frb_internal plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=tools--frb_internal]'
 ```
 
 在 Windows 上，用 PowerShell 调用[批处理脚本](../frb_internal.bat)。
@@ -32,6 +32,10 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 ```
 
 [测试指南](frb_internal/test/README.zh-CN.md)介绍了测试发现规则、测试数据和单独运行的集成测试。运行代码生成、自动修复或发布命令前，请先查看[命令实现](frb_internal/lib/src/makefile_dart/)。这些命令可能改写工作区文件、提交或推送代码，甚至发布软件包。
+
+## CI 开发镜像
+
+符合触发条件的推送和拉取请求会运行 [Docker 工作流](../.github/workflows/publish_dev_docker.yaml)，构建 AMD64 和 ARM64 镜像并进行冒烟测试，无需 Docker Hub 凭据。要发布镜像，请配置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN` 两个 Actions 密钥，再从 `main` 的最新提交手动运行工作流并勾选 `publish`。
 
 ## 配置编解码
 

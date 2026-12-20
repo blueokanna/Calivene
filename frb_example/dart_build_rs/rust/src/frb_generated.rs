@@ -28,19 +28,20 @@
 
 // Section: imports
 
-use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
 use calivene::{Handler, IntoIntoDart};
+use calivene::for_generated::{Lockable, transform_result_dco, Lifetimeable};
+use calivene::for_generated::byteorder::{NativeEndian, WriteBytesExt, ReadBytesExt};
 
 // Section: boilerplate
 
 calivene::frb_generated_boilerplate!(
-    default_stream_sink_codec = SseCodec,
-    default_rust_opaque = RustOpaqueMoi,
-    default_rust_auto_opaque = RustAutoOpaqueMoi,
-);
-pub(crate) const CALIVENE_CODEGEN_VERSION: &str = "1.0.0";
-pub(crate) const CALIVENE_CODEGEN_CONTENT_HASH: i32 = 754155651;
+                    default_stream_sink_codec = SseCodec,
+                    default_rust_opaque = RustOpaqueMoi,
+                    default_rust_auto_opaque = RustAutoOpaqueMoi,
+                );
+                pub(crate) const CALIVENE_CODEGEN_VERSION: &str = "1.0.0";
+                pub(crate) const CALIVENE_CODEGEN_CONTENT_HASH: i32 = 754155651;
+            
 
 // Section: executor
 
@@ -48,555 +49,329 @@ calivene::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
-fn wire__crate__api__minimal__emit_log_message_impl(
-    port_: calivene::for_generated::MessagePort,
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec, _, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "emit_log_message",
-            port: Some(port_),
-            mode: calivene::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
+fn wire__crate__api__minimal__emit_log_message_impl(port_: calivene::for_generated::MessagePort,ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32)  {
+                CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec,_,_>(calivene::for_generated::TaskInfo{ debug_name: "emit_log_message", port: Some(port_), mode: calivene::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
-            let api_message = <String>::sse_decode(&mut deserializer);
+            let api_message = <String>::sse_decode(&mut deserializer);deserializer.end(); move |context|  {
+                    transform_result_sse::<_, ()>((move ||  {
+                         let output_ok = Ok::<_, ()>({ crate::api::minimal::emit_log_message(api_message); })?;   std::result::Result::Ok(output_ok)
+                    })())
+                } })
+            }fn wire__crate__api__minimal__frb_internal_dispose_logger_impl(ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32) -> calivene::for_generated::WireSyncRust2DartSse {
+                CALIVENE_HANDLER.wrap_sync::<calivene::for_generated::SseCodec,_>(calivene::for_generated::TaskInfo{ debug_name: "frb_internal_dispose_logger", port: None, mode: calivene::for_generated::FfiCallMode::Sync }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::minimal::emit_log_message(api_message);
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__minimal__frb_internal_dispose_logger_impl(
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> calivene::for_generated::WireSyncRust2DartSse {
-    CALIVENE_HANDLER.wrap_sync::<calivene::for_generated::SseCodec, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "frb_internal_dispose_logger",
-            port: None,
-            mode: calivene::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
+                     let output_ok = Ok::<_, ()>({ crate::api::minimal::frb_internal_dispose_logger(); })?;   std::result::Result::Ok(output_ok)
+                })()) })
+            }fn wire__crate__api__minimal__frb_internal_init_logger_impl(port_: calivene::for_generated::MessagePort,ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32)  {
+                CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec,_,_>(calivene::for_generated::TaskInfo{ debug_name: "frb_internal_init_logger", port: Some(port_), mode: calivene::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
+            let api_sink = <StreamSink<crate::api::minimal::FrbLogRecord,calivene::for_generated::SseCodec>>::sse_decode(&mut deserializer);
+let api_max_level = <String>::sse_decode(&mut deserializer);deserializer.end(); move |context|  {
+                    transform_result_sse::<_, ()>((move ||  {
+                         let output_ok = Ok::<_, ()>({ crate::api::minimal::frb_internal_init_logger(api_sink, api_max_level); })?;   std::result::Result::Ok(output_ok)
+                    })())
+                } })
+            }fn wire__crate__api__minimal__frb_internal_logging_max_level_impl(ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32) -> calivene::for_generated::WireSyncRust2DartSse {
+                CALIVENE_HANDLER.wrap_sync::<calivene::for_generated::SseCodec,_>(calivene::for_generated::TaskInfo{ debug_name: "frb_internal_logging_max_level", port: None, mode: calivene::for_generated::FfiCallMode::Sync }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>({
-                    crate::api::minimal::frb_internal_dispose_logger();
-                })?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__minimal__frb_internal_init_logger_impl(
-    port_: calivene::for_generated::MessagePort,
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec, _, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "frb_internal_init_logger",
-            port: Some(port_),
-            mode: calivene::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
-            let api_sink = <StreamSink<
-                crate::api::minimal::FrbLogRecord,
-                calivene::for_generated::SseCodec,
-            >>::sse_decode(&mut deserializer);
-            let api_max_level = <String>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::minimal::frb_internal_init_logger(api_sink, api_max_level);
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__minimal__frb_internal_logging_max_level_impl(
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> calivene::for_generated::WireSyncRust2DartSse {
-    CALIVENE_HANDLER.wrap_sync::<calivene::for_generated::SseCodec, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "frb_internal_logging_max_level",
-            port: None,
-            mode: calivene::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
+                     let output_ok = Ok::<_, ()>(crate::api::minimal::frb_internal_logging_max_level())?;   std::result::Result::Ok(output_ok)
+                })()) })
+            }fn wire__crate__api__minimal__frb_internal_logging_setup_dart_logging_output_impl(ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32) -> calivene::for_generated::WireSyncRust2DartSse {
+                CALIVENE_HANDLER.wrap_sync::<calivene::for_generated::SseCodec,_>(calivene::for_generated::TaskInfo{ debug_name: "frb_internal_logging_setup_dart_logging_output", port: None, mode: calivene::for_generated::FfiCallMode::Sync }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(crate::api::minimal::frb_internal_logging_max_level())?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__minimal__frb_internal_logging_setup_dart_logging_output_impl(
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> calivene::for_generated::WireSyncRust2DartSse {
-    CALIVENE_HANDLER.wrap_sync::<calivene::for_generated::SseCodec, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "frb_internal_logging_setup_dart_logging_output",
-            port: None,
-            mode: calivene::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            transform_result_sse::<_, ()>((move || {
-                let output_ok = Ok::<_, ()>(
-                    crate::api::minimal::frb_internal_logging_setup_dart_logging_output(),
-                )?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__minimal__init_app_impl(
-    port_: calivene::for_generated::MessagePort,
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec, _, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "init_app",
-            port: Some(port_),
-            mode: calivene::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
-            deserializer.end();
-            move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::minimal::init_app();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
-        },
-    )
-}
-fn wire__crate__api__minimal__minimal_adder_impl(
-    port_: calivene::for_generated::MessagePort,
-    ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) {
-    CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec, _, _>(
-        calivene::for_generated::TaskInfo {
-            debug_name: "minimal_adder",
-            port: Some(port_),
-            mode: calivene::for_generated::FfiCallMode::Normal,
-        },
-        move || {
-            let message = unsafe {
-                calivene::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
+                     let output_ok = Ok::<_, ()>(crate::api::minimal::frb_internal_logging_setup_dart_logging_output())?;   std::result::Result::Ok(output_ok)
+                })()) })
+            }fn wire__crate__api__minimal__init_app_impl(port_: calivene::for_generated::MessagePort,ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32)  {
+                CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec,_,_>(calivene::for_generated::TaskInfo{ debug_name: "init_app", port: Some(port_), mode: calivene::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
+            deserializer.end(); move |context|  {
+                    transform_result_sse::<_, ()>((move ||  {
+                         let output_ok = Ok::<_, ()>({ crate::api::minimal::init_app(); })?;   std::result::Result::Ok(output_ok)
+                    })())
+                } })
+            }fn wire__crate__api__minimal__minimal_adder_impl(port_: calivene::for_generated::MessagePort,ptr_: calivene::for_generated::PlatformGeneralizedUint8ListPtr,rust_vec_len_: i32,data_len_: i32)  {
+                CALIVENE_HANDLER.wrap_normal::<calivene::for_generated::SseCodec,_,_>(calivene::for_generated::TaskInfo{ debug_name: "minimal_adder", port: Some(port_), mode: calivene::for_generated::FfiCallMode::Normal }, move || {
+            let message = unsafe { calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) };
             let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             let api_a = <i32>::sse_decode(&mut deserializer);
-            let api_b = <i32>::sse_decode(&mut deserializer);
-            deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::minimal::minimal_adder(api_a, api_b))?;
-                    std::result::Result::Ok(output_ok)
-                })())
+let api_b = <i32>::sse_decode(&mut deserializer);deserializer.end(); move |context|  {
+                    transform_result_sse::<_, ()>((move ||  {
+                         let output_ok = Ok::<_, ()>(crate::api::minimal::minimal_adder(api_a, api_b))?;   std::result::Result::Ok(output_ok)
+                    })())
+                } })
             }
-        },
-    )
-}
 
 // Section: dart2rust
 
-impl SseDecode for calivene::for_generated::anyhow::Error {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return calivene::for_generated::anyhow::anyhow!("{}", inner);
-    }
-}
 
-impl SseDecode
-    for StreamSink<crate::api::minimal::FrbLogRecord, calivene::for_generated::SseCodec>
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        let mut inner = <String>::sse_decode(deserializer);
-        return StreamSink::deserialize(inner);
-    }
-}
-
-impl SseDecode for String {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        let mut inner = <Vec<u8>>::sse_decode(deserializer);
-        return String::from_utf8(inner).unwrap();
-    }
-}
-
-impl SseDecode for bool {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_u8().unwrap() != 0
-    }
-}
-
-impl SseDecode for crate::api::minimal::FrbLogRecord {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        let mut var_level = <String>::sse_decode(deserializer);
-        let mut var_message = <String>::sse_decode(deserializer);
-        let mut var_target = <String>::sse_decode(deserializer);
-        let mut var_modulePath = <Option<String>>::sse_decode(deserializer);
-        let mut var_file = <Option<String>>::sse_decode(deserializer);
-        let mut var_line = <Option<u32>>::sse_decode(deserializer);
-        return crate::api::minimal::FrbLogRecord {
-            level: var_level,
-            message: var_message,
-            target: var_target,
-            module_path: var_modulePath,
-            file: var_file,
-            line: var_line,
-        };
-    }
-}
-
-impl SseDecode for i32 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_i32::<NativeEndian>().unwrap()
-    }
-}
-
-impl SseDecode for Vec<u8> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
+                impl SseDecode for calivene::for_generated::anyhow::Error {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {let mut inner = <String>::sse_decode(deserializer);
+        return calivene::for_generated::anyhow::anyhow!("{}", inner);}
+                }
+                
+                impl SseDecode for StreamSink<crate::api::minimal::FrbLogRecord,calivene::for_generated::SseCodec> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {let mut inner = <String>::sse_decode(deserializer);
+        return StreamSink::deserialize(inner);}
+                }
+                
+                impl SseDecode for String {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {let mut inner = <Vec<u8>>::sse_decode(deserializer);
+        return String::from_utf8(inner).unwrap();}
+                }
+                
+                impl SseDecode for bool {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {deserializer.cursor.read_u8().unwrap() != 0}
+                }
+                
+                impl SseDecode for crate::api::minimal::FrbLogRecord {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {let mut var_level = <String>::sse_decode(deserializer);
+let mut var_message = <String>::sse_decode(deserializer);
+let mut var_target = <String>::sse_decode(deserializer);
+let mut var_modulePath = <Option<String>>::sse_decode(deserializer);
+let mut var_file = <Option<String>>::sse_decode(deserializer);
+let mut var_line = <Option<u32>>::sse_decode(deserializer);
+return crate::api::minimal::FrbLogRecord{level: var_level, message: var_message, target: var_target, module_path: var_modulePath, file: var_file, line: var_line};}
+                }
+                
+                impl SseDecode for i32 {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {deserializer.cursor.read_i32::<NativeEndian>().unwrap()}
+                }
+                
+                impl SseDecode for Vec<u8> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<u8>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Option<String> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<String>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<u32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<u32>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for u32 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_u32::<NativeEndian>().unwrap()
-    }
-}
-
-impl SseDecode for u8 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
-        deserializer.cursor.read_u8().unwrap()
-    }
-}
-
-impl SseDecode for () {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {}
-}
-
-fn pde_ffi_dispatcher_primary_impl(
-    func_id: i32,
-    port: calivene::for_generated::MessagePort,
-    ptr: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len: i32,
-    data_len: i32,
-) {
-    // Codec=Pde (Serialization + dispatch), see doc to use other codecs
-    match func_id {
-        1 => wire__crate__api__minimal__emit_log_message_impl(port, ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__minimal__frb_internal_init_logger_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        6 => wire__crate__api__minimal__init_app_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__minimal__minimal_adder_impl(port, ptr, rust_vec_len, data_len),
-        _ => unreachable!(),
-    }
-}
-
-fn pde_ffi_dispatcher_sync_impl(
-    func_id: i32,
-    ptr: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len: i32,
-    data_len: i32,
-) -> calivene::for_generated::WireSyncRust2DartSse {
-    // Codec=Pde (Serialization + dispatch), see doc to use other codecs
-    match func_id {
-        2 => {
-            wire__crate__api__minimal__frb_internal_dispose_logger_impl(ptr, rust_vec_len, data_len)
-        }
-        4 => wire__crate__api__minimal__frb_internal_logging_max_level_impl(
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        5 => wire__crate__api__minimal__frb_internal_logging_setup_dart_logging_output_impl(
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        _ => unreachable!(),
-    }
-}
+        for idx_ in 0..len_ { ans_.push(<u8>::sse_decode(deserializer)); }
+        return ans_;}
+                }
+                
+                impl SseDecode for Option<String> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {if (<bool>::sse_decode(deserializer)) {
+                return Some(<String>::sse_decode(deserializer));
+            } else {
+                return None;
+            }}
+                }
+                
+                impl SseDecode for Option<u32> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {if (<bool>::sse_decode(deserializer)) {
+                return Some(<u32>::sse_decode(deserializer));
+            } else {
+                return None;
+            }}
+                }
+                
+                impl SseDecode for u32 {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {deserializer.cursor.read_u32::<NativeEndian>().unwrap()}
+                }
+                
+                impl SseDecode for u8 {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {deserializer.cursor.read_u8().unwrap()}
+                }
+                
+                impl SseDecode for () {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {}
+                }
+                
+                fn pde_ffi_dispatcher_primary_impl(
+                    func_id: i32,port: calivene::for_generated::MessagePort,
+                    ptr: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
+                    rust_vec_len: i32,
+                    data_len: i32,
+                )  {
+                    // Codec=Pde (Serialization + dispatch), see doc to use other codecs
+                    match func_id {
+                        1 => wire__crate__api__minimal__emit_log_message_impl(port, ptr, rust_vec_len, data_len),
+3 => wire__crate__api__minimal__frb_internal_init_logger_impl(port, ptr, rust_vec_len, data_len),
+6 => wire__crate__api__minimal__init_app_impl(port, ptr, rust_vec_len, data_len),
+7 => wire__crate__api__minimal__minimal_adder_impl(port, ptr, rust_vec_len, data_len),
+                        _ => unreachable!(),
+                    }
+                }
+                
+                fn pde_ffi_dispatcher_sync_impl(
+                    func_id: i32,
+                    ptr: calivene::for_generated::PlatformGeneralizedUint8ListPtr,
+                    rust_vec_len: i32,
+                    data_len: i32,
+                ) -> calivene::for_generated::WireSyncRust2DartSse {
+                    // Codec=Pde (Serialization + dispatch), see doc to use other codecs
+                    match func_id {
+                        2 => wire__crate__api__minimal__frb_internal_dispose_logger_impl(ptr, rust_vec_len, data_len),
+4 => wire__crate__api__minimal__frb_internal_logging_max_level_impl(ptr, rust_vec_len, data_len),
+5 => wire__crate__api__minimal__frb_internal_logging_setup_dart_logging_output_impl(ptr, rust_vec_len, data_len),
+                        _ => unreachable!(),
+                    }
+                }
+                
 
 // Section: rust2dart
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl calivene::IntoDart for crate::api::minimal::FrbLogRecord {
-    fn into_dart(self) -> calivene::for_generated::DartAbi {
-        [
-            self.level.into_into_dart().into_dart(),
-            self.message.into_into_dart().into_dart(),
-            self.target.into_into_dart().into_dart(),
-            self.module_path.into_into_dart().into_dart(),
-            self.file.into_into_dart().into_dart(),
-            self.line.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl calivene::for_generated::IntoDartExceptPrimitive for crate::api::minimal::FrbLogRecord {}
-impl calivene::IntoIntoDart<crate::api::minimal::FrbLogRecord>
-    for crate::api::minimal::FrbLogRecord
-{
-    fn into_into_dart(self) -> crate::api::minimal::FrbLogRecord {
-        self
-    }
-}
-
-impl SseEncode for calivene::for_generated::anyhow::Error {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        <String>::sse_encode(format!("{:?}", self), serializer);
-    }
-}
-
-impl SseEncode
-    for StreamSink<crate::api::minimal::FrbLogRecord, calivene::for_generated::SseCodec>
-{
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        unimplemented!("")
-    }
-}
-
-impl SseEncode for String {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        <Vec<u8>>::sse_encode(self.into_bytes(), serializer);
-    }
-}
-
-impl SseEncode for bool {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        serializer.cursor.write_u8(self as _).unwrap();
-    }
-}
-
-impl SseEncode for crate::api::minimal::FrbLogRecord {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        <String>::sse_encode(self.level, serializer);
-        <String>::sse_encode(self.message, serializer);
-        <String>::sse_encode(self.target, serializer);
-        <Option<String>>::sse_encode(self.module_path, serializer);
-        <Option<String>>::sse_encode(self.file, serializer);
-        <Option<u32>>::sse_encode(self.line, serializer);
-    }
-}
-
-impl SseEncode for i32 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        serializer.cursor.write_i32::<NativeEndian>(self).unwrap();
-    }
-}
-
-impl SseEncode for Vec<u8> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <u8>::sse_encode(item, serializer);
+            impl calivene::IntoDart for crate::api::minimal::FrbLogRecord {
+                fn into_dart(self) -> calivene::for_generated::DartAbi {
+                    [
+                    self.level.into_into_dart().into_dart(),
+self.message.into_into_dart().into_dart(),
+self.target.into_into_dart().into_dart(),
+self.module_path.into_into_dart().into_dart(),
+self.file.into_into_dart().into_dart(),
+self.line.into_into_dart().into_dart()
+                ].into_dart()
+                }
+            }
+            impl calivene::for_generated::IntoDartExceptPrimitive for crate::api::minimal::FrbLogRecord {}
+impl calivene::IntoIntoDart<crate::api::minimal::FrbLogRecord> for crate::api::minimal::FrbLogRecord {
+            fn into_into_dart(self) -> crate::api::minimal::FrbLogRecord {
+                self
+            }
         }
-    }
-}
 
-impl SseEncode for Option<String> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <String>::sse_encode(value, serializer);
+                impl SseEncode for calivene::for_generated::anyhow::Error {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {<String>::sse_encode(format!("{:?}", self), serializer);}
+                }
+                
+                impl SseEncode for StreamSink<crate::api::minimal::FrbLogRecord,calivene::for_generated::SseCodec> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {unimplemented!("")}
+                }
+                
+                impl SseEncode for String {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {<Vec<u8>>::sse_encode(self.into_bytes(), serializer);}
+                }
+                
+                impl SseEncode for bool {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {serializer.cursor.write_u8(self as _).unwrap();}
+                }
+                
+                impl SseEncode for crate::api::minimal::FrbLogRecord {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {<String>::sse_encode(self.level, serializer);
+<String>::sse_encode(self.message, serializer);
+<String>::sse_encode(self.target, serializer);
+<Option<String>>::sse_encode(self.module_path, serializer);
+<Option<String>>::sse_encode(self.file, serializer);
+<Option<u32>>::sse_encode(self.line, serializer);}
+                }
+                
+                impl SseEncode for i32 {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {serializer.cursor.write_i32::<NativeEndian>(self).unwrap();}
+                }
+                
+                impl SseEncode for Vec<u8> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {<i32>::sse_encode(self.len() as _, serializer);
+        for item in self { <u8>::sse_encode(item, serializer); }}
+                }
+                
+                impl SseEncode for Option<String> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {<bool>::sse_encode(self.is_some(), serializer);
+                if let Some(value) = self {
+                    <String>::sse_encode(value, serializer);
+                }}
+                }
+                
+                impl SseEncode for Option<u32> {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {<bool>::sse_encode(self.is_some(), serializer);
+                if let Some(value) = self {
+                    <u32>::sse_encode(value, serializer);
+                }}
+                }
+                
+                impl SseEncode for u32 {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {serializer.cursor.write_u32::<NativeEndian>(self).unwrap();}
+                }
+                
+                impl SseEncode for u8 {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {serializer.cursor.write_u8(self).unwrap();}
+                }
+                
+                impl SseEncode for () {
+                    // Codec=Sse (Serialization based), see doc to use other codecs
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {}
+                }
+                
+
+
+        
+        
+        #[cfg(not(target_family = "wasm"))]
+        mod io {
+            // This file is automatically generated, so please do not edit it.
+// @generated by `calivene`@ 1.0.0.
+
+
+
+// Section: imports
+
+use calivene::{Handler, IntoIntoDart};
+use calivene::for_generated::{Lockable, transform_result_dco, Lifetimeable};
+use calivene::for_generated::byteorder::{NativeEndian, WriteBytesExt, ReadBytesExt};use super::*;
+
+// Section: boilerplate
+
+calivene::frb_generated_boilerplate_io!();
+
+
         }
-    }
-}
+        #[cfg(not(target_family = "wasm"))]
+        pub use io::*;
+        
+        
+        /// cbindgen:ignore
+        #[cfg(target_family = "wasm")]
+        mod web {
+            // This file is automatically generated, so please do not edit it.
+// @generated by `calivene`@ 1.0.0.
 
-impl SseEncode for Option<u32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <u32>::sse_encode(value, serializer);
+
+
+// Section: imports
+
+use calivene::{Handler, IntoIntoDart};
+use calivene::for_generated::{Lockable, transform_result_dco, Lifetimeable};
+use calivene::for_generated::byteorder::{NativeEndian, WriteBytesExt, ReadBytesExt};use super::*;
+                use calivene::for_generated::wasm_bindgen;
+                use calivene::for_generated::wasm_bindgen::prelude::*;
+
+
+// Section: boilerplate
+
+calivene::frb_generated_boilerplate_web!();
+
+
         }
-    }
-}
-
-impl SseEncode for u32 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        serializer.cursor.write_u32::<NativeEndian>(self).unwrap();
-    }
-}
-
-impl SseEncode for u8 {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
-        serializer.cursor.write_u8(self).unwrap();
-    }
-}
-
-impl SseEncode for () {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {}
-}
-
-#[cfg(not(target_family = "wasm"))]
-mod io {
-    // This file is automatically generated, so please do not edit it.
-    // @generated by `calivene`@ 1.0.0.
-
-    // Section: imports
-
-    use super::*;
-    use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-    use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
-    use calivene::{Handler, IntoIntoDart};
-
-    // Section: boilerplate
-
-    calivene::frb_generated_boilerplate_io!();
-}
-#[cfg(not(target_family = "wasm"))]
-pub use io::*;
-
-/// cbindgen:ignore
-#[cfg(target_family = "wasm")]
-mod web {
-    // This file is automatically generated, so please do not edit it.
-    // @generated by `calivene`@ 1.0.0.
-
-    // Section: imports
-
-    use super::*;
-    use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-    use calivene::for_generated::wasm_bindgen;
-    use calivene::for_generated::wasm_bindgen::prelude::*;
-    use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
-    use calivene::{Handler, IntoIntoDart};
-
-    // Section: boilerplate
-
-    calivene::frb_generated_boilerplate_web!();
-}
-#[cfg(target_family = "wasm")]
-pub use web::*;
+        #[cfg(target_family = "wasm")]
+        pub use web::*;
+        

@@ -65,32 +65,28 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
     });
 
-    addTestsErrorFunctionCall(
-        customNestedErrorReturnErrorTwinSync,
-        [
-          const CustomNestedErrorOuterTwinSync.one('hello'),
-          const CustomNestedErrorOuterTwinSync.two(
-            CustomNestedErrorInnerTwinSync.three('hello'),
-          ),
-          const CustomNestedErrorOuterTwinSync.two(
-            CustomNestedErrorInnerTwinSync.four(42),
-          ),
-        ],
-        (value) => allOf(isA<FrbException>(), equals(value)));
+    addTestsErrorFunctionCall(customNestedErrorReturnErrorTwinSync, [
+      const CustomNestedErrorOuterTwinSync.one('hello'),
+      const CustomNestedErrorOuterTwinSync.two(
+        CustomNestedErrorInnerTwinSync.three('hello'),
+      ),
+      const CustomNestedErrorOuterTwinSync.two(
+        CustomNestedErrorInnerTwinSync.four(42),
+      ),
+    ], (value) => allOf(isA<FrbException>(), equals(value)));
 
     addTestsErrorFunctionCall(
-        customStructErrorReturnErrorTwinSync,
-        [
-          const CustomStructErrorTwinSync(a: 'hello'),
-        ],
-        (value) => allOf(
-              isA<FrbException>(),
-              equals(value),
-              predicate(
-                (e) => e.toString() == 'CustomStructErrorTwinSync(a: hello)',
-                'has field-based toString',
-              ),
-            ));
+      customStructErrorReturnErrorTwinSync,
+      [const CustomStructErrorTwinSync(a: 'hello')],
+      (value) => allOf(
+        isA<FrbException>(),
+        equals(value),
+        predicate(
+          (e) => e.toString() == 'CustomStructErrorTwinSync(a: hello)',
+          'has field-based toString',
+        ),
+      ),
+    );
   });
 
   group('example-based tests', () {
@@ -131,9 +127,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       });
 
       test('Do not throw CustomStructError non static method', () async {
-        final value = CustomStructTwinSync(
-          message: "hello",
-        );
+        final value = CustomStructTwinSync(message: "hello");
 
         expect(value.toString(), 'CustomStructTwinSync(message: hello)');
         expect(await value.nonstaticReturnCustomStructOkTwinSync(), 3);
@@ -215,10 +209,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
 
       test('Do not throw CustomError static method', () async {
-        expect(
-          await SomeStructTwinSync.staticReturnOkCustomErrorTwinSync(),
-          3,
-        );
+        expect(await SomeStructTwinSync.staticReturnOkCustomErrorTwinSync(), 3);
       });
 
       test('Do not throw CustomError', () async {
