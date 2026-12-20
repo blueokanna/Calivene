@@ -40,10 +40,6 @@ jobs:
           - cargokit
           - native-assets
         exclude:
-          - { image: windows-2022, codegen_install_mode: homebrew }
-          - { image: macos-15-intel, codegen_install_mode: scoop }
-          - { image: ubuntu-latest, codegen_install_mode: homebrew }
-          - { image: ubuntu-latest, codegen_install_mode: scoop }
           - { image: macos-15-intel, integration_backend: native-assets }
           # Remove after a stable release includes the native-assets backend flag.
           - { release_channel: stable, integration_backend: native-assets }

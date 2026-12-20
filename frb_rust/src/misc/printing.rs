@@ -6,15 +6,14 @@
 #[doc(hidden)]
 #[cfg(all(target_os = "android", feature = "user-utils", feature = "log"))]
 pub fn print_to_console(message: &str) {
-    let args = format_args!("{message}");
-    let record = log::Record::builder()
-        .args(args)
-        .level(log::Level::Error)
-        .target("calivene")
-        .module_path_static(Some("calivene"))
-        .build();
-
-    android_logger::log(&record);
+    android_logger::log(
+        &log::Record::builder()
+            .args(format_args!("{message}"))
+            .level(log::Level::Error)
+            .target("calivene")
+            .module_path_static(Some("calivene"))
+            .build(),
+    );
 }
 
 #[doc(hidden)]

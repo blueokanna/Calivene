@@ -255,6 +255,8 @@ jobs:
 
       # execute
       - run: ./frb_internal lint-rust
+        env:
+          RUSTUP_TOOLCHAIN: ${{ env.FRB_MAIN_RUST_VERSION }}
 
   lint_dart_primary:
     needs: plan_ci
@@ -492,7 +494,9 @@ jobs:
         with:
           toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
-      - run: rustup toolchain install "$FRB_CODEGEN_NIGHTLY_VERSION" --profile minimal --component rustfmt --component llvm-tools-preview
+      - run: |
+          rustup toolchain install "$FRB_RUSTFMT_NIGHTLY_VERSION" --profile minimal --component rustfmt
+          rustup toolchain install "$FRB_CODEGEN_NIGHTLY_VERSION" --profile minimal --component rustfmt --component llvm-tools-preview
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
@@ -969,6 +973,9 @@ jobs:
 
       # execute
       - run: ./frb_internal test-dart-valgrind --package ${{ matrix.package }}
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: '1'
+          CARGO_PROFILE_RELEASE_STRIP: none
 
   test_dart_sanitizer:
     needs: plan_ci

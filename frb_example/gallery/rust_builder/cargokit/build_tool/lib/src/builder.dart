@@ -17,19 +17,15 @@ import 'util.dart';
 
 final _log = Logger('builder');
 
-enum BuildConfiguration {
-  debug,
-  release,
-  profile,
-}
+enum BuildConfiguration { debug, release, profile }
 
 extension on BuildConfiguration {
   bool get isDebug => this == BuildConfiguration.debug;
   String get rustName => switch (this) {
-        BuildConfiguration.debug => 'debug',
-        BuildConfiguration.release => 'release',
-        BuildConfiguration.profile => 'release',
-      };
+    BuildConfiguration.debug => 'debug',
+    BuildConfiguration.release => 'release',
+    BuildConfiguration.profile => 'release',
+  };
 }
 
 class BuildException implements Exception {
@@ -87,15 +83,12 @@ class BuildEnvironment {
     return buildConfiguration;
   }
 
-  static BuildEnvironment fromEnvironment({
-    required bool isAndroid,
-  }) {
-    final buildConfiguration =
-        parseBuildConfiguration(Environment.configuration);
-    final manifestDir = Environment.manifestDir;
-    final crateOptions = CargokitCrateOptions.load(
-      manifestDir: manifestDir,
+  static BuildEnvironment fromEnvironment({required bool isAndroid}) {
+    final buildConfiguration = parseBuildConfiguration(
+      Environment.configuration,
     );
+    final manifestDir = Environment.manifestDir;
+    final crateOptions = CargokitCrateOptions.load(manifestDir: manifestDir);
     final crateInfo = CrateInfo.load(manifestDir);
     return BuildEnvironment(
       configuration: buildConfiguration,
@@ -106,8 +99,9 @@ class BuildEnvironment {
       isAndroid: isAndroid,
       androidSdkPath: isAndroid ? Environment.sdkPath : null,
       androidNdkVersion: isAndroid ? Environment.ndkVersion : null,
-      androidMinSdkVersion:
-          isAndroid ? int.parse(Environment.minSdkVersion) : null,
+      androidMinSdkVersion: isAndroid
+          ? int.parse(Environment.minSdkVersion)
+          : null,
       javaHome: isAndroid ? Environment.javaHome : null,
       ohosSdkHome: Environment.ohosSdkHome,
     );
@@ -119,14 +113,9 @@ class RustBuilder {
   final BuildEnvironment environment;
   String? _resolvedToolchain;
 
-  RustBuilder({
-    required this.target,
-    required this.environment,
-  });
+  RustBuilder({required this.target, required this.environment});
 
-  void prepare(
-    Rustup rustup,
-  ) {
+  void prepare(Rustup rustup) {
     final toolchain = _toolchain;
     if (rustup.installedTargets(toolchain) == null) {
       rustup.installToolchain(toolchain);
@@ -162,26 +151,22 @@ class RustBuilder {
   Future<String> build() async {
     final extraArgs = _buildOptions?.flags ?? [];
     final manifestPath = path.join(environment.manifestDir, 'Cargo.toml');
-    runCommand(
-      'rustup',
-      [
-        'run',
-        _effectiveToolchain,
-        'cargo',
-        _useZigBuild ? 'zigbuild' : 'build',
-        ...extraArgs,
-        '--manifest-path',
-        manifestPath,
-        '-p',
-        environment.crateInfo.packageName,
-        if (!environment.configuration.isDebug) '--release',
-        '--target',
-        target.rust + (_useZigBuild ? '.${environment.glibcVersion!}' : ""),
-        '--target-dir',
-        environment.targetTempDir,
-      ],
-      environment: await _buildEnvironment(),
-    );
+    runCommand('rustup', [
+      'run',
+      _effectiveToolchain,
+      'cargo',
+      _useZigBuild ? 'zigbuild' : 'build',
+      ...extraArgs,
+      '--manifest-path',
+      manifestPath,
+      '-p',
+      environment.crateInfo.packageName,
+      if (!environment.configuration.isDebug) '--release',
+      '--target',
+      target.rust + (_useZigBuild ? '.${environment.glibcVersion!}' : ""),
+      '--target-dir',
+      environment.targetTempDir,
+    ], environment: await _buildEnvironment());
     return path.join(
       environment.targetTempDir,
       target.rust,
@@ -235,7 +220,8 @@ class RustBuilder {
         environment.ohosSdkHome ?? Platform.environment['OHOS_SDK_HOME'];
     if (sdkPath == null || sdkPath.trim().isEmpty) {
       throw BuildException(
-          'Set OHOS_SDK_HOME to the OHOS SDK native directory.');
+        'Set OHOS_SDK_HOME to the OHOS SDK native directory.',
+      );
     }
     final exe = Platform.isWindows ? '.exe' : '';
     String tool(String name) => path.join(sdkPath, 'llvm', 'bin', '$name$exe');
@@ -258,8 +244,9 @@ class RustBuilder {
     final inherited = Platform.environment;
     final inheritedRustFlags =
         inherited['CARGO_ENCODED_RUSTFLAGS']?.split(separator) ??
-            (inherited['RUSTFLAGS'] ?? inherited[rustFlagsEnvVar] ?? '')
-                .split(RegExp(r'\s+'));
+        (inherited['RUSTFLAGS'] ?? inherited[rustFlagsEnvVar] ?? '').split(
+          RegExp(r'\s+'),
+        );
     final rustFlags = [
       ...inheritedRustFlags,
       '-Clink-arg=--target=$clangTarget',

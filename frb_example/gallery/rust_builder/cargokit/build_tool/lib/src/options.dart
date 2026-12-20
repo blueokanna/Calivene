@@ -159,7 +159,8 @@ class CargokitUserOptions {
       }
     }
     return CargokitUserOptions(
-      usePrecompiledBinaries: data['use_precompiled_binaries'] as bool? ??
+      usePrecompiledBinaries:
+          data['use_precompiled_binaries'] as bool? ??
           defaultUsePrecompiledBinaries(),
       verboseLogging: data['verbose_logging'] as bool? ?? false,
     );

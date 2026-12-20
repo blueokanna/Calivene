@@ -89,17 +89,31 @@ fn normalize_layout(text: &str) -> Result<Cow<'_, str>> {
             mappings.push((level, BTreeSet::new()));
         }
         // NextJson otherwise silently keeps the last occurrence in block maps.
-        let name = key.trim_end();
-        let name = name
+        let raw_name = key.trim_end();
+        let name = raw_name
             .strip_prefix('"')
             .and_then(|s| s.strip_suffix('"'))
-            .or_else(|| name.strip_prefix('\'').and_then(|s| s.strip_suffix('\'')))
-            .unwrap_or(name);
+            .or_else(|| {
+                raw_name
+                    .strip_prefix('\'')
+                    .and_then(|s| s.strip_suffix('\''))
+            })
+            .unwrap_or(raw_name);
         if !mappings.last_mut().unwrap().1.insert(name) {
             return Err(Error::custom(format!(
                 "yaml: duplicate key {name:?} on line {}",
                 number + 1
             )));
+        }
+        // NextJson treats quotes in a plain key as delimiters. Rust type names
+        // such as Box<dyn Trait + 'static> are valid plain YAML keys.
+        if name == raw_name && name.contains(['\'', '"']) {
+            let key_start = start + level;
+            output.push_str(&text[copied..key_start]);
+            output.push('\'');
+            output.push_str(&name.replace('\'', "''"));
+            output.push('\'');
+            copied = key_start + name.len();
         }
         if tail.starts_with(['|', '>']) {
             block_indent = Some(level);
@@ -176,6 +190,13 @@ mod tests {
             decode_project_yaml(b"items:\n- empty:\n  other: 2\n- empty: # none\n").unwrap();
         assert_eq!(doc["items"][0].get("empty"), Some(&Value::Null));
         assert_eq!(doc["items"][1].get("empty"), Some(&Value::Null));
+        let doc: Value =
+            decode_project_yaml(b"dart_type_rename:\n  Box<dyn Trait + 'static>: DartName\n")
+                .unwrap();
+        assert_eq!(
+            doc["dart_type_rename"]["Box<dyn Trait + 'static>"].as_str(),
+            Some("DartName")
+        );
     }
 
     #[test]

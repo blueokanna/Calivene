@@ -18,7 +18,8 @@ Map<String, dynamic> decodeToml(String source, {String? path}) =>
 Module _loadModule() {
   // Standalone AOT executables have no package resolver. Distribute the
   // module alongside the executable in that case.
-  final uri = Isolate.resolvePackageUriSync(
+  final uri =
+      Isolate.resolvePackageUriSync(
         Uri.parse('package:calivene_config/calivene_config.wasm'),
       ) ??
       Platform.script.resolve('calivene_config.wasm');

@@ -251,9 +251,10 @@ Future<void> restoreOriginalPackageAfterFailedOhosGeneration({
   deletePathIfExists(failedGeneratedPackageSnapshot);
 }
 
-List<String> preservedOhosScaffoldPaths(String package) => List.unmodifiable(
-  _generatedOhosScaffoldPaths(package).map((e) => e.relativePath),
-);
+List<String> preservedOhosScaffoldPaths(String package) => List.unmodifiable([
+  ..._generatedOhosScaffoldPaths(package).map((e) => e.relativePath),
+  if (package == 'frb_example/flutter_package') 'pubspec.yaml',
+]);
 
 List<_OhosScaffoldPath> _generatedOhosScaffoldPaths(String package) =>
     _kGeneratedOhosScaffoldPaths[package] ?? const [];

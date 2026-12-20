@@ -479,6 +479,23 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
           originalPackageDir: dirTempOriginal,
           generatedPackageDir: dirPackage,
         );
+        const launchImages = 'ios/Runner/Assets.xcassets/LaunchImage.imageset';
+        for (final subdir in [
+          '',
+          'example',
+          'rust_builder',
+          launchImages,
+          'example/$launchImages',
+        ]) {
+          final generatedDir = Directory(path.join(dirPackage, subdir));
+          if (!generatedDir.existsSync()) continue;
+          for (final name in ['README.md', 'README.zh-CN.md']) {
+            final original = File(path.join(dirTempOriginal, subdir, name));
+            if (original.existsSync()) {
+              original.copySync(path.join(generatedDir.path, name));
+            }
+          }
+        }
         normalizePubspecFiles(packageRoot: dirPackage);
         if (isPlugin) normalizePubspecFiles(packageRoot: appDir);
         await runPubGet(config.package, kDartModeOfPackage[config.package]!);
