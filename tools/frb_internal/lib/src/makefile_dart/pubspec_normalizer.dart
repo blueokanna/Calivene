@@ -9,12 +9,6 @@ const _kPackagesUsingPrimarySdkFloor = {'tools/frb_internal'};
 // Keep Flutter templates from raising checked-in app SDK floors.
 const _kTemplateDartVersions = ['3.12.0', '3.13.0', '3.14.0'];
 
-// Keep generated lockfile floors aligned with repo and OHOS package policy.
-const _kPubspecLockSdkReplacements = <String, String>{
-  '  dart: ">=3.11.0-0 <4.0.0"': '  dart: ">=3.9.2 <4.0.0"',
-  '  dart: ">=3.10.0-0 <4.0.0"': '  dart: ">=3.9.2 <4.0.0"',
-};
-
 void normalizePubspecs({
   required String repoRootPath,
   required Iterable<String> packages,
@@ -31,29 +25,16 @@ void normalizePubspecFiles({
   required String packageRoot,
   bool normalizeSdkFloor = true,
 }) {
-  _normalizeFile(
-    path.join(packageRoot, 'pubspec.yaml'),
-    normalizeSdkFloor ? normalizePubspecYamlText : _normalizePubspecYamlHost,
-  );
-  _normalizeFile(
-    path.join(packageRoot, 'pubspec.lock'),
-    normalizeSdkFloor ? normalizePubspecLockText : _normalizePubspecLockHost,
-  );
+  if (normalizeSdkFloor) {
+    _normalizeFile(path.join(packageRoot, 'pubspec.yaml'), normalizePubspecYamlText);
+  }
+  _normalizeFile(path.join(packageRoot, 'pubspec.lock'), normalizePubspecLockText);
 }
 
 String normalizePubspecYamlText(String text) => _replaceAll(text, {
   for (final version in _kTemplateDartVersions)
     '  sdk: ^$version': '  sdk: ^${_appSdkFloor(text)}',
 });
-
-String normalizePubspecLockText(String text) => _replaceAll(
-  _normalizePubspecLockHost(text),
-  {
-    for (final version in _kTemplateDartVersions)
-      '  dart: ">=$version <4.0.0"': '  dart: ">=${_appSdkFloor(text)} <4.0.0"',
-    ..._kPubspecLockSdkReplacements,
-  },
-);
 
 // Flutter 3.50 templates depend on standalone design packages, which require
 // Dart 3.13 / Flutter 3.47. Legacy apps and plugin packages retain Dart 3.11.
@@ -62,9 +43,8 @@ String _appSdkFloor(String text) =>
     ? '3.13.0'
     : '3.11.0';
 
-String _normalizePubspecYamlHost(String text) => text;
-
-String _normalizePubspecLockHost(String text) =>
+// Pub derives the locked SDK constraints from the entire dependency graph.
+String normalizePubspecLockText(String text) =>
     text.replaceAll(_kPubHostMirror, _kPubHostCanonical);
 
 String _replaceAll(String text, Map<String, String> replacements) {
