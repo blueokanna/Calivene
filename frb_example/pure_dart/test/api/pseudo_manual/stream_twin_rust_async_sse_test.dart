@@ -51,7 +51,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
   Future<void> testHandleStream(
     Stream<LogTwinRustAsyncSse> Function({required int key, required int max})
-        handleStreamFunction,
+    handleStreamFunction,
   ) async {
     final max = 5;
     final key = 8;
@@ -65,36 +65,45 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(cnt, max);
   }
 
-  test('dart call handle_stream_sink_at_1',
-      skip: skipWebStreamFlake(
-        twin: 'TwinRustAsyncSse',
-        jsModes: ['RustAsyncSse'],
-      ), () async {
-    await testHandleStream(handleStreamSinkAt1TwinRustAsyncSse);
-  });
+  test(
+    'dart call handle_stream_sink_at_1',
+    skip: skipWebStreamFlake(
+      twin: 'TwinRustAsyncSse',
+      jsModes: ['RustAsyncSse'],
+    ),
+    () async {
+      await testHandleStream(handleStreamSinkAt1TwinRustAsyncSse);
+    },
+  );
 
-  test('dart call handle_stream_sink_at_2',
-      skip: skipWebStreamFlake(
-        twin: 'TwinRustAsyncSse',
-        wasmModes: ['RustAsync'],
-        pde: true,
-      ), () async {
-    await testHandleStream(handleStreamSinkAt2TwinRustAsyncSse);
-  });
+  test(
+    'dart call handle_stream_sink_at_2',
+    skip: skipWebStreamFlake(
+      twin: 'TwinRustAsyncSse',
+      wasmModes: ['RustAsync'],
+      pde: true,
+    ),
+    () async {
+      await testHandleStream(handleStreamSinkAt2TwinRustAsyncSse);
+    },
+  );
 
   final streamSinkAt3WebFlake = skipWebStreamFlake(
     twin: 'TwinRustAsyncSse',
     wasmModes: ['Normal'],
     pde: true,
   );
-  test('dart call handle_stream_sink_at_3',
-      retry: streamSinkAt3WebFlake == null ? null : 1, () async {
-    await testHandleStream(handleStreamSinkAt3TwinRustAsyncSse);
-  });
+  test(
+    'dart call handle_stream_sink_at_3',
+    retry: streamSinkAt3WebFlake == null ? null : 1,
+    () async {
+      await testHandleStream(handleStreamSinkAt3TwinRustAsyncSse);
+    },
+  );
 
   test('stream_sink_fixed_sized_primitive_array_twin_normal', () async {
-    final output =
-        await streamSinkFixedSizedPrimitiveArrayTwinRustAsyncSse().toList();
+    final output = await streamSinkFixedSizedPrimitiveArrayTwinRustAsyncSse()
+        .toList();
     expect(output, [
       orderedEquals([1, 2]),
       orderedEquals([3, 4]),

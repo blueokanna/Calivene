@@ -29,6 +29,7 @@ env:
   FRB_MAIN_DART_VERSION: 3.14.0
   FRB_MAIN_FLUTTER_VERSION: 3.50.0
   FRB_RUSTFMT_NIGHTLY_VERSION: nightly-2025-02-01
+  FRB_CODEGEN_NIGHTLY_VERSION: nightly-2026-11-08
   FRB_WASM_NIGHTLY_VERSION: nightly-2026-11-08
   FRB_OHOS_FLUTTER_REF: 6d7e5b43fb43bb85ba0a59e3469299ebcf45a637
   FRB_OHOS_TOOLCHAIN_VERSION: 6.1.1.280
@@ -491,7 +492,7 @@ jobs:
         with:
           toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
-      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} && rustup component add rustfmt llvm-tools-preview --toolchain ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
+      - run: rustup toolchain install "$FRB_CODEGEN_NIGHTLY_VERSION" --profile minimal --component rustfmt --component llvm-tools-preview
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true

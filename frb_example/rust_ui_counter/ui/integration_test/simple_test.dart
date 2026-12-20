@@ -7,7 +7,9 @@ import 'package:integration_test/integration_test.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Rust mutations update the counter and unmount releases state', (tester) async {
+  testWidgets('Rust mutations update the counter and unmount releases state', (
+    tester,
+  ) async {
     late RustState state;
     await runRustApp(body: app.body, state: () => state = RustState());
     await tester.pumpAndSettle();

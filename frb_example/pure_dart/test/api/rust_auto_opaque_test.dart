@@ -28,23 +28,19 @@ Future<void> main({
         );
       });
 
-      test(
-        'after call, the object cannot be used again',
-        () async {
-          final obj = await rustAutoOpaqueReturnOwnTwinNormal(initial: 100);
-          await futurizeVoidTwinNormal(
-            rustAutoOpaqueArgOwnTwinNormal(arg: obj, expect: 100),
-          );
+      test('after call, the object cannot be used again', () async {
+        final obj = await rustAutoOpaqueReturnOwnTwinNormal(initial: 100);
+        await futurizeVoidTwinNormal(
+          rustAutoOpaqueArgOwnTwinNormal(arg: obj, expect: 100),
+        );
 
-          expect(obj.isDisposed, true);
+        expect(obj.isDisposed, true);
 
-          await expectLater(
-            () => rustAutoOpaqueArgBorrowTwinNormal(arg: obj, expect: 100),
-            throwsA(isA<DroppableDisposedException>()),
-          );
-        },
-        skip: skipDisposedRustAutoOpaqueArgumentTest,
-      );
+        await expectLater(
+          () => rustAutoOpaqueArgBorrowTwinNormal(arg: obj, expect: 100),
+          throwsA(isA<DroppableDisposedException>()),
+        );
+      }, skip: skipDisposedRustAutoOpaqueArgumentTest);
     });
 
     group('arg ref', () {
@@ -308,18 +304,21 @@ Future<void> main({
     );
   });
 
-  test('stream sink',
-      skip: skipWebStreamFlake(
-        twin: 'TwinNormal',
-        jsModes: ['Normal', 'Moi', 'SseMoi'],
-        pde: null,
-      ), () async {
-    final stream = rustAutoOpaqueStreamSinkTwinNormal();
-    final obj = (await stream.toList()).single;
-    await futurizeVoidTwinNormal(
-      rustAutoOpaqueArgBorrowTwinNormal(arg: obj, expect: 42),
-    );
-  });
+  test(
+    'stream sink',
+    skip: skipWebStreamFlake(
+      twin: 'TwinNormal',
+      jsModes: ['Normal', 'Moi', 'SseMoi'],
+      pde: null,
+    ),
+    () async {
+      final stream = rustAutoOpaqueStreamSinkTwinNormal();
+      final obj = (await stream.toList()).single;
+      await futurizeVoidTwinNormal(
+        rustAutoOpaqueArgBorrowTwinNormal(arg: obj, expect: 42),
+      );
+    },
+  );
 
   test('vec of opaque', () async {
     final vec = await rustAutoOpaqueReturnVecOwnTwinNormal();

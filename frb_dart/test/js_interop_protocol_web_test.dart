@@ -31,9 +31,10 @@ void main() {
 
   test('SSE converts JavaScript bytes and preserves Dart buffers', () {
     final bytes = Uint8List.fromList([0, 255]);
-    expect(maybeDartify(bytes.toJS), isA<Uint8List>().having(
-      (value) => value.toList(), 'bytes', [0, 255],
-    ));
+    expect(
+      maybeDartify(bytes.toJS),
+      isA<Uint8List>().having((value) => value.toList(), 'bytes', [0, 255]),
+    );
     expect(maybeDartify(bytes), same(bytes));
     expect(maybeDartify(null), isNull);
   });

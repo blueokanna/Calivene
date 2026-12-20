@@ -52,19 +52,19 @@ Future<void> main({bool skipRustLibInit = false}) async {
     _testAppSettings(settings[1]);
   });
 
-  test('dart call mirror_struct_stream',
-      skip: skipWebStreamFlake(
-        twin: 'TwinRustAsyncSse',
-        wasmModes: ['Sse'],
-      ), () async {
-    final ret = await mirrorStructStreamTwinRustAsyncSse().first;
-    _testAppSettings(ret.a);
-    expect(ret.b.content, true);
-    expect(ret.c[0], MyEnum.true_);
-    expect(ret.c[1], MyEnum.false_);
-    _testAppSettings(ret.d[0]);
-    _testAppSettings(ret.d[1]);
-  });
+  test(
+    'dart call mirror_struct_stream',
+    skip: skipWebStreamFlake(twin: 'TwinRustAsyncSse', wasmModes: ['Sse']),
+    () async {
+      final ret = await mirrorStructStreamTwinRustAsyncSse().first;
+      _testAppSettings(ret.a);
+      expect(ret.b.content, true);
+      expect(ret.c[0], MyEnum.true_);
+      expect(ret.c[1], MyEnum.false_);
+      _testAppSettings(ret.d[0]);
+      _testAppSettings(ret.d[1]);
+    },
+  );
 
   test('dart call mirror_tuple_stream', () async {
     final (settings, rawStringEnum) =
@@ -88,8 +88,10 @@ Future<void> main({bool skipRustLibInit = false}) async {
   });
 
   test('dart call repeatNumber()', () async {
-    var numbers =
-        await repeatNumberTwinRustAsyncSse(num: 1, times: BigInt.from(10));
+    var numbers = await repeatNumberTwinRustAsyncSse(
+      num: 1,
+      times: BigInt.from(10),
+    );
     expect(
       numbers.field0.toList(),
       Int32List.fromList([1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
@@ -133,13 +135,15 @@ Future<void> main({bool skipRustLibInit = false}) async {
   });
 
   test('test raw string enum', () async {
-    final output1 =
-        await testRawStringEnumMirroredTwinRustAsyncSse(nested: true);
+    final output1 = await testRawStringEnumMirroredTwinRustAsyncSse(
+      nested: true,
+    );
     expect(output1 is RawStringEnumMirrored_Nested, true);
     expect((output1 as RawStringEnumMirrored_Nested).field0.raw.value, "test");
 
-    final output2 =
-        await testRawStringEnumMirroredTwinRustAsyncSse(nested: false);
+    final output2 = await testRawStringEnumMirroredTwinRustAsyncSse(
+      nested: false,
+    );
     expect(output2 is RawStringEnumMirrored_Raw, true);
     expect((output2 as RawStringEnumMirrored_Raw).field0.value, "test");
   });

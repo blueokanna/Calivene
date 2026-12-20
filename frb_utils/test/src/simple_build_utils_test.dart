@@ -7,53 +7,72 @@ import 'package:calivene_utils/calivene_utils.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('simpleBuild rejects a 32-bit OHOS hook instead of building for the host', () async {
-    final fixture = await Directory.systemTemp.createTemp('ohos_hook_');
-    addTearDown(() => fixture.delete(recursive: true));
-    final input = File.fromUri(fixture.uri.resolve('input.json'));
-    await input.writeAsString(jsonEncode({
-      'package_name': 'ohos_probe',
-      'package_root': fixture.path,
-      'out_dir_shared': fixture.uri.resolve('shared/').toFilePath(),
-      'out_file': fixture.uri.resolve('output.json').toFilePath(),
-      'config': {
-        'linking_enabled': false,
-        'build_asset_types': ['code_assets/code'],
-        'extensions': {
-          'code_assets': {
-            'target_os': 'ohos',
-            'target_architecture': 'arm',
-            'link_mode_preference': 'dynamic',
+  test(
+    'simpleBuild rejects a 32-bit OHOS hook instead of building for the host',
+    () async {
+      final fixture = await Directory.systemTemp.createTemp('ohos_hook_');
+      addTearDown(() => fixture.delete(recursive: true));
+      final input = File.fromUri(fixture.uri.resolve('input.json'));
+      await input.writeAsString(
+        jsonEncode({
+          'package_name': 'ohos_probe',
+          'package_root': fixture.path,
+          'out_dir_shared': fixture.uri.resolve('shared/').toFilePath(),
+          'out_file': fixture.uri.resolve('output.json').toFilePath(),
+          'config': {
+            'linking_enabled': false,
+            'build_asset_types': ['code_assets/code'],
+            'extensions': {
+              'code_assets': {
+                'target_os': 'ohos',
+                'target_architecture': 'arm',
+                'link_mode_preference': 'dynamic',
+              },
+            },
           },
-        },
-      },
-    }));
-    await expectLater(simpleBuild(['--config=${input.path}']),
-        throwsA(isA<UnsupportedError>().having((e) => e.message, 'message', contains('OHOS'))));
-  });
+        }),
+      );
+      await expectLater(
+        simpleBuild(['--config=${input.path}']),
+        throwsA(
+          isA<UnsupportedError>().having(
+            (e) => e.message,
+            'message',
+            contains('OHOS'),
+          ),
+        ),
+      );
+    },
+  );
 
   for (final change in [
     'build.rs',
     '.cargo/config.toml',
     'cargo clean',
-    'library removal'
+    'library removal',
   ]) {
     test('cached simpleBuild rebuilds after $change', () async {
       final fixture = await Directory.systemTemp.createTemp('frb_hook_cache_');
       addTearDown(() => fixture.delete(recursive: true));
       await _prepareFixture(fixture);
-      await _run(
-          fixture, Platform.resolvedExecutable, ['pub', 'get', '--offline']);
+      await _run(fixture, Platform.resolvedExecutable, [
+        'pub',
+        'get',
+        '--offline',
+      ]);
 
       await _expectAnswer(fixture, 1);
-      final output = await Directory.fromUri(
-        fixture.uri.resolve('.dart_tool/hooks_runner/cache_probe/'),
-      )
-          .list(recursive: true)
-          .where((entry) =>
-              entry.path.endsWith('/output.json') ||
-              entry.path.endsWith('\\output.json'))
-          .single;
+      final output =
+          await Directory.fromUri(
+                fixture.uri.resolve('.dart_tool/hooks_runner/cache_probe/'),
+              )
+              .list(recursive: true)
+              .where(
+                (entry) =>
+                    entry.path.endsWith('/output.json') ||
+                    entry.path.endsWith('\\output.json'),
+              )
+              .single;
       final outputFile = File(output.path);
       var cached = false;
       for (var attempt = 0; attempt < 4; attempt++) {
@@ -64,43 +83,50 @@ void main() {
           break;
         }
       }
-      expect(cached, isTrue,
-          reason: 'The regression must start from a cached hook');
+      expect(
+        cached,
+        isTrue,
+        reason: 'The regression must start from a cached hook',
+      );
 
       switch (change) {
         case 'build.rs':
-          await File.fromUri(fixture.uri.resolve('rust/build.rs'))
-              .writeAsString(
+          await File.fromUri(
+            fixture.uri.resolve('rust/build.rs'),
+          ).writeAsString(
             'fn main() { println!("cargo:rustc-cfg=cache_changed"); }\n',
           );
         case '.cargo/config.toml':
           await Directory.fromUri(fixture.uri.resolve('rust/.cargo/')).create();
-          await File.fromUri(fixture.uri.resolve('rust/.cargo/config.toml'))
-              .writeAsString(
-                  '[build]\nrustflags = ["--cfg", "cache_changed"]\n');
+          await File.fromUri(
+            fixture.uri.resolve('rust/.cargo/config.toml'),
+          ).writeAsString('[build]\nrustflags = ["--cfg", "cache_changed"]\n');
         case 'cargo clean':
-          await _run(Directory.fromUri(fixture.uri.resolve('rust/')), 'cargo',
-              ['clean']);
+          await _run(Directory.fromUri(fixture.uri.resolve('rust/')), 'cargo', [
+            'clean',
+          ]);
         case 'library removal':
           final name = Platform.isWindows
               ? 'cache_probe.dll'
               : Platform.isMacOS
-                  ? 'libcache_probe.dylib'
-                  : 'libcache_probe.so';
-          await File.fromUri(fixture.uri.resolve('rust/target/release/$name'))
-              .delete();
+              ? 'libcache_probe.dylib'
+              : 'libcache_probe.so';
+          await File.fromUri(
+            fixture.uri.resolve('rust/target/release/$name'),
+          ).delete();
       }
 
-      await _expectAnswer(fixture,
-          change == 'build.rs' || change == '.cargo/config.toml' ? 2 : 1);
+      await _expectAnswer(
+        fixture,
+        change == 'build.rs' || change == '.cargo/config.toml' ? 2 : 1,
+      );
     }, timeout: const Timeout(Duration(minutes: 5)));
   }
 }
 
 Future<void> _prepareFixture(Directory fixture) async {
   final library = await Isolate.resolvePackageUri(
-    Uri.parse(
-        'package:calivene_utils/calivene_utils.dart'),
+    Uri.parse('package:calivene_utils/calivene_utils.dart'),
   );
   final packageRoot = library!.resolve('../').toFilePath();
   await File.fromUri(fixture.uri.resolve('pubspec.yaml')).writeAsString('''
@@ -116,8 +142,9 @@ dependencies:
 import 'package:calivene_utils/calivene_utils.dart';
 Future<void> main(List<String> args) => simpleBuild(args);
 ''');
-  await Directory.fromUri(fixture.uri.resolve('rust/src/'))
-      .create(recursive: true);
+  await Directory.fromUri(
+    fixture.uri.resolve('rust/src/'),
+  ).create(recursive: true);
   await File.fromUri(fixture.uri.resolve('rust/Cargo.toml')).writeAsString('''
 [package]
 name = "cache_probe"
@@ -147,24 +174,35 @@ void main() {
 }
 
 Future<void> _expectAnswer(Directory fixture, int answer) async {
-  final output =
-      await _run(fixture, Platform.resolvedExecutable, ['run', 'probe.dart']);
+  final output = await _run(fixture, Platform.resolvedExecutable, [
+    'run',
+    'probe.dart',
+  ]);
   expect(output, contains('answer=$answer'));
 }
 
 Future<String> _run(
-    Directory directory, String executable, List<String> args) async {
-  stdout
-      .writeln('EXEC: $executable ${args.join(' ')} (cwd: ${directory.path})');
-  final process =
-      await Process.start(executable, args, workingDirectory: directory.path);
+  Directory directory,
+  String executable,
+  List<String> args,
+) async {
+  stdout.writeln(
+    'EXEC: $executable ${args.join(' ')} (cwd: ${directory.path})',
+  );
+  final process = await Process.start(
+    executable,
+    args,
+    workingDirectory: directory.path,
+  );
   final output = process.stdout.transform(utf8.decoder).join();
   final errors = process.stderr.transform(utf8.decoder).join();
-  final exitCode =
-      await process.exitCode.timeout(const Duration(minutes: 3), onTimeout: () {
-    process.kill();
-    throw TimeoutException('Timed out: $executable ${args.join(' ')}');
-  });
+  final exitCode = await process.exitCode.timeout(
+    const Duration(minutes: 3),
+    onTimeout: () {
+      process.kill();
+      throw TimeoutException('Timed out: $executable ${args.join(' ')}');
+    },
+  );
   final result = await output;
   expect(exitCode, 0, reason: '$result\n${await errors}');
   return result;

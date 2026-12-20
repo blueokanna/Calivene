@@ -63,32 +63,28 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
     });
 
-    addTestsErrorFunctionCall(
-        customNestedErrorReturnErrorTwinSse,
-        [
-          const CustomNestedErrorOuterTwinSse.one('hello'),
-          const CustomNestedErrorOuterTwinSse.two(
-            CustomNestedErrorInnerTwinSse.three('hello'),
-          ),
-          const CustomNestedErrorOuterTwinSse.two(
-            CustomNestedErrorInnerTwinSse.four(42),
-          ),
-        ],
-        (value) => allOf(isA<FrbException>(), equals(value)));
+    addTestsErrorFunctionCall(customNestedErrorReturnErrorTwinSse, [
+      const CustomNestedErrorOuterTwinSse.one('hello'),
+      const CustomNestedErrorOuterTwinSse.two(
+        CustomNestedErrorInnerTwinSse.three('hello'),
+      ),
+      const CustomNestedErrorOuterTwinSse.two(
+        CustomNestedErrorInnerTwinSse.four(42),
+      ),
+    ], (value) => allOf(isA<FrbException>(), equals(value)));
 
     addTestsErrorFunctionCall(
-        customStructErrorReturnErrorTwinSse,
-        [
-          const CustomStructErrorTwinSse(a: 'hello'),
-        ],
-        (value) => allOf(
-              isA<FrbException>(),
-              equals(value),
-              predicate(
-                (e) => e.toString() == 'CustomStructErrorTwinSse(a: hello)',
-                'has field-based toString',
-              ),
-            ));
+      customStructErrorReturnErrorTwinSse,
+      [const CustomStructErrorTwinSse(a: 'hello')],
+      (value) => allOf(
+        isA<FrbException>(),
+        equals(value),
+        predicate(
+          (e) => e.toString() == 'CustomStructErrorTwinSse(a: hello)',
+          'has field-based toString',
+        ),
+      ),
+    );
   });
 
   group('example-based tests', () {
@@ -129,9 +125,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       });
 
       test('Do not throw CustomStructError non static method', () async {
-        final value = CustomStructTwinSse(
-          message: "hello",
-        );
+        final value = CustomStructTwinSse(message: "hello");
 
         expect(value.toString(), 'CustomStructTwinSse(message: hello)');
         expect(await value.nonstaticReturnCustomStructOkTwinSse(), 3);
@@ -213,10 +207,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       );
 
       test('Do not throw CustomError static method', () async {
-        expect(
-          await SomeStructTwinSse.staticReturnOkCustomErrorTwinSse(),
-          3,
-        );
+        expect(await SomeStructTwinSse.staticReturnOkCustomErrorTwinSse(), 3);
       });
 
       test('Do not throw CustomError', () async {

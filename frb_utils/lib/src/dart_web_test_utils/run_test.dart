@@ -24,8 +24,9 @@ Future<void> executeTestWeb(TestWebConfig config) async {
   final webRoot = '$dartRoot/web';
   print('executeTestWeb: Pick dartRoot=$dartRoot');
 
-  List<String> cargoArgs =
-      config.rustFeatures.expand((x) => ['--features', x]).toList();
+  List<String> cargoArgs = config.rustFeatures
+      .expand((x) => ['--features', x])
+      .toList();
 
   print('executeTestWeb: compile');
   await executeBuildWeb(
@@ -97,16 +98,16 @@ Handler _createWebSocketHandler({
 const _kTestEntrypointHttpName = 'test_entrypoint.html';
 
 Handler _createIndexFileHandler({required bool wasm}) => (request) {
-      if (request.url.path == _kTestEntrypointHttpName) {
-        return Response.ok(
-          testEntrypointHtmlContent(
-            wasm ? kWasmEntrypointScript : kJsEntrypointScript,
-          ),
-          headers: {HttpHeaders.contentTypeHeader: 'text/html'},
-        );
-      }
-      return Response.notFound(null);
-    };
+  if (request.url.path == _kTestEntrypointHttpName) {
+    return Response.ok(
+      testEntrypointHtmlContent(
+        wasm ? kWasmEntrypointScript : kJsEntrypointScript,
+      ),
+      headers: {HttpHeaders.contentTypeHeader: 'text/html'},
+    );
+  }
+  return Response.notFound(null);
+};
 
 Future<Browser> _launchBrowser({
   required String baseAddr,
@@ -144,10 +145,7 @@ String? browserExecutablePathFromEnvironment(
   Map<String, String> environment, {
   required bool isInContainer,
 }) {
-  for (final key in [
-    'PUPPETEER_EXECUTABLE_PATH',
-    'CHROME_EXECUTABLE',
-  ]) {
+  for (final key in ['PUPPETEER_EXECUTABLE_PATH', 'CHROME_EXECUTABLE']) {
     final value = environment[key]?.trim();
     if (value != null && value.isNotEmpty) return value;
   }

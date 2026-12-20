@@ -32,23 +32,19 @@ Future<void> main({
         );
       });
 
-      test(
-        'after call, the object cannot be used again',
-        () async {
-          final obj = await rustAutoOpaqueReturnOwnTwinMoi(initial: 100);
-          await futurizeVoidTwinMoi(
-            rustAutoOpaqueArgOwnTwinMoi(arg: obj, expect: 100),
-          );
+      test('after call, the object cannot be used again', () async {
+        final obj = await rustAutoOpaqueReturnOwnTwinMoi(initial: 100);
+        await futurizeVoidTwinMoi(
+          rustAutoOpaqueArgOwnTwinMoi(arg: obj, expect: 100),
+        );
 
-          expect(obj.isDisposed, true);
+        expect(obj.isDisposed, true);
 
-          await expectLater(
-            () => rustAutoOpaqueArgBorrowTwinMoi(arg: obj, expect: 100),
-            throwsA(isA<DroppableDisposedException>()),
-          );
-        },
-        skip: skipDisposedRustAutoOpaqueArgumentTest,
-      );
+        await expectLater(
+          () => rustAutoOpaqueArgBorrowTwinMoi(arg: obj, expect: 100),
+          throwsA(isA<DroppableDisposedException>()),
+        );
+      }, skip: skipDisposedRustAutoOpaqueArgumentTest);
     });
 
     group('arg ref', () {
@@ -92,11 +88,7 @@ Future<void> main({
         expect(obj.isDisposed, false);
 
         await futurizeVoidTwinMoi(
-          rustAutoOpaqueArgMutBorrowTwinMoi(
-            arg: obj,
-            expect: 101,
-            adder: 10,
-          ),
+          rustAutoOpaqueArgMutBorrowTwinMoi(arg: obj, expect: 101, adder: 10),
         );
 
         expect(obj.isDisposed, false);
@@ -208,16 +200,12 @@ Future<void> main({
   group('complex type signatures', () {
     test('plus sign', () async {
       final obj = await rustAutoOpaquePlusSignReturnTwinMoi();
-      await futurizeVoidTwinMoi(
-        rustAutoOpaquePlusSignArgTwinMoi(arg: obj),
-      );
+      await futurizeVoidTwinMoi(rustAutoOpaquePlusSignArgTwinMoi(arg: obj));
     });
 
     test('callable', () async {
       final obj = await rustAutoOpaqueCallableReturnTwinMoi();
-      await futurizeVoidTwinMoi(
-        rustAutoOpaqueCallableArgTwinMoi(arg: obj),
-      );
+      await futurizeVoidTwinMoi(rustAutoOpaqueCallableArgTwinMoi(arg: obj));
     });
   });
 
@@ -306,23 +294,24 @@ Future<void> main({
 
   test('enum opaque type', () async {
     final obj = await rustAutoOpaqueEnumReturnOwnTwinMoi();
-    await futurizeVoidTwinMoi(
-      rustAutoOpaqueEnumArgBorrowTwinMoi(arg: obj),
-    );
+    await futurizeVoidTwinMoi(rustAutoOpaqueEnumArgBorrowTwinMoi(arg: obj));
   });
 
-  test('stream sink',
-      skip: skipWebStreamFlake(
-        twin: 'TwinMoi',
-        jsModes: ['Normal', 'Moi', 'SseMoi'],
-        pde: null,
-      ), () async {
-    final stream = rustAutoOpaqueStreamSinkTwinMoi();
-    final obj = (await stream.toList()).single;
-    await futurizeVoidTwinMoi(
-      rustAutoOpaqueArgBorrowTwinMoi(arg: obj, expect: 42),
-    );
-  });
+  test(
+    'stream sink',
+    skip: skipWebStreamFlake(
+      twin: 'TwinMoi',
+      jsModes: ['Normal', 'Moi', 'SseMoi'],
+      pde: null,
+    ),
+    () async {
+      final stream = rustAutoOpaqueStreamSinkTwinMoi();
+      final obj = (await stream.toList()).single;
+      await futurizeVoidTwinMoi(
+        rustAutoOpaqueArgBorrowTwinMoi(arg: obj, expect: 42),
+      );
+    },
+  );
 
   test('vec of opaque', () async {
     final vec = await rustAutoOpaqueReturnVecOwnTwinMoi();
@@ -362,9 +351,7 @@ Future<void> main({
 
     test('it can be inside a struct used as return type', () async {
       final obj = await rustAutoOpaqueExplicitReturnStructTwinMoi();
-      await futurizeVoidTwinMoi(
-        rustAutoOpaqueExplicitStructTwinMoi(arg: obj),
-      );
+      await futurizeVoidTwinMoi(rustAutoOpaqueExplicitStructTwinMoi(arg: obj));
     });
 
     group('it can be used with automatic (implicit) ones', () {
@@ -401,10 +388,7 @@ Future<void> main({
       final a = await rustAutoOpaqueReturnOwnTwinMoi(initial: 100);
       final b = await rustAutoOpaqueReturnOwnTwinMoi(initial: 200);
       expect(
-        await rustAutoOpaqueBorrowAndMutBorrowTwinMoi(
-          borrow: a,
-          mutBorrow: b,
-        ),
+        await rustAutoOpaqueBorrowAndMutBorrowTwinMoi(borrow: a, mutBorrow: b),
         300,
       );
     });
@@ -413,10 +397,7 @@ Future<void> main({
   group('borrow + borrow', () {
     test('when same object', () async {
       final obj = await rustAutoOpaqueReturnOwnTwinMoi(initial: 100);
-      expect(
-        await rustAutoOpaqueBorrowAndBorrowTwinMoi(a: obj, b: obj),
-        200,
-      );
+      expect(await rustAutoOpaqueBorrowAndBorrowTwinMoi(a: obj, b: obj), 200);
     });
 
     test('when different object', () async {

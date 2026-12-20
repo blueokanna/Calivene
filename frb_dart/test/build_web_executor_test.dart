@@ -16,8 +16,14 @@ void main() {
     };
     expect(resolveWasmToolchain(null, env), 'nightly-2026-11-08');
     expect(resolveWasmToolchain('custom', env), 'custom');
-    expect(resolveWasmToolchain(null, const {'RUSTUP_TOOLCHAIN': 'stable'}), 'nightly');
-    expect(resolveWasmToolchain(null, const {'CALIVENE_WASM_TOOLCHAIN': '  '}), 'nightly');
+    expect(
+      resolveWasmToolchain(null, const {'RUSTUP_TOOLCHAIN': 'stable'}),
+      'nightly',
+    );
+    expect(
+      resolveWasmToolchain(null, const {'CALIVENE_WASM_TOOLCHAIN': '  '}),
+      'nightly',
+    );
   });
 
   test('wasm-pack retains unrelated wrappers without cargo llvm-cov', () {
@@ -213,7 +219,10 @@ void main() {
       expect(wasmPack.arguments, containsAll(['--features', 'demo_feature']));
       expect(
         wasmPack.env,
-        containsPair('RUSTUP_TOOLCHAIN', resolveWasmToolchain(null, Platform.environment)),
+        containsPair(
+          'RUSTUP_TOOLCHAIN',
+          resolveWasmToolchain(null, Platform.environment),
+        ),
       );
       expect(
         wasmPack.env,

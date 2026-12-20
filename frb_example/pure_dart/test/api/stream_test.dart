@@ -47,7 +47,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
   Future<void> testHandleStream(
     Stream<LogTwinNormal> Function({required int key, required int max})
-        handleStreamFunction,
+    handleStreamFunction,
   ) async {
     final max = 5;
     final key = 8;
@@ -61,36 +61,42 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(cnt, max);
   }
 
-  test('dart call handle_stream_sink_at_1',
-      skip: skipWebStreamFlake(
-        twin: 'TwinNormal',
-        jsModes: ['RustAsyncSse'],
-      ), () async {
-    await testHandleStream(handleStreamSinkAt1TwinNormal);
-  });
+  test(
+    'dart call handle_stream_sink_at_1',
+    skip: skipWebStreamFlake(twin: 'TwinNormal', jsModes: ['RustAsyncSse']),
+    () async {
+      await testHandleStream(handleStreamSinkAt1TwinNormal);
+    },
+  );
 
-  test('dart call handle_stream_sink_at_2',
-      skip: skipWebStreamFlake(
-        twin: 'TwinNormal',
-        wasmModes: ['RustAsync'],
-        pde: true,
-      ), () async {
-    await testHandleStream(handleStreamSinkAt2TwinNormal);
-  });
+  test(
+    'dart call handle_stream_sink_at_2',
+    skip: skipWebStreamFlake(
+      twin: 'TwinNormal',
+      wasmModes: ['RustAsync'],
+      pde: true,
+    ),
+    () async {
+      await testHandleStream(handleStreamSinkAt2TwinNormal);
+    },
+  );
 
   final streamSinkAt3WebFlake = skipWebStreamFlake(
     twin: 'TwinNormal',
     wasmModes: ['Normal'],
     pde: true,
   );
-  test('dart call handle_stream_sink_at_3',
-      retry: streamSinkAt3WebFlake == null ? null : 1, () async {
-    await testHandleStream(handleStreamSinkAt3TwinNormal);
-  });
+  test(
+    'dart call handle_stream_sink_at_3',
+    retry: streamSinkAt3WebFlake == null ? null : 1,
+    () async {
+      await testHandleStream(handleStreamSinkAt3TwinNormal);
+    },
+  );
 
   test('stream_sink_fixed_sized_primitive_array_twin_normal', () async {
-    final output =
-        await streamSinkFixedSizedPrimitiveArrayTwinNormal().toList();
+    final output = await streamSinkFixedSizedPrimitiveArrayTwinNormal()
+        .toList();
     expect(output, [
       orderedEquals([1, 2]),
       orderedEquals([3, 4]),

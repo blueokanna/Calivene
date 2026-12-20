@@ -32,23 +32,19 @@ Future<void> main({
         );
       });
 
-      test(
-        'after call, the object cannot be used again',
-        () async {
-          final obj = await rustAutoOpaqueReturnOwnTwinSyncSse(initial: 100);
-          await futurizeVoidTwinSyncSse(
-            rustAutoOpaqueArgOwnTwinSyncSse(arg: obj, expect: 100),
-          );
+      test('after call, the object cannot be used again', () async {
+        final obj = await rustAutoOpaqueReturnOwnTwinSyncSse(initial: 100);
+        await futurizeVoidTwinSyncSse(
+          rustAutoOpaqueArgOwnTwinSyncSse(arg: obj, expect: 100),
+        );
 
-          expect(obj.isDisposed, true);
+        expect(obj.isDisposed, true);
 
-          await expectLater(
-            () => rustAutoOpaqueArgBorrowTwinSyncSse(arg: obj, expect: 100),
-            throwsA(isA<DroppableDisposedException>()),
-          );
-        },
-        skip: skipDisposedRustAutoOpaqueArgumentTest,
-      );
+        await expectLater(
+          () => rustAutoOpaqueArgBorrowTwinSyncSse(arg: obj, expect: 100),
+          throwsA(isA<DroppableDisposedException>()),
+        );
+      }, skip: skipDisposedRustAutoOpaqueArgumentTest);
     });
 
     group('arg ref', () {
@@ -79,7 +75,10 @@ Future<void> main({
         final obj = await rustAutoOpaqueReturnOwnTwinSyncSse(initial: 100);
         await futurizeVoidTwinSyncSse(
           rustAutoOpaqueArgMutBorrowTwinSyncSse(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
         expect(obj.isDisposed, false);
       });
@@ -88,7 +87,10 @@ Future<void> main({
         final obj = await rustAutoOpaqueReturnOwnTwinSyncSse(initial: 100);
         await futurizeVoidTwinSyncSse(
           rustAutoOpaqueArgMutBorrowTwinSyncSse(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
 
         expect(obj.isDisposed, false);
@@ -117,7 +119,10 @@ Future<void> main({
 
         await futurizeVoidTwinSyncSse(
           rustAutoOpaqueArgMutBorrowTwinSyncSse(
-              arg: obj, expect: 100, adder: 1),
+            arg: obj,
+            expect: 100,
+            adder: 1,
+          ),
         );
 
         // expect internal data to change
@@ -197,7 +202,8 @@ Future<void> main({
       final b = await rustAutoOpaqueReturnOwnTwinSyncSse(initial: 20);
 
       await futurizeVoidTwinSyncSse(
-          rustAutoOpaqueTwoArgsTwinSyncSse(a: a, b: b));
+        rustAutoOpaqueTwoArgsTwinSyncSse(a: a, b: b),
+      );
     });
 
     test('call rustAutoOpaqueNormalAndOpaqueArgTwinSyncSse', () async {
@@ -316,18 +322,21 @@ Future<void> main({
     );
   });
 
-  test('stream sink',
-      skip: skipWebStreamFlake(
-        twin: 'TwinSyncSse',
-        jsModes: ['Normal', 'Moi', 'SseMoi'],
-        pde: null,
-      ), () async {
-    final stream = rustAutoOpaqueStreamSinkTwinSyncSse();
-    final obj = (await stream.toList()).single;
-    await futurizeVoidTwinSyncSse(
-      rustAutoOpaqueArgBorrowTwinSyncSse(arg: obj, expect: 42),
-    );
-  });
+  test(
+    'stream sink',
+    skip: skipWebStreamFlake(
+      twin: 'TwinSyncSse',
+      jsModes: ['Normal', 'Moi', 'SseMoi'],
+      pde: null,
+    ),
+    () async {
+      final stream = rustAutoOpaqueStreamSinkTwinSyncSse();
+      final obj = (await stream.toList()).single;
+      await futurizeVoidTwinSyncSse(
+        rustAutoOpaqueArgBorrowTwinSyncSse(arg: obj, expect: 42),
+      );
+    },
+  );
 
   test('vec of opaque', () async {
     final vec = await rustAutoOpaqueReturnVecOwnTwinSyncSse();

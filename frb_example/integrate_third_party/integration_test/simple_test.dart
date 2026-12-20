@@ -18,8 +18,10 @@ void main() {
     addTearDown(recorder.dispose);
     final options = await MediaRecorderOptions.default_();
     options.mimeType = 'audio/wav';
-    expect(await MediaRecorder.isTypeSupported(mimeType: options.mimeType), isTrue);
-    final wav = await MediaRecorder.newWithOptions(stream: stream, options: options);
+    expect(await MediaRecorder.isTypeSupported(mimeType: options.mimeType),
+        isTrue);
+    final wav =
+        await MediaRecorder.newWithOptions(stream: stream, options: options);
     addTearDown(wav.dispose);
     expect(await stream.getTracks(), isEmpty);
   });
@@ -31,7 +33,8 @@ void main() {
     options.mimeType = 'application/octet-stream';
     await expectLater(
       MediaRecorder.newWithOptions(stream: stream, options: options),
-      throwsA(isA<AnyhowException>().having((error) => error.message, 'message', contains('application/octet-stream'))),
+      throwsA(isA<AnyhowException>().having((error) => error.message, 'message',
+          contains('application/octet-stream'))),
     );
     expect(await stream.getTracks(), isEmpty);
   });

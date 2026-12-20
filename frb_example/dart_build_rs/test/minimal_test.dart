@@ -16,22 +16,24 @@ Future<void> main() async {
   });
   print('Action: Configure tests (end)');
 
-  test('build.rs bindings deliver Rust logs to Dart logging (fix #3402)',
-      () async {
-    const message = 'build.rs logging regression';
-    final previousLevel = Logger.root.level;
-    Logger.root.level = Level.ALL;
-    addTearDown(() => Logger.root.level = previousLevel);
+  test(
+    'build.rs bindings deliver Rust logs to Dart logging (fix #3402)',
+    () async {
+      const message = 'build.rs logging regression';
+      final previousLevel = Logger.root.level;
+      Logger.root.level = Level.ALL;
+      addTearDown(() => Logger.root.level = previousLevel);
 
-    final recordFuture = Logger.root.onRecord
-        .firstWhere((record) => record.message == message)
-        .timeout(const Duration(seconds: 10));
+      final recordFuture = Logger.root.onRecord
+          .firstWhere((record) => record.message == message)
+          .timeout(const Duration(seconds: 10));
 
-    await emitLogMessage(message: message);
-    final record = await recordFuture;
+      await emitLogMessage(message: message);
+      final record = await recordFuture;
 
-    expect(record.message, message);
-    expect(record.level, Level.WARNING);
-    expect(record.loggerName, 'frb_build_rs_test');
-  });
+      expect(record.message, message);
+      expect(record.level, Level.WARNING);
+      expect(record.loggerName, 'frb_build_rs_test');
+    },
+  );
 }

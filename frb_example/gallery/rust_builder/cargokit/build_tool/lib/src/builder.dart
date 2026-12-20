@@ -168,9 +168,7 @@ class RustBuilder {
         'run',
         _effectiveToolchain,
         'cargo',
-        _useZigBuild
-            ? 'zigbuild'
-            : 'build',
+        _useZigBuild ? 'zigbuild' : 'build',
         ...extraArgs,
         '--manifest-path',
         manifestPath,
@@ -178,10 +176,7 @@ class RustBuilder {
         environment.crateInfo.packageName,
         if (!environment.configuration.isDebug) '--release',
         '--target',
-        target.rust +
-            (_useZigBuild
-                ? '.${environment.glibcVersion!}'
-                : ""),
+        target.rust + (_useZigBuild ? '.${environment.glibcVersion!}' : ""),
         '--target-dir',
         environment.targetTempDir,
       ],
@@ -239,7 +234,8 @@ class RustBuilder {
     final sdkPath =
         environment.ohosSdkHome ?? Platform.environment['OHOS_SDK_HOME'];
     if (sdkPath == null || sdkPath.trim().isEmpty) {
-      throw BuildException('Set OHOS_SDK_HOME to the OHOS SDK native directory.');
+      throw BuildException(
+          'Set OHOS_SDK_HOME to the OHOS SDK native directory.');
     }
     final exe = Platform.isWindows ? '.exe' : '';
     String tool(String name) => path.join(sdkPath, 'llvm', 'bin', '$name$exe');

@@ -90,7 +90,11 @@ Future<void> generatePureDartPde({
           );
 
         case 'calivene.yaml':
-          return simpleReplaceString(text, '\nfull_dep: true', '');
+          return simpleReplaceString(
+            text.replaceAll('\r\n', '\n'),
+            '\nfull_dep: true',
+            '',
+          );
 
         case 'rust/src/api/mod.rs':
           return '''

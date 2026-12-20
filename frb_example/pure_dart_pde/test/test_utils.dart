@@ -88,14 +88,15 @@ String? skipWebStreamFlake({
   List<String> wasmModes = const [],
   bool? pde = false,
 }) {
-  final isPde =
-      RustLib.kDefaultExternalLibraryLoaderConfig.stem.endsWith('_pde');
+  final isPde = RustLib.kDefaultExternalLibraryLoaderConfig.stem.endsWith(
+    '_pde',
+  );
   if (!kIsWeb || (pde != null && pde != isPde)) return null;
 
   final modes = kIsDartWasm ? wasmModes : jsModes;
   return modes.contains(twin.substring('Twin'.length))
       ? 'Known intermittent Web stream failure: '
-          'upstream PR #3458'
+            'upstream PR #3458'
       : null;
 }
 

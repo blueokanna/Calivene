@@ -19,8 +19,9 @@ Module _loadModule() {
   // Standalone AOT executables have no package resolver. Distribute the
   // module alongside the executable in that case.
   final uri = Isolate.resolvePackageUriSync(
-    Uri.parse('package:calivene_config/calivene_config.wasm'),
-  ) ?? Platform.script.resolve('calivene_config.wasm');
+        Uri.parse('package:calivene_config/calivene_config.wasm'),
+      ) ??
+      Platform.script.resolve('calivene_config.wasm');
   final bytes = File.fromUri(uri).readAsBytesSync();
   return Module(bytes.buffer);
 }

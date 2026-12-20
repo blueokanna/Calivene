@@ -27,8 +27,9 @@ Widget body(RustState state) {
       for (final filter in Filter.values)
         TextButton(
           onPressed: () => state.filter = filter,
-          child: Text(filter.name)
-              .textColor(state.filter == filter ? Colors.blue : Colors.black87),
+          child: Text(
+            filter.name,
+          ).textColor(state.filter == filter ? Colors.blue : Colors.black87),
         ),
     ].toRow(),
   ].toColumn().padding(all: 16);

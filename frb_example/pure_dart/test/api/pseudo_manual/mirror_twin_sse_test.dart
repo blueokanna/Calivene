@@ -52,19 +52,19 @@ Future<void> main({bool skipRustLibInit = false}) async {
     _testAppSettings(settings[1]);
   });
 
-  test('dart call mirror_struct_stream',
-      skip: skipWebStreamFlake(
-        twin: 'TwinSse',
-        wasmModes: ['Sse'],
-      ), () async {
-    final ret = await mirrorStructStreamTwinSse().first;
-    _testAppSettings(ret.a);
-    expect(ret.b.content, true);
-    expect(ret.c[0], MyEnum.true_);
-    expect(ret.c[1], MyEnum.false_);
-    _testAppSettings(ret.d[0]);
-    _testAppSettings(ret.d[1]);
-  });
+  test(
+    'dart call mirror_struct_stream',
+    skip: skipWebStreamFlake(twin: 'TwinSse', wasmModes: ['Sse']),
+    () async {
+      final ret = await mirrorStructStreamTwinSse().first;
+      _testAppSettings(ret.a);
+      expect(ret.b.content, true);
+      expect(ret.c[0], MyEnum.true_);
+      expect(ret.c[1], MyEnum.false_);
+      _testAppSettings(ret.d[0]);
+      _testAppSettings(ret.d[1]);
+    },
+  );
 
   test('dart call mirror_tuple_stream', () async {
     final (settings, rawStringEnum) = await mirrorTupleStreamTwinSse().first;
@@ -95,10 +95,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
   });
 
   test('dart call repeatSequence()', () async {
-    var sequences = await repeatSequenceTwinSse(
-      seq: 1,
-      times: BigInt.from(10),
-    );
+    var sequences = await repeatSequenceTwinSse(seq: 1, times: BigInt.from(10));
     expect(
       sequences.field0.toList(),
       Int32List.fromList([1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
