@@ -3,7 +3,7 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/generalized_typed_data/generalized_typed_data.dart';
+import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
 
 /// Read-only buffer for reading sequentially from a [ByteData] instance.
 ///
@@ -24,7 +24,9 @@ class ReadBuffer {
 
   /// Reads a Uint8 from the buffer.
   int getUint8() {
-    return data.getUint8(_position++);
+    final value = data.getUint8(_position);
+    _position++;
+    return value;
   }
 
   /// Reads a Uint16 from the buffer.
@@ -54,7 +56,9 @@ class ReadBuffer {
   // NOTE ADD some of these functions
   /// Reads an Int8 from the buffer.
   int getInt8({Endian? endian}) {
-    return data.getInt8(_position++);
+    final value = data.getInt8(_position);
+    _position++;
+    return value;
   }
 
   /// Reads an Int16 from the buffer.
@@ -132,11 +136,7 @@ class ReadBuffer {
 
   /// Reads the given number of Uint64s from the buffer.
   Uint64List getUint64List(int length) {
-    final ans = Uint64List(length);
-    for (var i = 0; i < length; ++i) {
-      ans[i] = getBigUint64();
-    }
-    return ans;
+    return Uint64List.fromHostBytes(_readListBytes(length, 8));
   }
 
   /// Reads the given number of Int8s from the buffer.
@@ -156,11 +156,7 @@ class ReadBuffer {
 
   /// Reads the given number of Int64s from the buffer.
   Int64List getInt64List(int length) {
-    final ans = Int64List(length);
-    for (var i = 0; i < length; ++i) {
-      ans[i] = getBigInt64();
-    }
-    return ans;
+    return Int64List.fromHostBytes(_readListBytes(length, 8));
   }
 
   /// Reads the given number of Float32s from the buffer

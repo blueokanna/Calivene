@@ -13,6 +13,7 @@ pub struct MirTypeStructRef {
     pub is_exception: bool,
 }
 
+#[njson(transparent)]
 pub struct MirStructIdent(pub NamespacedName);
 
 pub struct MirStruct {
@@ -105,11 +106,7 @@ impl From<NamespacedName> for MirStructIdent {
 }
 
 pub fn rust_brackets_pair(keyword_arg: bool) -> (char, char) {
-    if keyword_arg {
-        ('{', '}')
-    } else {
-        ('(', ')')
-    }
+    if keyword_arg { ('{', '}') } else { ('(', ')') }
 }
 
 #[cfg(test)]

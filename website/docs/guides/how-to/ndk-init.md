@@ -6,9 +6,9 @@ and see "android context was not initialized" error, or want to know more about`
 :::
 
 Related issues:
-[#1323](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1323),
-[#1868](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1868),
-[#2466](https://github.com/fzyzcjy/flutter_rust_bridge/issues/2466).
+upstream issue #1323,
+upstream issue #1868,
+upstream issue #2466.
 
 ## Method 1
 

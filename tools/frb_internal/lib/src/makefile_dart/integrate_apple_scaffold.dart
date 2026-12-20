@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:path/path.dart' as path;
 
 // Linux-side raw create/integrate does not preserve the checked-in Apple scaffold.

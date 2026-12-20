@@ -62,7 +62,7 @@ fn generate_impl_decode_jsvalue_for_type(
         .map(|body| Acc {
             web: generate_impl_decode_code_block(
                 &ty.rust_api_type(),
-                "flutter_rust_bridge::for_generated::wasm_bindgen::JsValue",
+                "calivene::for_generated::wasm_bindgen::JsValue",
                 body.as_ref(),
             )
             .into(),

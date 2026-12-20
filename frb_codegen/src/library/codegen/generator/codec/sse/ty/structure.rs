@@ -80,7 +80,7 @@ impl<'a> GeneralizedStructGenerator<'a> {
                 &override_struct_name.unwrap_or_else(|| self.st.name.style(lang)),
                 dart_constructor_postfix(
                     &self.st.name.name,
-                    &self.context.mir_pack.funcs_with_impl(),
+                    self.context.mir_pack.funcs_with_impl(),
                     self.context.as_api_dart_context(),
                 ),
                 &(self.st.fields.iter())

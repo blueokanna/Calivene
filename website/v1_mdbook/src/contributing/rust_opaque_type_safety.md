@@ -4,7 +4,7 @@
 ## Restrictions
 
 A `RustOpaque type` can be created from any Rust structure. 
-The `flutter_rust_bridge` async dart api requires the Rust type to be `Send` and `Sync`, due to the possible sharing of `RustOpaque type` by multiple `flutter_rust_bridge` executor threads.
+The `calivene` async dart api requires the Rust type to be `Send` and `Sync`, due to the possible sharing of `RustOpaque type` by multiple `calivene` executor threads.
 
 
 ## Ownership and GC

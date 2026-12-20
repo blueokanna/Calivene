@@ -21,7 +21,7 @@ Image credit: [Simpsons contributor](https://en.wikipedia.org/wiki/User:Simpsons
 Please [install Flutter](https://flutter.dev/docs/get-started/install) (optionally with [desktop support](https://flutter.dev/desktop) if you want to run app on desktop instead of cellphones), [install Rust](https://www.rust-lang.org/learn/get-started), and have some familiarity with them. Then get the example codebase:
 
 ```shell
-git clone https://github.com/fzyzcjy/flutter_rust_bridge && cd flutter_rust_bridge/frb_example/with_flutter
+git clone https://github.com/blueokanna/Calivene && cd calivene/frb_example/with_flutter
 ```
 
 ## Optional: Run generator
@@ -36,20 +36,20 @@ At this step you may need to [setup dependencies](./integrate/deps.md).
 
 ### Prelogue: Command details
 
-The [CI workflow](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/.github/workflows/ci.yaml) is useful if you want details of each command. The `flutter_android_test`, `flutter_ios_test`, `flutter_windows_test`, `flutter_macos_test` and `flutter_linux_test` demonstrates the exact commands needed to run this tutorial codebase from a brand new machine.
+The [CI workflow](https://github.com/blueokanna/Calivene/blob/main/.github/workflows/ci.yaml) is useful if you want details of each command. The `flutter_android_test`, `flutter_ios_test`, `flutter_windows_test`, `flutter_macos_test` and `flutter_linux_test` demonstrates the exact commands needed to run this tutorial codebase from a brand new machine.
 
 ### Android app
 See [Android setup](tutorial/setup_android.md)
 
 ### iOS app
 
-Modify `Cargo.toml` to change `cdylib` to `staticlib`, then run `cargo lipo && cp target/universal/debug/libflutter_rust_bridge_example.a ../ios/Runner` to build Rust and copy the static library. Then run the Flutter app normally such as `flutter run`.
+Modify `Cargo.toml` to change `cdylib` to `staticlib`, then run `cargo lipo && cp target/universal/debug/libcalivene_example.a ../ios/Runner` to build Rust and copy the static library. Then run the Flutter app normally such as `flutter run`.
 
 **Remark**: [This tutorial](https://stackoverflow.com/q/69515032/4619958) will help you automatically execute `cargo` builds when building Flutter app.
 
 ### Windows app
 
-Run it directly using `flutter run` assuming [Flutter desktop support](https://flutter.dev/desktop#set-up) has been configured. More details can be seen in [#66](https://github.com/fzyzcjy/flutter_rust_bridge/issues/66).
+Run it directly using `flutter run` assuming [Flutter desktop support](https://flutter.dev/desktop#set-up) has been configured. More details can be seen in upstream issue #66.
 
 ### Linux app
 
@@ -61,5 +61,5 @@ Same as Windows. (P.S. Under the hood, `cargo-xcode` is used to automate the pro
 
 ### Web (as a webpage)
 
-Install `flutter_rust_bridge_serve` to simplify the process of building and serving a WASM binary.
+Install `calivene_serve` to simplify the process of building and serving a WASM binary.
 See [Web setup](template/setup_web.md) for more details.

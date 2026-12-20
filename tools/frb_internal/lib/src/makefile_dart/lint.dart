@@ -4,12 +4,12 @@ import 'dart:io' show File;
 
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/misc.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/release.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/execute_process.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/misc_utils.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/misc.dart';
+import 'package:calivene_internal/src/makefile_dart/release.dart';
+import 'package:calivene_internal/src/utils/execute_process.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene_internal/src/utils/misc_utils.dart';
 import 'package:yaml/yaml.dart';
 
 part 'lint.g.dart';

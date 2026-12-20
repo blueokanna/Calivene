@@ -1,30 +1,30 @@
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
 import 'package:meta/meta.dart';
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 abstract class BaseCodec<S, E extends Object, WireSyncType> {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   const BaseCodec();
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   S decodeObject(dynamic raw);
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   S decodeWireSyncType(WireSyncType raw);
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   void freeWireSyncRust2Dart(
     WireSyncType raw,
     GeneralizedFrbRustBinding generalizedFrbRustBinding,
   );
 }
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 class CloseStreamException implements Exception {}
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 abstract class SimpleDecoder<S, E extends Object> {
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   S decode(int action) {
     switch (action) {
       case _Rust2DartAction.success:
@@ -46,15 +46,15 @@ abstract class SimpleDecoder<S, E extends Object> {
     }
   }
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @protected
   S decodeSuccess();
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @protected
   E decodeError();
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @protected
   Object decodePanic();
 }

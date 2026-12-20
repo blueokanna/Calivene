@@ -1,4 +1,4 @@
-name: flutter_rust_bridge_workspace
+name: calivene_workspace
 
 environment:
   sdk: ^3.11.0

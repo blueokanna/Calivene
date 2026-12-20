@@ -1,8 +1,8 @@
 use crate::codegen::ir::mir::field::MirField;
 use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::enumeration::MirVariantKind;
 use crate::codegen::ir::mir::ty::structure::MirStruct;
-use crate::codegen::ir::mir::ty::MirType;
 use itertools::Itertools;
 use log::info;
 
@@ -13,7 +13,7 @@ pub(crate) fn check_opaque_inside_translatable(pack: &MirPack) {
     if !hint_names.is_empty() {
         info!(
             "It is suggested (but not required) to wrap opaque inside non-opaque type with `RustAutoOpaque<..>`. \
-            See https://fzyzcjy.github.io/flutter_rust_bridge/guides/types/arbitrary/rust-auto-opaque/opaque-in-translatable for more details. \
+            See https://github.com/blueokanna/Calivene/blob/main/website/docs/guides/types/arbitrary/rust-auto-opaque/opaque-in-translatable.md for more details. \
             Related types: {}",
             hint_names.join(", "),
         );

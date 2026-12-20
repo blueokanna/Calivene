@@ -2,7 +2,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:test/test.dart';
 
 void main() {

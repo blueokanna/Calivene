@@ -1,3 +1,4 @@
+use crate::codegen::Config;
 use crate::codegen::config::internal_config::{
     GeneratorInternalConfig, GeneratorWireInternalConfig,
 };
@@ -11,7 +12,6 @@ use crate::codegen::generator::wire::dart::internal_config::{
 };
 use crate::codegen::generator::wire::rust::internal_config::GeneratorWireRustInternalConfig;
 use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
-use crate::codegen::Config;
 use crate::library::commands::cargo_metadata::execute_cargo_metadata;
 use crate::utils::dart_repository::get_dart_package_name;
 use crate::utils::path_utils::path_to_string;
@@ -170,10 +170,9 @@ fn compute_default_external_library_loader(
 }
 
 fn compute_default_external_library_stem(rust_crate_dir: &Path) -> anyhow::Result<String> {
-    let metadata = execute_cargo_metadata(&rust_crate_dir.join("Cargo.toml"))?;
-    let package = metadata
-        .root_package()
-        .context("cannot find root package")?;
+    let manifest_path = rust_crate_dir.join("Cargo.toml");
+    let metadata = execute_cargo_metadata(&manifest_path, false)?;
+    let package = metadata.package_at(&manifest_path)?;
     let target = (package.targets.iter())
         .find(|target| target.kind.iter().any(|kind| kind.contains("lib")))
         .context("cannot find target")?;
@@ -193,7 +192,7 @@ fn compute_dart_type_rename(config: &Config) -> anyhow::Result<HashMap<String, S
         Ok(vec![
             canonicalize_rust_type(raw)?,
             canonicalize_rust_type(&format!(
-                "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<{raw}>"
+                "calivene::for_generated::RustAutoOpaqueInner<{raw}>"
             ))?,
         ])
     }
@@ -351,9 +350,7 @@ mod tests {
             Some(&"DartType".to_owned())
         );
         assert_eq!(
-            rename.get(
-                "flutter_rust_bridge :: for_generated :: RustAutoOpaqueInner < crate :: Type < u8 > >"
-            ),
+            rename.get("calivene :: for_generated :: RustAutoOpaqueInner < crate :: Type < u8 > >"),
             Some(&"DartType".to_owned())
         );
         Ok(())

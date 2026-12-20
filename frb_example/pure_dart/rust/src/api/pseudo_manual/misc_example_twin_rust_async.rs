@@ -3,7 +3,7 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::auxiliary::sample_types::MySize;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 #[derive(Debug, Clone)]

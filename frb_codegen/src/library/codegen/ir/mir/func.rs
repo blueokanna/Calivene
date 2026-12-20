@@ -8,7 +8,6 @@ use crate::codegen::ir::mir::ty::delegate::{
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::trait_def::MirTypeTraitDef;
 use crate::codegen::ir::mir::ty::{MirContext, MirType, MirTypeTrait};
-use crate::if_then_some;
 use crate::utils::namespace::{Namespace, NamespacedName};
 use convert_case::{Case, Casing};
 use itertools::Itertools;
@@ -33,8 +32,8 @@ pub struct MirFunc {
     pub rust_call_code: Option<String>,
     pub rust_aop_after: Option<String>,
     pub impl_mode: MirFuncImplMode,
-    // Currently, we use serde only for tests. Since lineno can be unstable, we skip this field for comparison
-    #[serde(skip_serializing)]
+    // Keep diagnostic output independent of source line shifts.
+    #[njson(skip_serializing)]
     pub src_lineno_pseudo: usize,
 }
 
@@ -98,7 +97,8 @@ pub enum MirFuncAccessorMode {
 }
 }
 
-#[derive(Debug, Clone, Copy, Hash, Eq, PartialEq, serde::Serialize, strum_macros::Display)]
+crate::mir! {
+#[derive(Copy, strum_macros::Display)]
 pub enum OwnershipMode {
     /// "T"
     Owned,
@@ -106,6 +106,7 @@ pub enum OwnershipMode {
     Ref,
     /// "&mut T"
     RefMut,
+}
 }
 
 impl OwnershipMode {
@@ -135,9 +136,11 @@ impl MirFunc {
 
         // output
         self.output.normal.visit_types(f, mir_context);
-        let error_output = (self.output.error.as_ref().cloned())
-            .unwrap_or(MirType::Primitive(MirTypePrimitive::Unit));
-        error_output.visit_types(f, mir_context);
+        self.output
+            .error
+            .as_ref()
+            .unwrap_or(&MirType::Primitive(MirTypePrimitive::Unit))
+            .visit_types(f, mir_context);
 
         // extra (#1838)
         if let MirFuncOwnerInfo::Method(MirFuncOwnerInfoMethod {
@@ -150,8 +153,9 @@ impl MirFunc {
     }
 
     pub(crate) fn default_constructor_mode(&self) -> Option<MirFuncDefaultConstructorMode> {
-        let method_info =
-            if_then_some!(let MirFuncOwnerInfo::Method(info) = &self.owner , info).unwrap();
+        let MirFuncOwnerInfo::Method(method_info) = &self.owner else {
+            return None;
+        };
         if method_info.actual_method_name == "new" {
             if method_info.mode == MirFuncOwnerInfoMethodMode::Static
                 && self.mode == MirFuncMode::Sync
@@ -223,7 +227,7 @@ pub(crate) fn compute_interest_name_of_owner_ty(owner_ty: &MirType) -> Option<Na
         MirType::Delegate(MirTypeDelegate::Lifetimeable(ty)) => {
             return compute_interest_name_of_owner_ty(&MirType::RustAutoOpaqueImplicit(
                 ty.api_type.clone(),
-            ))
+            ));
         }
         MirType::TraitDef(ty) => ty.name.clone(),
         _ => return None,

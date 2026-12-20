@@ -5,7 +5,7 @@
 use crate::api::pseudo_manual::misc_example_twin_sync::WeekdaysTwinSync;
 use crate::api::pseudo_manual::newtype_pattern_twin_sync::NewTypeIntTwinSync;
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_optional_return_twin_sync(left: f64, right: f64) -> Option<f64> {
     if right == 0. {
         None
@@ -28,7 +28,7 @@ pub struct AttributeTwinSync {
     pub value: String,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_optional_struct_twin_sync(document: Option<String>) -> Option<ElementTwinSync> {
     document.map(|inner| ElementTwinSync {
         tag: Some("div".to_owned()),
@@ -66,7 +66,7 @@ pub struct ExoticOptionalsTwinSync {
     pub newtypeint: Option<NewTypeIntTwinSync>,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_optional_increment_twin_sync(
     opt: Option<ExoticOptionalsTwinSync>,
 ) -> Option<ExoticOptionalsTwinSync> {
@@ -116,7 +116,7 @@ pub fn handle_optional_increment_twin_sync(
     })
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_increment_boxed_optional_twin_sync(opt: Option<Box<f64>>) -> f64 {
     match opt {
         Some(e) => *e + 1.,
@@ -131,7 +131,7 @@ pub struct OptVecsTwinSync {
     pub buffers: Vec<Option<Vec<i32>>>,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_vec_of_opts_twin_sync(opt: OptVecsTwinSync) -> OptVecsTwinSync {
     fn handle<T>(mut opts: Vec<Option<T>>) -> Vec<Option<T>> {
         opts.push(None);
@@ -147,7 +147,7 @@ pub fn handle_vec_of_opts_twin_sync(opt: OptVecsTwinSync) -> OptVecsTwinSync {
 
 // Option<Box<T>> can't be sent to Dart,
 // but instead can be received by Rust.
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_option_box_arguments_twin_sync(
     i8box: Option<Box<i8>>,
     u8box: Option<Box<u8>>,
@@ -165,11 +165,11 @@ pub fn handle_option_box_arguments_twin_sync(
 
 // TODO move it to a non-auto-generated test
 // #[frb(sync)]
-// #[flutter_rust_bridge::frb(sync)] pub fn sync_option_twin_sync() -> anyhow::Result<Option<String>> {
+// #[calivene::frb(sync)] pub fn sync_option_twin_sync() -> anyhow::Result<Option<String>> {
 //     Ok(Some("42".to_owned()))
 // }
 //
 // #[frb(sync)]
-// #[flutter_rust_bridge::frb(sync)] pub fn sync_option_null_twin_sync() -> anyhow::Result<Option<String>> {
+// #[calivene::frb(sync)] pub fn sync_option_null_twin_sync() -> anyhow::Result<Option<String>> {
 //     Ok(None)
 // }

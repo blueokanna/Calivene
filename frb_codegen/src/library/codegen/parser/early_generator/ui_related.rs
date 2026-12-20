@@ -1,10 +1,11 @@
 use crate::codegen::ir::early_generator::pack::IrEarlyGeneratorPack;
 use crate::codegen::parser::hir::flat::extra_code_injector::{
-    inject_extra_codes, InjectExtraCodeBlock,
+    InjectExtraCodeBlock, inject_extra_codes,
 };
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
 use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
-use crate::utils::basic_code::parser::parse_dart_code;
+use crate::utils::basic_code::dart_header_code::DartHeaderCode;
+use crate::utils::basic_code::general_code::GeneralDartCode;
 
 pub(crate) fn generate(
     pack: &mut IrEarlyGeneratorPack,
@@ -24,7 +25,7 @@ pub(crate) fn generate(
         }],
     )?;
 
-    pack.hir_flat_pack.extra_dart_output_code += parse_dart_code(&generate_dart_boilerplate());
+    pack.hir_flat_pack.extra_dart_output_code += generate_dart_boilerplate();
 
     Ok(())
 }
@@ -41,8 +42,8 @@ fn should_enable_ui(pack: &mut IrEarlyGeneratorPack) -> anyhow::Result<bool> {
 
 fn generate_rust_boilerplate() -> String {
     r###"
-#[flutter_rust_bridge::frb(opaque)]
-#[flutter_rust_bridge::frb(dart_code = r#"
+#[calivene::frb(opaque)]
+#[calivene::frb(dart_code = r#"
     factory BaseRustState({required void Function() onMutate}) {
         final object = BaseRustState.empty();
         object.createNotifyUiStream().listen((_) => onMutate());
@@ -55,29 +56,38 @@ pub struct BaseRustState {
 }
 
 impl BaseRustState {
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn empty() -> Self {
         Self { notify_ui: None }
     }
 
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn create_notify_ui_stream(&mut self, sink: StreamSink<()>) {
         self.notify_ui = Some(sink);
     }
 
-    #[flutter_rust_bridge::frb(ignore)]
+    #[calivene::frb(ignore)]
     pub(crate) fn on_mutation(&self) {
-        self.notify_ui.as_ref().unwrap().add(()).unwrap()
+        // Mutations can precede attachment or race with the UI closing its port.
+        if let Some(sink) = &self.notify_ui {
+            let _ = sink.add(());
+        }
     }
 }
     "###
     .to_owned()
 }
 
-fn generate_dart_boilerplate() -> String {
-    r###"
-import 'package:flutter/material.dart';
-
+fn generate_dart_boilerplate() -> GeneralDartCode {
+    GeneralDartCode {
+        header: DartHeaderCode {
+            // The OHOS fork ships Material inside Flutter. Keep dart fix from migrating this import.
+            file_top: "\n// ignore_for_file: deprecated_member_use\n".to_owned(),
+            import: "import 'package:flutter/material.dart';".to_owned(),
+            ..Default::default()
+        },
+        body: r###"
+/// The app owns the Rust state returned by [state] and disposes it on unmount.
 Future<void> runRustApp<T>({
   required Widget Function(T state) body,
   required T Function() state,
@@ -114,6 +124,9 @@ class _MyAppState extends State<_MyApp> {
 
   @override
   void dispose() {
+    // The model owns the notification sink after setBaseState transfers it.
+    final state = widget.state;
+    if (state is RustOpaqueInterface) state.dispose();
     baseState.dispose();
     super.dispose();
   }
@@ -167,7 +180,7 @@ class _SyncTextFieldState extends State<SyncTextField> {
   @override
   void didUpdateWidget(covariant SyncTextField oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.text != widget.text) _controller.text = widget.text;
+    if (_controller.text != widget.text) _controller.text = widget.text;
   }
 
   @override
@@ -188,7 +201,8 @@ class _SyncTextFieldState extends State<SyncTextField> {
   }
 }
     "###
-    .to_owned()
+        .to_owned(),
+    }
 }
 
 #[cfg(test)]
@@ -210,8 +224,10 @@ mod tests {
     fn generates_dart_ui_boilerplate() {
         let code = generate_dart_boilerplate();
 
-        assert!(code.contains("Future<void> runRustApp"));
-        assert!(code.contains("class SyncTextField"));
-        assert!(code.contains("BaseRustState(onMutate"));
+        assert!(code.header.import.contains("package:flutter/material.dart"));
+        assert!(!code.body.contains("import '"));
+        assert!(code.body.contains("Future<void> runRustApp"));
+        assert!(code.body.contains("class SyncTextField"));
+        assert!(code.body.contains("BaseRustState(onMutate"));
     }
 }

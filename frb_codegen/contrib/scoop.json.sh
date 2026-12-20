@@ -1,25 +1,32 @@
 #!/bin/sh
 # Used to bootstrap a Scoop package.
 # If updating, prefer using the CI workflow to this script.
-set -e pipefail
-REPO="https://github.com/fzyzcjy/flutter_rust_bridge"
-MANIFEST=$(cargo read-manifest)
-VERSION=$(echo "$MANIFEST" | jq -r ".version")
-DESCRIPTION=$(echo "$MANIFEST" | jq -r ".description")
-NAME=$(echo "$MANIFEST" | jq -r ".name")
-LICENSE=$(echo "$MANIFEST" | jq -r ".license")
+set -eu
+REPO="https://github.com/blueokanna/Calivene"
+METADATA=$(cargo metadata --locked --no-deps --format-version 1)
+MANIFEST=$(printf '%s' "$METADATA" | jq -ce '.packages[] | select(.name == "calivene_codegen")')
+VERSION=$(printf '%s' "$MANIFEST" | jq -er '.version')
+DESCRIPTION=$(printf '%s' "$MANIFEST" | jq -ce '.description')
+NAME=$(printf '%s' "$MANIFEST" | jq -er '.name')
+LICENSE=$(printf '%s' "$MANIFEST" | jq -ce '.license')
 TAG="v$VERSION"
 URL64="$REPO/releases/download/$TAG/$NAME-x86_64-pc-windows-msvc-$TAG.zip"
 URL32="$REPO/releases/download/$TAG/$NAME-i686-pc-windows-msvc-$TAG.zip"
-HASH64=$(curl -L "$URL64.sha256")
-HASH32=$(curl -L "$URL32.sha256")
+HASH64=$(curl -fsSL "$URL64.sha256")
+HASH32=$(curl -fsSL "$URL32.sha256")
+for hash in "$HASH64" "$HASH32"; do
+    case "$hash" in
+        ''|*[!0123456789abcdefABCDEF]*) exit 1 ;;
+    esac
+    test "${#hash}" -eq 64
+done
 
 cat <<EOF
 {
     "version": "$VERSION",
-    "description": "$DESCRIPTION",
-    "homepage": "https://fzyzcjy.github.io/flutter_rust_bridge/",
-    "license": "$LICENSE",
+    "description": $DESCRIPTION,
+    "homepage": "$REPO",
+    "license": $LICENSE,
     "architecture": {
         "64bit": {
             "url": "$URL64",

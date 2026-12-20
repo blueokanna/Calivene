@@ -28,9 +28,9 @@ impl WireDartCodecDcoGeneratorDecoderTrait for RecordWireDartCodecDcoGenerator<'
 mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::ty::test_utils;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::structure::{MirStructIdent, MirTypeStructRef};
-    use crate::codegen::ir::mir::ty::MirType;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
     /// Emits an arity check and positional decoders for every record member.

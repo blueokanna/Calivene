@@ -1,5 +1,5 @@
 @TestOn('vm')
-import 'package:flutter_rust_bridge/src/platform_utils/_io.dart';
+import 'package:calivene/src/platform_utils/_io.dart';
 import 'package:test/test.dart';
 
 void main() {

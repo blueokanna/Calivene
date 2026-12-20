@@ -29,6 +29,6 @@ For example, seldomly used feature may appear near the top.
 * `#[frb(type_64bit_int)]`: Change how 64-bit integers are translated.
 
 For a up-to-date full list of supported attributes, please refer to the `FrbAttribute`
-of [this file](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/frb_codegen/src/library/codegen/parser/mir/parser/attribute.rs)
+of [this file](https://github.com/blueokanna/Calivene/blob/main/frb_codegen/src/library/codegen/parser/mir/parser/attribute.rs)
 (except that it is pascal case instead of snake case).
 To know more details of each attribute, the search bar at top-right may be useful.

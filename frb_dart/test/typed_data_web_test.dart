@@ -1,6 +1,6 @@
 @TestOn('browser')
-import 'package:flutter_rust_bridge/src/exceptions.dart';
-import 'package:flutter_rust_bridge/src/generalized_typed_data/generalized_typed_data.dart';
+import 'package:calivene/src/exceptions.dart';
+import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
 import 'package:test/test.dart';
 
 void main() {

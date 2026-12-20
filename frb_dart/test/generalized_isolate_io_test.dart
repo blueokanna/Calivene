@@ -1,5 +1,5 @@
 @TestOn('vm')
-import 'package:flutter_rust_bridge/src/generalized_isolate/generalized_isolate.dart';
+import 'package:calivene/src/generalized_isolate/generalized_isolate.dart';
 import 'package:test/test.dart';
 
 void main() {

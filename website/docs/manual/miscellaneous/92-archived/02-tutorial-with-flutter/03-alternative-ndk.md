@@ -39,8 +39,8 @@ you need to manually create four text files to redirect calls from libgcc to lib
    INPUT(-lunwind)
    ```
 
-## More details on NDK with flutter_rust_bridge
-For more details on how NDK works with `flutter_rust_bridge`, have a look at this article (integrate/android_tasks) please.
+## More details on NDK with calivene
+For more details on how NDK works with `calivene`, have a look at this article (integrate/android_tasks) please.
 
 [cargo-ndk]: https://github.com/bbqsrc/cargo-ndk
 [unable to find library -lgcc error]:https://github.com/bbqsrc/cargo-ndk/issues/22

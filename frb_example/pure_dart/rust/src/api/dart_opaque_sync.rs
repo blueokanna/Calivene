@@ -1,6 +1,6 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
-use flutter_rust_bridge::{frb, DartOpaque};
+use calivene::{frb, DartOpaque};
 
 #[frb(sync)]
 pub fn sync_loopback_twin_normal(opaque: DartOpaque) -> DartOpaque {

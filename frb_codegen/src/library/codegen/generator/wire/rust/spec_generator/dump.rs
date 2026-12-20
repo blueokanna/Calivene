@@ -7,19 +7,21 @@ use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::library::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::ty::WireRustCodecCstGeneratorDecoderTrait;
 use crate::library::codegen::generator::wire::rust::spec_generator::misc::ty::WireRustGeneratorMiscTrait;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::collections::HashMap;
 use strum::IntoEnumIterator;
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct WireRustDumpInfo {
     types: Vec<WireRustDumpInfoType>,
 }
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct WireRustDumpInfoType {
     safe_ident: String,
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     rust_wire_type: HashMap<Target, String>,
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     rust_wire_modifier: HashMap<Target, String>,
     wrapper_struct_name: Option<String>,
 }

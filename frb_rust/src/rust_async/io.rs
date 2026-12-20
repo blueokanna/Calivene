@@ -2,8 +2,8 @@ use std::future::Future;
 use std::panic::AssertUnwindSafe;
 pub use tokio::spawn;
 pub use tokio::sync::{RwLock, RwLockReadGuard, RwLockWriteGuard};
-pub use tokio::task::spawn_local;
 pub use tokio::task::JoinHandle;
+pub use tokio::task::spawn_local;
 
 pub trait BaseAsyncRuntime {
     fn spawn<F>(&self, future: F) -> JoinHandle<F::Output>
@@ -34,8 +34,8 @@ impl BaseAsyncRuntime for SimpleAsyncRuntime {
 
 /// Similar to tokio's `spawn_blocking`, except that you need to provide a second argumnet.
 ///
-/// If you are using flutter_rust_bridge, the second argument can be easily provided:
-/// Just use `FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()`.
+/// If you are using calivene, the second argument can be easily provided:
+/// Just use `CALIVENE_HANDLER.thread_pool()`.
 ///
 /// More formally, the second argument is defined as:
 ///
@@ -51,7 +51,7 @@ where
 
 #[cfg(test)]
 mod tests {
-    use super::{spawn_blocking_with, BaseAsyncRuntime, SimpleAsyncRuntime};
+    use super::{BaseAsyncRuntime, SimpleAsyncRuntime, spawn_blocking_with};
 
     /// Runs spawned futures on the dedicated Tokio runtime.
     #[test]

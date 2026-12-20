@@ -1,7 +1,7 @@
 # Scanning
 
 The first step is to configure to scan the third-party crate.
-This is fairly simple - just modify `flutter_rust_bridge.yaml` and change to something like:
+This is fairly simple - just modify `calivene.yaml` and change to something like:
 
 ```yaml
 rust_input: crate::api,interesting_third_party_crate_name

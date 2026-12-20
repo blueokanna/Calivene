@@ -1,14 +1,12 @@
 use crate::codegen::generator::acc::Acc;
-use crate::codegen::generator::misc::target::{Target, TargetOrCommon};
+use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::misc::text_generator_utils::{
     generate_text_respecting_web_flag, section_header_comment,
 };
 use crate::codegen::generator::wire::rust::internal_config::GeneratorWireRustInternalConfig;
+use crate::codegen::generator::wire::rust::spec_generator::WireRustOutputSpec;
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::ExternFunc;
 use crate::codegen::generator::wire::rust::spec_generator::output_code::WireRustOutputCode;
-use crate::codegen::generator::wire::rust::spec_generator::WireRustOutputSpec;
-use itertools::Itertools;
-use strum::IntoEnumIterator;
 
 // Call it "text", not "code", because the whole codegen is generating code,
 // and we want to emphasize we are generating final output text here.
@@ -34,7 +32,7 @@ pub(super) fn generate(
 
     let text_acc = generate_text_from_merged_code(
         config,
-        &(merged_code.clone()).map(|code, _| code.all_code(&config.c_symbol_prefix)),
+        Acc::new(|target| merged_code[target].all_code(&config.c_symbol_prefix)),
     )?;
     let text = merge_rust_acc_into_one_file(text_acc);
 
@@ -44,10 +42,10 @@ pub(super) fn generate(
 }
 
 fn compute_extern_funcs(merged_code: Acc<WireRustOutputCode>) -> Vec<ExternFunc> {
-    let extern_funcs_acc = merged_code.map(|code, _| code.extern_funcs);
-    TargetOrCommon::iter()
-        .flat_map(|target| extern_funcs_acc[target].clone())
-        .collect_vec()
+    let mut funcs = merged_code.common.extern_funcs;
+    funcs.extend(merged_code.io.extern_funcs);
+    funcs.extend(merged_code.web.extern_funcs);
+    funcs
 }
 
 fn generate_merged_code(spec: &WireRustOutputSpec) -> Acc<WireRustOutputCode> {
@@ -77,10 +75,10 @@ fn generate_merged_code(spec: &WireRustOutputSpec) -> Acc<WireRustOutputCode> {
 
 fn generate_text_from_merged_code(
     config: &GeneratorWireRustInternalConfig,
-    core_code: &Acc<String>,
+    core_code: Acc<String>,
 ) -> anyhow::Result<Acc<Option<String>>> {
     Ok(generate_text_respecting_web_flag(
-        core_code.clone(),
+        core_code,
         config.web_enabled,
     ))
 }
@@ -184,8 +182,8 @@ mod tests {
             web: "web".into(),
         };
 
-        let enabled = generate_text_from_merged_code(&config(true), &core).unwrap();
-        let disabled = generate_text_from_merged_code(&config(false), &core).unwrap();
+        let enabled = generate_text_from_merged_code(&config(true), core.clone()).unwrap();
+        let disabled = generate_text_from_merged_code(&config(false), core).unwrap();
 
         assert_eq!(enabled.common.as_deref(), Some("common"));
         assert_eq!(enabled.io.as_deref(), Some("io"));

@@ -31,7 +31,7 @@ pub(crate) fn transform(mut pack: HirFlatPack) -> anyhow::Result<HirFlatPack> {
     Ok(pack)
 }
 
-// See https://github.com/fzyzcjy/flutter_rust_bridge/pull/929 for more details of the algorithm
+// See upstream PR #929 for more details of the algorithm
 pub(crate) fn resolve_type_aliases(src: HashMap<String, Type>) -> HashMap<String, Type> {
     // Some types that cannot be Handled.
     // Filter something like `BareFn( TypeBareFn...`
@@ -103,7 +103,7 @@ pub(crate) fn resolve_type_aliases(src: HashMap<String, Type>) -> HashMap<String
 mod tests {
     use super::*;
     use std::collections::HashMap;
-    use syn::{parse_str, Type};
+    use syn::{Type, parse_str};
 
     /// Resolves an alias through a nested primary alias.
     #[test]

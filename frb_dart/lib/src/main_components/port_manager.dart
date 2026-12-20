@@ -1,19 +1,19 @@
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/manual_impl/manual_impl.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
-import 'package:flutter_rust_bridge/src/utils/base_lazy_port_manager.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
+import 'package:calivene/src/utils/base_lazy_port_manager.dart';
 
 // Why `PortManager` and `DartHandlerPortManager` are two different classes?
 // Because in case we have multiple ports in the future.
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 class PortManager {
   final DartHandlerPortManager _dartHandlerPortManager;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   NativePortType get dartHandlerPort => _dartHandlerPortManager.port;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   PortManager(
     GeneralizedFrbRustBinding generalizedFrbRustBinding,
     BaseHandler handler,
@@ -22,18 +22,18 @@ class PortManager {
         handler,
       );
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   void dispose() {
     _dartHandlerPortManager.dispose();
   }
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 class DartHandlerPortManager extends BaseLazyPortManager {
   final GeneralizedFrbRustBinding _generalizedFrbRustBinding;
   final BaseHandler _handler;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   DartHandlerPortManager(this._generalizedFrbRustBinding, this._handler);
 
   @override

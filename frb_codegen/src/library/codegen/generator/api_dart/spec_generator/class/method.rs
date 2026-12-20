@@ -1,7 +1,7 @@
 use crate::codegen::generator::api_dart;
 use crate::codegen::generator::api_dart::spec_generator::class::proxy_variant;
 use crate::codegen::generator::api_dart::spec_generator::function::{
-    compute_return_type_and_params, ApiDartGeneratedFunction, ApiDartGeneratedFunctionParam,
+    ApiDartGeneratedFunction, ApiDartGeneratedFunctionParam, compute_return_type_and_params,
 };
 use crate::codegen::generator::api_dart::spec_generator::misc::generate_dart_comments;
 use crate::codegen::ir::mir::func::{
@@ -64,15 +64,30 @@ pub(crate) fn generate_api_methods(
     dart_class_name: &str,
 ) -> GeneratedApiMethods {
     let query_class_name = compute_class_name_for_querying_methods(owner_ty, context);
-    let methods = get_methods_of_ty(&query_class_name, &context.mir_pack.funcs_all, context)
+    let methods = context
+        .mir_pack
+        .funcs_all
         .iter()
-        .filter_map(|func| generate_api_method(func, context, config, dart_class_name))
-        .collect_vec();
+        .filter(|func| is_method_of_ty(&query_class_name, func, context))
+        .filter_map(|func| generate_api_method(func, context, config, dart_class_name));
+    let mut code = String::new();
+    let mut header = DartHeaderCode::default();
+    let mut names = Vec::new();
+    for method in methods {
+        if names.is_empty() {
+            code = method.code;
+        } else {
+            code.push('\n');
+            code.push_str(&method.code);
+        }
+        header += method.header;
+        names.push(method.name);
+    }
     GeneratedApiMethods {
-        num_methods: methods.len(),
-        code: methods.iter().map(|x| x.code.clone()).join("\n"),
-        header: (methods.iter().map(|x| x.header.clone())).fold(Default::default(), |a, b| a + b),
-        names: methods.iter().map(|x| x.name.clone()).collect(),
+        num_methods: names.len(),
+        code,
+        header,
+        names,
     }
 }
 
@@ -81,73 +96,56 @@ fn compute_class_name_for_querying_methods(
     context: ApiDartGeneratorContext,
 ) -> String {
     ApiDartGenerator::new(ty.clone(), context).dart_api_type() // match ty {
-                                                               //     MirType::EnumRef(ty) => ty.ident.0.clone(),
-                                                               //     MirType::StructRef(ty) => ty.ident.0.clone(),
-                                                               //     MirType::TraitDef(ty) => ty.name.clone(),
-                                                               //     MirType::Delegate(MirTypeDelegate::ProxyVariant(ty)) => {
-                                                               //         compute_class_name_for_querying_methods(&ty.inner)
-                                                               //     }
-                                                               //     MirType::Delegate(MirTypeDelegate::Lifetimeable(ty)) => {
-                                                               //         compute_class_name_for_querying_methods(&MirType::Delegate(
-                                                               //             MirTypeDelegate::RustAutoOpaqueExplicit(ty.delegate.clone()),
-                                                               //         ))
-                                                               //     }
-                                                               //     MirType::Delegate(MirTypeDelegate::RustAutoOpaqueExplicit(ty)) => {
-                                                               //         compute_class_name_for_querying_methods(&MirType::RustOpaque(ty.inner.clone()))
-                                                               //     }
-                                                               //     MirType::RustAutoOpaqueImplicit(ty) => {
-                                                               //         compute_class_name_for_querying_methods(&MirType::RustOpaque(ty.inner.clone()))
-                                                               //     }
-                                                               //     MirType::RustOpaque(ty) => {
-                                                               //         lazy_static! {
-                                                               //             static ref FILTER: Regex =
-                                                               //                 Regex::new(r"^flutter_rust_bridge::for_generated::RustAutoOpaqueInner<(.*)>$")
-                                                               //                     .unwrap();
-                                                               //         }
-                                                               //         let name = FILTER.replace_all(&ty.inner.0.with_static_lifetime(), "$1").to_string();
-                                                               //         NamespacedName::new(ty.namespace.clone(), name)
-                                                               //     }
-                                                               //     _ => panic!("compute_query_class_name see unknown ty={ty:?}"),
-                                                               // }
+    //     MirType::EnumRef(ty) => ty.ident.0.clone(),
+    //     MirType::StructRef(ty) => ty.ident.0.clone(),
+    //     MirType::TraitDef(ty) => ty.name.clone(),
+    //     MirType::Delegate(MirTypeDelegate::ProxyVariant(ty)) => {
+    //         compute_class_name_for_querying_methods(&ty.inner)
+    //     }
+    //     MirType::Delegate(MirTypeDelegate::Lifetimeable(ty)) => {
+    //         compute_class_name_for_querying_methods(&MirType::Delegate(
+    //             MirTypeDelegate::RustAutoOpaqueExplicit(ty.delegate.clone()),
+    //         ))
+    //     }
+    //     MirType::Delegate(MirTypeDelegate::RustAutoOpaqueExplicit(ty)) => {
+    //         compute_class_name_for_querying_methods(&MirType::RustOpaque(ty.inner.clone()))
+    //     }
+    //     MirType::RustAutoOpaqueImplicit(ty) => {
+    //         compute_class_name_for_querying_methods(&MirType::RustOpaque(ty.inner.clone()))
+    //     }
+    //     MirType::RustOpaque(ty) => {
+    //         lazy_static! {
+    //             static ref FILTER: Regex =
+    //                 Regex::new(r"^calivene::for_generated::RustAutoOpaqueInner<(.*)>$")
+    //                     .unwrap();
+    //         }
+    //         let name = FILTER.replace_all(&ty.inner.0.with_static_lifetime(), "$1").to_string();
+    //         NamespacedName::new(ty.namespace.clone(), name)
+    //     }
+    //     _ => panic!("compute_query_class_name see unknown ty={ty:?}"),
+    // }
 }
 
-// TODO move
-pub(crate) fn dart_constructor_postfix(
+pub(crate) fn dart_constructor_postfix<'a>(
     name: &str,
-    all_funcs: &[MirFunc],
+    all_funcs: impl IntoIterator<Item = &'a MirFunc>,
     context: ApiDartGeneratorContext,
 ) -> &'static str {
-    if has_default_dart_constructor(name, all_funcs, context) {
+    if all_funcs.into_iter().any(|func| {
+        func.default_constructor_mode() == Some(MirFuncDefaultConstructorMode::DartConstructor)
+            && is_method_of_ty(name, func, context)
+    }) {
         ".raw"
     } else {
         ""
     }
 }
 
-fn has_default_dart_constructor(
-    name: &str,
-    all_funcs: &[MirFunc],
-    context: ApiDartGeneratorContext,
-) -> bool {
-    get_methods_of_ty(name, all_funcs, context).iter().any(|m| {
-        m.default_constructor_mode() == Some(MirFuncDefaultConstructorMode::DartConstructor)
-    })
-}
-
-fn get_methods_of_ty<'a>(
-    name: &str,
-    all_funcs: &'a [MirFunc],
-    context: ApiDartGeneratorContext,
-) -> Vec<&'a MirFunc> {
-    (all_funcs.iter())
-        .filter(|f| {
-            matches!(
-                &f.owner, MirFuncOwnerInfo::Method(m)
-                // if m.owner_ty_name().as_ref() == Some(name)
-                if ApiDartGenerator::new(m.owner_ty.clone(), context).dart_api_type() == name
-            )
-        })
-        .collect_vec()
+fn is_method_of_ty(name: &str, func: &MirFunc, context: ApiDartGeneratorContext) -> bool {
+    matches!(
+        &func.owner, MirFuncOwnerInfo::Method(method)
+        if ApiDartGenerator::new(method.owner_ty.clone(), context).dart_api_type() == name
+    )
 }
 
 fn generate_api_method(
@@ -309,8 +307,8 @@ mod tests {
     use crate::codegen::generator::codec::structs::{CodecMode, CodecModePack};
     use crate::codegen::ir::mir::ident::MirIdent;
     use crate::codegen::ir::mir::pack::MirPack;
-    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::MirType;
+    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::utils::namespace::Namespace;
     use std::collections::HashMap;
     use std::path::PathBuf;

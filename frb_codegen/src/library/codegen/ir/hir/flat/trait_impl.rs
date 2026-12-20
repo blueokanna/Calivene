@@ -1,10 +1,10 @@
 use crate::codegen::ir::hir::flat::component::HirFlatComponent;
 use crate::codegen::ir::hir::misc::serializers::serialize_syn;
 
-#[derive(Clone, serde::Serialize, Debug)]
+#[derive(Clone, nextjson::NsonSerialize, Debug)]
 pub struct HirFlatTraitImpl {
     pub(crate) trait_name: String,
-    #[serde(serialize_with = "serialize_syn")]
+    #[njson(serialize_with = "serialize_syn")]
     pub(crate) impl_ty: syn::Type,
 }
 

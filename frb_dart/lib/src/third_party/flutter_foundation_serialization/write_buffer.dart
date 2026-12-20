@@ -4,9 +4,9 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/generalized_typed_data/generalized_typed_data.dart';
-import 'package:flutter_rust_bridge/src/generalized_uint8list/generalized_uint8list.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
+import 'package:calivene/src/generalized_uint8list/generalized_uint8list.dart';
 
 // NOTE MAIN MODIFICATION:
 // * Uint8List -> BaseGeneralizedUint8List
@@ -267,7 +267,7 @@ class WriteBuffer {
   }
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 typedef WriteBufferRaw = ({
   PlatformGeneralizedUint8ListPtr ptr,
   int rustVecLen,

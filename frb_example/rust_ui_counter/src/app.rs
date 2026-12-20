@@ -1,6 +1,6 @@
 // NOTE: Multi-file is supported (e.g. put in submodules of crate::app, or configure frb input mod)
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 #[frb(ui_state)]
 pub struct RustState {

@@ -1,7 +1,7 @@
 @TestOn('vm')
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/cli/cli_utils.dart';
+import 'package:calivene/src/cli/cli_utils.dart';
 import 'package:test/test.dart';
 
 void main() {

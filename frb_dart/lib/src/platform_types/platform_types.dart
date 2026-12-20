@@ -1,8 +1,8 @@
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'package:calivene/calivene_for_generated.dart';
 
 export '_io.dart' if (dart.library.js_interop) '_web.dart';
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 @internal
 abstract class BaseExternalLibrary {
   final String debugInfo;

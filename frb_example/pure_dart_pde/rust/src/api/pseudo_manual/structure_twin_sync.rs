@@ -4,11 +4,11 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 pub struct StructWithZeroFieldTwinSync {}
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_struct_with_zero_field_twin_sync(
     arg: StructWithZeroFieldTwinSync,
 ) -> StructWithZeroFieldTwinSync {
@@ -19,7 +19,7 @@ pub struct StructWithOneFieldTwinSync {
     pub a: i32,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_struct_with_one_field_twin_sync(
     arg: StructWithOneFieldTwinSync,
 ) -> StructWithOneFieldTwinSync {
@@ -31,7 +31,7 @@ pub struct StructWithTwoFieldTwinSync {
     pub b: i32,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_struct_with_two_field_twin_sync(
     arg: StructWithTwoFieldTwinSync,
 ) -> StructWithTwoFieldTwinSync {
@@ -40,7 +40,7 @@ pub fn func_struct_with_two_field_twin_sync(
 
 pub struct TupleStructWithOneFieldTwinSync(pub i32);
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_tuple_struct_with_one_field_twin_sync(
     arg: TupleStructWithOneFieldTwinSync,
 ) -> TupleStructWithOneFieldTwinSync {
@@ -49,7 +49,7 @@ pub fn func_tuple_struct_with_one_field_twin_sync(
 
 pub struct TupleStructWithTwoFieldTwinSync(pub i32, pub i32);
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_tuple_struct_with_two_field_twin_sync(
     arg: TupleStructWithTwoFieldTwinSync,
 ) -> TupleStructWithTwoFieldTwinSync {
@@ -62,7 +62,7 @@ pub struct StructWithFieldRenameTwinSync {
     pub class: i32,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_for_struct_with_field_rename_twin_sync(
     arg: StructWithFieldRenameTwinSync,
 ) -> StructWithFieldRenameTwinSync {
@@ -74,7 +74,7 @@ pub struct StructWithDartKeywordFieldTwinSync {
     pub interface: i64,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_for_struct_with_dart_keyword_field_twin_sync(
     arg: StructWithDartKeywordFieldTwinSync,
 ) -> StructWithDartKeywordFieldTwinSync {

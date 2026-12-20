@@ -5,7 +5,7 @@ pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 #[allow(unused_imports)]
 use crate::frb_generated::RustOpaque;
 use anyhow::Result;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 #[allow(dead_code)]
 pub struct HideDataAnotherTwinNormal(HideDataRaw);

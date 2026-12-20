@@ -3,12 +3,12 @@ import 'dart:ffi' as ffi;
 import 'dart:ffi';
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/ffigen_generated/multi_package.dart';
+import 'package:calivene/src/ffigen_generated/multi_package.dart';
 import 'package:meta/meta.dart';
 
 export 'dart:ffi' show NativePort, DynamicLibrary;
 
-/// {@template flutter_rust_bridge.internal}
+/// {@template calivene.internal}
 /// The code is used only internally and is not a public API. The comment exists mainly to satisfy the linter.
 /// {@endtemplate}
 @internal
@@ -182,7 +182,7 @@ class _TypedData<T> {
 //   debugOnExternalTypedDataFinalizer?.call(externalTypedData.length);
 // });
 //
-// /// {@macro flutter_rust_bridge.internal}
+// /// {@macro calivene.internal}
 // void Function(int dataLength)? debugOnExternalTypedDataFinalizer;
 //
 // class _ExternalTypedDataFinalizerArgs {

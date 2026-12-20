@@ -16,14 +16,14 @@ use crate::if_then_some;
 use crate::library::codegen::generator::wire::rust::spec_generator::misc::ty::WireRustGeneratorMiscTrait;
 use crate::utils::namespace::Namespace;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use sha1::{Digest, Sha1};
 use std::collections::HashSet;
 
 pub(crate) mod function;
 pub(crate) mod ty;
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct WireRustOutputSpecMisc {
     pub code_header: Acc<Vec<WireRustOutputCode>>,
     pub file_attributes: Acc<Vec<WireRustOutputCode>>,
@@ -55,7 +55,9 @@ pub(crate) fn generate(
             &context.config.rust_preamble,
             &context.config.native_symbol_prefix,
         ),
-        wire_funcs: (context.mir_pack.funcs_with_impl().iter())
+        wire_funcs: context
+            .mir_pack
+            .funcs_with_impl()
             .map(|f| generate_wire_func(f, context))
             .collect(),
         wrapper_structs: Acc::default(),
@@ -120,26 +122,28 @@ fn generate_imports(
         .into_iter()
         .join("\n");
 
-    let imports_from_functions = (context.mir_pack.funcs_with_impl().iter())
+    let imports_from_functions = context
+        .mir_pack
+        .funcs_with_impl()
         .filter_map(
             |func| if_then_some!(let MirFuncOwnerInfo::Method(method) = &func.owner, method),
         )
-        .filter_map(|method| method.trait_def.clone().map(|x| x.name))
+        .filter_map(|method| method.trait_def.as_ref().map(|x| &x.name))
         .map(|name| format!("use {};\n", name.rust_style()))
         .unique()
         .join("");
 
     // NOTE Do *not* use imports when possible, instead use fully specified name directly
-    let static_imports = "use flutter_rust_bridge::{Handler, IntoIntoDart};
-use flutter_rust_bridge::for_generated::{Lockable, transform_result_dco, Lifetimeable};
-use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, WriteBytesExt, ReadBytesExt};";
+    let static_imports = "use calivene::{Handler, IntoIntoDart};
+use calivene::for_generated::{Lockable, transform_result_dco, Lifetimeable};
+use calivene::for_generated::byteorder::{NativeEndian, WriteBytesExt, ReadBytesExt};";
 
     Acc::new(|target| {
         let platform_imports = match target {
             TargetOrCommon::Web => {
                 "use super::*;
-                use flutter_rust_bridge::for_generated::wasm_bindgen;
-                use flutter_rust_bridge::for_generated::wasm_bindgen::prelude::*;\n"
+                use calivene::for_generated::wasm_bindgen;
+                use calivene::for_generated::wasm_bindgen::prelude::*;\n"
             }
             TargetOrCommon::Io => "use super::*;",
             _ => "",
@@ -198,7 +202,7 @@ fn generate_boilerplate(
                     // generate_boilerplate_frb_initialize_rust(target).into(),
                     // generate_boilerplate_dart_fn_deliver_output(target).into(),
                     format!(
-                        "{rust_preamble_formatted}flutter_rust_bridge::frb_generated_boilerplate_{}!({macro_args});",
+                        "{rust_preamble_formatted}calivene::frb_generated_boilerplate_{}!({macro_args});",
                         target.to_string().to_lowercase()
                     )
                     .into(),
@@ -206,13 +210,13 @@ fn generate_boilerplate(
             }
             TargetOrCommon::Common => vec![
                 format!(
-                    r#"{rust_preamble_formatted}flutter_rust_bridge::frb_generated_boilerplate!(
+                    r#"{rust_preamble_formatted}calivene::frb_generated_boilerplate!(
                     default_stream_sink_codec = {default_stream_sink_codec}Codec,
                     default_rust_opaque = RustOpaque{default_rust_opaque_codec},
                     default_rust_auto_opaque = RustAutoOpaque{default_rust_opaque_codec},
                 );
-                pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "{version}";
-                pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = {content_hash};
+                pub(crate) const CALIVENE_CODEGEN_VERSION: &str = "{version}";
+                pub(crate) const CALIVENE_CODEGEN_CONTENT_HASH: i32 = {content_hash};
             "#,
                     version = env!("CARGO_PKG_VERSION"),
                 )
@@ -225,7 +229,7 @@ fn generate_boilerplate(
 // fn generate_boilerplate_frb_initialize_rust(target: TargetOrCommon) -> ExternFunc {
 //     let message_port_type = match target {
 //         TargetOrCommon::Common | TargetOrCommon::Web => {
-//             "flutter_rust_bridge::for_generated::MessagePort"
+//             "calivene::for_generated::MessagePort"
 //         }
 //         // to make cbingen/ffigen happy
 //         TargetOrCommon::Io => "i64",
@@ -248,7 +252,7 @@ fn generate_boilerplate(
 //         return_type: None,
 //         body: format!(
 //             "
-//                 flutter_rust_bridge::for_generated::handler_initialize(
+//                 calivene::for_generated::handler_initialize(
 //                     &*{HANDLER_NAME},
 //                     dart_opaque_drop_port,
 //                     dart_fn_invoke_port,
@@ -263,7 +267,7 @@ fn generate_handler(mir_pack: &MirPack) -> String {
     if let Some(existing_handler) = &mir_pack.existing_handler {
         format!("pub use {};", existing_handler.rust_style())
     } else {
-        r#"flutter_rust_bridge::frb_generated_default_handler!();"#.to_owned()
+        r#"calivene::frb_generated_default_handler!();"#.to_owned()
     }
 }
 
@@ -271,7 +275,8 @@ fn generate_handler(mir_pack: &MirPack) -> String {
 fn generate_content_hash(mir_pack: &MirPack) -> i32 {
     let mut hasher = Sha1::new();
     hasher.update(
-        (mir_pack.funcs_with_impl().iter())
+        mir_pack
+            .funcs_with_impl()
             .map(|func| func.namespaced_name_rust_style(true))
             .sorted()
             .join("\n")
@@ -311,7 +316,7 @@ mod tests {
 
         assert_eq!(
             generate_handler(&pack),
-            "flutter_rust_bridge::frb_generated_default_handler!();"
+            "calivene::frb_generated_default_handler!();"
         );
         assert_eq!(generate_content_hash(&pack), -291_292_710);
 
@@ -344,7 +349,7 @@ mod tests {
         assert!(
             boilerplate.common[0]
                 .body
-                .contains("FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 42")
+                .contains("CALIVENE_CODEGEN_CONTENT_HASH: i32 = 42")
         );
         assert!(
             boilerplate.io[0]

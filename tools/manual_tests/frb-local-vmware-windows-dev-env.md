@@ -15,11 +15,11 @@ Run this after changing the VMware Windows helper, Packer template, Vagrantfile,
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: clean checkout with submodules initialized. Intentional local changes are allowed only if the execution record lists them.
 - Required credentials or account state: Windows guest credentials must be supplied through environment variables or secret files. Do not record passwords.
 - Required device or simulator state: VMware Fusion Pro, Vagrant, Vagrant VMware Desktop provider, Packer, and a Windows 11 Arm ISO or already imported `frb/windows11-arm64` Vagrant box.
-- Required storage state: `vm_root` must be configured through `~/.config/flutter_rust_bridge/vmware_windows.json`, `FRB_WINDOWS_VM_ROOT`, or a command-specific flag; it must exist or be creatable and have at least 100GB free.
+- Required storage state: `vm_root` must be configured through `~/.config/calivene/vmware_windows.json`, `FRB_WINDOWS_VM_ROOT`, or a command-specific flag; it must exist or be creatable and have at least 100GB free.
 - Required network state: if host-side Windows VM downloads and Packer network operations need a proxy, configure `host_proxy_url` or `FRB_WINDOWS_HOST_PROXY_URL`.
 - Required checksum state: real Packer builds must use `FRB_WINDOWS_ISO_CHECKSUM=sha256:<digest>` or an `.iso.sha256` file next to the Windows ISO.
 - Required VM display state: default daily use starts VMware Fusion with a visible GUI because Fusion 26 on Apple Silicon can power off this Windows Arm guest shortly after boot in `nogui` mode.

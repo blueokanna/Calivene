@@ -1,4 +1,4 @@
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 #[frb(ignore)]
 pub struct MediaDeviceInfo;

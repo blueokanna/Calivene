@@ -6,7 +6,7 @@
 
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:calivene/calivene.dart';
 import 'package:frb_example_pure_dart_pde/src/rust/api/pseudo_manual/primitive_list_misc_twin_rust_async.dart';
 import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
 import 'package:test/test.dart';

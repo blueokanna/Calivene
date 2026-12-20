@@ -1,4 +1,4 @@
-//! Code generator for `flutter_rust_bridge`
+//! Code generator for `calivene`
 
 pub(crate) mod config;
 mod controller;
@@ -16,7 +16,7 @@ use crate::codegen::dumper::internal_config::ConfigDumpContent::Config as Conten
 use crate::codegen::misc::GeneratorProgressBarPack;
 use crate::misc::{FvmInstallMode, ToolInstallMode};
 pub use config::config::{Config, MetaConfig};
-pub use dumper::internal_config::ConfigDumpContent;
+pub use dumper::internal_config::{ConfigDumpContent, DumpFormat};
 pub use ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use log::debug;
 

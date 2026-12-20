@@ -7,7 +7,7 @@ Shortly speaking, we deploy not only `Valgrind` but also sanitizers (`ASAN`, `MS
 which are commonly used tools to check safety issues.
 
 As for all things that CI checks,
-please refer to [the CI configuration](https://github.com/fzyzcjy/flutter_rust_bridge/tree/master/.github/workflows)
+please refer to [the CI configuration](https://github.com/blueokanna/Calivene/tree/main/.github/workflows)
 for full details,
 and here is a brief list:
 
@@ -15,7 +15,7 @@ and here is a brief list:
 * Use Sanitizers (ASAN, MSAN, LSAN, TSAN) to check safety
 * Testing (on Android, iOS, Windows, MacOS, Linux, Web)
 * Run performance benchmarks
-* Run `flutter_rust_bridge_codegen`
+* Run `calivene_codegen`
 * Linters and code formatters
 * Post-release tests (check the released binary)
 * Test steps mentioned in quickstart
@@ -24,11 +24,11 @@ and here is a brief list:
 ## Usage
 
 This library seems to be used by (I want to say "is used by" but I need to be humble ;) ) many people
-(as can be seen from [pub.dev popularity](https://pub.dev/packages/flutter_rust_bridge), blogs on the Internet, etc).
+(as can be seen from [pub.dev popularity](https://pub.dev/packages/calivene), blogs on the Internet, etc).
 Therefore, bugs should be usually easily spotted and raised in the issue tracker.
 However, during the past two years, there have not been issues about weird memory issues, hitting undefined behavior, etc.
 
-I also personally use flutter_rust_bridge heavily in my Flutter project,
+I also personally use calivene heavily in my Flutter project,
 which is in production and it works quite well.
 If I observe any problems, I will surely fix it in this library,
 but again I have not seen any safety-related issues.

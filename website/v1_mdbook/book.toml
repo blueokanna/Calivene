@@ -1,8 +1,8 @@
 [book]
-authors = ["authors of flutter_rust_bridge, see GitHub README.md for detailed contributions"]
+authors = ["authors of calivene, see GitHub README.md for detailed contributions"]
 language = "en"
 src = "src"
-title = "flutter_rust_bridge"
+title = "calivene"
 
 [preprocessor]
 

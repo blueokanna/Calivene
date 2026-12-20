@@ -1,17 +1,17 @@
 use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::codegen::ir::mir::ty::MirType;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 use strum_macros::{Display, EnumIter, EnumString};
 
-#[derive(
-    Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Hash, Display, EnumIter, EnumString,
-)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Display, EnumIter, EnumString)]
 pub(crate) enum CodecMode {
     Cst,
     Dco,
     Sse,
     Pde,
 }
+
+crate::utils::nson::string_enum!(CodecMode { Cst => "Cst", Dco => "Dco", Sse => "Sse", Pde => "Pde" });
 
 impl CodecMode {
     pub(crate) fn delegate(self) -> Option<Self> {
@@ -26,7 +26,7 @@ impl CodecMode {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, NsonSerialize, NsonDeserialize, Hash)]
 pub(crate) struct CodecModePack {
     pub dart2rust: CodecMode,
     pub rust2dart: CodecMode,
@@ -90,7 +90,7 @@ macro_rules! codegen_codec_structs {
                 }
             }
 
-            #[derive(Clone, Serialize)]
+            #[derive(Clone, NsonSerialize)]
             pub(crate) struct [<Wire $partial_name CodecOutputSpec>] {
                 pub(crate) inner: Acc<Vec<[<Wire $partial_name OutputCode>]>>,
             }

@@ -1,21 +1,21 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/generator.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/build.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/build_cli.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate_from_scratch.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/lint.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/post_release.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/quickstart_smoke.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/release.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/released_version.dart'
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/generator.dart';
+import 'package:calivene_internal/src/makefile_dart/build.dart';
+import 'package:calivene_internal/src/makefile_dart/build_cli.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/generate.dart';
+import 'package:calivene_internal/src/makefile_dart/generate_from_scratch.dart';
+import 'package:calivene_internal/src/makefile_dart/lint.dart';
+import 'package:calivene_internal/src/makefile_dart/post_release.dart';
+import 'package:calivene_internal/src/makefile_dart/quickstart_smoke.dart';
+import 'package:calivene_internal/src/makefile_dart/release.dart';
+import 'package:calivene_internal/src/makefile_dart/released_version.dart'
     as released_version;
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/dart_sdk.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/runner.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/dart_sdk.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/runner.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -285,7 +285,7 @@ void main() {
     expect(
       sanitizedDartCacheRelativePathForTesting(
         repoRootPath:
-            '/home/runner/work/flutter_rust_bridge/flutter_rust_bridge',
+            '/home/runner/work/calivene/calivene',
         cacheRootPath: '/tmp/frb_sanitized_dart/release',
       ),
       '../../../../../tmp/frb_sanitized_dart/release',
@@ -539,9 +539,9 @@ void main() {
     'pure dart generator resolves package from repo root instead of cwd',
     () {
       expect(
-        pureDartUriForTesting(repoRootPath: '/workspace/flutter_rust_bridge/')
+        pureDartUriForTesting(repoRootPath: '/workspace/calivene/')
             .toFilePath(),
-        '/workspace/flutter_rust_bridge/frb_example/pure_dart/',
+        '/workspace/calivene/frb_example/pure_dart/',
       );
     },
   );
@@ -587,7 +587,7 @@ late final callback = ptr.asFunction<voidFunction(ffi.Pointer<ffi.Void>)>();
     );
   });
 
-  test('integrate Cargo.lock source of truth keeps local crate after flutter_rust_bridge', () {
+  test('integrate Cargo.lock source of truth keeps local crate after calivene', () {
     for (final (package, crateName) in [
       (
         'frb_example/flutter_via_create/rust/Cargo.lock',
@@ -608,7 +608,7 @@ late final callback = ptr.asFunction<voidFunction(ffi.Pointer<ffi.Void>)>();
     ]) {
       final content = File('../../$package').readAsStringSync();
       final localCrateIndex = content.indexOf('name = "$crateName"');
-      final frbIndex = content.indexOf('name = "flutter_rust_bridge"');
+      final frbIndex = content.indexOf('name = "calivene"');
 
       expect(localCrateIndex, greaterThanOrEqualTo(0), reason: package);
       expect(frbIndex, greaterThanOrEqualTo(0), reason: package);
@@ -830,9 +830,9 @@ dev_dependencies:
     expect(
       quickstartSmokePackagePathForTesting(
         'frb_example/flutter_via_create',
-        repoRootPath: '/workspace/flutter_rust_bridge/',
+        repoRootPath: '/workspace/calivene/',
       ),
-      '/workspace/flutter_rust_bridge/frb_example/flutter_via_create',
+      '/workspace/calivene/frb_example/flutter_via_create',
     );
   });
 
@@ -1090,13 +1090,13 @@ dev_dependencies:
       final output = released_version.buildReleasePackageStatusOutput([
         const released_version.ReleasePackageStatus(
           registry: 'crates.io',
-          name: 'flutter_rust_bridge',
+          name: 'calivene',
           manifestVersion: '2.12.0',
           releasedVersion: '2.12.0',
         ),
         const released_version.ReleasePackageStatus(
           registry: 'pub.dev',
-          name: 'flutter_rust_bridge',
+          name: 'calivene',
           manifestVersion: '2.12.0',
           releasedVersion: '2.11.1',
         ),
@@ -1106,14 +1106,14 @@ dev_dependencies:
       expect(output['packages'], [
         {
           'registry': 'crates.io',
-          'name': 'flutter_rust_bridge',
+          'name': 'calivene',
           'manifestVersion': '2.12.0',
           'releasedVersion': '2.12.0',
           'isReleased': true,
         },
         {
           'registry': 'pub.dev',
-          'name': 'flutter_rust_bridge',
+          'name': 'calivene',
           'manifestVersion': '2.12.0',
           'releasedVersion': '2.11.1',
           'isReleased': false,
@@ -1144,11 +1144,11 @@ dev_dependencies:
         everyElement('9.9.9'),
       );
       expect(statuses.map((status) => (status.registry, status.name)), [
-        ('crates.io', 'flutter_rust_bridge_codegen'),
-        ('crates.io', 'flutter_rust_bridge_macros'),
-        ('crates.io', 'flutter_rust_bridge'),
-        ('pub.dev', 'flutter_rust_bridge'),
-        ('pub.dev', 'flutter_rust_bridge_hooks'),
+        ('crates.io', 'calivene_codegen'),
+        ('crates.io', 'calivene_macros'),
+        ('crates.io', 'calivene'),
+        ('pub.dev', 'calivene'),
+        ('pub.dev', 'calivene_hooks'),
       ]);
       expect(statuses.map((status) => status.isReleased), everyElement(true));
     });
@@ -1164,7 +1164,7 @@ dev_dependencies:
                 'crate': {'max_version': '9.9.9'},
               };
             }
-            if (uri.path.endsWith('/flutter_rust_bridge_hooks')) {
+            if (uri.path.endsWith('/calivene_hooks')) {
               return {'versions': <Map<String, String>>[]};
             }
             return {
@@ -1179,7 +1179,7 @@ dev_dependencies:
           statuses,
         );
         final hooksStatus = statuses.singleWhere(
-          (status) => status.name == 'flutter_rust_bridge_hooks',
+          (status) => status.name == 'calivene_hooks',
         );
         expect(output['allReleased'], false);
         expect(hooksStatus.releasedVersion, isNull);
@@ -1198,7 +1198,7 @@ dev_dependencies:
                 'crate': {'max_version': '9.9.9'},
               };
             }
-            final version = uri.path.endsWith('/flutter_rust_bridge_hooks')
+            final version = uri.path.endsWith('/calivene_hooks')
                 ? '9.9.8'
                 : '9.9.9';
             return {
@@ -1214,7 +1214,7 @@ dev_dependencies:
           statuses,
         );
         final hooksStatus = statuses.singleWhere(
-          (status) => status.name == 'flutter_rust_bridge_hooks',
+          (status) => status.name == 'calivene_hooks',
         );
         expect(output['allReleased'], false);
         expect(hooksStatus.releasedVersion, '9.9.8');
@@ -1230,12 +1230,12 @@ dev_dependencies:
           dartPackageManifestFetcher: (package) => switch (package) {
             'frb_dart' =>
               '''
-name: flutter_rust_bridge
+name: calivene
 version: 9.9.9
 ''',
             'frb_hooks' =>
               '''
-name: flutter_rust_bridge_hooks
+name: calivene_hooks
 version: 9.9.8
 ''',
             _ => throw StateError('Unexpected Dart package: $package'),
@@ -1246,7 +1246,7 @@ version: 9.9.8
                 'crate': {'max_version': rustVersion},
               };
             }
-            final version = uri.path.endsWith('/flutter_rust_bridge_hooks')
+            final version = uri.path.endsWith('/calivene_hooks')
                 ? '9.9.8'
                 : '9.9.9';
             return {
@@ -1264,8 +1264,8 @@ version: 9.9.8
         expect(
           pubDevStatuses.map((status) => (status.name, status.manifestVersion)),
           [
-            ('flutter_rust_bridge', '9.9.9'),
-            ('flutter_rust_bridge_hooks', '9.9.8'),
+            ('calivene', '9.9.9'),
+            ('calivene_hooks', '9.9.8'),
           ],
         );
         expect(

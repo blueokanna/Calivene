@@ -3,18 +3,18 @@
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/cargokit_sync.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/ci_plan.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/lint.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/precommit_autofix_in_dev_container.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/precommit_autofix.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/pubspec_normalizer.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/codecov_preaggregator.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_internal/src/makefile_dart/cargokit_sync.dart';
+import 'package:calivene_internal/src/makefile_dart/ci_plan.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/generate.dart';
+import 'package:calivene_internal/src/makefile_dart/lint.dart';
+import 'package:calivene_internal/src/makefile_dart/precommit_autofix_in_dev_container.dart';
+import 'package:calivene_internal/src/makefile_dart/precommit_autofix.dart';
+import 'package:calivene_internal/src/makefile_dart/pubspec_normalizer.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/utils/codecov_preaggregator.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 
 part 'misc.g.dart';
 

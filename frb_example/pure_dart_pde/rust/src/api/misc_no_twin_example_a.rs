@@ -4,7 +4,7 @@
 
 use crate::api::rust_opaque::NonCloneDataRaw;
 use crate::frb_generated::RustAutoOpaque;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 pub use std::any::Any;
 use std::sync::{Arc, Mutex};
 
@@ -162,10 +162,10 @@ pub struct MyStructWithTryFromTwinNormal(String);
 
 // #2103
 impl TryFrom<String> for MyStructWithTryFromTwinNormal {
-    type Error = flutter_rust_bridge::for_generated::anyhow::Error;
+    type Error = calivene::for_generated::anyhow::Error;
 
     #[frb]
-    fn try_from(value: String) -> flutter_rust_bridge::for_generated::anyhow::Result<Self> {
+    fn try_from(value: String) -> calivene::for_generated::anyhow::Result<Self> {
         Ok(Self(value))
     }
 }
@@ -176,7 +176,7 @@ impl MyStructWithTryFromTwinNormal {
     }
 }
 
-// https://github.com/fzyzcjy/flutter_rust_bridge/issues/2170
+// upstream issue #2170
 pub trait Issue2170Trait {
     fn method(&self);
 }
@@ -286,7 +286,7 @@ pub struct MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal {
     pub a: String,
 }
 
-#[flutter_rust_bridge::frb(opaque)]
+#[calivene::frb(opaque)]
 pub struct TypeForIgnore {
     #[frb(ignore)]
     pub field_1: u32,
@@ -308,7 +308,7 @@ impl Default for TypeForIgnore {
     }
 }
 
-#[flutter_rust_bridge::frb(opaque, ignore_all)]
+#[calivene::frb(opaque, ignore_all)]
 pub struct TypeForIgnoreAll {
     pub field_1: u32,
     #[frb(unignore)]

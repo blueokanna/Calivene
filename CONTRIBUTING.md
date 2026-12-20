@@ -1,1 +1,1 @@
-Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/contributing/overview
+Please refer to https://github.com/blueokanna/Calivene/blob/main/website/docs/guides/contributing/overview.md

@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_const_constructors
 
-import 'package:material_ui/material_ui.dart';
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 import 'package:frb_example_rust_ui_todo_list/src/rust/app.dart';
 import 'package:frb_example_rust_ui_todo_list/src/rust/frb_generated.dart';
 import 'package:styled_widget/styled_widget.dart';

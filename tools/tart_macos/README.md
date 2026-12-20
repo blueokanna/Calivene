@@ -1,205 +1,129 @@
-# FRB Tart Base VM Preparation
+# Calivene macOS and iOS testing with Tart
 
-Use this skill when preparing the reusable Tart base VM used by `frb-dev-env tart ...`.
+[简体中文](README.zh-CN.md) · [Contributor tools](../README.md)
 
-## Model
+Use an Apple silicon Mac with Tart and Packer to prepare a reusable macOS VM. Build a candidate, verify a disposable clone, then promote the candidate. Keep the base stopped and unchanged. Give each worktree its own clone for development and tests.
 
-The reusable base VM is a clean local VM built by Packer from a pinned Tart OCI artifact:
+## Check the host and source image
 
-```text
-ghcr.io/cirruslabs/macos-sonoma-xcode:16.1
-  -> optional local OCI registry mirror
-  -> packer build ... frb-tart-base-candidate
-  -> smoke test candidate
-  -> promote candidate to frb-tart-base
-  -> tart clone frb-tart-base frb-tart-<worktree-hash>
-```
-
-`frb-tart-base` is the prepared base image. Do not use it for development, do not run tests in it, and do not manually install tools into it. Treat it as immutable after creation. Per-worktree VMs are cloned from it via APFS copy-on-write and can be dirtied, stopped, deleted, and recreated.
-
-## Why Not Mutate the Base VM
-
-Do not boot `frb-tart-base` and manually install Flutter, Android SDK packages, CocoaPods updates, Rust targets, or other dependencies into it.
-
-Manual changes make the base hard to reproduce and hard to audit. If the base needs different tools, update the Packer template or provision script next to this skill, document the exact source, rebuild a candidate, smoke test it, and then promote it to `frb-tart-base`. The base VM should answer both questions: "which OCI artifact did this come from?" and "which provision script changed it?"
-
-## Source Image
-
-Use a pinned macOS/Xcode OCI reference. The current known-good source is:
-
-```text
-ghcr.io/cirruslabs/macos-sonoma-xcode:16.1
-```
-
-Avoid `latest` tags. Avoid broad multi-Xcode runner images unless there is a specific reason; they are larger and less reproducible.
-
-## Fast Path When Network Is Good
-
-If network access to GHCR is reliable enough, Packer can clone the raw source image directly:
+Start at the repository root. Run the remaining host commands from the Packer directory so the provision script resolves correctly.
 
 ```bash
 cd tools/tart_macos/packer
+tart list
+df -h .
+packer fmt -check .
 packer init .
-packer build \
-  -var 'source_vm=ghcr.io/cirruslabs/macos-sonoma-xcode:16.1' \
-  -var 'target_vm=frb-tart-base-candidate' \
-  -var 'flutter_version=3.50.0' \
-  -var 'host_proxy_url=http://192.168.64.1:7897' \
-  -var 'allow_insecure=false' \
-  .
 ```
 
-Use this only when the direct download path is acceptable. Packer delegates the source VM clone to Tart, so shell proxy environment variables may not control it the way they control CLI tools like `curl` or `crane`.
+The [template](packer/frb-tart-base.pkr.hcl) requires the Tart plugin `>= 1.20.0` and requests 4 CPUs, 16 GB of memory and a 140 GB virtual disk. `packer init` downloads plugins. Check free space on the actual Tart storage volume. APFS clones share blocks initially, but caches, simulator data and builds grow independently. Use `df` to check available space because `du` can count shared data repeatedly.
 
-Leave `host_proxy_url` empty when the Tart guest has reliable direct network access. When using a host proxy, enable LAN access so the mixed proxy port listens on `*:7897`, then use `http://192.168.64.1:7897` from Tart guests. Verify it from a running Tart VM before a long base build:
+- Use a trusted, versioned OCI image and record its digest and the provisioning revision. A tag can move. The examples use `ghcr.io/cirruslabs/macos-sonoma-xcode:16.1`.
+- The template uses the image's default `admin` SSH credentials. Keep guests on an isolated network. The [provision script](packer/scripts/provision-frb-tart-base.sh) needs sudo, Xcode, `xcrun`, Git, curl, Python 3, an existing Flutter Git checkout at `~/flutter` and Homebrew if CocoaPods is missing. It accepts the Xcode license and runs first-launch setup.
+- Provisioning selects Flutter 3.50.0, installs Rust 1.93.1, adds both iOS simulator targets to the pinned and stable toolchains, caches iOS and macOS artifacts and disables Spotlight indexing. Compare version changes with [CI](../../.github/workflows/ci.yaml) and the [devcontainer](../../.devcontainer/Dockerfile). The script expects `stable-aarch64-apple-darwin` to be available when adding targets.
+
+## Build one candidate
+
+Check `tart list` for name conflicts first. The default `target_vm` is `frb-tart-base-candidate`. Choose an unused name with `-var 'target_vm=…'` if necessary and substitute it below. Choose **one** source path.
+
+### Direct download from GHCR
+
+Override both local mirror defaults for an HTTPS download.
 
 ```bash
-tart exec <vm-name> /bin/zsh -lc 'curl -I --proxy http://192.168.64.1:7897 --max-time 10 https://pub.dev'
+packer validate -var 'source_vm=ghcr.io/cirruslabs/macos-sonoma-xcode:16.1' -var 'allow_insecure=false' . &&
+  packer build -var 'source_vm=ghcr.io/cirruslabs/macos-sonoma-xcode:16.1' -var 'allow_insecure=false' .
 ```
 
-There are two separate network paths during a base rebuild:
+Tart fetches `source_vm` on the host. The optional Packer variable `host_proxy_url` applies only to downloads **inside the guest**. Leave it empty for direct access. If needed, add `-var "host_proxy_url=$GUEST_PROXY_URL"` before the final `.` with a proxy reachable from the guest. Restrict access to the VM network and test it from an existing guest first. Guest loopback refers to the guest itself.
 
-- Source VM clone: Tart/Packer runs on the host and fetches `source_vm`. Use the local registry path below when `tart clone ghcr.io/...` is unreliable.
-- Guest provisioning: `scripts/provision-frb-tart-base.sh` runs inside the candidate VM. `host_proxy_url` only applies to this guest provisioning phase, including Flutter, Homebrew, Rust, Cargo, and Dart downloads.
+### Optional local OCI mirror
 
-## Controlled Local Registry Path
-
-Use this path when direct `tart clone ghcr.io/...` is slow, unreliable, or hard to route through the desired proxy. The idea is:
-
-1. Run a local OCI registry on `127.0.0.1:5000`.
-2. Use `crane copy` with explicit proxy environment variables to mirror the remote Tart OCI artifact into the local registry.
-3. Run Packer with `allow_insecure=true` and `source_vm=127.0.0.1:5000/...` to create `frb-tart-base-candidate`.
-4. Smoke test the candidate.
-5. Promote it to `frb-tart-base`.
-
-### Start Local Registry
-
-Use a large disk for registry storage:
+For an unreliable host download, use Docker and `crane` to stage the image. Reserve space for the registry volume and make sure the container name and port are free. Keep HTTP bound to loopback. Configure any host download proxy for `crane` and bypass it for the mirror.
 
 ```bash
-mkdir -p /Volumes/MyExternal/temp/frb-mobile-registry
-
-docker run -d --name frb-mobile-registry \
-  -p 127.0.0.1:5000:5000 \
-  -v /Volumes/MyExternal/temp/frb-mobile-registry:/var/lib/registry \
-  registry:2
+docker run -d --rm --name calivene-tart-registry \
+  -p 127.0.0.1:5000:5000 -v calivene-tart-registry:/var/lib/registry registry:2
+curl --noproxy 127.0.0.1 -fsS http://127.0.0.1:5000/v2/
 ```
 
-Verify it:
+After the registry responds, copy the image and compare both digests with the trusted source. Stop if either lookup fails or the digests differ.
 
 ```bash
-NO_PROXY=127.0.0.1,localhost,::1 no_proxy=127.0.0.1,localhost,::1 \
-  curl -fsS http://127.0.0.1:5000/v2/
+upstream=ghcr.io/cirruslabs/macos-sonoma-xcode:16.1
+mirror=127.0.0.1:5000/cirruslabs/macos-sonoma-xcode:16.1
+(
+  export NO_PROXY=127.0.0.1,localhost,::1 no_proxy=127.0.0.1,localhost,::1
+  crane digest "$upstream" &&
+    crane copy "$upstream" "$mirror" &&
+    crane digest "$mirror"
+)
 ```
 
-Use `127.0.0.1`, not `localhost`, to avoid IPv6 or host service surprises.
-
-### Mirror OCI Artifact
-
-Mirror with `crane`. If a proxy is needed, set it explicitly for this command:
+The template defaults to this mirror with `allow_insecure=true`. Use that setting only for the local HTTP registry.
 
 ```bash
-PROXY_URL=http://localhost:7897
-
-HTTP_PROXY=$PROXY_URL HTTPS_PROXY=$PROXY_URL \
-http_proxy=$PROXY_URL https_proxy=$PROXY_URL \
-ALL_PROXY=$PROXY_URL all_proxy=$PROXY_URL \
-NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 \
-  crane --insecure copy --jobs 4 \
-  ghcr.io/cirruslabs/macos-sonoma-xcode:16.1 \
-  127.0.0.1:5000/cirruslabs/macos-sonoma-xcode:16.1
+packer validate . && packer build .
 ```
 
-For long mirrors, run it in `screen` and write logs to disk:
+After the build, `docker stop calivene-tart-registry` stops the example registry and keeps its named volume.
 
-```bash
-PROXY_URL=http://localhost:7897
+## Verify a disposable clone
 
-screen -dmS frb-mobile-crane-copy zsh -lc "HTTP_PROXY=$PROXY_URL HTTPS_PROXY=$PROXY_URL http_proxy=$PROXY_URL https_proxy=$PROXY_URL ALL_PROXY=$PROXY_URL all_proxy=$PROXY_URL NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 crane --insecure copy --jobs 4 ghcr.io/cirruslabs/macos-sonoma-xcode:16.1 127.0.0.1:5000/cirruslabs/macos-sonoma-xcode:16.1 >> /Volumes/MyExternal/temp/frb-mobile-crane-copy.log 2>&1"
-```
-
-Check that `crane` only connects to the intended local proxy, if any, and local registry:
-
-```bash
-PROXY_PORT=7897
-
-lsof -nP -p <crane-pid> | rg "TCP|127\\.0\\.0\\.1|:${PROXY_PORT}|:5000|ghcr|github"
-```
-
-Expected network shape:
-
-- `127.0.0.1:<ephemeral> -> 127.0.0.1:<selected-proxy-port>` for remote GHCR fetches through the selected proxy.
-- `127.0.0.1:<ephemeral> -> 127.0.0.1:5000` for local registry writes.
-- No other proxy ports unless they were intentionally selected.
-
-### Verify Local Registry Digest
-
-Use an empty Docker config if the host credential helper interferes:
-
-```bash
-mkdir -p /private/tmp/frb-empty-docker-config
-
-DOCKER_CONFIG=/private/tmp/frb-empty-docker-config \
-NO_PROXY=localhost,127.0.0.1,::1 no_proxy=localhost,127.0.0.1,::1 \
-  crane --insecure digest 127.0.0.1:5000/cirruslabs/macos-sonoma-xcode:16.1
-```
-
-Known digest for the current source image:
-
-```text
-sha256:f181b76eede9acd7a6db76438a4cf73e76550c3f9e8104aed16347122e132184
-```
-
-## Build Base VM With Packer
-
-Build a candidate base VM from the local registry:
-
-```bash
-cd tools/tart_macos/packer
-packer init .
-packer build \
-  -var 'source_vm=127.0.0.1:5000/cirruslabs/macos-sonoma-xcode:16.1' \
-  -var 'target_vm=frb-tart-base-candidate' \
-  -var 'flutter_version=3.50.0' \
-  -var 'host_proxy_url=http://192.168.64.1:7897' \
-  -var 'allow_insecure=true' \
-  .
-```
-
-The Packer template clones the raw source VM, boots it as `admin/admin`, runs `scripts/provision-frb-tart-base.sh`, and leaves a stopped local VM named by `target_vm`. The current provision step initializes Xcode, checks out the requested Flutter SDK version, installs CocoaPods with Homebrew, installs Rust matching the devcontainer, adds the `aarch64-apple-ios-sim` and `x86_64-apple-ios` Rust targets for both the pinned toolchain and the `stable-aarch64-apple-darwin` toolchain used by CargoKit, and pre-caches Flutter iOS and macOS artifacts. If `host_proxy_url` is set, the provision step receives standard `HTTP_PROXY` / `HTTPS_PROXY` / `ALL_PROXY` / `CARGO_HTTP_PROXY` environment variables. It also verifies the image contains Xcode and simulator tooling.
-
-Keep `flutter_version` in sync with `FRB_MAIN_FLUTTER_VERSION` in `.github/workflows/ci.yaml` and the Flutter version in `.devcontainer/Dockerfile`. Do not rely on the source Tart OCI image's preinstalled Flutter version, because Flutter template drift can change generated scaffold files.
-
-Verify the candidate:
+On the host, confirm that the candidate is stopped and the probe name is free. `tart run` stays in the foreground and opens a guest window.
 
 ```bash
 tart list
-tart get frb-tart-base-candidate --format json
+tart clone frb-tart-base-candidate frb-tart-probe && tart run frb-tart-probe
 ```
 
-Do not boot and mutate `frb-tart-base` during verification. If you need to inspect runtime state, clone a disposable probe VM from the candidate:
+Open Terminal **inside the probe**. Check the versions against the build settings. Both target lists should include `aarch64-apple-ios-sim` and `x86_64-apple-ios`.
+
+```zsh
+sw_vers
+xcodebuild -version
+flutter --version
+pod --version
+rustc --version
+cargo --version
+rustup target list --installed
+rustup target list --installed --toolchain stable-aarch64-apple-darwin
+xcrun simctl list runtimes
+xcrun simctl list devices available
+```
+
+Provisioning does not install a specific simulator runtime. Confirm the Xcode version supports the intended SDK and a suitable simulator is available before trying iOS tests. If checks fail, update the template or provision script and rebuild a fresh candidate. Avoid manual fixes to the base.
+
+## Promote and use the base
+
+Shut down the probe, or run `tart stop frb-tart-probe` from another host terminal. Only delete the probe with `tart delete frb-tart-probe` after confirming its name and saving any results.
+
+After verification, clone the stopped candidate under the base name on the host. If `frb-tart-base` already exists, keep it for rollback and set `base` to a new versioned name.
 
 ```bash
-tart clone frb-tart-base-candidate frb-tart-probe
-tart run --no-graphics frb-tart-probe
-tart ip frb-tart-probe --wait 180
-tart exec frb-tart-probe /bin/zsh -lc 'sw_vers && xcodebuild -version && flutter --version && flutter --version --machine | python3 -c '"'"'import json,sys; assert json.load(sys.stdin)["frameworkVersion"] == "3.50.0"'"'"' && pod --version && rustc --version && cargo --version && rustup target list --installed | grep aarch64-apple-ios-sim && rustup target list --installed | grep x86_64-apple-ios && rustup target list --toolchain stable-aarch64-apple-darwin --installed | grep aarch64-apple-ios-sim && rustup target list --toolchain stable-aarch64-apple-darwin --installed | grep x86_64-apple-ios'
-tart stop frb-tart-probe
-tart delete frb-tart-probe
+base=frb-tart-base
+tart clone frb-tart-base-candidate "$base"
 ```
 
-After the candidate passes smoke, promote it by moving the old base out of the way and renaming the candidate:
+For each worktree, use the verified base name and an unused VM name. If you already have a prepared base, start here and set `base` to its name.
 
 ```bash
-stamp=$(date +%Y%m%d-%H%M%S)
-tart rename frb-tart-base "frb-tart-base-before-packer-$stamp"
-tart rename frb-tart-base-candidate frb-tart-base
+tart clone "${base:-frb-tart-base}" frb-tart-worktree-1 &&
+  tart run frb-tart-worktree-1
 ```
 
-If there is no existing `frb-tart-base`, only the second rename is needed.
+Create a separate Calivene checkout in the worktree VM. Packer does not transfer source files. From that checkout's root, run a [macOS integration test](../../frb_example/flutter_via_create/integration_test/simple_test.dart) or use the [simulator lookup script](../find_ios_simulator_udid.py) to select an installed device for iOS.
 
-## Cost Notes
+```bash
+bash ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id macos'
+```
 
-Local VM-to-VM cloning is cheap because Tart uses APFS copy-on-write for local clones. `du` may count shared blocks and look large, so prefer `df` available space when measuring real disk pressure.
+For iOS, substitute an available simulator label and check the selected runtime before testing.
 
-Even though local clone is cheap, keep a conservative free-space threshold before creating worktree VMs. `frb-dev-env tart create` requires at least 150GB free by default because base image setup, caches, build products, and simulator state can grow quickly.
+```bash
+udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 16 Pro Simulator (18.1)') &&
+  xcrun simctl bootstatus "$udid" -b &&
+  bash ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args "--device-id $udid"
+```
+
+Use the [manual test plan](../manual_tests/frb-local-tart-apple-dev-env.md) for expected results and evidence. Its separate VM management helper is outside this checkout. The commands here use Tart directly.

@@ -35,10 +35,10 @@ mod tests {
     use super::{
         rust_auto_opaque_decode_owned, rust_auto_opaque_encode, rust_auto_opaque_lockable_order,
     };
+    use crate::RustAutoOpaqueNom;
     use crate::for_generated::Lockable;
     use crate::for_generated::StdArc;
     use crate::rust_auto_opaque::inner::RustAutoOpaqueInner;
-    use crate::RustAutoOpaqueNom;
 
     /// Decodes an implicitly encoded opaque value with sole ownership.
     #[test]

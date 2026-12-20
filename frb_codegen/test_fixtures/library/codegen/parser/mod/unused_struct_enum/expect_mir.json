@@ -1,18 +1,60 @@
 {
-  "dart_code_of_type": {},
-  "enum_pool": {},
-  "existing_handler": null,
-  "extra_dart_output_code": {
-    "body": "",
-    "header": {
-      "file_top": "",
-      "import": "",
-      "part": ""
+  "funcs_all": [
+
+  ],
+  "extra_types_all": [
+
+  ],
+  "struct_pool": {
+    "crate::api/UnusedStruct": {
+      "name": "crate::api/UnusedStruct",
+      "wrapper_name": null,
+      "fields": [
+        {
+          "ty": {
+            "type": "Delegate",
+            "safe_ident": "String",
+            "data": "String"
+          },
+          "name": {
+            "rust_style": "a",
+            "dart_style": null
+          },
+          "is_final": true,
+          "is_rust_public": false,
+          "comments": [
+
+          ],
+          "default": null,
+          "settings": {
+            "is_in_mirrored_enum": false,
+            "skip_auto_accessors": false
+          }
+        }
+      ],
+      "is_fields_named": true,
+      "dart_metadata_raw": [
+
+      ],
+      "ignore": false,
+      "needs_json_serializable": false,
+      "generate_hash": true,
+      "generate_eq": true,
+      "generate_to_string": true,
+      "dart_collection_deep_equality": false,
+      "ui_state": false,
+      "comments": [
+
+      ]
     }
   },
-  "extra_rust_output_code": "",
-  "extra_types_all": [],
-  "funcs_all": [],
+  "enum_pool": {
+
+  },
+  "dart_code_of_type": {
+
+  },
+  "existing_handler": null,
   "skips": [
     {
       "name": "crate::api/UnusedStruct",
@@ -23,42 +65,16 @@
       "reason": "IgnoreBecauseTypeNotUsedByPub"
     }
   ],
-  "struct_pool": {
-    "crate::api/UnusedStruct": {
-      "comments": [],
-      "dart_collection_deep_equality": false,
-      "dart_metadata_raw": [],
-      "fields": [
-        {
-          "comments": [],
-          "default": null,
-          "is_final": true,
-          "is_rust_public": false,
-          "name": {
-            "dart_style": null,
-            "rust_style": "a"
-          },
-          "settings": {
-            "is_in_mirrored_enum": false,
-            "skip_auto_accessors": false
-          },
-          "ty": {
-            "data": "String",
-            "safe_ident": "String",
-            "type": "Delegate"
-          }
-        }
-      ],
-      "generate_eq": true,
-      "generate_hash": true,
-      "generate_to_string": true,
-      "ignore": false,
-      "is_fields_named": true,
-      "name": "crate::api/UnusedStruct",
-      "needs_json_serializable": false,
-      "ui_state": false,
-      "wrapper_name": null
-    }
-  },
-  "trait_impls": []
+  "trait_impls": [
+
+  ],
+  "extra_rust_output_code": "",
+  "extra_dart_output_code": {
+    "header": {
+      "file_top": "",
+      "import": "",
+      "part": ""
+    },
+    "body": ""
+  }
 }

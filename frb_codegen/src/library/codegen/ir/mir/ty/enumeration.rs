@@ -14,6 +14,7 @@ pub struct MirTypeEnumRef {
     pub is_exception: bool,
 }
 
+#[njson(transparent)]
 pub struct MirEnumIdent(pub NamespacedName);
 
 pub struct MirEnum {

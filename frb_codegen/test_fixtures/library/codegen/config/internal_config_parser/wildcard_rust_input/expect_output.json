@@ -1,66 +1,75 @@
 {
   "controller": {
-    "exclude_paths": [
-      "{the-working-directory}/src/frb_generated.rs"
-    ],
-    "max_count": null,
     "watch": false,
     "watching_paths": [
       "{the-working-directory}/src"
-    ]
+    ],
+    "exclude_paths": [
+      "{the-working-directory}/src/frb_generated.rs"
+    ],
+    "max_count": null
   },
-  "dumper": {
-    "dump_contents": [],
-    "dump_directory": "{the-working-directory}/target/frb_dump"
+  "preparer": {
+    "dart_root": "{the-working-directory}",
+    "deps_check": true,
+    "needs_ffigen": false
+  },
+  "parser": {
+    "hir": {
+      "rust_input_namespace_pack": {
+        "rust_input_namespace_prefixes": [
+          "crate::api"
+        ],
+        "rust_output_path_namespace": "crate::frb_generated"
+      },
+      "rust_crate_dir": "{the-working-directory}",
+      "third_party_crate_names": [
+
+      ],
+      "rust_features": null,
+      "parse_const": false,
+      "tool_install_mode": "Normal"
+    },
+    "mir": {
+      "rust_input_namespace_pack": {
+        "rust_input_namespace_prefixes": [
+          "crate::api"
+        ],
+        "rust_output_path_namespace": "crate::frb_generated"
+      },
+      "force_codec_mode_pack": {
+        "dart2rust": "Pde",
+        "rust2dart": "Pde"
+      },
+      "default_stream_sink_codec": "Sse",
+      "default_rust_opaque_codec": "Moi",
+      "stop_on_error": false,
+      "enable_lifetime": false,
+      "type_64bit_int": false,
+      "default_dart_async": true
+    }
   },
   "generator": {
     "api_dart": {
-      "dart3": true,
       "dart_collection_deep_equality": false,
-      "dart_decl_base_output_path": "{the-working-directory}/my_dart_folder",
-      "dart_entrypoint_class_name": "RustLib",
       "dart_enums_style": true,
+      "dart3": true,
+      "dart_decl_base_output_path": "{the-working-directory}/my_dart_folder",
       "dart_impl_output_path": {
         "common": "{the-working-directory}/my_dart_folder/frb_generated.dart",
         "io": "{the-working-directory}/my_dart_folder/frb_generated.io.dart",
         "web": "{the-working-directory}/my_dart_folder/frb_generated.web.dart"
       },
+      "dart_entrypoint_class_name": "RustLib",
       "dart_preamble": "",
-      "dart_type_rename": {}
+      "dart_type_rename": {
+
+      }
     },
     "wire": {
-      "c": {
-        "c_output_path": "{the-working-directory}/frb_generated.h",
-        "c_symbol_prefix": "frbgen_fake_dart_package_",
-        "enable": false,
-        "rust_crate_dir": "{the-working-directory}",
-        "rust_output_path": "{the-working-directory}/src/frb_generated.rs"
-      },
       "dart": {
-        "c_symbol_prefix": "frbgen_fake_dart_package_",
-        "dart_impl_output_path": {
-          "common": "{the-working-directory}/my_dart_folder/frb_generated.dart",
-          "io": "{the-working-directory}/my_dart_folder/frb_generated.io.dart",
-          "web": "{the-working-directory}/my_dart_folder/frb_generated.web.dart"
-        },
-        "dart_output_class_name_pack": {
-          "api_class_name": "RustLibApi",
-          "api_impl_class_name": "RustLibApiImpl",
-          "api_impl_platform_class_name": "RustLibApiImplPlatform",
-          "entrypoint_class_name": "RustLib",
-          "wasm_module_name": "RustLibWasmModule",
-          "wire_class_name": "RustLibWire"
-        },
-        "dart_root": "{the-working-directory}",
-        "default_external_library_loader": {
-          "io_directory": "target/release/",
-          "stem": "UNKNOWN",
-          "wasm_bindgen_name": "wasm_bindgen",
-          "web_prefix": "pkg/"
-        },
-        "extra_headers": "",
         "has_ffigen": false,
-        "llvm_compiler_opts": "",
+        "web_enabled": true,
         "llvm_path": [
           "/opt/homebrew/opt/llvm",
           "/usr/local/opt/llvm",
@@ -75,74 +84,73 @@
           "C:/Program Files/llvm",
           "C:/msys64/mingw64"
         ],
-        "web_enabled": true
+        "llvm_compiler_opts": "",
+        "dart_root": "{the-working-directory}",
+        "extra_headers": "",
+        "dart_impl_output_path": {
+          "common": "{the-working-directory}/my_dart_folder/frb_generated.dart",
+          "io": "{the-working-directory}/my_dart_folder/frb_generated.io.dart",
+          "web": "{the-working-directory}/my_dart_folder/frb_generated.web.dart"
+        },
+        "dart_output_class_name_pack": {
+          "entrypoint_class_name": "RustLib",
+          "api_class_name": "RustLibApi",
+          "api_impl_class_name": "RustLibApiImpl",
+          "api_impl_platform_class_name": "RustLibApiImplPlatform",
+          "wire_class_name": "RustLibWire",
+          "wasm_module_name": "RustLibWasmModule"
+        },
+        "default_external_library_loader": {
+          "stem": "UNKNOWN",
+          "io_directory": "target/release/",
+          "web_prefix": "pkg/",
+          "wasm_bindgen_name": "wasm_bindgen"
+        },
+        "c_symbol_prefix": "frbgen_fake_dart_package_"
       },
       "rust": {
+        "rust_crate_dir": "{the-working-directory}",
+        "web_enabled": true,
+        "rust_output_path": "{the-working-directory}/src/frb_generated.rs",
         "c_symbol_prefix": "frbgen_fake_dart_package_",
-        "default_rust_opaque_codec": "Moi",
-        "default_stream_sink_codec": "Sse",
         "has_ffigen": false,
+        "default_stream_sink_codec": "Sse",
+        "default_rust_opaque_codec": "Moi",
+        "rust_preamble": ""
+      },
+      "c": {
+        "enable": false,
         "rust_crate_dir": "{the-working-directory}",
         "rust_output_path": "{the-working-directory}/src/frb_generated.rs",
-        "rust_preamble": "",
-        "web_enabled": true
+        "c_output_path": "{the-working-directory}/frb_generated.h",
+        "c_symbol_prefix": "frbgen_fake_dart_package_"
       }
     }
   },
-  "parser": {
-    "hir": {
-      "parse_const": false,
-      "rust_crate_dir": "{the-working-directory}",
-      "rust_features": null,
-      "rust_input_namespace_pack": {
-        "rust_input_namespace_prefixes": [
-          "crate::api"
-        ],
-        "rust_output_path_namespace": "crate::frb_generated"
-      },
-      "third_party_crate_names": [],
-      "tool_install_mode": "Normal"
-    },
-    "mir": {
-      "default_dart_async": true,
-      "default_rust_opaque_codec": "Moi",
-      "default_stream_sink_codec": "Sse",
-      "enable_lifetime": false,
-      "force_codec_mode_pack": {
-        "dart2rust": "Pde",
-        "rust2dart": "Pde"
-      },
-      "rust_input_namespace_pack": {
-        "rust_input_namespace_prefixes": [
-          "crate::api"
-        ],
-        "rust_output_path_namespace": "crate::frb_generated"
-      },
-      "stop_on_error": false,
-      "type_64bit_int": false
-    }
-  },
   "polisher": {
+    "duplicated_c_output_path": [
+
+    ],
+    "dart_format_line_length": 80,
+    "dart_format": true,
+    "dart_fix": true,
+    "rust_format": true,
     "add_mod_to_lib": true,
     "build_runner": true,
-    "c_output_path": "{the-working-directory}/frb_generated.h",
-    "dart_fix": true,
-    "dart_format": true,
-    "dart_format_line_length": 80,
+    "enable_build_runner_filter": false,
+    "web_enabled": true,
     "dart_output": "{the-working-directory}/my_dart_folder",
     "dart_root": "{the-working-directory}",
-    "duplicated_c_output_path": [],
-    "enable_auto_upgrade": true,
-    "enable_build_runner_filter": false,
-    "fvm_install_mode": "Normal",
     "rust_crate_dir": "{the-working-directory}",
-    "rust_format": true,
     "rust_output_path": "{the-working-directory}/src/frb_generated.rs",
-    "web_enabled": true
+    "c_output_path": "{the-working-directory}/frb_generated.h",
+    "enable_auto_upgrade": true,
+    "fvm_install_mode": "Normal"
   },
-  "preparer": {
-    "dart_root": "{the-working-directory}",
-    "deps_check": true,
-    "needs_ffigen": false
+  "dumper": {
+    "dump_contents": [
+
+    ],
+    "dump_directory": "{the-working-directory}/target/frb_dump"
   }
 }

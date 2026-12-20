@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:code_assets/code_assets.dart';
 import 'package:hooks/hooks.dart';
 import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
@@ -9,13 +11,15 @@ import 'package:native_toolchain_rust/native_toolchain_rust.dart'
 export 'package:native_toolchain_rust/native_toolchain_rust.dart'
     show RustBuildException;
 
-/// The mode used for `cargo build`.
-typedef FlutterRustBridgeBuildMode = native_toolchain_rust.BuildMode;
+part 'ohos.dart';
 
-/// Builds flutter_rust_bridge Rust code through Dart/Flutter Native Assets.
-final class FlutterRustBridgeNativeAssetsBuilder implements Builder {
-  /// Creates a Native Assets builder for a flutter_rust_bridge Rust crate.
-  const FlutterRustBridgeNativeAssetsBuilder({
+/// The mode used for `cargo build`.
+typedef CaliveneBuildMode = native_toolchain_rust.BuildMode;
+
+/// Builds calivene Rust code through Dart/Flutter Native Assets.
+final class CaliveneNativeAssetsBuilder implements Builder {
+  /// Creates a Native Assets builder for a calivene Rust crate.
+  const CaliveneNativeAssetsBuilder({
     this.assetName = 'src/rust/frb_generated.io.dart',
     this.cratePath = 'rust',
     this.buildMode = native_toolchain_rust.BuildMode.release,
@@ -33,7 +37,7 @@ final class FlutterRustBridgeNativeAssetsBuilder implements Builder {
   final String cratePath;
 
   /// The Cargo build mode.
-  final FlutterRustBridgeBuildMode buildMode;
+  final CaliveneBuildMode buildMode;
 
   /// Whether Cargo should enable default crate features.
   final bool enableDefaultFeatures;
@@ -57,11 +61,17 @@ final class FlutterRustBridgeNativeAssetsBuilder implements Builder {
     required BuildOutputBuilder output,
     Logger? logger,
   }) async {
+    if (!input.config.buildCodeAssets) return;
+    final ohos = isOhosBuild(input);
     await _withOutputDirectoryBuildLock(input.outputDirectory, () async {
       final effectiveInput = await buildInputForHost(
         isWindows: Platform.isWindows,
         input: input,
       );
+      if (ohos) {
+        await _buildOhos(effectiveInput, output, logger);
+        return;
+      }
       await native_toolchain_rust.RustBuilder(
         assetName: assetName,
         cratePath: cratePath,
@@ -120,7 +130,7 @@ Future<T> _withOutputDirectoryBuildLock<T>(
 ) async {
   final lockFile = File(
     '${Directory.fromUri(outputDirectory).path}'
-    '${Platform.pathSeparator}.flutter_rust_bridge_native_assets_build.lock',
+    '${Platform.pathSeparator}.calivene_native_assets_build.lock',
   );
   await lockFile.create(recursive: true);
   final lock = await lockFile.open(mode: FileMode.append);

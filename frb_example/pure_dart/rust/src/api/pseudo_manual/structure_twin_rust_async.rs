@@ -2,7 +2,7 @@
 // and is auto-generated from `structure.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 pub struct StructWithZeroFieldTwinRustAsync {}
 

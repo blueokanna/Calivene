@@ -4,7 +4,7 @@ import V1Notice from '@site/docs/snippets/_v1-notice.mdx';
 
 <V1Notice />
 
-In this chapter, we discuss how to add `flutter_rust_bridge` (FRB)
+In this chapter, we discuss how to add `calivene` (FRB)
 to an already existing application or create a new application from scratch;
 this section covers creating a Dart-only library with a Flutter wrapper library on top.
 

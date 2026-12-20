@@ -1,6 +1,6 @@
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/dart/direct_sources.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/execute_process.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/dart/direct_sources.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
+import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:recase/recase.dart';
 
 class DartGenerator extends BaseGenerator {

@@ -3,8 +3,8 @@
 #![allow(unused_variables)]
 #![allow(dead_code)]
 
-use flutter_rust_bridge::handler::*;
-use flutter_rust_bridge::*;
+use calivene::handler::*;
+use calivene::*;
 use std::future::Future;
 
 pub type MyUnmodifiedHandler = SimpleHandler<

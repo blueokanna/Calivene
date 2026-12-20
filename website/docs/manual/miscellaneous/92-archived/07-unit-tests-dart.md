@@ -26,7 +26,7 @@ project
 Where `ffi.test.dart` has the following content:
 ```dart
 import 'package:basis_hybrid/bridge_generated.dart';
-import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:calivene/calivene.dart';
 
 BridgeImpl initializeExternalLibrary(String path) {
   return BridgeImpl(
@@ -54,4 +54,4 @@ Future<void> main() async {
 }
 ``` 
 
-Ensure that you have your IDE's system target installed (`rustup`) according to [Creating a new project](https://cjycode.com/flutter_rust_bridge/template/setup.html), after running `cargo build`  you should've a library in `rust/target/debug/`
+Ensure that you have your IDE's system target installed (`rustup`) according to [Creating a new project](https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md), after running `cargo build`  you should've a library in `rust/target/debug/`

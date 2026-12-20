@@ -18,4 +18,4 @@ if [[ ! -f .dart_tool/package_config.json ]]; then
   dart pub get
 fi
 
-exec dart run flutter_rust_bridge_internal "$@"
+exec dart run calivene_internal "$@"

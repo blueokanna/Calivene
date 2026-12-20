@@ -1,12 +1,13 @@
 use crate::codegen::parser::mir::internal_config::RustInputNamespacePack;
 use crate::misc::ToolInstallMode;
 use crate::utils::crate_name::CrateName;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct ParserHirInternalConfig {
     pub rust_input_namespace_pack: RustInputNamespacePack,
+    #[njson(with = "crate::utils::nson::path")]
     pub rust_crate_dir: PathBuf,
     pub third_party_crate_names: Vec<CrateName>,
     pub rust_features: Option<Vec<String>>,

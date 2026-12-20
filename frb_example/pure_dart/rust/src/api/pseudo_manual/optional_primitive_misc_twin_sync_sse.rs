@@ -4,8 +4,8 @@
 
 use log::info;
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn primitive_optional_types_twin_sync_sse(
     my_i32: Option<i32>,
     my_i64: Option<i64>,

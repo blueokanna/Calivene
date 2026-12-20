@@ -1,9 +1,9 @@
 @TestOn('vm')
-import 'package:flutter_rust_bridge/src/dart_opaque/_common.dart';
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/manual_impl/manual_impl.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/dart_opaque/_common.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 import 'package:test/test.dart';
 
 void main() {

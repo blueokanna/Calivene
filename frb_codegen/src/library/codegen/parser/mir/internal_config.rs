@@ -1,9 +1,9 @@
 use crate::codegen::generator::codec::structs::{CodecMode, CodecModePack};
 use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::utils::namespace::Namespace;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct ParserMirInternalConfig {
     pub rust_input_namespace_pack: RustInputNamespacePack,
     pub force_codec_mode_pack: Option<CodecModePack>,
@@ -16,7 +16,7 @@ pub(crate) struct ParserMirInternalConfig {
 }
 
 // TODO rename - this is no longer an "input-namespace"-only pack
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct RustInputNamespacePack {
     pub rust_input_namespace_prefixes: Vec<Namespace>,
     pub rust_output_path_namespace: Namespace,

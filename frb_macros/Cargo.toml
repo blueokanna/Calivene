@@ -1,9 +1,9 @@
 [package]
-name = "flutter_rust_bridge_macros"
+name = "calivene_macros"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "Supporting procedural macros for flutter_rust_bridge"
+description = "Supporting procedural macros for calivene"
 license.workspace = true
 repository.workspace = true
 keywords.workspace = true

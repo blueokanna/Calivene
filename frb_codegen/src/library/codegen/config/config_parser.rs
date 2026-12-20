@@ -1,7 +1,7 @@
 use crate::codegen::config::config::Config;
 use crate::utils::dart_repository::decode_project_yaml;
 use crate::utils::path_utils::path_to_string;
-use anyhow::{Context, anyhow};
+use anyhow::Context;
 use log::debug;
 use std::fs;
 use std::io;
@@ -31,12 +31,12 @@ impl Config {
 
     fn from_config_files() -> anyhow::Result<Option<Self>> {
         const CONFIG_LOCATIONS: [&str; 6] = [
-            ".flutter_rust_bridge.yml",
-            ".flutter_rust_bridge.yaml",
-            ".flutter_rust_bridge.json",
-            "flutter_rust_bridge.yml",
-            "flutter_rust_bridge.yaml",
-            "flutter_rust_bridge.json",
+            ".calivene.yml",
+            ".calivene.yaml",
+            ".calivene.json",
+            "calivene.yml",
+            "calivene.yaml",
+            "calivene.json",
         ];
 
         for location in CONFIG_LOCATIONS {
@@ -54,28 +54,27 @@ impl Config {
             return Ok(None);
         };
         debug!("Found config file {location}");
-        let raw: Config = decode_project_yaml(&bytes)
-            .map_err(|error| anyhow!("Could not parse {location}: {error:#}"))?;
+        let raw: Config =
+            decode_project_yaml(&bytes).with_context(|| format!("Could not parse {location}"))?;
         let base_dir = path_to_string(path.parent().context("no parent")?)?;
         Ok(Some(raw.with_base_dir(base_dir)))
     }
 
     /// Loads the [`Config`] from a specified `pubspec.yaml` file.
     ///
-    /// Returns [`None`] if it doesn't contain the `flutter_rust_bridge` section somewhere in the file.
+    /// Returns [`None`] if it doesn't contain the `calivene` section somewhere in the file.
     pub fn from_pubspec_yaml(location: &str) -> anyhow::Result<Option<Self>> {
         #[derive(nextjson::NsonDeserialize)]
         struct Needle {
-            #[njson(rename = "flutter_rust_bridge")]
+            #[njson(rename = "calivene")]
             data: Option<Config>,
         }
 
         let Some(bytes) = read_optional_config(Path::new(location))? else {
             return Ok(None);
         };
-        let needle: Needle = decode_project_yaml(&bytes).map_err(|error| {
-            anyhow!("Could not parse the 'flutter_rust_bridge' entry in {location}: {error:#}")
-        })?;
+        let needle: Needle = decode_project_yaml(&bytes)
+            .with_context(|| format!("Could not parse the 'calivene' entry in {location}"))?;
         Ok(needle.data)
     }
 }
@@ -118,12 +117,12 @@ mod tests {
     #[serial]
     fn discovers_config_files_in_the_documented_order() -> anyhow::Result<()> {
         const LOCATIONS: [&str; 6] = [
-            ".flutter_rust_bridge.yml",
-            ".flutter_rust_bridge.yaml",
-            ".flutter_rust_bridge.json",
-            "flutter_rust_bridge.yml",
-            "flutter_rust_bridge.yaml",
-            "flutter_rust_bridge.json",
+            ".calivene.yml",
+            ".calivene.yaml",
+            ".calivene.json",
+            "calivene.yml",
+            "calivene.yaml",
+            "calivene.json",
         ];
         let temp_dir = TempDir::new()?;
         let _guard = CurrentDirGuard::change_to(temp_dir.path())?;
@@ -149,18 +148,18 @@ mod tests {
         let temp_dir = TempDir::new()?;
         write_file(
             temp_dir.path(),
-            "flutter_rust_bridge.json",
+            "calivene.json",
             r#"{"rust_input":"crate::last"}"#,
         )?;
         write_file(
             temp_dir.path(),
-            ".flutter_rust_bridge.yaml",
+            ".calivene.yaml",
             "rust_input: crate::first\n",
         )?;
         write_file(
             temp_dir.path(),
             "pubspec.yaml",
-            "flutter_rust_bridge:\n  rust_input: crate::pubspec\n",
+            "calivene:\n  rust_input: crate::pubspec\n",
         )?;
         let _guard = CurrentDirGuard::change_to(temp_dir.path())?;
 
@@ -247,7 +246,7 @@ mod tests {
         Ok(())
     }
 
-    /// Parses the nested flutter_rust_bridge pubspec section.
+    /// Parses the nested calivene pubspec section.
     #[test]
     fn parses_nested_pubspec_configuration() -> anyhow::Result<()> {
         let temp_dir = TempDir::new()?;
@@ -255,7 +254,7 @@ mod tests {
         write_file(
             temp_dir.path(),
             "pubspec.yaml",
-            "name: example\nflutter_rust_bridge:\n  rust_input: crate::api\n  dart3: false\n",
+            "name: example\ncalivene:\n  rust_input: crate::api\n  dart3: false\n",
         )?;
 
         let config = Config::from_pubspec_yaml(&pubspec.to_string_lossy())?
@@ -286,12 +285,12 @@ mod tests {
         write_file(
             temp_dir.path(),
             "pubspec.yaml",
-            "flutter_rust_bridge:\n  misspelled_dart3: false\n",
+            "calivene:\n  misspelled_dart3: false\n",
         )?;
 
         let error = Config::from_pubspec_yaml(&pubspec.to_string_lossy()).unwrap_err();
 
-        assert!(error.to_string().contains("flutter_rust_bridge"));
+        assert!(error.to_string().contains("calivene"));
         assert!(
             error
                 .chain()

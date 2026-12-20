@@ -4,7 +4,7 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
-import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:calivene/calivene.dart';
 import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/dart_opaque_twin_sse.dart';
 import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/dart_opaque_sync_twin_sse.dart';
 import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';

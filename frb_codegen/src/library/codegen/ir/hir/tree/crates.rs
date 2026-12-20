@@ -3,7 +3,7 @@
 use crate::codegen::ir::hir::tree::module::HirTreeModule;
 use crate::utils::crate_name::CrateName;
 
-#[derive(Debug, Clone, serde::Serialize)]
+#[derive(Debug, Clone, nextjson::NsonSerialize)]
 pub struct HirTreeCrate {
     pub(crate) name: CrateName,
     pub(crate) root_module: HirTreeModule,

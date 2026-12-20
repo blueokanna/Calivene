@@ -1,63 +1,60 @@
 {
-  "constants": [],
-  "enums": [
-    {
-      "mirror": false,
-      "name": "crate::api/AppError",
-      "sources": [
-        "Normal"
-      ],
-      "visibility": "Public"
-    },
-    {
-      "mirror": false,
-      "name": "crate::api/MyErrorToTestResultAlias",
-      "sources": [
-        "Normal"
-      ],
-      "visibility": "Public"
-    }
-  ],
-  "existing_handler": null,
-  "extra_dart_output_code": {
-    "body": "",
-    "header": {
-      "file_top": "",
-      "import": "",
-      "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
   "functions": [
     {
-      "item_fn": "GeneralizedItemFn(name=generic_alias_named_result, vis=Some(Visibility::Public(Pub)), attrs=[])",
       "namespace": "crate::api",
       "owner": "Function",
       "sources": [
         "Normal"
-      ]
+      ],
+      "item_fn": "GeneralizedItemFn(name=generic_alias_named_result, vis=Some(Visibility::Public(Pub)), attrs=[])"
     },
     {
-      "item_fn": "GeneralizedItemFn(name=generic_alias_option, vis=Some(Visibility::Public(Pub)), attrs=[])",
       "namespace": "crate::api",
       "owner": "Function",
       "sources": [
         "Normal"
-      ]
+      ],
+      "item_fn": "GeneralizedItemFn(name=generic_alias_option, vis=Some(Visibility::Public(Pub)), attrs=[])"
     },
     {
-      "item_fn": "GeneralizedItemFn(name=generic_alias_result, vis=Some(Visibility::Public(Pub)), attrs=[])",
       "namespace": "crate::api",
       "owner": "Function",
       "sources": [
         "Normal"
-      ]
+      ],
+      "item_fn": "GeneralizedItemFn(name=generic_alias_result, vis=Some(Visibility::Public(Pub)), attrs=[])"
     }
   ],
-  "skips": [],
-  "structs": [],
-  "trait_impls": [],
-  "traits": [],
+  "enums": [
+    {
+      "name": "crate::api/AppError",
+      "visibility": "Public",
+      "sources": [
+        "Normal"
+      ],
+      "mirror": false
+    },
+    {
+      "name": "crate::api/MyErrorToTestResultAlias",
+      "visibility": "Public",
+      "sources": [
+        "Normal"
+      ],
+      "mirror": false
+    }
+  ],
+  "structs": [
+
+  ],
+  "traits": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "constants": [
+
+  ],
   "types": [
     {
       "ident": "AppResult",
@@ -80,5 +77,18 @@
         "T"
       ]
     }
+  ],
+  "existing_handler": null,
+  "extra_rust_output_code": "",
+  "extra_dart_output_code": {
+    "header": {
+      "file_top": "",
+      "import": "",
+      "part": ""
+    },
+    "body": ""
+  },
+  "skips": [
+
   ]
 }

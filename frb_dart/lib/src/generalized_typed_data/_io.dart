@@ -1,13 +1,13 @@
 import 'dart:typed_data' as $data;
 
-import 'package:flutter_rust_bridge/src/generalized_typed_data/common.dart';
+import 'package:calivene/src/generalized_typed_data/common.dart';
 
 /// A strict version of [$data.Int64List] which always returns a [BigInt].
 class Int64List extends TypedList<BigInt, int> {
   @override
   final $data.Int64List inner;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   Int64List.raw(this.inner);
 
   /// Construct a list of the [length].
@@ -23,6 +23,10 @@ class Int64List extends TypedList<BigInt, int> {
   /// Construct a sub-list view
   Int64List.sublistView($data.TypedData data, [int start = 0, int? end])
     : inner = $data.Int64List.sublistView(data, start, end);
+
+  /// Views aligned bytes containing signed integers in host byte order.
+  Int64List.fromHostBytes($data.Uint8List bytes)
+    : this.raw($data.Int64List.sublistView(bytes));
 
   @override
   int outer2inner(Object? value) {
@@ -51,7 +55,7 @@ class Uint64List extends TypedList<BigInt, int> {
   @override
   final $data.Uint64List inner;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   Uint64List.raw(this.inner);
 
   /// Construct a list of the [length].
@@ -70,6 +74,10 @@ class Uint64List extends TypedList<BigInt, int> {
   /// Construct a sub-list view
   Uint64List.sublistView($data.TypedData data, [int start = 0, int? end])
     : inner = $data.Uint64List.sublistView(data, start, end);
+
+  /// Views aligned bytes containing unsigned integers in host byte order.
+  Uint64List.fromHostBytes($data.Uint8List bytes)
+    : this.raw($data.Uint64List.sublistView(bytes));
 
   static final _maxI64b = BigInt.from(0x7FFFFFFFFFFFFFFF);
   static const _minI64 = 0x8000000000000000;
@@ -113,7 +121,7 @@ class Uint64List extends TypedList<BigInt, int> {
   }
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 void byteDataSetUint64(
   $data.ByteData byteData,
   int byteOffset,
@@ -121,7 +129,7 @@ void byteDataSetUint64(
   $data.Endian endian,
 ) => byteData.setUint64(byteOffset, value.toSigned(64).toInt(), endian);
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 void byteDataSetInt64(
   $data.ByteData byteData,
   int byteOffset,
@@ -129,14 +137,14 @@ void byteDataSetInt64(
   $data.Endian endian,
 ) => byteData.setInt64(byteOffset, value.toInt(), endian);
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 BigInt byteDataGetUint64(
   $data.ByteData byteData,
   int byteOffset,
   $data.Endian endian,
 ) => BigInt.from(byteData.getUint64(byteOffset, endian)).toUnsigned(64);
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 BigInt byteDataGetInt64(
   $data.ByteData byteData,
   int byteOffset,

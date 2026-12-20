@@ -39,7 +39,7 @@ Then, the class will have `fromJson` and `toJson` methods, thus the type can be 
 
 ## Unignore the type
 
-By default, when a struct/enum is never used by any function that flutter_rust_bridge recognizes,
+By default, when a struct/enum is never used by any function that calivene recognizes,
 it will be ignored. This is because such struct/enum is usually unused when communicating between Dart and Rust.
 However, if you want the struct/enum to be generated regardless of such scenario, put `#[frb(unignore)]` on it.
 

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="1440" viewBox="0 0 1280 1440" role="img" aria-labelledby="title">
+  <title id="title">Calivene social card and wordmarks for light and dark backgrounds</title>
+  <defs>
+    <image id="mark" xlink:href="../static/calivene-mark.svg" width="128" height="128"/>
+    <path id="e" fill-rule="evenodd" d="M74 69H20c2 11 10 17 21 17 9 0 15-3 20-9l11 11c-7 9-18 14-32 14C16 102 0 86 0 63s16-39 38-39c23 0 38 17 36 45ZM20 56h35c-1-10-8-16-17-16s-16 6-18 16Z"/>
+    <g id="word">
+      <path d="M95 23 77 33c-5-10-14-16-26-16-18 0-30 14-30 33s12 33 30 33c12 0 21-6 26-16l18 10c-9 16-25 25-44 25C22 102 0 80 0 50S22-2 51-2c19 0 35 9 44 25Z"/>
+      <path fill-rule="evenodd" d="M159 26h19v74h-19v-9c-5 7-14 11-24 11-20 0-35-17-35-39s15-39 35-39c10 0 19 4 24 11ZM139 42c-11 0-19 9-19 21s8 21 19 21 20-9 20-21-9-21-20-21Z"/>
+      <path d="M193-3h20v103h-20ZM229 26h20v74h-20Z"/>
+      <path d="M226 4q8-4 13-13l13 13-13 13q-5-9-13-13Z"/>
+      <path d="M257 26h22l18 51 18-51h21l-29 74h-21Z"/>
+      <use xlink:href="#e" x="338"/>
+      <path d="M424 26h19v9c5-7 13-11 23-11 18 0 28 12 28 31v45h-20V59c0-11-5-17-14-17-10 0-16 7-16 19v39h-20Z"/>
+      <use xlink:href="#e" x="505"/>
+    </g>
+    <g id="logo">
+      <use xlink:href="#mark" transform="translate(-12 -30) scale(1.25)"/>
+      <use xlink:href="#word" x="166"/>
+    </g>
+    <radialGradient id="night" cx=".2" cy=".35" r=".9">
+      <stop stop-color="#153454"/>
+      <stop offset=".65" stop-color="#101932"/>
+      <stop offset="1" stop-color="#171538"/>
+    </radialGradient>
+    <linearGradient id="current" x2="1" y2=".7">
+      <stop stop-color="#0BD6B4"/>
+      <stop offset=".5" stop-color="#4890FF"/>
+      <stop offset="1" stop-color="#8A6CFF"/>
+    </linearGradient>
+    <clipPath id="card"><path d="M0 0h1280v640H0Z"/></clipPath>
+  </defs>
+  <g id="social" clip-path="url(#card)">
+    <path fill="url(#night)" d="M0 0h1280v640H0Z"/>
+    <g fill="none" stroke="url(#current)" stroke-width="2" opacity=".36">
+      <path d="M-80 238C210 238 250-38 570-38M-80 212C196 212 222-64 542-64M-80 186C182 186 194-90 514-90M-80 160C168 160 166-116 486-116"/>
+      <path d="M1360 402C1070 402 1030 678 710 678M1360 428C1084 428 1058 704 738 704M1360 454C1098 454 1086 730 766 730M1360 480C1112 480 1114 756 794 756"/>
+    </g>
+    <use xlink:href="#logo" transform="translate(174 218) scale(1.25)" fill="#F5F8FF"/>
+    <text x="640" y="434" text-anchor="middle" fill="#B7CCE5" font-family="Arial, sans-serif" font-size="38" letter-spacing="1">Dart bindings for Rust APIs</text>
+  </g>
+  <g id="light">
+    <rect x="40" y="640" width="1200" height="400" fill="none"/>
+    <use xlink:href="#logo" transform="translate(104 768) scale(1.44)" fill="#151F42"/>
+  </g>
+  <g id="dark">
+    <rect x="40" y="1040" width="1200" height="400" fill="none"/>
+    <use xlink:href="#logo" transform="translate(104 1168) scale(1.44)" fill="#F5F8FF"/>
+  </g>
+</svg>

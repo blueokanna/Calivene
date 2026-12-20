@@ -248,14 +248,18 @@ mod tests {
             (MirTypePrimitive::Isize, "i64"),
         ] {
             let generator = PrimitiveCodecSseTy::new(primitive, context);
-            assert!(generator
-                .generate_encode(&lang)
-                .unwrap()
-                .contains(&format!("write_{wire}::<NativeEndian>(self as _)")));
-            assert!(generator
-                .generate_decode(&lang)
-                .unwrap()
-                .contains(&format!("read_{wire}::<NativeEndian>().unwrap() as _")));
+            assert!(
+                generator
+                    .generate_encode(&lang)
+                    .unwrap()
+                    .contains(&format!("write_{wire}::<NativeEndian>(self as _)"))
+            );
+            assert!(
+                generator
+                    .generate_decode(&lang)
+                    .unwrap()
+                    .contains(&format!("read_{wire}::<NativeEndian>().unwrap() as _"))
+            );
         }
     }
 }

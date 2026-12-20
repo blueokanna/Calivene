@@ -4,7 +4,7 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn simple_adder_twin_sync(a: i32, b: i32) -> i32 {
     a + b
 }

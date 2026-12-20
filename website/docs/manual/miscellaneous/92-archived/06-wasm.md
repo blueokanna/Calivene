@@ -1,10 +1,10 @@
 # WASM
 
-`flutter_rust_bridge_codegen` can also generate code to run in browsers using
+`calivene_codegen` can also generate code to run in browsers using
 `wasm_bindgen`. To generate a WASM-specific file, pass this option to your invocation:
 
 ```shell
-flutter_rust_bridge_codegen .. --wasm
+calivene_codegen .. --wasm
 ```
 
 By default this will create several new files:
@@ -26,4 +26,4 @@ flag as well.
 Check out `Integrating with Web` for instructions
 on how to consume the web bridge.
 
-have a look at [issue 860](https://github.com/fzyzcjy/flutter_rust_bridge/issues/860)
+have a look at upstream issue #860

@@ -10,8 +10,8 @@ pub fn print_to_console(message: &str) {
     let record = log::Record::builder()
         .args(args)
         .level(log::Level::Error)
-        .target("flutter_rust_bridge")
-        .module_path_static(Some("flutter_rust_bridge"))
+        .target("calivene")
+        .module_path_static(Some("calivene"))
         .build();
 
     android_logger::log(&record);
@@ -20,7 +20,7 @@ pub fn print_to_console(message: &str) {
 #[doc(hidden)]
 #[cfg(all(any(target_os = "ios", target_os = "macos"), feature = "user-utils"))]
 pub fn print_to_console(message: &str) {
-    oslog::OsLog::new("flutter_rust_bridge", "console").error(message);
+    oslog::OsLog::new("calivene", "console").error(message);
 }
 
 #[doc(hidden)]

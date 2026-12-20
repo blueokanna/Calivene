@@ -1,6 +1,6 @@
 # Override opaqueness
 
-By default, flutter_rust_bridge tries to infer whether a type is opaque or not automatically.
+By default, calivene tries to infer whether a type is opaque or not automatically.
 To override the default behavior, please use `#[frb(opaque)]` and `#[frb(non_opaque)]`.
 
 Sometimes, the opaqueness cannot be overrided. For example, when struct `A` is used in a function as `&mut A`.

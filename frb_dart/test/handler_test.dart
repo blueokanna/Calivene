@@ -1,9 +1,9 @@
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/exceptions.dart';
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/main_components/api_impl.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/task.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/exceptions.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/main_components/api_impl.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/task.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

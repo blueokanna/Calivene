@@ -1,7 +1,7 @@
 #![allow(clippy::new_without_default)]
 
 use crate::frb_generated::StreamSink;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::atomic::{AtomicI32, Ordering};
 

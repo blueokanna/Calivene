@@ -1,5 +1,5 @@
 @TestOn('browser')
-import 'package:flutter_rust_bridge/src/wasm_module/_web.dart';
+import 'package:calivene/src/wasm_module/_web.dart';
 import 'package:test/test.dart';
 
 void main() {

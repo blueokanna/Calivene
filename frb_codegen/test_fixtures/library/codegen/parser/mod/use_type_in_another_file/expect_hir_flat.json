@@ -1,47 +1,57 @@
 {
-  "constants": [],
-  "enums": [
-    {
-      "mirror": false,
-      "name": "crate::another_file/EnumInAnotherFile",
-      "sources": [
-        "Normal"
-      ],
-      "visibility": "Public"
-    }
-  ],
-  "existing_handler": null,
-  "extra_dart_output_code": {
-    "body": "",
-    "header": {
-      "file_top": "",
-      "import": "",
-      "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
   "functions": [
     {
-      "item_fn": "GeneralizedItemFn(name=func_one, vis=Some(Visibility::Public(Pub)), attrs=[])",
       "namespace": "crate::api",
       "owner": "Function",
       "sources": [
         "Normal"
-      ]
+      ],
+      "item_fn": "GeneralizedItemFn(name=func_one, vis=Some(Visibility::Public(Pub)), attrs=[])"
     }
   ],
-  "skips": [],
-  "structs": [
+  "enums": [
     {
-      "mirror": false,
-      "name": "crate::another_file/StructInAnotherFile",
+      "name": "crate::another_file/EnumInAnotherFile",
+      "visibility": "Public",
       "sources": [
         "Normal"
       ],
-      "visibility": "Public"
+      "mirror": false
     }
   ],
-  "trait_impls": [],
-  "traits": [],
-  "types": []
+  "structs": [
+    {
+      "name": "crate::another_file/StructInAnotherFile",
+      "visibility": "Public",
+      "sources": [
+        "Normal"
+      ],
+      "mirror": false
+    }
+  ],
+  "traits": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "constants": [
+
+  ],
+  "types": [
+
+  ],
+  "existing_handler": null,
+  "extra_rust_output_code": "",
+  "extra_dart_output_code": {
+    "header": {
+      "file_top": "",
+      "import": "",
+      "part": ""
+    },
+    "body": ""
+  },
+  "skips": [
+
+  ]
 }

@@ -1,6 +1,6 @@
 Create a new Flutter + Rust project
 
-Usage: flutter_rust_bridge_codegen create <NAME>
+Usage: calivene_codegen create <NAME>
 
 Arguments:
   <NAME>  Name of the new project

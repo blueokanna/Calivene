@@ -24,7 +24,7 @@ and SSE for both directions.
 Currently, CST+DCO is the default choice. To use SSE instead, specify `#[frb(serialize)]` to your function.
 (The attribute syntax may be changed in the future, but should be as minimal as changing the name.)
 On the other hand, if `full_dep` is false,
-i.e. users are not required to install full dependencies like LLVM in order to use flutter_rust_bridge,
+i.e. users are not required to install full dependencies like LLVM in order to use calivene,
 then CST+DCO codec cannot be enabled and SSE is used.
 
 Some features are not implemented in both codecs for simplicity of implementation.

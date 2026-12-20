@@ -1,5 +1,5 @@
-import 'package:flutter_rust_bridge/src/misc/box.dart';
-import 'package:flutter_rust_bridge/src/misc/simple_disposable.dart';
+import 'package:calivene/src/misc/box.dart';
+import 'package:calivene/src/misc/simple_disposable.dart';
 import 'package:test/test.dart';
 
 class _Disposable with SimpleDisposable {}

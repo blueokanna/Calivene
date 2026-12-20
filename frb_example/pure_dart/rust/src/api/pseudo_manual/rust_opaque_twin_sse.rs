@@ -9,7 +9,7 @@ pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 use crate::frb_generated::{RustOpaque, RustOpaqueMoi};
 use anyhow::Result;
 #[allow(unused_imports)]
-use flutter_rust_bridge::{opaque_dyn, RustOpaqueNom};
+use calivene::{opaque_dyn, RustOpaqueNom};
 use std::fmt::Debug;
 use std::ops::Deref;
 pub use std::sync::{Mutex, RwLock};
@@ -42,12 +42,12 @@ pub struct OpaqueNestedTwinSse {
     pub second: RustOpaqueNom<HideDataTwinSse>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn create_opaque_twin_sse() -> RustOpaque<HideDataTwinSse> {
     RustOpaque::new(HideDataTwinSse(HideDataRaw::new()))
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn create_option_opaque_twin_sse(
     opaque: Option<RustOpaque<HideDataTwinSse>>,
 ) -> Option<RustOpaque<HideDataTwinSse>> {
@@ -55,11 +55,11 @@ pub fn create_option_opaque_twin_sse(
 }
 
 // TODO about sync
-// #[flutter_rust_bridge::frb(serialize)] pub fn sync_create_opaque_twin_sse() -> SyncReturn<RustOpaque<HideDataTwinSse>> {
+// #[calivene::frb(serialize)] pub fn sync_create_opaque_twin_sse() -> SyncReturn<RustOpaque<HideDataTwinSse>> {
 //     SyncReturn(RustOpaque::new(HideDataTwinSse(HideDataRaw::new())))
 // }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn create_array_opaque_enum_twin_sse() -> [EnumOpaqueTwinSse; 5] {
     [
         EnumOpaqueTwinSse::Struct(RustOpaque::new(HideDataTwinSse(HideDataRaw::new()))),
@@ -74,7 +74,7 @@ pub fn create_array_opaque_enum_twin_sse() -> [EnumOpaqueTwinSse; 5] {
     ]
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn run_enum_opaque_twin_sse(opaque: EnumOpaqueTwinSse) -> String {
     match opaque {
         EnumOpaqueTwinSse::Struct(s) => s.0.hide_data(),
@@ -90,12 +90,12 @@ pub fn run_enum_opaque_twin_sse(opaque: EnumOpaqueTwinSse) -> String {
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn run_opaque_twin_sse(opaque: RustOpaque<HideDataTwinSse>) -> String {
     opaque.0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn run_opaque_with_delay_twin_sse(opaque: RustOpaque<HideDataTwinSse>) -> String {
     // If WASM + main thread (i.e. "sync"), the `sleep` cannot be used, which is a Rust / WASM limit.
     // (But if on native, or on WASM + async mode, it is OK)
@@ -105,7 +105,7 @@ pub fn run_opaque_with_delay_twin_sse(opaque: RustOpaque<HideDataTwinSse>) -> St
     opaque.0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn opaque_array_twin_sse() -> [RustOpaque<HideDataTwinSse>; 2] {
     [
         RustOpaque::new(HideDataTwinSse(HideDataRaw::new())),
@@ -114,26 +114,26 @@ pub fn opaque_array_twin_sse() -> [RustOpaque<HideDataTwinSse>; 2] {
 }
 
 // TODO about sync
-// #[flutter_rust_bridge::frb(serialize)] pub fn sync_create_non_clone_twin_sse() -> SyncReturn<RustOpaque<NonCloneDataTwinSse>> {
+// #[calivene::frb(serialize)] pub fn sync_create_non_clone_twin_sse() -> SyncReturn<RustOpaque<NonCloneDataTwinSse>> {
 //     SyncReturn(RustOpaque::new(NonCloneDataTwinSse::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn run_non_clone_twin_sse(clone: RustOpaque<NonCloneDataTwinSse>) -> String {
     // Tests whether `.clone()` works even without the generic type wrapped by it
     // implementing Clone.
     clone.clone().0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn opaque_array_run_twin_sse(data: [RustOpaque<HideDataTwinSse>; 2]) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn opaque_vec_twin_sse() -> Vec<RustOpaque<HideDataTwinSse>> {
     vec![
         RustOpaque::new(HideDataTwinSse(HideDataRaw::new())),
@@ -141,14 +141,14 @@ pub fn opaque_vec_twin_sse() -> Vec<RustOpaque<HideDataTwinSse>> {
     ]
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn opaque_vec_run_twin_sse(data: Vec<RustOpaque<HideDataTwinSse>>) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn create_nested_opaque_twin_sse() -> OpaqueNestedTwinSse {
     OpaqueNestedTwinSse {
         first: RustOpaque::new(HideDataTwinSse(HideDataRaw::new())),
@@ -156,13 +156,13 @@ pub fn create_nested_opaque_twin_sse() -> OpaqueNestedTwinSse {
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn run_nested_opaque_twin_sse(opaque: OpaqueNestedTwinSse) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn unwrap_rust_opaque_twin_sse(opaque: RustOpaque<HideDataTwinSse>) -> Result<String> {
     let data: HideDataTwinSse = opaque
         .try_unwrap()
@@ -173,7 +173,7 @@ pub fn unwrap_rust_opaque_twin_sse(opaque: RustOpaque<HideDataTwinSse>) -> Resul
 /// Function to check the code generator.
 /// FrbOpaqueReturn must be only return type.
 /// FrbOpaqueReturn must not be used as an argument.
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn frb_generator_test_twin_sse() -> RustOpaque<FrbOpaqueReturnTwinSse> {
     panic!("dummy code");
 }

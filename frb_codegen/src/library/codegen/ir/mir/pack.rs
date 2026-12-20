@@ -2,9 +2,9 @@ use crate::codegen::generator::codec::structs::{CodecMode, CodecModePack};
 use crate::codegen::ir::mir::extra_type::MirExtraType;
 use crate::codegen::ir::mir::func::{MirFunc, MirFuncImplMode};
 use crate::codegen::ir::mir::trait_impl::MirTraitImpl;
+use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::enumeration::{MirEnum, MirEnumIdent};
 use crate::codegen::ir::mir::ty::structure::{MirStruct, MirStructIdent};
-use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::misc::skip::IrSkip;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use crate::utils::basic_code::general_code::GeneralDartCode;
@@ -16,12 +16,15 @@ use strum::IntoEnumIterator;
 pub type MirStructPool = HashMap<MirStructIdent, MirStruct>;
 pub type MirEnumPool = HashMap<MirEnumIdent, MirEnum>;
 
-#[derive(Debug, Clone, serde::Serialize)]
+#[derive(Debug, Clone, nextjson::NsonSerialize)]
 pub struct MirPack {
     pub funcs_all: Vec<MirFunc>, // Do not direct use, but use things like `funcs_with_impl`
     pub extra_types_all: Vec<MirExtraType>,
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     pub struct_pool: MirStructPool,
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     pub enum_pool: MirEnumPool,
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     pub dart_code_of_type: HashMap<String, GeneralDartCode>,
     pub existing_handler: Option<NamespacedName>,
     pub skips: Vec<IrSkip>,
@@ -31,11 +34,10 @@ pub struct MirPack {
 }
 
 impl MirPack {
-    pub(crate) fn funcs_with_impl(&self) -> Vec<MirFunc> {
-        (self.funcs_all.iter())
+    pub(crate) fn funcs_with_impl(&self) -> impl Iterator<Item = &MirFunc> + Clone {
+        self.funcs_all
+            .iter()
             .filter(|f| f.impl_mode == MirFuncImplMode::Normal)
-            .cloned()
-            .collect()
     }
 
     #[allow(clippy::type_complexity)]
@@ -231,7 +233,8 @@ mod tests {
     /// Excludes declaration-only functions while preserving implemented function order.
     #[test]
     fn filters_functions_to_only_normal_implementations() {
-        let functions = pack().funcs_with_impl();
+        let pack = pack();
+        let functions = pack.funcs_with_impl().collect::<Vec<_>>();
 
         assert_eq!(functions.len(), 1);
         assert_eq!(functions[0].name.rust_style(false), "implemented");

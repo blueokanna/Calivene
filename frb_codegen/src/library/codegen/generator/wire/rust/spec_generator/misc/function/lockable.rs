@@ -1,6 +1,6 @@
 use crate::codegen::ir::mir::func::{MirFunc, MirFuncInput, OwnershipMode};
-use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use convert_case::{Case, Casing};
 use itertools::Itertools;
 
@@ -23,7 +23,7 @@ pub(crate) fn generate_code_inner_decode(func: &MirFunc) -> String {
         .map(|(index, info)| {
             let mutable = (info.ownership_mode == OwnershipMode::RefMut).to_string();
             format!(
-                "flutter_rust_bridge::for_generated::LockableOrderInfo::new(&api_{name}, {index}, {mutable})",
+                "calivene::for_generated::LockableOrderInfo::new(&api_{name}, {index}, {mutable})",
                 name = get_variable_name(info.field)
             )
         })
@@ -54,7 +54,7 @@ pub(crate) fn generate_code_inner_decode(func: &MirFunc) -> String {
         .join("");
 
     format!(
-        "{declarations}let decode_indices_ = flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![{var_orders}]);
+        "{declarations}let decode_indices_ = calivene::for_generated::lockable_compute_decode_order(vec![{var_orders}]);
         for i in decode_indices_ {{
             match i {{
                 {match_arms}
@@ -76,7 +76,11 @@ fn generate_decode_statement(
         name = get_variable_name(field),
         syncness = if func.rust_async { "async" } else { "sync" },
         maybe_await = if func.rust_async { ".await" } else { "" },
-        maybe_illegal_static_ref = if field.needs_extend_lifetime { "_illegal_static_ref" } else { "" },
+        maybe_illegal_static_ref = if field.needs_extend_lifetime {
+            "_illegal_static_ref"
+        } else {
+            ""
+        },
     )
 }
 

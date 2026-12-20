@@ -8,4 +8,4 @@ When you integrate the invoke-code-generator-within-`build.rs` functionality, th
 The issue here is that `cargo-expand` triggers a project build, and invoking it within `build.rs` would lead to a deadlock, as `cargo-expand` would wait for the calling cargo build to complete.
 In such cases, code is read from files without macro expansion.
 If your API definition does not rely on macros for code generation, this works fine.
-Otherwise, you have to call the `flutter_rust_bridge_codegen` binary seperately.
+Otherwise, you have to call the `calivene_codegen` binary seperately.

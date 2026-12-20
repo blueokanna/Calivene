@@ -1,6 +1,6 @@
 # Ignoring functions
 
-This page explains how to let a function not to be translated by flutter_rust_bridge.
+This page explains how to let a function not to be translated by calivene.
 
 ## Automatic ignore
 

@@ -7,16 +7,16 @@ use crate::codegen::generator::api_dart::spec_generator::misc::{
 };
 use crate::codegen::ir::mir::field::MirField;
 use crate::codegen::ir::mir::func::{MirFunc, MirFuncAccessorMode, MirFuncArgMode, MirFuncMode};
-use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegateStreamSink};
 use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegateStreamSink};
 use crate::if_then_some;
 use crate::library::codegen::generator::api_dart::spec_generator::info::ApiDartGeneratorInfoTrait;
 use crate::utils::basic_code::dart_header_code::DartHeaderCode;
 use crate::utils::namespace::Namespace;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, NsonSerialize)]
 pub(crate) struct ApiDartGeneratedFunction {
     pub(crate) namespace: Namespace,
     pub(crate) header: DartHeaderCode,
@@ -29,7 +29,7 @@ pub(crate) struct ApiDartGeneratedFunction {
     pub(crate) return_stream: Option<ReturnStreamInfo>,
 }
 
-#[derive(Debug, Serialize, Clone)]
+#[derive(Debug, NsonSerialize, Clone)]
 pub(crate) struct ApiDartGeneratedFunctionParam {
     pub(crate) is_required: bool,
     pub(crate) type_str: String,
@@ -107,7 +107,7 @@ pub(crate) fn generate(
     })
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, NsonSerialize)]
 pub(crate) struct ReturnStreamInfo {
     pub field: MirField,
     pub ty: MirTypeDelegateStreamSink,
@@ -135,7 +135,8 @@ fn generate_params(
     dart_enums_style: bool,
     return_stream: &Option<ReturnStreamInfo>,
 ) -> Vec<ApiDartGeneratedFunctionParam> {
-    let params = (func.inputs.iter())
+    func.inputs
+        .iter()
         .filter(|field| Some(&field.inner.name) != return_stream.as_ref().map(|s| &s.field.name))
         .map(|input| {
             let type_str = ApiDartGenerator::new(input.inner.ty.clone(), context).dart_api_type();
@@ -148,14 +149,7 @@ fn generate_params(
                 default_value,
             }
         })
-        .collect_vec();
-    // params.push(ApiDartGeneratedFunctionParam {
-    //     full: "dynamic hint".to_string(),
-    //     type_str: "dynamic".to_string(),
-    //     name_str: "hint".to_string(),
-    // });
-
-    params
+        .collect()
 }
 
 pub(crate) struct ReturnTypeAndParams {

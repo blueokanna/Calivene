@@ -6,7 +6,7 @@ Try to run code generator with working directory at `/`, or set the environment 
 ```bash
 export CPATH="$(clang -v 2>&1 | grep "Selected GCC installation" | rev | cut -d' ' -f1 | rev)/include"
 ```
-as described in [ffigen #257](https://github.com/dart-lang/ffigen/issues/257), or add include path as is described in [#108](https://github.com/fzyzcjy/flutter_rust_bridge/issues/108). This is a problem with Rust's builtin `Command`. See also: [#472](https://github.com/fzyzcjy/flutter_rust_bridge/issues/472) & [#494](https://github.com/fzyzcjy/flutter_rust_bridge/issues/494).
+as described in [ffigen #257](https://github.com/dart-lang/ffigen/issues/257), or add include path as is described in upstream issue #108. This is a problem with Rust's builtin `Command`. See also: upstream issue #472 & upstream issue #494.
 
 ## Issue with `store_dart_post_cobject`
 
@@ -17,13 +17,13 @@ If calling rust function gives the error below, please consider running **cargo 
 
 ## Error running `cargo ndk`: `ld: error: unable to find library -lgcc`
 
-Downgrade Android NDK to version 22. This is an [ongoing issue](https://github.com/bbqsrc/cargo-ndk/issues/22) with `cargo-ndk`, a library unrelated to flutter_rust_bridge but solely used to build the examples, when using Android NDK version 23. (See [#149](https://github.com/fzyzcjy/flutter_rust_bridge/issues/149))
+Downgrade Android NDK to version 22. This is an [ongoing issue](https://github.com/bbqsrc/cargo-ndk/issues/22) with `cargo-ndk`, a library unrelated to calivene but solely used to build the examples, when using Android NDK version 23. (See upstream issue #149)
 
-## Fail to run `flutter_rust_bridge_codegen` on MacOS, "Please supply one or more path/to/llvm..."
+## Fail to run `calivene_codegen` on MacOS, "Please supply one or more path/to/llvm..."
 
 If you are running macOS, you will need to specify a path to your llvm:
 ```shell
-flutter_rust_bridge_codegen --rust-input path/to/your/api.rs --dart-output path/to/file/being/bridge_generated.dart --llvm-path /usr/local/homebrew/opt/llvm/
+calivene_codegen --rust-input path/to/your/api.rs --dart-output path/to/file/being/bridge_generated.dart --llvm-path /usr/local/homebrew/opt/llvm/
 ```
 You can install llvm using `brew install llvm` and it will be installed at `/usr/local/homebrew/opt/llvm/` by default.
 
@@ -31,13 +31,13 @@ You can install llvm using `brew install llvm` and it will be installed at `/usr
 
 If your `.freezed.dart` or `.g.dart` seems outdated, ensure you have run the `build_runner`.
 
-Related: https://github.com/fzyzcjy/flutter_rust_bridge/issues/330
+Related: upstream issue #330
 
 ## `Can't create typedef from non-function type.`
 
 Ensure min sdk version of Flutter `pubspec.yaml` is at least 2.17.0 to let `ffigen` happy.
 
-https://github.com/fzyzcjy/flutter_rust_bridge/issues/334
+upstream issue #334
 
 ## Imported from both `bridge_definitions.dart` and `bridge_generated.io.dart`
 
@@ -57,14 +57,14 @@ Indeed all generated code are necessary (if you find something that can be simpl
 
 Dart SDK `>=2.15.0` is supported by this library, but by the latest version of the `ffigen` tool requires `>=2.17.0`. Therefore, write `sdk: ">=2.17.0 <3.0.0"` in the `environment` section of `pubspec.yaml`. If you do not want that, consider installing a older version of the `ffigen` tool.
 
-## Why doesn't `flutter_rust_bridge_serve` work on Firefox?
+## Why doesn't `calivene_serve` work on Firefox?
 
 This is a known issue stemming from Firefox's stricter rules regarding cross-origin requests. Use Chromium for testing, and check out
 [this guide on enabling `crossOriginIsolated`](https://web.dev/cross-origin-isolation-guide/) for your production servers.
 
 ## "android context was not initialized", or `ndk_context` initialization.
 
-Related issue: [#1323](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1323).
+Related issue: upstream issue #1323.
 
 On android, when attempting to use crates that interact with the JavaVM through the JNI (like oboe-rs via cpal), you may get panics that typically have this message:
 
@@ -150,4 +150,4 @@ to adapt existing code to WASM.
 
 ## Other problems?
 
-Don't hesitate to [open an issue](https://github.com/fzyzcjy/flutter_rust_bridge/issues/new/choose)! I usually reply within minutes or hours (except when sleeping, of course).
+Don't hesitate to [open an issue](https://github.com/blueokanna/Calivene/issues/new/choose)! I usually reply within minutes or hours (except when sleeping, of course).

@@ -11,7 +11,7 @@ use std::collections::{HashMap, HashSet};
 /// We need this separate trait because we need to implement it for Vec<T> etc.
 /// These blanket implementations allow us to accept external types in various places.
 /// The initial reason for this was to allow mirrored types in StreamSink<>.
-/// See also [PR 1285](https://github.com/fzyzcjy/flutter_rust_bridge/pull/1285)
+/// For the original discussion of mirrored types, see upstream PR #1285.
 pub trait IntoIntoDart<D: IntoDart> {
     fn into_into_dart(self) -> D;
 }
@@ -220,52 +220,37 @@ impl_into_into_dart_by_self!(anyhow::Error);
 mod time_impls {
     use super::IntoIntoDart;
     use crate::tzcraft::{CivilDateTime, Date, Duration, Ticks};
+    use crate::wire::TimeUnit;
 
     impl IntoIntoDart<i64> for Duration {
         fn into_into_dart(self) -> i64 {
-            #[cfg(not(target_family = "wasm"))]
-            {
-                self.num_microseconds()
-                    .expect("cannot get microseconds from time")
-            }
-
-            #[cfg(target_family = "wasm")]
-            {
-                self.num_milliseconds()
-                    .expect("duration exceeds the bridge's millisecond range")
-            }
+            TimeUnit::CST_DCO
+                .encode_duration(self)
+                .expect("duration exceeds the bridge range")
         }
     }
 
     impl IntoIntoDart<i64> for Date {
         fn into_into_dart(self) -> i64 {
-            self.and_hms(0, 0, 0)
-                .expect("invalid date")
-                .into_into_dart()
+            TimeUnit::CST_DCO
+                .encode_date(self)
+                .expect("date exceeds the Dart DateTime range")
         }
     }
 
     impl IntoIntoDart<i64> for CivilDateTime {
         fn into_into_dart(self) -> i64 {
-            self.to_ticks_utc()
-                .expect("invalid civil time")
-                .into_into_dart()
+            TimeUnit::CST_DCO
+                .encode_civil(self)
+                .expect("civil time exceeds the Dart DateTime range")
         }
     }
 
     impl IntoIntoDart<i64> for Ticks {
         fn into_into_dart(self) -> i64 {
-            #[cfg(not(target_family = "wasm"))]
-            {
-                self.timestamp_micros()
-                    .expect("timestamp exceeds the bridge's microsecond range")
-            }
-
-            #[cfg(target_family = "wasm")]
-            {
-                self.timestamp_millis()
-                    .expect("timestamp exceeds the bridge's millisecond range")
-            }
+            TimeUnit::CST_DCO
+                .encode_ticks(self)
+                .expect("timestamp exceeds the Dart DateTime range")
         }
     }
 }
@@ -274,6 +259,31 @@ mod time_impls {
 mod tests {
     use super::IntoIntoDart;
     use std::collections::{HashMap, HashSet};
+
+    #[test]
+    fn cst_and_dco_agree_on_pre_epoch_utc_and_signed_durations() {
+        use crate::for_generated::{Timestamp, decode_timestamp};
+        use crate::tzcraft::{CivilDateTime, Date, Duration, Ticks};
+
+        let Timestamp { s, ns } = decode_timestamp(-1);
+        let civil = CivilDateTime::from_timestamp(s, ns).unwrap();
+        assert_eq!(civil.date(), Date::from_ymd(1969, 12, 31).unwrap());
+        assert_eq!(civil.into_into_dart(), -1);
+        assert_eq!(Ticks::from_timestamp(s, ns).unwrap().into_into_dart(), -1);
+        let scale = if cfg!(target_family = "wasm") {
+            1_000
+        } else {
+            1_000_000
+        };
+        assert_eq!(civil.date().into_into_dart(), -86_400_i64 * scale);
+        assert_eq!(Duration::microseconds(-1_000_000).into_into_dart(), -scale);
+    }
+
+    #[test]
+    #[should_panic(expected = "date exceeds the Dart DateTime range")]
+    fn dco_rejects_dates_outside_dart_even_when_the_wire_integer_fits() {
+        crate::tzcraft::Date::from_days_since_epoch(100_000_001).into_into_dart();
+    }
 
     /// Converts nested standard containers without changing their contents.
     #[test]

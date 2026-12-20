@@ -6,7 +6,7 @@ If you would like to run some initialization code for WASM, e.g. to set up loggi
 specify `default-features = false` in Cargo.toml:
 
 ```toml
-flutter_rust_bridge = { version = "..", default-features = false, features = [..] }
+calivene = { version = "..", default-features = false, features = [..] }
 ```
 
 The `wasm-start` feature governs this behavior and is enabled by default.

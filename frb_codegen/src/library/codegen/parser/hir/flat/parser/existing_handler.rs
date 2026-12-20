@@ -42,7 +42,7 @@ mod tests {
     #[test]
     fn recognizes_handler_static() {
         let item: syn::Item = syn::parse_quote!(
-            static FLUTTER_RUST_BRIDGE_HANDLER: u8 = 0;
+            static CALIVENE_HANDLER: u8 = 0;
         );
 
         assert!(parse_has_executor(&item));

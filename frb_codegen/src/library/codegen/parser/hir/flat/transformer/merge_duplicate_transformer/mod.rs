@@ -1,5 +1,5 @@
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::fmt::Debug;
 use std::hash::Hash;
 
@@ -40,48 +40,65 @@ pub(crate) fn transform(mut pack: HirFlatPack) -> anyhow::Result<HirFlatPack> {
     Ok(pack)
 }
 
-fn transform_component<T: Debug + Clone + Serialize, K: Eq + Hash + Debug>(
+fn transform_component<T: NsonSerialize, K: Eq + Hash + Debug>(
     items: &mut Vec<T>,
     key: impl Fn(&T) -> K,
     merge: impl Fn(&dyn BaseMerger, &T, &T) -> Option<T>,
 ) {
-    *items = transform_component_raw(items.drain(..).collect_vec(), key, merge);
-}
+    use std::collections::{HashMap, hash_map::Entry};
 
-fn transform_component_raw<T: Debug + Clone + Serialize, K: Eq + Hash + Debug>(
-    items: Vec<T>,
-    key: impl Fn(&T) -> K,
-    merge: impl Fn(&dyn BaseMerger, &T, &T) -> Option<T>,
-) -> Vec<T> {
-    let mergers: Vec<Box<dyn BaseMerger>> = vec![
-        Box::new(ThirdPartyOverrideMerger),
-        Box::new(FunctionFrbOverrideMerger),
-        Box::new(TraitDefDefaultImplMerger),
-    ];
-
-    (items.into_iter())
-        .into_group_map_by(|x| key(x))
+    let mut positions = HashMap::with_capacity(items.len());
+    let mut duplicates = HashMap::<usize, Vec<T>>::new();
+    let mut next = 0;
+    // Leave unique items in source order. Only allocate groups for repeated keys.
+    *items = std::mem::take(items)
         .into_iter()
-        .map(|(key, mut items_of_key)| {
-            for merger in &mergers {
-                merge_vec_by_pair(&mut items_of_key, |a, b| merge(merger.as_ref(), a, b));
+        .filter_map(|item| match positions.entry(key(&item)) {
+            Entry::Vacant(entry) => {
+                entry.insert(next);
+                next += 1;
+                Some(item)
             }
-            assert!(!items_of_key.is_empty());
+            Entry::Occupied(entry) => {
+                duplicates.entry(*entry.get()).or_default().push(item);
+                None
+            }
+        })
+        .collect();
+    drop(positions);
 
-            if items_of_key.len() > 1 {
+    let mergers: [&dyn BaseMerger; 3] = [
+        &ThirdPartyOverrideMerger,
+        &FunctionFrbOverrideMerger,
+        &TraitDefDefaultImplMerger,
+    ];
+    if duplicates.is_empty() {
+        return;
+    }
+    *items = std::mem::take(items)
+        .into_iter()
+        .enumerate()
+        .map(|(index, first)| {
+            let Some(mut group) = duplicates.remove(&index) else {
+                return first;
+            };
+            group.insert(0, first);
+            for merger in mergers {
+                merge_vec_by_pair(&mut group, |a, b| merge(merger, a, b));
+            }
+            if group.len() > 1 {
                 log::info!(
-                    "There are still multiple objects with same key after merging, \
-                    thus randomly pick one. This is an issue only if the object is indeed used. \
-                    (key={key:?}, objects={})",
-                    (items_of_key.iter())
-                        .map(|x| serde_json::to_string(x).unwrap())
+                    "Multiple definitions for {:?} after merging, selecting the first ({})",
+                    key(&group[0]),
+                    group
+                        .iter()
+                        .map(|x| nextjson::to_string(x).unwrap_or_else(|e| e.to_string()))
                         .join(", "),
                 );
             }
-
-            items_of_key[0].to_owned()
+            group.swap_remove(0)
         })
-        .collect_vec()
+        .collect();
 }
 
 fn merge_vec_by_pair<T>(vec: &mut Vec<T>, merger: impl Fn(&T, &T) -> Option<T>) {
@@ -94,11 +111,8 @@ fn merge_vec_by_pair<T>(vec: &mut Vec<T>, merger: impl Fn(&T, &T) -> Option<T>) 
                 }
 
                 if let Some(merged) = merger(&vec[i], &vec[j]) {
-                    // super slow but seems not like a bottleneck so ok
-                    *vec = (vec.drain(..).enumerate())
-                        .filter(|(item_index, _)| *item_index != i && *item_index != j)
-                        .map(|(_, value)| value)
-                        .collect_vec();
+                    vec.remove(i.max(j));
+                    vec.remove(i.min(j));
                     vec.push(merged);
 
                     return true;
@@ -114,6 +128,21 @@ fn merge_vec_by_pair<T>(vec: &mut Vec<T>, merger: impl Fn(&T, &T) -> Option<T>) 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn preserves_source_order_and_merges_only_matching_keys() {
+        let mut names = vec!["z1", "a1", "z2", "b1", "a2", "z3"];
+        transform_component(
+            &mut names,
+            |name| name.as_bytes()[0],
+            |_, left, right| match (*left, *right) {
+                ("z1", "z2") => Some("z12"),
+                ("z12", "z3") => Some("z123"),
+                _ => None,
+            },
+        );
+        assert_eq!(names, ["z123", "a1", "b1"]);
+    }
 
     /// Repeats directional pair merges until no eligible pair remains.
     #[test]

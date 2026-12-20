@@ -1,5 +1,5 @@
-use crate::codegen::dumper::internal_config::ConfigDumpContent;
 use crate::codegen::dumper::Dumper;
+use crate::codegen::dumper::internal_config::ConfigDumpContent;
 use crate::codegen::generator::misc::path_texts::PathTexts;
 use crate::codegen::generator::wire::dart::spec_generator::base::WireDartGeneratorContext;
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::ExternFunc;
@@ -39,13 +39,10 @@ pub(crate) fn generate(
     (dumper.with_content(ConfigDumpContent::GeneratorText)).dump_acc(
         "wire_dart",
         "dart",
-        &text.text.clone().map(|x, _| x.map(|x| x.all_code())),
+        &text.text,
     )?;
 
     Ok(GeneratorWireDartOutput {
-        output_texts: PathTexts::new_from_targets(
-            &context.config.dart_impl_output_path,
-            &text.text,
-        ),
+        output_texts: PathTexts::new_from_targets(&context.config.dart_impl_output_path, text.text),
     })
 }

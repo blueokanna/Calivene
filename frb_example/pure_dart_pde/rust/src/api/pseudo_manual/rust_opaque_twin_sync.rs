@@ -11,7 +11,7 @@ pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 use crate::frb_generated::{RustOpaque, RustOpaqueMoi};
 use anyhow::Result;
 #[allow(unused_imports)]
-use flutter_rust_bridge::{opaque_dyn, RustOpaqueNom};
+use calivene::{opaque_dyn, RustOpaqueNom};
 use std::fmt::Debug;
 use std::ops::Deref;
 pub use std::sync::{Mutex, RwLock};
@@ -44,12 +44,12 @@ pub struct OpaqueNestedTwinSync {
     pub second: RustOpaqueMoi<HideDataTwinSync>,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn create_opaque_twin_sync() -> RustOpaque<HideDataTwinSync> {
     RustOpaque::new(HideDataTwinSync(HideDataRaw::new()))
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn create_option_opaque_twin_sync(
     opaque: Option<RustOpaque<HideDataTwinSync>>,
 ) -> Option<RustOpaque<HideDataTwinSync>> {
@@ -57,11 +57,11 @@ pub fn create_option_opaque_twin_sync(
 }
 
 // TODO about sync
-// #[flutter_rust_bridge::frb(sync)] pub fn sync_create_opaque_twin_sync() -> SyncReturn<RustOpaque<HideDataTwinSync>> {
+// #[calivene::frb(sync)] pub fn sync_create_opaque_twin_sync() -> SyncReturn<RustOpaque<HideDataTwinSync>> {
 //     SyncReturn(RustOpaque::new(HideDataTwinSync(HideDataRaw::new())))
 // }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn create_array_opaque_enum_twin_sync() -> [EnumOpaqueTwinSync; 5] {
     [
         EnumOpaqueTwinSync::Struct(RustOpaque::new(HideDataTwinSync(HideDataRaw::new()))),
@@ -76,7 +76,7 @@ pub fn create_array_opaque_enum_twin_sync() -> [EnumOpaqueTwinSync; 5] {
     ]
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn run_enum_opaque_twin_sync(opaque: EnumOpaqueTwinSync) -> String {
     match opaque {
         EnumOpaqueTwinSync::Struct(s) => s.0.hide_data(),
@@ -92,12 +92,12 @@ pub fn run_enum_opaque_twin_sync(opaque: EnumOpaqueTwinSync) -> String {
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn run_opaque_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> String {
     opaque.0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn run_opaque_with_delay_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> String {
     // If WASM + main thread (i.e. "sync"), the `sleep` cannot be used, which is a Rust / WASM limit.
     // (But if on native, or on WASM + async mode, it is OK)
@@ -107,7 +107,7 @@ pub fn run_opaque_with_delay_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> 
     opaque.0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn opaque_array_twin_sync() -> [RustOpaque<HideDataTwinSync>; 2] {
     [
         RustOpaque::new(HideDataTwinSync(HideDataRaw::new())),
@@ -116,26 +116,26 @@ pub fn opaque_array_twin_sync() -> [RustOpaque<HideDataTwinSync>; 2] {
 }
 
 // TODO about sync
-// #[flutter_rust_bridge::frb(sync)] pub fn sync_create_non_clone_twin_sync() -> SyncReturn<RustOpaque<NonCloneDataTwinSync>> {
+// #[calivene::frb(sync)] pub fn sync_create_non_clone_twin_sync() -> SyncReturn<RustOpaque<NonCloneDataTwinSync>> {
 //     SyncReturn(RustOpaque::new(NonCloneDataTwinSync::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn run_non_clone_twin_sync(clone: RustOpaque<NonCloneDataTwinSync>) -> String {
     // Tests whether `.clone()` works even without the generic type wrapped by it
     // implementing Clone.
     clone.clone().0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn opaque_array_run_twin_sync(data: [RustOpaque<HideDataTwinSync>; 2]) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn opaque_vec_twin_sync() -> Vec<RustOpaque<HideDataTwinSync>> {
     vec![
         RustOpaque::new(HideDataTwinSync(HideDataRaw::new())),
@@ -143,14 +143,14 @@ pub fn opaque_vec_twin_sync() -> Vec<RustOpaque<HideDataTwinSync>> {
     ]
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn opaque_vec_run_twin_sync(data: Vec<RustOpaque<HideDataTwinSync>>) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn create_nested_opaque_twin_sync() -> OpaqueNestedTwinSync {
     OpaqueNestedTwinSync {
         first: RustOpaque::new(HideDataTwinSync(HideDataRaw::new())),
@@ -158,13 +158,13 @@ pub fn create_nested_opaque_twin_sync() -> OpaqueNestedTwinSync {
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn run_nested_opaque_twin_sync(opaque: OpaqueNestedTwinSync) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn unwrap_rust_opaque_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> Result<String> {
     let data: HideDataTwinSync = opaque
         .try_unwrap()
@@ -175,7 +175,7 @@ pub fn unwrap_rust_opaque_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> Res
 /// Function to check the code generator.
 /// FrbOpaqueReturn must be only return type.
 /// FrbOpaqueReturn must not be used as an argument.
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn frb_generator_test_twin_sync() -> RustOpaque<FrbOpaqueReturnTwinSync> {
     panic!("dummy code");
 }

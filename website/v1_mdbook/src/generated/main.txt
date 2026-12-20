@@ -1,6 +1,6 @@
 High-level memory-safe binding generator for Flutter/Dart <-> Rust
 
-Usage: flutter_rust_bridge_codegen [OPTIONS] <COMMAND>
+Usage: calivene_codegen [OPTIONS] <COMMAND>
 
 Commands:
   generate   Execute the main code generator

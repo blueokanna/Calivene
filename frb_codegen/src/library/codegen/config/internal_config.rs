@@ -6,10 +6,10 @@ use crate::codegen::generator::wire::rust::internal_config::GeneratorWireRustInt
 use crate::codegen::parser::internal_config::ParserInternalConfig;
 use crate::codegen::polisher::internal_config::PolisherInternalConfig;
 use crate::codegen::preparer::internal_config::PreparerInternalConfig;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct InternalConfig {
     pub controller: ControllerInternalConfig,
     pub preparer: PreparerInternalConfig,
@@ -19,21 +19,23 @@ pub(crate) struct InternalConfig {
     pub dumper: DumperInternalConfig,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct ControllerInternalConfig {
     pub watch: bool,
+    #[njson(with = "crate::utils::nson::path")]
     pub watching_paths: Vec<PathBuf>,
+    #[njson(with = "crate::utils::nson::path")]
     pub exclude_paths: Vec<PathBuf>,
     pub max_count: Option<usize>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct GeneratorInternalConfig {
     pub api_dart: GeneratorApiDartInternalConfig,
     pub wire: GeneratorWireInternalConfig,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct GeneratorWireInternalConfig {
     pub dart: GeneratorWireDartInternalConfig,
     pub rust: GeneratorWireRustInternalConfig,

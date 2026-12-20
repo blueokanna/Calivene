@@ -1,5 +1,5 @@
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/preludes.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/preludes.dart';
 
 class DartFileBuilder {
   final Package package;
@@ -27,7 +27,7 @@ class DartFileBuilder {
   @override
   String toString() {
     return '''$kDirectSourcesPrelude
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+import 'package:calivene/calivene_for_generated.dart';
 import 'package:${package.dartPackageName}/src/rust/api/pseudo_manual/$importName.dart';
 import 'package:${package.dartPackageName}/src/rust/frb_generated.dart';
 import 'package:test/test.dart';

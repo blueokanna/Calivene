@@ -211,10 +211,7 @@ fn modify_file(
         }
     }
 
-    if target_path
-        .iter()
-        .contains(&OsStr::new("flutter_rust_bridge.yaml"))
-    {
+    if target_path.iter().contains(&OsStr::new("calivene.yaml")) {
         let mut ans = String::from_utf8(src).unwrap();
         if enable_local_dependency {
             ans += "\nlocal: true\n";
@@ -245,7 +242,7 @@ fn comment_out_existing_file_and_write_template(
 fn compute_existing_file_warning(path: &Path, integration_backend: IntegrationBackend) -> String {
     if integration_backend == IntegrationBackend::NativeAssets && path.ends_with("hook/build.dart")
     {
-        return "Native Assets integration did not modify the existing hook/build.dart. Add FlutterRustBridgeNativeAssetsBuilder to your build hook manually; see https://cjycode.com/flutter_rust_bridge/manual/integrate/03-native-assets/.".to_owned();
+        return "Native Assets integration did not modify the existing hook/build.dart. Add CaliveneNativeAssetsBuilder to your build hook manually; see https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/03-native-assets.md.".to_owned();
     }
 
     format!(
@@ -259,12 +256,27 @@ fn filter_file(
     enable_integration_test: bool,
     include_ohos: bool,
 ) -> bool {
+    if path.iter().any(|component| {
+        [
+            ".dart_tool",
+            ".cxx",
+            ".git",
+            ".github",
+            "build",
+            "coverage",
+            "target",
+        ]
+        .iter()
+        .any(|name| component == OsStr::new(name))
+    }) {
+        return false;
+    }
     if path.iter().contains(&OsStr::new("ohos")) && !include_ohos {
         return false;
     }
 
     if path.iter().contains(&OsStr::new("cargokit")) {
-        return ![".git", ".github", "docs", "test"].contains(&file_name(path));
+        return !["docs", "test"].contains(&file_name(path));
     }
 
     if !enable_write_lib {
@@ -281,9 +293,7 @@ fn filter_file(
             || path
                 .iter()
                 .contains(&OsStr::new("REPLACE_ME_RUST_CRATE_DIR"))
-            || path
-                .iter()
-                .contains(&OsStr::new("flutter_rust_bridge.yaml"))
+            || path.iter().contains(&OsStr::new("calivene.yaml"))
         {
             return false;
         }
@@ -305,7 +315,8 @@ fn compute_cargokit_comments(path: &Path) -> Option<String> {
     }
 
     let comment_leading = match file_extension(path) {
-        "dart" | "md" | "gradle" | "" => "///",
+        "dart" | "gradle" | "" => "///",
+        "md" => return None,
         "yaml" | "toml" => "#",
         // Do not add prelude for `sh`, since it can contain things like `#!/bin/bash`
         // which must be at first line
@@ -333,7 +344,7 @@ fn file_extension(p: &Path) -> &str {
 
 const CARGOKIT_PRELUDE: &[&str] = &[
     "This is copied from Cargokit (which is the official way to use it currently)", //
-    "Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin",
+    "Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md",
 ];
 
 struct TemplateDirs;
@@ -530,7 +541,7 @@ mod tests {
     #[test]
     fn modify_file_configures_local_yaml_independently() {
         let local = modify_file(
-            PathBuf::from("flutter_rust_bridge.yaml"),
+            PathBuf::from("calivene.yaml"),
             b"rust_input: rust/src/api.rs\n",
             None,
             &HashMap::new(),
@@ -542,7 +553,7 @@ mod tests {
         assert_eq!(local.1, b"rust_input: rust/src/api.rs\n\nlocal: true\n");
 
         let release = modify_file(
-            PathBuf::from("flutter_rust_bridge.yaml"),
+            PathBuf::from("calivene.yaml"),
             b"rust_input: rust/src/api.rs\n",
             None,
             &HashMap::new(),
@@ -659,7 +670,7 @@ mod tests {
             "lib/demo.dart",
             "android/build.gradle",
             "ios/demo.podspec",
-            "flutter_rust_bridge.yaml",
+            "calivene.yaml",
             "REPLACE_ME_RUST_CRATE_DIR/Cargo.toml.template",
         ] {
             assert!(!filter_file(Path::new(path), false, true, true), "{path}");
@@ -698,6 +709,10 @@ mod tests {
             true,
         ));
         assert!(!filter_file(Path::new("cargokit/docs"), true, true, true,));
+        for dir in [".dart_tool", "build", "coverage"] {
+            let path = Path::new("cargokit/build_tool").join(dir);
+            assert!(!filter_file(&path, true, true, true));
+        }
         assert!(filter_file(
             Path::new("cargokit/build_tool/pubspec.yaml"),
             true,
@@ -713,7 +728,7 @@ mod tests {
                 Path::new("hook/build.dart"),
                 IntegrationBackend::NativeAssets,
             ),
-            "Native Assets integration did not modify the existing hook/build.dart. Add FlutterRustBridgeNativeAssetsBuilder to your build hook manually; see https://cjycode.com/flutter_rust_bridge/manual/integrate/03-native-assets/.",
+            "Native Assets integration did not modify the existing hook/build.dart. Add CaliveneNativeAssetsBuilder to your build hook manually; see https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/03-native-assets.md.",
         );
     }
 

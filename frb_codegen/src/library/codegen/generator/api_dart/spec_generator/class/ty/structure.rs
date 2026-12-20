@@ -1,9 +1,9 @@
+use crate::codegen::generator::api_dart::spec_generator::class::ApiDartGeneratedClass;
 use crate::codegen::generator::api_dart::spec_generator::class::method::{
-    dart_constructor_postfix, generate_api_methods, GenerateApiMethodConfig,
+    GenerateApiMethodConfig, dart_constructor_postfix, generate_api_methods,
 };
 use crate::codegen::generator::api_dart::spec_generator::class::misc::generate_class_extra_body;
 use crate::codegen::generator::api_dart::spec_generator::class::ty::ApiDartGeneratorClassTrait;
-use crate::codegen::generator::api_dart::spec_generator::class::ApiDartGeneratedClass;
 use crate::codegen::generator::api_dart::spec_generator::misc::{
     generate_dart_comments, generate_dart_metadata,
 };
@@ -18,7 +18,7 @@ impl ApiDartGeneratorClassTrait for StructRefApiDartGenerator<'_> {
 
         let constructor_postfix = dart_constructor_postfix(
             &src.name.name,
-            &self.context.mir_pack.funcs_with_impl(),
+            self.context.mir_pack.funcs_with_impl(),
             self.context,
         );
         let class_name = &self.mir.ident.0.name;

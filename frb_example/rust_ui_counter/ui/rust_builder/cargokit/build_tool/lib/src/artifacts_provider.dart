@@ -1,5 +1,5 @@
 /// This is copied from Cargokit (which is the official way to use it currently)
-/// Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin
+/// Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md
 
 import 'dart:io';
 
@@ -238,6 +238,9 @@ List<String> getArtifactNames({
   AritifactType? aritifactType,
 }) {
   aritifactType ??= artifactTypeForTarget(target);
+  if (target.ohos != null) {
+    libraryName = libraryName.replaceAll('-', '_');
+  }
   if (target.darwinArch != null) {
     if (aritifactType == AritifactType.staticlib) {
       return ['lib$libraryName.a'];

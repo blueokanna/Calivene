@@ -9,7 +9,7 @@ If you don't want to wrap `Vec<u8>` and its friends with `ZeroCopyBuffer` over a
 ```toml
 # Cargo.toml
 [dependencies]
-flutter_rust_bridge = { version = "...", features = ["zero-copy"] }
+calivene = { version = "...", features = ["zero-copy"] }
 ```
 
 ## Example

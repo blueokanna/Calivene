@@ -5,21 +5,20 @@ edition.workspace = true
 rust-version.workspace = true
 keywords.workspace = true
 license.workspace = true
-name = "flutter_rust_bridge_codegen"
+name = "calivene_codegen"
 repository.workspace = true
 version.workspace = true
 
 [lib]
-name = "lib_flutter_rust_bridge_codegen"
+name = "lib_calivene_codegen"
 path = "src/lib.rs"
 
 [[bin]]
-name = "flutter_rust_bridge_codegen"
+name = "calivene_codegen"
 path = "src/main.rs"
 
 [dependencies]
 anyhow = { workspace = true }
-cargo_metadata = "0.14.1"
 convert_case = "0.5.0"
 enum_dispatch = "0.3.8"
 itertools = "0.10.3"
@@ -30,21 +29,16 @@ tzcraft = { workspace = true, features = ["std"] }
 pathdiff = "0.2.1"
 quote = "1.0"
 regex = "1.13.2"
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0.157"
 nextjson = { workspace = true, features = ["derive"] }
+rustbinary = { workspace = true, features = ["std"] }
 yaml-rust2 = { version = "0.13.2", default-features = false }
 strum = "0.26.3"
 strum_macros = "0.26.4"
 syn = { version = "2.0.26", features = ["full", "extra-traits", "visit-mut"] }
 tempfile = "3.2.0"
-toml = "0.5.8"
+toml_edit = { version = "0.22.24", default-features = false, features = ["display", "parse"] }
 topological-sort = "0.2.2"
-enum-iterator = "1.4.0"
 clap = { version = "4.4.8", features = ["derive"] }
-cbindgen = { version = "0.28.0", default-features = false }
-serial_test = "2.0.0"
-glob = "0.3.1"
 derive-where = "1.6.1"
 pastey = "0.2.3"
 proc-macro2 = { version = "1.0.66", features = ["span-locations"] }
@@ -53,13 +47,13 @@ indicatif = "0.18.0"
 indicatif-log-bridge = "0.2.3"
 notify = "6.1.1"
 notify-debouncer-mini = "0.4.1"
-cargo_toml = "0.21.0"
 hex = "0.4.3"
 sha1 = "0.10.6"
 semver = "1.0.12"
 
 [dev-dependencies]
 pretty_assertions = "1.4.0"
+serial_test = "2.0.0"
 
 [package.metadata.binstall]
 bin-dir = "{bin}{binary-ext}"

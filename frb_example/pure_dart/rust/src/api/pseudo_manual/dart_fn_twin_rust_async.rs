@@ -4,7 +4,7 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
-use flutter_rust_bridge::{DartFnFuture, DartOpaque};
+use calivene::{DartFnFuture, DartOpaque};
 use std::net::Ipv4Addr;
 
 pub struct DemoStructForRustCallDartTwinRustAsync {

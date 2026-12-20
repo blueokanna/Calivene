@@ -6,15 +6,16 @@ use crate::codegen::ir::hir::misc::serializers::serialize_syn;
 use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
 use crate::utils::namespace::{Namespace, NamespacedName};
 use crate::utils::syn_utils::ty_to_string;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use syn::Visibility;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, NsonSerialize)]
 pub(crate) struct HirFlatFunction {
     pub(crate) namespace: Namespace,
+    #[njson(serialize_with = "serialize_owner")]
     pub(crate) owner: HirFlatFunctionOwner,
     pub(crate) sources: Vec<HirGenerationSource>,
-    #[serde(serialize_with = "serialize_generalized_item_fn")]
+    #[njson(serialize_with = "serialize_generalized_item_fn")]
     pub(crate) item_fn: GeneralizedItemFn,
 }
 
@@ -63,17 +64,27 @@ impl HirFlatFunction {
 }
 
 #[allow(clippy::large_enum_variant)]
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, NsonSerialize)]
 pub(crate) enum HirFlatFunctionOwner {
     Function,
     StructOrEnum {
-        #[serde(serialize_with = "serialize_syn")]
+        #[njson(serialize_with = "serialize_syn")]
         impl_ty: syn::Type,
         trait_def_name: Option<String>,
     },
     TraitDef {
         trait_def_name: NamespacedName,
     },
+}
+
+fn serialize_owner<E: nextjson::FormatEncoder>(
+    owner: &HirFlatFunctionOwner,
+    encoder: &mut E,
+) -> Result<(), E::Error> {
+    match owner {
+        HirFlatFunctionOwner::Function => encoder.write_str("Function"),
+        _ => owner.nextencode(encoder),
+    }
 }
 
 pub(crate) type SimpleOwnerAndName = (String, String);

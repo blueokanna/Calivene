@@ -4,12 +4,12 @@ use crate::codegen::ir::hir::misc::syn_item_struct_or_enum::SynItemStructOrEnum;
 use crate::codegen::ir::hir::misc::visibility::HirVisibility;
 use crate::utils::namespace::NamespacedName;
 use derive_where::derive_where;
-use serde::Serialize;
+use nextjson::{FormatEncoder, NsonSchema, NsonSerialize, TypeSchema};
 use syn::{ItemEnum, ItemStruct};
 
 // This is surely used, but not counted by coverage tools
 // frb-coverage:ignore-start
-#[derive(Clone, Serialize)]
+#[derive(Clone)]
 #[derive_where(Debug; Item)]
 pub struct HirFlatStructOrEnum<Item: SynItemStructOrEnum> {
     pub(crate) name: NamespacedName,
@@ -17,10 +17,28 @@ pub struct HirFlatStructOrEnum<Item: SynItemStructOrEnum> {
     pub(crate) sources: Vec<HirGenerationSource>,
     pub(crate) mirror: bool,
     #[derive_where(skip)]
-    #[serde(skip_serializing)]
     pub(crate) src: Item,
 }
 // frb-coverage:ignore-end
+
+impl<Item: SynItemStructOrEnum> NsonSchema for HirFlatStructOrEnum<Item> {
+    const SCHEMA: TypeSchema = TypeSchema::Opaque;
+}
+
+impl<Item: SynItemStructOrEnum> NsonSerialize for HirFlatStructOrEnum<Item> {
+    fn nextencode<E: FormatEncoder>(&self, encoder: &mut E) -> Result<(), E::Error> {
+        encoder.begin_object_len(4)?;
+        encoder.key("name")?;
+        self.name.nextencode(encoder)?;
+        encoder.key("visibility")?;
+        self.visibility.nextencode(encoder)?;
+        encoder.key("sources")?;
+        self.sources.nextencode(encoder)?;
+        encoder.key("mirror")?;
+        encoder.write_bool(self.mirror)?;
+        encoder.end_object()
+    }
+}
 
 impl<Item: SynItemStructOrEnum> HirFlatComponent<NamespacedName> for HirFlatStructOrEnum<Item> {
     fn sort_key(&self) -> NamespacedName {

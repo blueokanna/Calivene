@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/dev_docker_metadata.dart';
+import 'package:calivene_internal/src/makefile_dart/dev_docker_metadata.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 
@@ -18,8 +18,8 @@ void main() {
       'flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
     );
     expect(
-      metadata.imageRef(imageName: 'fzyzcjy/flutter_rust_bridge_dev'),
-      'fzyzcjy/flutter_rust_bridge_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
+      metadata.imageRef(imageName: 'blueokanna/calivene_dev'),
+      'blueokanna/calivene_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
     );
     expect(
       metadata.versionCodeTag(shortSha: 'abcdef0'),
@@ -27,10 +27,10 @@ void main() {
     );
     expect(
       metadata.imageRefForRevision(
-        imageName: 'fzyzcjy/flutter_rust_bridge_dev',
+        imageName: 'blueokanna/calivene_dev',
         shortSha: 'abcdef0',
       ),
-      'fzyzcjy/flutter_rust_bridge_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01-code-abcdef0',
+      'blueokanna/calivene_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01-code-abcdef0',
     );
   });
 

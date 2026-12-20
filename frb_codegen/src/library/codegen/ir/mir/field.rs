@@ -2,7 +2,7 @@ use crate::codegen::ir::mir::comment::MirComment;
 use crate::codegen::ir::mir::default::MirDefaultValue;
 use crate::codegen::ir::mir::ident::MirIdent;
 use crate::codegen::ir::mir::ty::MirType;
-use serde::Deserialize;
+use nextjson::NsonDeserialize;
 
 crate::mir! {
 pub struct MirField {
@@ -15,7 +15,7 @@ pub struct MirField {
     pub settings: MirFieldSettings,
 }
 
-#[derive(Deserialize, Default)]
+#[derive(NsonDeserialize, Default)]
 pub struct MirFieldSettings {
     pub is_in_mirrored_enum: bool,
     pub skip_auto_accessors: bool,
@@ -34,8 +34,8 @@ mod tests {
     use super::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::default::MirDefaultValue;
     use crate::codegen::ir::mir::ident::MirIdent;
-    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::MirType;
+    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 
     fn field(ty: MirType, default: Option<MirDefaultValue>) -> MirField {
         MirField {
@@ -52,20 +52,24 @@ mod tests {
     /// Recognizes explicit optional types and fields with defaults.
     #[test]
     fn optionality_covers_optional_type_and_default() {
-        assert!(field(
-            MirType::Optional(crate::codegen::ir::mir::ty::optional::MirTypeOptional::new(
-                MirType::Primitive(MirTypePrimitive::U8),
-            )),
-            None,
-        )
-        .is_optional());
+        assert!(
+            field(
+                MirType::Optional(crate::codegen::ir::mir::ty::optional::MirTypeOptional::new(
+                    MirType::Primitive(MirTypePrimitive::U8),
+                )),
+                None,
+            )
+            .is_optional()
+        );
         assert!(!field(MirType::Primitive(MirTypePrimitive::U8), None).is_optional());
-        assert!(field(
-            MirType::Primitive(MirTypePrimitive::U8),
-            Some(MirDefaultValue::Others {
-                dart_literal: "0".into()
-            })
-        )
-        .is_optional());
+        assert!(
+            field(
+                MirType::Primitive(MirTypePrimitive::U8),
+                Some(MirDefaultValue::Others {
+                    dart_literal: "0".into()
+                })
+            )
+            .is_optional()
+        );
     }
 }

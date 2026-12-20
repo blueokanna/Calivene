@@ -17,6 +17,9 @@ endif()
 function(apply_cargokit target manifest_dir lib_name any_symbol_name)
 
     set(CARGOKIT_LIB_NAME "${lib_name}")
+    if (FLUTTER_TARGET_PLATFORM MATCHES "^ohos-")
+        string(REPLACE "-" "_" CARGOKIT_LIB_NAME "${lib_name}")
+    endif()
     set(CARGOKIT_LIB_FULL_NAME "${CMAKE_SHARED_MODULE_PREFIX}${CARGOKIT_LIB_NAME}${CMAKE_SHARED_MODULE_SUFFIX}")
     if (CMAKE_CONFIGURATION_TYPES)
         set(CARGOKIT_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}/$<CONFIG>")
@@ -32,7 +35,16 @@ function(apply_cargokit target manifest_dir lib_name any_symbol_name)
     else()
         set(CARGOKIT_TARGET_PLATFORM "windows-x64")
     endif()
-    set(CARGOKIT_OHOS_SDK_HOME $ENV{OHOS_SDK_HOME})
+    set(CARGOKIT_OHOS_SDK_HOME "$ENV{OHOS_SDK_HOME}")
+    if (CARGOKIT_TARGET_PLATFORM MATCHES "^ohos-")
+        if (NOT CARGOKIT_TARGET_PLATFORM MATCHES "^ohos-(arm64|x64)$")
+            message(FATAL_ERROR "Unsupported OHOS target: ${CARGOKIT_TARGET_PLATFORM}")
+        endif()
+        if (NOT CARGOKIT_OHOS_SDK_HOME)
+            set(CARGOKIT_OHOS_SDK_HOME "${OHOS_SDK_NATIVE}")
+        endif()
+        set(CARGOKIT_IS_OHOS TRUE)
+    endif()
 
     set(CARGOKIT_ENV
         "CARGOKIT_CMAKE=${CMAKE_COMMAND}"
@@ -49,9 +61,7 @@ function(apply_cargokit target manifest_dir lib_name any_symbol_name)
     if (WIN32)
         set(SCRIPT_EXTENSION ".cmd")
         set(IMPORT_LIB_EXTENSION ".lib")
-    elseif (CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-arm64"
-         OR CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-arm"
-         OR CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-x64")
+    elseif (CARGOKIT_IS_OHOS)
                 if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
                     set(SCRIPT_EXTENSION ".cmd")
                 else()
@@ -77,10 +87,8 @@ function(apply_cargokit target manifest_dir lib_name any_symbol_name)
                 VERBATIM
             )
         endforeach()
-    elseif (CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-arm64"
-             OR CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-arm"
-             OR CARGOKIT_TARGET_PLATFORM STREQUAL "ohos-x64")
-             set(DEST_LIB "${TARGET_LIB_DIR}/lib${PROJECT_NAME}.so")
+    elseif (CARGOKIT_IS_OHOS)
+             set(DEST_LIB "${TARGET_LIB_DIR}/${CARGOKIT_LIB_FULL_NAME}")
              add_custom_command(
                  OUTPUT
                  ${OUTPUT_LIB}

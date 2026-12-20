@@ -150,8 +150,10 @@ mod tests {
                 "// Codec=Dco (DartCObject based), see doc to use other codecs\nreturn dcoDecodePrimitiveInt(raw);"
             )
         );
-        assert!(entrypoint
-            .generate(context, &types, EncodeOrDecode::Encode)
-            .is_none());
+        assert!(
+            entrypoint
+                .generate(context, &types, EncodeOrDecode::Encode)
+                .is_none()
+        );
     }
 }

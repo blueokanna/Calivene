@@ -1,44 +1,32 @@
 import React from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
-// noinspection JSUnusedGlobalSymbols
-export default function FrbExampleGallery() {
+export default function ExampleGallery() {
+    const scripts = [useBaseUrl('demo/enable-threads.js'), useBaseUrl('demo/flutter.js')];
     return (
         <div style={{position: 'relative', marginBottom: '12px'}}>
             <div id="flutter_host" style={{height: '500px', border: '1px solid #ccc'}}></div>
-            <FlutterInitializer/>
+            <FlutterInitializer scripts={scripts}/>
         </div>
     )
 }
 
-class FlutterInitializer extends React.Component {
+class FlutterInitializer extends React.Component<{scripts: string[]}> {
     state = {
         loading: true,
     };
 
     componentDidMount = () => {
-        console.log('FrbExampleGallery.FlutterInitializer componentDidMount');
         const that = this;
-
-        {
-            console.log('FrbExampleGallery.FlutterInitializer add enable-threads.js script');
-            const script = document.createElement("script");
-            script.src = '/flutter_rust_bridge/demo/enable-threads.js';
+        for (const src of this.props.scripts) {
+            const script = document.createElement('script');
+            script.src = src;
             document.body.appendChild(script);
         }
 
-        {
-            console.log('FrbExampleGallery.FlutterInitializer add flutter.js script');
-            const script = document.createElement("script");
-            script.src = '/flutter_rust_bridge/demo/flutter.js';
-            // script.defer = true; // TODO
-            document.body.appendChild(script);
-        }
-
-        window.addEventListener("load", function (ev) {
-            console.log('FrbExampleGallery.FlutterInitializer call flutter-loadEntrypoint');
+        window.addEventListener("load", function () {
             _flutter.loader.loadEntrypoint({
                 onEntrypointLoaded: async function (engineInitializer) {
-                    console.log('FrbExampleGallery.FlutterInitializer call flutter-appRunner');
                     let appRunner = await engineInitializer.initializeEngine({
                         // Pass a reference to "div#flutter_host" into the Flutter engine.
                         hostElement: document.querySelector("#flutter_host")

@@ -3,7 +3,7 @@
 use crate::api::misc_no_twin_example_a::{
     StructInMiscNoTwinExampleA, StructWithImplBlockInAnotherFile, StructWithImplBlockInMultiFile,
 };
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 // Reproduce #1630
 #[frb(opaque)]

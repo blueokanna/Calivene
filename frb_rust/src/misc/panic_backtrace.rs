@@ -10,7 +10,7 @@ thread_local! {
 
 /// Utility for tracking panic backtrace.
 ///
-/// This is originally used internally, and only exposed because it is needed outside flutter_rust_bridge.
+/// This is originally used internally, and only exposed because it is needed outside calivene.
 /// Therefore, the API may not follow semantics versioning.
 pub struct PanicBacktrace;
 

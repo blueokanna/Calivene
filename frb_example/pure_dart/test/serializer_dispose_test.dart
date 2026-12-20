@@ -3,12 +3,12 @@ library;
 
 import 'dart:ffi';
 
-import 'package:flutter_rust_bridge/src/codec/sse.dart';
-import 'package:flutter_rust_bridge/src/droppable/_common.dart';
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/generalized_uint8list/rust_vec_u8.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/main_components/port_manager.dart';
+import 'package:calivene/src/codec/sse.dart';
+import 'package:calivene/src/droppable/_common.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_uint8list/rust_vec_u8.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/main_components/port_manager.dart';
 import 'package:frb_example_pure_dart/src/rust/api/lifetimeable.dart';
 import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
 import 'package:frb_example_pure_dart/src/rust/frb_generated.io.dart';

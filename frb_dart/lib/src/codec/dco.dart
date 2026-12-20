@@ -1,24 +1,24 @@
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/manual_impl/manual_impl.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 class DcoCodec<S, E extends Object>
     extends BaseCodec<S, E, WireSyncRust2DartDco> {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   final S Function(dynamic) decodeSuccessData;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   final E Function(dynamic)? decodeErrorData;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   const DcoCodec({
     required this.decodeSuccessData,
     required this.decodeErrorData,
   });
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @override
   S decodeObject(dynamic raw) {
     final rawList = dcoDecodeList(raw);

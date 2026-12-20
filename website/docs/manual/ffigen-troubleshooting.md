@@ -6,7 +6,7 @@ import TabItem from '@theme/TabItem';
 ## LLVM needs to be installed
 
 The [ffigen](https://pub.dev/packages/ffigen),
-a popular Flutter official package used by flutter_rust_bridge,
+a popular Flutter official package used by calivene,
 requires the installation of LLVM.
 
 According to its documentation, the commands are:
@@ -42,7 +42,7 @@ According to its documentation, the commands are:
 
 </Tabs>
 
-After installation, if the `ffigen` used by `flutter_rust_bridge_codegen` still cannot find LLVM,
+After installation, if the `ffigen` used by `calivene_codegen` still cannot find LLVM,
 you may specify it explicitly via `--llvm-path <YOUR_LLVM_PATH>` (command line)
 or `llvm_path: <YOUR_LLVM_PATH>` (configuration file).
 
@@ -52,5 +52,5 @@ Try to run code generator with working directory at `/`, or set the environment 
 ```bash
 export CPATH="$(clang -v 2>&1 | grep "Selected GCC installation" | rev | cut -d' ' -f1 | rev)/include"
 ```
-as described in [ffigen #257](https://github.com/dart-lang/ffigen/issues/257), or add include path as is described in [#108](https://github.com/fzyzcjy/flutter_rust_bridge/issues/108). This is a problem with Rust's builtin `Command`. See also: [#472](https://github.com/fzyzcjy/flutter_rust_bridge/issues/472) & [#494](https://github.com/fzyzcjy/flutter_rust_bridge/issues/494).
+as described in [ffigen #257](https://github.com/dart-lang/ffigen/issues/257), or add include path as is described in upstream issue #108. This is a problem with Rust's builtin `Command`. See also: upstream issue #472 & upstream issue #494.
 

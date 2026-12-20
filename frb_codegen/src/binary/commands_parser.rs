@@ -1,6 +1,6 @@
 use crate::binary::commands::{GenerateCommandArgs, GenerateCommandArgsPrimary};
 use anyhow::{Context, Result};
-use lib_flutter_rust_bridge_codegen::codegen::{Config, MetaConfig, RustOpaqueCodecMode};
+use lib_calivene_codegen::codegen::{Config, MetaConfig, RustOpaqueCodecMode};
 
 pub(crate) fn compute_codegen_config(args: GenerateCommandArgsPrimary) -> Result<Config> {
     let config_from_file = if let Some(config_file) = &args.config_file {
@@ -72,6 +72,7 @@ fn compute_codegen_config_from_naive_command_args(args: GenerateCommandArgsPrima
         stop_on_error: positive_bool_arg(args.stop_on_error),
         dump: args.dump,
         dump_all: positive_bool_arg(args.dump_all),
+        dump_format: args.dump_format,
         rust_features: args.rust_features,
     }
 }
@@ -83,18 +84,38 @@ mod tests {
     use crate::binary::test_utils::set_cwd_test_fixture;
     use clap::Parser;
     use itertools::concat;
-    use lib_flutter_rust_bridge_codegen::utils::logs::configure_opinionated_test_logging;
-    use lib_flutter_rust_bridge_codegen::{codegen, if_then_some};
+    use lib_calivene_codegen::utils::logs::configure_opinionated_test_logging;
+    use lib_calivene_codegen::{codegen, if_then_some};
     use serial_test::serial;
 
-    // need to run serially, otherwise working directory will override each other
-    /// Loads the automatic flutter_rust_bridge configuration fixture.
     #[test]
     #[serial]
-    fn test_compute_codegen_config_mode_from_files_auto_flutter_rust_bridge_yaml(
-    ) -> anyhow::Result<()> {
+    fn selects_binary_encoding_for_all_dump_categories() -> anyhow::Result<()> {
+        set_cwd_test_fixture("binary/commands_parser/calivene_yaml")?;
+        let config = run_command_line(vec![
+            "",
+            "generate",
+            "--dump",
+            "--dump-format",
+            "rustbinary",
+        ])?;
+        assert_eq!(config.dump_format, Some(codegen::DumpFormat::RustBinary));
+        assert!(
+            config
+                .dump
+                .unwrap()
+                .contains(&codegen::ConfigDumpContent::Mir)
+        );
+        Ok(())
+    }
+
+    // need to run serially, otherwise working directory will override each other
+    /// Loads the automatic calivene configuration fixture.
+    #[test]
+    #[serial]
+    fn test_compute_codegen_config_mode_from_files_auto_calivene_yaml() -> anyhow::Result<()> {
         configure_opinionated_test_logging();
-        set_cwd_test_fixture("binary/commands_parser/flutter_rust_bridge_yaml")?;
+        set_cwd_test_fixture("binary/commands_parser/calivene_yaml")?;
 
         let config = run_command_line(vec!["", "generate"])?;
         assert_eq!(config.rust_input.unwrap(), "crate::hello".to_string());
@@ -127,12 +148,14 @@ mod tests {
 
         let result = run_command_line(vec!["", "generate"]);
         assert!(result.is_err());
-        assert!(result
-            .unwrap_err()
-            .source()
-            .unwrap()
-            .to_string()
-            .contains("misspelled_dart3"));
+        assert!(
+            result
+                .unwrap_err()
+                .source()
+                .unwrap()
+                .to_string()
+                .contains("misspelled_dart3")
+        );
 
         Ok(())
     }
@@ -156,20 +179,22 @@ mod tests {
     #[serial]
     fn test_compute_codegen_config_mode_config_file_faulty_file() -> anyhow::Result<()> {
         configure_opinionated_test_logging();
-        set_cwd_test_fixture("binary/commands_parser/flutter_rust_bridge_yaml")?;
+        set_cwd_test_fixture("binary/commands_parser/calivene_yaml")?;
         let result = run_command_line(vec![
             "",
             "generate",
             "--config-file",
-            "faulty_flutter_rust_bridge.yaml",
+            "faulty_calivene.yaml",
         ]);
         assert!(result.is_err());
-        assert!(result
-            .unwrap_err()
-            .source()
-            .unwrap()
-            .to_string()
-            .contains("misspelled_dart3"));
+        assert!(
+            result
+                .unwrap_err()
+                .source()
+                .unwrap()
+                .to_string()
+                .contains("misspelled_dart3")
+        );
         Ok(())
     }
 
@@ -216,7 +241,7 @@ mod tests {
     #[serial]
     fn test_compute_codegen_config_from_both_file_and_command_line() -> anyhow::Result<()> {
         configure_opinionated_test_logging();
-        set_cwd_test_fixture("binary/commands_parser/flutter_rust_bridge_yaml")?;
+        set_cwd_test_fixture("binary/commands_parser/calivene_yaml")?;
 
         let config = run_command_line(vec!["", "generate", "--llvm-path", "/my/path"])?;
         assert_eq!(config.rust_input.unwrap(), "crate::hello".to_string());

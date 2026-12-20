@@ -1,11 +1,11 @@
-use flutter_rust_bridge::frb;
+use calivene::frb;
 pub use std::any::Any;
 pub use std::error::Error;
 
 #[frb(init)]
 pub fn init_app() {
     // Default utilities - feel free to customize
-    flutter_rust_bridge::setup_default_user_utils();
+    calivene::setup_default_user_utils();
 }
 
 #[frb(opaque)]

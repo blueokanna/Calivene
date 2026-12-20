@@ -2,7 +2,7 @@
 // and is auto-generated from `collection_equality.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::collections::{HashMap, HashSet};
 
 #[frb(dart_collection_deep_equality)]
@@ -24,14 +24,14 @@ pub struct StructWithShallowCollectionEqualityTwinRustAsyncSse {
     pub fixed_bytes: [u8; 3],
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn echo_struct_with_deep_collection_equality_twin_rust_async_sse(
     value: StructWithDeepCollectionEqualityTwinRustAsyncSse,
 ) -> StructWithDeepCollectionEqualityTwinRustAsyncSse {
     value
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn echo_struct_with_shallow_collection_equality_twin_rust_async_sse(
     value: StructWithShallowCollectionEqualityTwinRustAsyncSse,
 ) -> StructWithShallowCollectionEqualityTwinRustAsyncSse {

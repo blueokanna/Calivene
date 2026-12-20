@@ -1,16 +1,16 @@
 use crate::codegen::ir::hir::misc::generation_source::HirGenerationSource;
 use crate::codegen::ir::hir::misc::serializers::serialize_syn;
 use crate::utils::namespace::Namespace;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
-#[derive(Debug, Clone, serde::Serialize)]
+#[derive(Debug, Clone, nextjson::NsonSerialize)]
 pub(crate) struct HirNaiveFlatItem {
     pub meta: HirNaiveFlatItemMeta,
-    #[serde(serialize_with = "serialize_syn")]
+    #[njson(serialize_with = "serialize_syn")]
     pub item: syn::Item,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub(crate) struct HirNaiveFlatItemMeta {
     pub namespace: Namespace,
     pub sources: Vec<HirGenerationSource>,

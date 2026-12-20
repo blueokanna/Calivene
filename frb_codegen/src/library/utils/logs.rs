@@ -22,7 +22,7 @@ use tzcraft::{Date, FractionDigits, Ticks};
 /// # Example
 ///
 /// ```
-/// use lib_flutter_rust_bridge_codegen::utils::logs::configure_opinionated_logging;
+/// use lib_calivene_codegen::utils::logs::configure_opinionated_logging;
 /// configure_opinionated_logging("./logs/", false).expect("failed to initialize log");
 /// ```
 pub fn configure_opinionated_logging(path: &str, verbose: bool) -> Result<(), fern::InitError> {

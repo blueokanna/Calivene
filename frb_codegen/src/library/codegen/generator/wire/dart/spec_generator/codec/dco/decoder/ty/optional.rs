@@ -16,7 +16,7 @@ mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::ty::test_utils;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::{optional::MirTypeOptional, MirType};
+    use crate::codegen::ir::mir::ty::{MirType, optional::MirTypeOptional};
 
     /// Preserves null values and delegates non-null inputs to the inner decoder.
     #[test]

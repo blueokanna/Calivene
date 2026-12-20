@@ -102,22 +102,30 @@ mod tests {
         );
         let lang = Lang::DartLang(DartLang);
 
-        assert!(generator
-            .generate_encode(&lang)
-            .unwrap()
-            .contains("self != null"));
-        assert!(generator
-            .generate_encode(&lang)
-            .unwrap()
-            .contains("sse_encode_i_32(self, serializer)"));
-        assert!(generator
-            .generate_decode(&lang)
-            .unwrap()
-            .contains("sse_decode_i_32(deserializer)"));
-        assert!(generator
-            .generate_decode(&lang)
-            .unwrap()
-            .contains("return null;"));
+        assert!(
+            generator
+                .generate_encode(&lang)
+                .unwrap()
+                .contains("self != null")
+        );
+        assert!(
+            generator
+                .generate_encode(&lang)
+                .unwrap()
+                .contains("sse_encode_i_32(self, serializer)")
+        );
+        assert!(
+            generator
+                .generate_decode(&lang)
+                .unwrap()
+                .contains("sse_decode_i_32(deserializer)")
+        );
+        assert!(
+            generator
+                .generate_decode(&lang)
+                .unwrap()
+                .contains("return null;")
+        );
     }
 
     /// Emits presence checks and inner calls using Rust option syntax.
@@ -131,21 +139,29 @@ mod tests {
         );
         let lang = Lang::RustLang(RustLang);
 
-        assert!(generator
-            .generate_encode(&lang)
-            .unwrap()
-            .contains("self.is_some()"));
-        assert!(generator
-            .generate_encode(&lang)
-            .unwrap()
-            .contains("<i32>::sse_encode(value, serializer)"));
-        assert!(generator
-            .generate_decode(&lang)
-            .unwrap()
-            .contains("return Some(<i32>::sse_decode(deserializer));"));
-        assert!(generator
-            .generate_decode(&lang)
-            .unwrap()
-            .contains("return None;"));
+        assert!(
+            generator
+                .generate_encode(&lang)
+                .unwrap()
+                .contains("self.is_some()")
+        );
+        assert!(
+            generator
+                .generate_encode(&lang)
+                .unwrap()
+                .contains("<i32>::sse_encode(value, serializer)")
+        );
+        assert!(
+            generator
+                .generate_decode(&lang)
+                .unwrap()
+                .contains("return Some(<i32>::sse_decode(deserializer));")
+        );
+        assert!(
+            generator
+                .generate_decode(&lang)
+                .unwrap()
+                .contains("return None;")
+        );
     }
 }

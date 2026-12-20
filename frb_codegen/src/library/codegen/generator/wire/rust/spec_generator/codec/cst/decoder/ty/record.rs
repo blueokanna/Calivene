@@ -26,7 +26,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for RecordWireRustCodecCstGenerator<'
         Acc {
             io: Some(format!("({},)", values.io.join(","))),
             web: Some(format!(
-                "let self_ = self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>().unwrap();
+                "let self_ = self.dyn_into::<calivene::for_generated::js_sys::Array>().unwrap();
                 assert_eq!(self_.length(), {len}, \"Expected {len} elements, got {{}}\", self_.length());
                 ({},)",
                 values.web.join(",")

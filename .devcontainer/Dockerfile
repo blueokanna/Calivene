@@ -111,6 +111,7 @@ RUN cargo install wasm-pack --version 0.15.1 --locked
 # Install extra CLI tools used by internal generation and coverage workflows
 # Pin cargo-expand to keep its Rust requirement compatible with this image.
 RUN cargo install cargo-expand --version 1.0.127 --locked && \
+    cargo install cbindgen --version 0.28.0 --locked && \
     cargo install cargo-llvm-cov --version 0.6.24 --locked && \
     npm install -g all-contributors-cli "yarn@${YARN_VERSION}"
 

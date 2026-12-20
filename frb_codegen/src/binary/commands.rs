@@ -1,6 +1,6 @@
 use crate::codegen::ConfigDumpContent;
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use lib_flutter_rust_bridge_codegen::{
+use lib_calivene_codegen::{
     codegen::RustOpaqueCodecMode,
     misc::{IntegrationBackend, Template},
 };
@@ -217,12 +217,16 @@ pub(crate) struct GenerateCommandArgsPrimary {
     pub stop_on_error: bool,
 
     /// A list of data to be dumped. If specified without a value, defaults to all.
-    #[arg(long, value_enum, num_args = 0.., default_missing_values = ["config", "ir"])]
+    #[arg(long, value_enum, num_args = 0.., value_delimiter = ',', default_missing_values = ["config", "source", "hir", "mir", "generator-info", "generator-spec", "generator-text"])]
     pub dump: Option<Vec<ConfigDumpContent>>,
 
     /// Dump all internal data. Same as `--dump` with all possible choices chosen.
     #[arg(long)]
     pub dump_all: bool,
+
+    /// Encoding for structured dumps (default JSON). Source and generated text remain unchanged.
+    #[arg(long, value_enum)]
+    pub dump_format: Option<crate::codegen::DumpFormat>,
 
     /// List of cargo feature flags to enable when generating
     #[arg(long)]

@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/ohos_device_smoke.dart';
+import 'package:calivene_internal/src/makefile_dart/ohos_device_smoke.dart';
 import 'package:test/test.dart';
 
 void main() {

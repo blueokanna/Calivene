@@ -1,7 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 128 128"
+     role="img" aria-labelledby="title description">
   <title id="title">Calivene</title>
-  <rect width="96" height="96" rx="21" fill="#101B2C"/>
-  <path fill="#FDB580" d="M20 38 39 19h24l13 13-9 9-9-9H44L33 43v12l-13-8z"/>
-  <path fill="#63E6D2" d="M20 45h13v8l11 11h14l9-9 9 9-13 13H39L20 58z"/>
-  <path fill="#E5F8F5" d="M33 43h20l5 5-5 5H33z"/>
+  <desc id="description">Teal and indigo ribbons form a C around a coral kite.</desc>
+  <defs>
+    <linearGradient id="indigo" gradientUnits="userSpaceOnUse" x1="29" y1="47" x2="88" y2="118">
+      <stop stop-color="#2E198E"/>
+      <stop offset=".5" stop-color="#493DE3"/>
+      <stop offset="1" stop-color="#796DFF"/>
+    </linearGradient>
+    <linearGradient id="teal" gradientUnits="userSpaceOnUse" x1="12" y1="70" x2="102" y2="20">
+      <stop stop-color="#0364BB"/>
+      <stop offset=".55" stop-color="#009EC0"/>
+      <stop offset="1" stop-color="#0BCEAC"/>
+    </linearGradient>
+    <linearGradient id="coral" gradientUnits="userSpaceOnUse" x1="84" y1="45" x2="72" y2="83">
+      <stop stop-color="#FFAD32"/>
+      <stop offset="1" stop-color="#FF504C"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#indigo)" d="M10 64a56 56 0 0 0 104.5 28L92 79a30 30 0 1 1-47.2-36.2L11 58Z"/>
+  <path fill="url(#teal)" d="M10 64a56 56 0 0 1 104.5-28L92 49a30 30 0 0 0-47.2-6.2C27 60.6 18 73 10 64Z"/>
+  <path fill="url(#coral)" d="M51 64c10-3 18-11 23-20l20 20-20 20c-5-9-13-17-23-20Z"/>
 </svg>

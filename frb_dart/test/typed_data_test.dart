@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/generalized_typed_data/generalized_typed_data.dart';
+import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
 import 'package:test/test.dart';
 
 final i64maxb = BigInt.parse('0x7FFFFFFFFFFFFFFF');

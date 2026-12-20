@@ -1,5 +1,5 @@
-name: flutter_rust_bridge_workspace
-repository: https://github.com/fzyzcjy/flutter_rust_bridge
+name: calivene_workspace
+repository: https://github.com/blueokanna/Calivene
 
 packages:
   - frb_dart

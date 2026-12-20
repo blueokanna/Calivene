@@ -2,11 +2,11 @@
 
 This page discusses scenarios when you want to use Rust with Dart (without Flutter).
 It is totally supported to use Dart without Flutter,
-because flutter_rust_bridge does not require anything specific to Flutter.
+because calivene does not require anything specific to Flutter.
 
 As a quickstart,
-one way is to clone flutter_rust_bridge, and start with
-[this minimal example](https://github.com/fzyzcjy/flutter_rust_bridge/tree/master/frb_example/dart_minimal),
+one way is to clone calivene, and start with
+[this minimal example](https://github.com/blueokanna/Calivene/tree/main/frb_example/dart_minimal),
 and modify according to your needs.
 More specifically, to run the demo, you can run
 
@@ -18,7 +18,7 @@ in the folder `frb_example/dart_minimal`.
 The `--enable-experiment=native-assets` is temporarily needed, but is to be removed when Dart release later versions.
 
 By the way,
-[this example](https://github.com/fzyzcjy/flutter_rust_bridge/tree/master/frb_example/pure_dart)
+[this example](https://github.com/blueokanna/Calivene/tree/main/frb_example/pure_dart)
 is also pure-Dart (without Flutter),
 and contains a lot of tests of this library.
 

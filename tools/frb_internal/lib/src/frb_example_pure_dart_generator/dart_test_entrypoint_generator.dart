@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:collection/collection.dart';
 
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
 import 'package:path/path.dart' as path;
 
 Future<void> generateDartTestEntrypoints(
@@ -23,7 +23,7 @@ Future<void> _generateDartWebTestEntrypoint(
       '''
 $_kPrelude
 
-import 'package:flutter_rust_bridge_utils/flutter_rust_bridge_utils_web.dart';
+import 'package:calivene_utils/calivene_utils_web.dart';
 import 'package:${package.dartPackageName}/src/rust/frb_generated.dart';
 
 import 'dart_valgrind_test_entrypoint.dart' as dart_valgrind_test_entrypoint;

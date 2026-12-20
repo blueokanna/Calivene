@@ -11,7 +11,7 @@ the web server needs to respond with the following headers to enable shared buff
 Cross-origin isolated documents have less restrictions on advanced features, such as asynchronous WASM which utilize shared buffers.
 You can read more about crossOriginIsolation [here](https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated).
 
-The `flutter_rust_bridge_codegen build-web` command emits the default Rust flags required by modern threaded WASM builds.
+The `calivene_codegen build-web` command emits the default Rust flags required by modern threaded WASM builds.
 If you override `--wasm-pack-rustflags`, you are responsible for preserving those defaults; otherwise worker startup may fail with errors such as `WebAssembly.Memory could not be cloned`.
 
 ## When `flutter run`
@@ -65,7 +65,7 @@ flutter drive --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=C
 
 ## Run without cross-origin headers
 
-While not recommended, it is possible to use flutter_rust_bridge Web (WASM) without using cross-origin isolation
+While not recommended, it is possible to use calivene Web (WASM) without using cross-origin isolation
 by following the steps below.
 
 When will this be needed:

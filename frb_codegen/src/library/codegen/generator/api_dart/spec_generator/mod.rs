@@ -1,3 +1,4 @@
+use crate::codegen::ConfigDumpContent;
 use crate::codegen::dumper::Dumper;
 use crate::codegen::generator::api_dart::internal_config::GeneratorApiDartInternalConfig;
 use crate::codegen::generator::api_dart::spec_generator::base::{
@@ -12,16 +13,15 @@ use crate::codegen::ir::mir::func::{MirFunc, MirFuncOwnerInfo};
 use crate::codegen::ir::mir::pack::{MirPack, MirPackComputedCache};
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::misc::skip::IrSkip;
-use crate::codegen::ConfigDumpContent;
 use crate::library::codegen::generator::api_dart::spec_generator::class::ty::ApiDartGeneratorClassTrait;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use crate::utils::basic_code::dart_header_code::DartHeaderCode;
 use crate::utils::namespace::Namespace;
+use ConfigDumpContent::GeneratorInfo;
 use anyhow::Result;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::collections::{HashMap, HashSet};
-use ConfigDumpContent::GeneratorInfo;
 
 pub(crate) mod base;
 pub(crate) mod class;
@@ -31,12 +31,13 @@ pub(crate) mod info;
 pub(crate) mod misc;
 pub(crate) mod sanity_checker;
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct ApiDartOutputSpec {
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     pub namespaced_items: HashMap<Namespace, ApiDartOutputSpecItem>,
 }
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct ApiDartOutputSpecItem {
     pub funcs: Vec<ApiDartGeneratedFunction>,
     pub classes: Vec<ApiDartGeneratedClass>,
@@ -57,10 +58,11 @@ pub(crate) fn generate(
     let context = ApiDartGeneratorContext { mir_pack, config };
 
     (dumper.with_content(GeneratorInfo))
-        .dump("api_dart.json", &generate_dump_info(&cache, context))?;
+        .dump_lazy("api_dart.json", || generate_dump_info(&cache, context))?;
 
-    let funcs_with_impl = mir_pack.funcs_with_impl();
-    let grouped_funcs = (funcs_with_impl.iter()).into_group_map_by(|x| x.namespace.clone());
+    let grouped_funcs = mir_pack
+        .funcs_with_impl()
+        .into_group_map_by(|x| x.namespace.clone());
     let grouped_namespaced_types = (cache.distinct_types.iter())
         .filter(|x| x.self_namespace().is_some())
         .into_group_map_by(|x| x.self_namespace().unwrap());

@@ -3,8 +3,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/cli/cli_utils.dart';
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
+import 'package:calivene/src/cli/cli_utils.dart';
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:meta/meta.dart';
 
 const _cargoLlvmCovEnvKeys = [
@@ -45,45 +45,45 @@ typedef BuildWebCommandRunner =
       Duration? timeout,
     });
 
-/// {@macro flutter_rust_bridge.cli}
+/// {@macro calivene.cli}
 class BuildWebArgs {
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final String output;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final bool release;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final bool verbose;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final String rustCrateDir;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final List<String> cargoBuildArgs;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final List<String> wasmBindgenArgs;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final String? wasmPackRustupToolchain;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final String? wasmPackRustflags;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final String? dartCompileJsEntrypoint;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final String? dartCompileWasmEntrypoint;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final List<String> features;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   final bool skipToolInstall;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   const BuildWebArgs({
     required this.output,
     required this.release,
@@ -110,7 +110,7 @@ extension on BuildWebArgs {
   String get outputDartWasm => '$output/main.dart.wasm';
 }
 
-/// {@macro flutter_rust_bridge.cli}
+/// {@macro calivene.cli}
 Future<void> executeBuildWeb(
   BuildWebArgs args, {
   @visibleForTesting BuildWebCommandRunner runCommandImpl = runCommand,
@@ -272,7 +272,10 @@ Future<void> _executeWasmPack(
       // if (config.cliOpts.features != null) '--features=${config.cliOpts.features}'
     ],
     env: {
-      'RUSTUP_TOOLCHAIN': args.wasmPackRustupToolchain ?? 'nightly',
+      'RUSTUP_TOOLCHAIN': resolveWasmToolchain(
+        args.wasmPackRustupToolchain,
+        Platform.environment,
+      ),
       'CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS':
           rustflagsResolution.rustflags,
       if (stdout.supportsAnsiEscapes) 'CARGO_TERM_COLOR': 'always',
@@ -281,6 +284,13 @@ Future<void> _executeWasmPack(
       Platform.environment,
     ),
   );
+}
+
+/// Selects the threaded Wasm compiler independently of the host Rust toolchain.
+@visibleForTesting
+String resolveWasmToolchain(String? argument, Map<String, String> environment) {
+  final toolchain = argument ?? environment['CALIVENE_WASM_TOOLCHAIN'];
+  return toolchain == null || toolchain.trim().isEmpty ? 'nightly' : toolchain.trim();
 }
 
 /// Resolved WebAssembly rustflags for a `wasm-pack` invocation.

@@ -1,1 +1,1 @@
-pub(crate) const HANDLER_NAME: &str = "FLUTTER_RUST_BRIDGE_HANDLER";
+pub(crate) const HANDLER_NAME: &str = "CALIVENE_HANDLER";

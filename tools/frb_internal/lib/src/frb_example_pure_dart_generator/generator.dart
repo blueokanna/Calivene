@@ -1,12 +1,12 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/dart/entrypoint.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/dart_test_entrypoint_generator.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/misc_generator.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/pde_generator.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/rust/entrypoint.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/dart/entrypoint.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/dart_test_entrypoint_generator.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/misc_generator.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/pde_generator.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/rust/entrypoint.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
 
 Future<void> generate() async {
   final dirPureDart = pureDartUriForTesting();

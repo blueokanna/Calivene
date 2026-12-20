@@ -1,6 +1,6 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 macro_rules! generate_struct {
     ($name:ident) => {

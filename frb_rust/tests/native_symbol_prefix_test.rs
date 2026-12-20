@@ -4,10 +4,10 @@
 macro_rules! bridge {
     ($module:ident, $prefix:literal, $hash:expr) => {
         mod $module {
-            use flutter_rust_bridge::for_generated::{Dart2RustMessageSse, WireSyncRust2DartSse};
-            const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = $hash;
-            flutter_rust_bridge::frb_generated_boilerplate_io!($prefix);
-            static FLUTTER_RUST_BRIDGE_HANDLER: Handler = Handler;
+            use calivene::for_generated::{Dart2RustMessageSse, WireSyncRust2DartSse};
+            const CALIVENE_CODEGEN_CONTENT_HASH: i32 = $hash;
+            calivene::frb_generated_boilerplate_io!($prefix);
+            static CALIVENE_HANDLER: Handler = Handler;
             struct Handler;
             impl Handler {
                 fn dart_fn_handle_output(&self, id: i32, _: Dart2RustMessageSse) {
@@ -40,7 +40,7 @@ bridge!(package_a, "package_a_", 11);
 bridge!(package_b, "package_b_", 22);
 bridge!(legacy, "", 33);
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "package_a_frb_get_rust_content_hash"]
     fn hash_a() -> i32;
     #[link_name = "package_b_frb_get_rust_content_hash"]
@@ -58,7 +58,7 @@ fn bridges_export_independent_hashes_in_one_binary() {
     }
 }
 
-extern "C" {
+unsafe extern "C" {
     #[link_name = "package_a_frb_pde_ffi_dispatcher_primary"]
     fn primary_a(id: i32, port: i64, ptr: *mut u8, len: i32, data_len: i32);
     #[link_name = "package_b_frb_pde_ffi_dispatcher_primary"]
@@ -69,14 +69,14 @@ extern "C" {
         ptr: *mut u8,
         len: i32,
         data_len: i32,
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse;
+    ) -> calivene::for_generated::WireSyncRust2DartSse;
     #[link_name = "package_b_frb_pde_ffi_dispatcher_sync"]
     fn sync_b(
         id: i32,
         ptr: *mut u8,
         len: i32,
         data_len: i32,
-    ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse;
+    ) -> calivene::for_generated::WireSyncRust2DartSse;
     #[link_name = "package_a_frb_dart_fn_deliver_output"]
     fn callback_a(id: i32, ptr: *mut u8, len: i32, data_len: i32);
     #[link_name = "package_b_frb_dart_fn_deliver_output"]

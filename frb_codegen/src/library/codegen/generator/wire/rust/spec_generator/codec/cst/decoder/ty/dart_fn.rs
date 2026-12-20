@@ -17,9 +17,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for DartFnWireRustCodecCstGenerator<'
 mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::test_utils;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::dart_fn::{MirDartFnOutput, MirTypeDartFn};
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     /// Delegates Dart function parameters to the Dart opaque CST wire representation.
     #[test]
@@ -49,7 +49,7 @@ mod tests {
 
         assert_eq!(
             generator.generate_wire_func_param_api_type().as_deref(),
-            Some("flutter_rust_bridge::DartOpaque")
+            Some("calivene::DartOpaque")
         );
         assert_eq!(
             generator.rust_wire_type(Target::Io),
@@ -57,7 +57,7 @@ mod tests {
         );
         assert_eq!(
             generator.rust_wire_type(Target::Web),
-            "flutter_rust_bridge::for_generated::wasm_bindgen::JsValue"
+            "calivene::for_generated::wasm_bindgen::JsValue"
         );
     }
 }

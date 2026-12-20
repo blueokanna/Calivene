@@ -30,7 +30,17 @@ const _kCargokitCopyMappings = [
   ),
 ];
 
-const _kSkippedCargokitNames = {'.git', '.github', 'docs', 'test'};
+const _kSkippedCargokitNames = {
+  '.cxx',
+  '.dart_tool',
+  '.git',
+  '.github',
+  'build',
+  'coverage',
+  'docs',
+  'target',
+  'test',
+};
 
 const _kExecutableRelativePaths = [
   'build_pod.sh',
@@ -40,7 +50,7 @@ const _kExecutableRelativePaths = [
 
 const _kCargokitPrelude = [
   'This is copied from Cargokit (which is the official way to use it currently)',
-  'Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin',
+  'Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md',
 ];
 
 Future<void> syncCargokitCopies() async {
@@ -119,7 +129,7 @@ Directory _findRepoRoot() {
 
     final parent = directory.parent;
     if (parent.path == directory.path) {
-      throw Exception('Could not find flutter_rust_bridge repository root.');
+      throw Exception('Could not find calivene repository root.');
     }
     directory = parent;
   }
@@ -130,7 +140,8 @@ List<int> _computeCargokitPrelude(String targetPath) {
   if (basename == '.gitignore') return const [];
 
   final commentLeading = switch (path.extension(targetPath)) {
-    '.dart' || '.md' || '.gradle' || '' => '///',
+    '.dart' || '.gradle' || '' => '///',
+    '.md' => null,
     '.yaml' || '.toml' => '#',
     '.lock' || '.cmake' || '.sh' || '.ps1' || '.cmd' => null,
     final extension => throw Exception(

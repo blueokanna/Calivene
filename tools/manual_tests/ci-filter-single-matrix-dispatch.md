@@ -21,7 +21,7 @@ Run this after changing CI planning, `ci_filter` parsing, workflow dispatch wiri
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`.
+- Repository: `blueokanna/Calivene`.
 - Required branch state: clean checkout based on the latest default branch.
 - Required credentials or account state: GitHub CLI authenticated with permission to push a branch, create a PR, edit PR labels, dispatch workflows, and read workflow runs.
 - Required device or simulator state: none.
@@ -74,7 +74,7 @@ If the local environment does not have the FRB toolchain, run the smoke check th
 
    ```bash
    gh pr create \
-     --repo fzyzcjy/flutter_rust_bridge \
+     --repo blueokanna/Calivene \
      --base master \
      --head codex/ci-filter-dummy-YYYYMMDD-HHMMSS \
      --title "Manual CI filter dummy PR" \
@@ -85,21 +85,21 @@ If the local environment does not have the FRB toolchain, run the smoke check th
    If the label is not present after creation, add it immediately:
 
    ```bash
-   gh pr edit <PR_NUMBER> --repo fzyzcjy/flutter_rust_bridge --add-label ci-manual-dispatch
+   gh pr edit <PR_NUMBER> --repo blueokanna/Calivene --add-label ci-manual-dispatch
    ```
 
 3. Confirm the automatic PR-triggered CI did not schedule the heavy full CI surface.
 
    ```bash
-   gh pr checks <PR_NUMBER> --repo fzyzcjy/flutter_rust_bridge
-   gh run list --repo fzyzcjy/flutter_rust_bridge --branch codex/ci-filter-dummy-YYYYMMDD-HHMMSS --event pull_request --limit 5
+   gh pr checks <PR_NUMBER> --repo blueokanna/Calivene
+   gh run list --repo blueokanna/Calivene --branch codex/ci-filter-dummy-YYYYMMDD-HHMMSS --event pull_request --limit 5
    ```
 
 4. Dispatch exactly one Linux Dart native matrix item.
 
    ```bash
    gh workflow run ci.yaml \
-     --repo fzyzcjy/flutter_rust_bridge \
+     --repo blueokanna/Calivene \
      --ref codex/ci-filter-dummy-YYYYMMDD-HHMMSS \
      -f 'ci_filter=test_dart_native[image=ubuntu-24.04,package=frb_example--dart_minimal]'
    ```
@@ -107,9 +107,9 @@ If the local environment does not have the FRB toolchain, run the smoke check th
 5. Identify the workflow dispatch run and watch its jobs.
 
    ```bash
-   gh run list --repo fzyzcjy/flutter_rust_bridge --branch codex/ci-filter-dummy-YYYYMMDD-HHMMSS --event workflow_dispatch --limit 5
-   gh run view <RUN_ID> --repo fzyzcjy/flutter_rust_bridge --json status,conclusion,url,headSha,attempt
-   gh api repos/fzyzcjy/flutter_rust_bridge/actions/runs/<RUN_ID>/jobs --paginate
+   gh run list --repo blueokanna/Calivene --branch codex/ci-filter-dummy-YYYYMMDD-HHMMSS --event workflow_dispatch --limit 5
+   gh run view <RUN_ID> --repo blueokanna/Calivene --json status,conclusion,url,headSha,attempt
+   gh api repos/blueokanna/Calivene/actions/runs/<RUN_ID>/jobs --paginate
    ```
 
 ## Expected Result
@@ -167,7 +167,7 @@ Mark the run as blocked, not failed, if GitHub Actions capacity prevents the sel
 After recording the result:
 
 ```bash
-gh pr edit <PR_NUMBER> --repo fzyzcjy/flutter_rust_bridge --remove-label ci-manual-dispatch
+gh pr edit <PR_NUMBER> --repo blueokanna/Calivene --remove-label ci-manual-dispatch
 git status --short
 ```
 

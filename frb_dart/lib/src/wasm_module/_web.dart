@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
-import 'package:flutter_rust_bridge/src/platform_utils/_web.dart';
+import 'package:calivene/src/platform_utils/_web.dart';
 import 'package:web/web.dart' as web;
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 Future<void> initializeWasmModule({
   required String root,
   String wasmBindgenName = 'wasm_bindgen',
@@ -28,7 +28,7 @@ void _ensureCrossOriginIsolated() {
   switch (crossOriginIsolated) {
     case false:
       web.console.warn(
-        'Warning: Buffers cannot be shared due to missing cross-origin headers. Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/manual/miscellaneous/web-cross-origin for details.'
+        'Warning: Buffers cannot be shared due to missing cross-origin headers. Please refer to https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/miscellaneous/02-web-cross-origin.md for details.'
             .toJS,
       );
       return;

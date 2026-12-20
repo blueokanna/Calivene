@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/dev_docker_metadata.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/dev_docker_support.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene_internal/src/makefile_dart/dev_docker_metadata.dart';
+import 'package:calivene_internal/src/makefile_dart/dev_docker_support.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
 
@@ -31,7 +31,7 @@ class PrecommitAutofixInDevContainerCommand extends Command<void> {
       )
       ..addOption(
         'image-name',
-        defaultsTo: 'fzyzcjy/flutter_rust_bridge_dev',
+        defaultsTo: 'blueokanna/calivene_dev',
         help: 'Docker image repository name.',
       )
       ..addOption(

@@ -84,12 +84,12 @@ pub(crate) fn general_list_impl_decode_body() -> Acc<Option<String>> {
 
 const DECODE_BODY_IO: &str = "
     let vec = unsafe {
-        let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-        flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
+        let wrap = calivene::for_generated::box_from_leak_ptr(self);
+        calivene::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
     };
     vec.into_iter().map(CstDecode::cst_decode).collect()
 ";
-const DECODE_BODY_WEB: &str = "self.dyn_into::<flutter_rust_bridge::for_generated::js_sys::Array>().unwrap().iter().map(CstDecode::cst_decode).collect()";
+const DECODE_BODY_WEB: &str = "self.dyn_into::<calivene::for_generated::js_sys::Array>().unwrap().iter().map(CstDecode::cst_decode).collect()";
 
 pub(crate) fn generate_list_generate_allocate_func(
     safe_ident: &str,
@@ -112,13 +112,20 @@ pub(crate) fn generate_list_generate_allocate_func(
                 list_generator.rust_wire_modifier(Target::Io).as_str(),
                 list_generator.rust_wire_type(Target::Io).as_str(),
             ]
-                .concat(),
+            .concat(),
         ),
         body: format!(
-            "let wrap = {} {{ ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr({}, len), len }};
-                flutter_rust_bridge::for_generated::new_leak_box_ptr(wrap)",
+            "let wrap = {} {{ ptr: calivene::for_generated::new_leak_vec_ptr({}, len), len }};
+                calivene::for_generated::new_leak_box_ptr(wrap)",
             list_generator.rust_wire_type(Target::Io),
-            if inner.is_primitive() || matches!(inner, MirType::RustOpaque(_)) || matches!(inner, MirType::Delegate(MirTypeDelegate::RustAutoOpaqueExplicit(_))) || matches!(inner, MirType::RustAutoOpaqueImplicit(_)) {
+            if inner.is_primitive()
+                || matches!(inner, MirType::RustOpaque(_))
+                || matches!(
+                    inner,
+                    MirType::Delegate(MirTypeDelegate::RustAutoOpaqueExplicit(_))
+                )
+                || matches!(inner, MirType::RustAutoOpaqueImplicit(_))
+            {
                 // A primitive enum list can use a default value since
                 // `<i32>::new_with_null_ptr()` isn't implemented.
                 "Default::default()".to_string()
@@ -130,7 +137,8 @@ pub(crate) fn generate_list_generate_allocate_func(
                     general_list_maybe_extra_pointer_indirection(&MirTypeGeneralList {
                         inner: Box::new(inner.clone())
                     }),
-                    WireRustCodecCstGenerator::new(inner.clone(), context).rust_wire_type(Target::Io)
+                    WireRustCodecCstGenerator::new(inner.clone(), context)
+                        .rust_wire_type(Target::Io)
                 )
             }
         ),

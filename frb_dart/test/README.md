@@ -1,1 +1,5 @@
-These tests are not organized as a regular Dart package, because of the reasons discussed in https://github.com/fzyzcjy/flutter_rust_bridge/issues/1261.
+# Calivene runtime tests
+
+[简体中文](README.zh-CN.md)
+
+Run `dart pub get` and `dart test` from the [runtime package](../). To check serialization and native buffer lifetimes in isolation, run `dart test test/codec_sse_test.dart test/codec_dco_test.dart`. Browser tests require a browser supported by the Dart test runner. Native application packaging is covered by the [HarmonyOS device procedure](../../tools/manual_tests/ohos-device-smoke.md).

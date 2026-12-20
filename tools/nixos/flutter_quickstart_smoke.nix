@@ -24,7 +24,7 @@ let
   );
 in
 pkgs.testers.runNixOSTest {
-  name = "flutter-rust-bridge-quickstart";
+  name = "calivene-quickstart";
   globalTimeout = 600;
 
   nodes.machine = { pkgs, ... }: {

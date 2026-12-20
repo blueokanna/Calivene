@@ -11,7 +11,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_rust_bridge:
+  calivene:
     path: ../../frb_dart
   plugin_platform_interface: ^2.0.2
 
@@ -52,6 +52,8 @@ flutter:
       macos:
         ffiPlugin: true
       windows:
+        ffiPlugin: true
+      ohos:
         ffiPlugin: true
 
   # To add assets to your plugin package, add an assets section, like this:

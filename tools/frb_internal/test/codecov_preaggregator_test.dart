@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/utils/codecov_preaggregator.dart';
+import 'package:calivene_internal/src/utils/codecov_preaggregator.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 
@@ -10,7 +10,7 @@ void main() {
     test('normalizes github actions unix path', () {
       expect(
         normalizeCodecovFilename(
-          '/home/runner/work/flutter_rust_bridge/flutter_rust_bridge/frb_codegen/src/binary/commands.rs',
+          '/home/runner/work/calivene/calivene/frb_codegen/src/binary/commands.rs',
         ),
         'frb_codegen/src/binary/commands.rs',
       );
@@ -19,7 +19,7 @@ void main() {
     test('normalizes github actions windows path', () {
       expect(
         normalizeCodecovFilename(
-          r'D:\a\flutter_rust_bridge\flutter_rust_bridge\frb_codegen\src\binary\commands.rs',
+          r'D:\a\calivene\calivene\frb_codegen\src\binary\commands.rs',
         ),
         'frb_codegen/src/binary/commands.rs',
       );
@@ -72,7 +72,7 @@ void main() {
     firstReport.writeAsStringSync(
       jsonEncode({
         'coverage': {
-          '/home/runner/work/flutter_rust_bridge/flutter_rust_bridge/frb_codegen/src/binary/commands.rs':
+          '/home/runner/work/calivene/calivene/frb_codegen/src/binary/commands.rs':
               {'12': 0, '13': null},
         },
       }),
@@ -83,7 +83,7 @@ void main() {
     secondReport.writeAsStringSync(
       jsonEncode({
         'coverage': {
-          r'D:\a\flutter_rust_bridge\flutter_rust_bridge\frb_codegen\src\binary\commands.rs':
+          r'D:\a\calivene\calivene\frb_codegen\src\binary\commands.rs':
               {'12': 3, '14': 0},
         },
       }),

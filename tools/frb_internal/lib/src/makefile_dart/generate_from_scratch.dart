@@ -1,9 +1,9 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/misc.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/execute_process.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/generate.dart';
+import 'package:calivene_internal/src/makefile_dart/misc.dart';
+import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:path/path.dart' as path;
 
 Future<void> generateRunFrbCodegenCommandGenerateFromScratch() async {
@@ -59,7 +59,6 @@ Future<void> _prepareFromScratchCodegenDependencies() async {
     'rustup component add rustfmt --toolchain '
     '$kPinnedRustfmtNightly-x86_64-unknown-linux-gnu',
   );
-  await exec('yarn global add $kAllContributorsCliPackage');
 }
 
 Future<List<String>> deleteTrackedGeneratedFilesForFromScratch() async {

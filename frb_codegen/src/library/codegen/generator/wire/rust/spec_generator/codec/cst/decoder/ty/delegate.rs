@@ -36,16 +36,16 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             MirTypeDelegate::Time(mir) => {
                 if mir == &MirTypeDelegateTime::Duration {
                     return Acc {
-                        io: Some("flutter_rust_bridge::tzcraft::Duration::microseconds(self)".into()),
+                        io: Some("calivene::tzcraft::Duration::microseconds(self)".into()),
                         web: None,
                         ..Default::default()
                     };
                 }
-                let codegen_timestamp = "let flutter_rust_bridge::for_generated::Timestamp { s, ns } = flutter_rust_bridge::for_generated::decode_timestamp(self);";
+                let codegen_timestamp = "let calivene::for_generated::Timestamp { s, ns } = calivene::for_generated::decode_timestamp(self);";
                 let codegen_conversion = match mir {
-                    MirTypeDelegateTime::Date => r#"flutter_rust_bridge::tzcraft::CivilDateTime::from_timestamp(s, ns).expect("invalid date").date()"#.to_owned(),
+                    MirTypeDelegateTime::Date => r#"calivene::tzcraft::CivilDateTime::from_timestamp(s, ns).expect("invalid date").date()"#.to_owned(),
                     MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
-                        format!(r#"flutter_rust_bridge::tzcraft::{mir}::from_timestamp(s, ns).expect("invalid timestamp")"#)
+                        format!(r#"calivene::tzcraft::{mir}::from_timestamp(s, ns).expect("invalid timestamp")"#)
                     }
                     // frb-coverage:ignore-start
                     MirTypeDelegateTime::Duration => unreachable!(),
@@ -65,17 +65,17 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             // }
             MirTypeDelegate::Uuid => Acc::distribute(
                 Some(
-                    "let single: Vec<u8> = self.cst_decode(); flutter_rust_bridge::for_generated::decode_uuid(single)".into(),
+                    "let single: Vec<u8> = self.cst_decode(); calivene::for_generated::decode_uuid(single)".into(),
                 ),
             ),
             MirTypeDelegate::JsonValue => Acc::distribute(
                 Some(
-                    r#"let s: String = self.cst_decode(); flutter_rust_bridge::nextjson::from_str(&s).expect("Failed to deserialize JSON value")"#.into(),
+                    r#"let s: String = self.cst_decode(); calivene::nextjson::from_str(&s).expect("Failed to deserialize JSON value")"#.into(),
                 ),
             ),
             // MirTypeDelegate::Uuids => Acc::distribute(
             //     Some(
-            //         "let multiple: Vec<u8> = self.cst_decode(); flutter_rust_bridge::for_generated::decode_uuids(multiple)".into(),
+            //         "let multiple: Vec<u8> = self.cst_decode(); calivene::for_generated::decode_uuids(multiple)".into(),
             //     ),
             // ),
             MirTypeDelegate::Backtrace | MirTypeDelegate::AnyhowException | MirTypeDelegate::DynTrait(_) => Acc::new(|target| match target {
@@ -98,7 +98,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                 ),
             ),
             MirTypeDelegate::RustAutoOpaqueExplicit(_) => Acc {
-                io: Some("flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(self.cst_decode())".into()),
+                io: Some("calivene::for_generated::rust_auto_opaque_explicit_decode(self.cst_decode())".into()),
                 ..Default::default()
             },
             // Do not care about these unimplemented things
@@ -127,20 +127,20 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             )
                 .into(),
             // MirTypeDelegate::ZeroCopyBufferVecPrimitive(_) => {
-            //     "flutter_rust_bridge::ZeroCopyBuffer(self.cst_decode())".into()
+            //     "calivene::ZeroCopyBuffer(self.cst_decode())".into()
             // }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::Duration => "flutter_rust_bridge::tzcraft::Duration::milliseconds(CstDecode::<i64>::cst_decode(self))".into(),
+                MirTypeDelegateTime::Duration => "calivene::tzcraft::Duration::milliseconds(CstDecode::<i64>::cst_decode(self))".into(),
                 _ => "CstDecode::<i64>::cst_decode(self).cst_decode()".into(),
             },
             // MirTypeDelegate::TimeList(_) =>
-            //     "self.unchecked_into::<flutter_rust_bridge::for_generated::js_sys::BigInt64Array>().to_vec().into_iter().map(CstDecode::cst_decode).collect()".into(),
+            //     "self.unchecked_into::<calivene::for_generated::js_sys::BigInt64Array>().to_vec().into_iter().map(CstDecode::cst_decode).collect()".into(),
             MirTypeDelegate::Uuid /*| MirTypeDelegate::Uuids*/ => {
-                "self.unchecked_into::<flutter_rust_bridge::for_generated::js_sys::Uint8Array>().to_vec().into_boxed_slice().cst_decode()"
+                "self.unchecked_into::<calivene::for_generated::js_sys::Uint8Array>().to_vec().into_boxed_slice().cst_decode()"
                     .into()
             }
             MirTypeDelegate::JsonValue => {
-                r#"flutter_rust_bridge::nextjson::from_str(&CstDecode::<String>::cst_decode(self)).expect("Failed to deserialize JSON value")"#.into()
+                r#"calivene::nextjson::from_str(&CstDecode::<String>::cst_decode(self)).expect("Failed to deserialize JSON value")"#.into()
             }
             MirTypeDelegate::Backtrace | MirTypeDelegate::AnyhowException | MirTypeDelegate::DynTrait(_) => "unimplemented!()".into(),
             MirTypeDelegate::Array(array) => generate_decode_array(array)
@@ -150,7 +150,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             MirTypeDelegate::StreamSink(_) => "StreamSink::deserialize(self.as_string().expect(\"should be a string\"))".into(),
             MirTypeDelegate::BigPrimitive(_) => "CstDecode::<String>::cst_decode(self).parse().unwrap()".into(),
             MirTypeDelegate::RustAutoOpaqueExplicit(_) =>
-                "flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(self.cst_decode())".into(),
+                "calivene::for_generated::rust_auto_opaque_explicit_decode(self.cst_decode())".into(),
             MirTypeDelegate::ProxyVariant(_) | MirTypeDelegate::ProxyEnum(_) =>
                 r#"unimplemented!("Not implemented in this codec, please use the other one")"#.into(),
             MirTypeDelegate::CastedPrimitive(_)
@@ -196,7 +196,7 @@ impl DelegateWireRustCodecCstGenerator<'_> {
 
 fn generate_decode_array(array: &MirTypeDelegateArray) -> String {
     format!(
-        "let vec: Vec<{}> = self.cst_decode(); flutter_rust_bridge::for_generated::from_vec_to_array(vec)",
+        "let vec: Vec<{}> = self.cst_decode(); calivene::for_generated::from_vec_to_array(vec)",
         array.inner().rust_api_type()
     )
 }

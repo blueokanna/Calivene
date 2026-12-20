@@ -1,9 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
-
-const kAllContributorsCliPackage = 'all-contributors-cli@7.0.0';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 
 const kRustPackagesAllowWeb = [
   'frb_rust',

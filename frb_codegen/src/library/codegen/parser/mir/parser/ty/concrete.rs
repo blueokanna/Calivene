@@ -30,8 +30,7 @@ impl TypeParserWithContext<'_, '_, '_> {
         let check_prefix =
             |matcher: &str| non_last_segments == matcher || non_last_segments.is_empty();
         let is_bridge_dependency = |name: &str| {
-            non_last_segments == name
-                || non_last_segments.strip_prefix("flutter_rust_bridge::") == Some(name)
+            non_last_segments == name || non_last_segments.strip_prefix("calivene::") == Some(name)
         };
 
         Ok(Some(match last_segment {
@@ -145,7 +144,7 @@ impl TypeParserWithContext<'_, '_, '_> {
 
     fn parse_type_self(&mut self) -> anyhow::Result<MirType> {
         if self.context.forbid_type_self {
-            bail!("{}", ERROR_MESSAGE_FORBID_TYPE_SELF);
+            bail!("{ERROR_MESSAGE_FORBID_TYPE_SELF}");
         }
 
         let enum_or_struct_name = if_then_some!(

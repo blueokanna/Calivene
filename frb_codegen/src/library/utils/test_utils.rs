@@ -1,6 +1,6 @@
 use crate::utils::path_utils::{normalize_windows_unc_path, path_to_string};
 use log::debug;
-use serde_json::Value;
+use nextjson::Value;
 use std::fmt::Debug;
 use std::path::{Path, PathBuf};
 use std::{env, fs};
@@ -37,20 +37,44 @@ pub(crate) fn json_golden_test(
     matcher_path: &Path,
     sanitizers: &[(String, String)],
 ) -> anyhow::Result<()> {
-    let mut actual_str = serde_json::to_string_pretty(actual)?;
+    let pretty = nextjson::to_string_pretty(actual).map_err(crate::utils::nson::json_error)?;
+    let mut actual_str = pretty
+        .lines()
+        .map(str::trim_end)
+        .collect::<Vec<_>>()
+        .join("\n");
     for sanitizer in sanitizers.iter() {
         actual_str = actual_str.replace(&sanitizer.0, &sanitizer.1);
     }
-    let actual: Value = serde_json::from_str(&actual_str)?;
+    let actual: Value = nextjson::from_str(&actual_str).map_err(crate::utils::nson::json_error)?;
     debug!("json_golden_test sanitizers={sanitizers:?} actual:\n{actual_str}");
 
     raw_golden_test(
         actual,
         &actual_str,
         matcher_path,
-        |x| Ok(serde_json::from_str(&x)?),
-        None,
+        |x| Ok(nextjson::from_str(&x).map_err(crate::utils::nson::json_error)?),
+        Some(assert_json_golden),
     )
+}
+
+fn assert_json_golden(expected: &Value, actual: &Value) {
+    fn sorted(value: &Value) -> Value {
+        match value {
+            Value::Object(object) => {
+                let mut entries = object.iter().collect::<Vec<_>>();
+                entries.sort_unstable_by_key(|(key, _)| *key);
+                let mut ordered = nextjson::Map::with_capacity(entries.len());
+                for (key, value) in entries {
+                    ordered.insert(key.to_owned(), sorted(value));
+                }
+                Value::Object(ordered)
+            }
+            Value::Array(values) => Value::Array(values.iter().map(sorted).collect()),
+            other => other.clone(),
+        }
+    }
+    pretty_assertions::assert_eq!(sorted(expected), sorted(actual));
 }
 
 pub(crate) fn text_golden_test(actual: String, matcher_path: &Path) -> anyhow::Result<()> {
@@ -74,7 +98,7 @@ fn raw_golden_test<T, F>(
     asserter: Option<fn(&T, &T)>,
 ) -> anyhow::Result<()>
 where
-    T: Eq + Debug,
+    T: PartialEq + Debug,
     F: Fn(String) -> anyhow::Result<T>,
 {
     // This is *test* utils, not a part of real codegen, so no need to consider coverage

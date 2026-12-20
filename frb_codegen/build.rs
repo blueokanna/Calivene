@@ -36,7 +36,7 @@ mod required_file_detector {
              Cargokit git submodules are missing or empty:\n\
              {}\n\n\
              These are embedded into the binary at compile time, so building now would\n\
-             produce a `flutter_rust_bridge_codegen` whose `create`/`integrate` output\n\
+             produce a `calivene_codegen` whose `create`/`integrate` output\n\
              is missing the cargokit build scripts.\n\n\
              To fix, run at the repository root:\n\
              \x20   git submodule update --init --recursive\n\n\

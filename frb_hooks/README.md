@@ -1,7 +1,9 @@
-# flutter_rust_bridge_hooks
+# Calivene Native Assets hooks
 
-Build hook support for flutter_rust_bridge Native Assets integration.
+`calivene_hooks` runs Cargo from a Dart Native Assets build hook and registers the resulting native library with the application. It requires Dart 3.10 or later.
 
-This package is intended to be used by generated flutter_rust_bridge projects and integration templates.
+On HarmonyOS, the hook selects `aarch64-unknown-linux-ohos` or `x86_64-unknown-linux-ohos` and registers the resulting shared library for bundling. It recognizes both the OHOS target and the Linux alias sent by compatible OHOS Flutter SDKs with an OpenHarmony compiler. Other platforms use `native_toolchain_rust`.
 
-See [fzyzcjy/flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge) for documentation and usage.
+Pin an exact compiler version in `rust-toolchain.toml` in the Rust crate directory. Flutter's hook runner may filter environment variables before invoking the hook, so a shell-level toolchain selection can differ from the hook's selection.
+
+[Calivene documentation](../README.md) · [简体中文](README.zh-CN.md)

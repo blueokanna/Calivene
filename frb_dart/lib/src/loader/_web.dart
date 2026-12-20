@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/src/loader/_common.dart';
-import 'package:flutter_rust_bridge/src/platform_types/_web.dart';
-import 'package:flutter_rust_bridge/src/wasm_module/_web.dart';
+import 'package:calivene/src/loader/_common.dart';
+import 'package:calivene/src/platform_types/_web.dart';
+import 'package:calivene/src/wasm_module/_web.dart';
 
 /// See `loadExternalLibrary` in the counterpart `_io.dart` for doc
 FutureOr<ExternalLibrary> loadExternalLibrary(

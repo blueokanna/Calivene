@@ -20,7 +20,7 @@ impl MirTypeTrait for MirTypeDartOpaque {
     }
 
     fn rust_api_type(&self) -> String {
-        "flutter_rust_bridge::DartOpaque".to_owned()
+        "calivene::DartOpaque".to_owned()
     }
 
     fn cloned_getter_semantics_reasonable(&self) -> bool {
@@ -48,7 +48,7 @@ mod tests {
         let ty = MirTypeDartOpaque;
 
         assert_eq!(ty.safe_ident(), "DartOpaque");
-        assert_eq!(ty.rust_api_type(), "flutter_rust_bridge::DartOpaque");
+        assert_eq!(ty.rust_api_type(), "calivene::DartOpaque");
         assert!(matches!(
             ty.get_delegate_rust(),
             MirType::Primitive(MirTypePrimitive::Usize)

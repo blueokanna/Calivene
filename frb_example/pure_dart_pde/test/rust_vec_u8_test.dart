@@ -3,7 +3,7 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 @TestOn('vm')
-import 'package:flutter_rust_bridge/src/generalized_uint8list/rust_vec_u8.dart';
+import 'package:calivene/src/generalized_uint8list/rust_vec_u8.dart';
 import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
 import 'package:test/test.dart';
 

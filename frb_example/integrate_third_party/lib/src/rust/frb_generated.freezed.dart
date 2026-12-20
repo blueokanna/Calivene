@@ -2131,7 +2131,7 @@ class _$AudioNodeImplementor_Variant22CopyWithImpl<$Res>
 }
 
 /// @nodoc
-mixin _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+mixin _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
   RustOpaqueInterface get field0;
 
   @override
@@ -2139,7 +2139,7 @@ mixin _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -2148,24 +2148,24 @@ mixin _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum(field0: $field0)';
   }
 }
 
 /// @nodoc
-class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
     $Res> {
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith(
-      Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith(
+      Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
           _,
       $Res Function(
-              Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum)
+              Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum)
           __);
 }
 
-/// Adds pattern-matching-related methods to [Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum].
-extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumPatterns
-    on Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+/// Adds pattern-matching-related methods to [Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum].
+extension Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumPatterns
+    on Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
   /// A variant of `map` that fallback to returning `orElse`.
   ///
   /// It is equivalent to doing:
@@ -2181,231 +2181,231 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
                 value)?
         variant0,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
                 value)?
         variant1,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
                 value)?
         variant2,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
                 value)?
         variant3,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
                 value)?
         variant4,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
                 value)?
         variant5,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
                 value)?
         variant6,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
                 value)?
         variant7,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
                 value)?
         variant8,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
                 value)?
         variant9,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
                 value)?
         variant10,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
                 value)?
         variant11,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
                 value)?
         variant12,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
                 value)?
         variant13,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
                 value)?
         variant14,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
                 value)?
         variant15,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
                 value)?
         variant16,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
                 value)?
         variant17,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
                 value)?
         variant18,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
                 value)?
         variant19,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
                 value)?
         variant20,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
                 value)?
         variant21,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
                 value)?
         variant22,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
                 value)?
         variant23,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
                 value)?
         variant24,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
                 value)?
         variant25,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
                 value)?
         variant26,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
                 value)?
         variant27,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
                 value)?
         variant28,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
                 value)?
         variant29,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
                 value)?
         variant30,
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
                 value)?
         variant31,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
           when variant1 != null:
         return variant1(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
           when variant2 != null:
         return variant2(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
           when variant3 != null:
         return variant3(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
           when variant4 != null:
         return variant4(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
           when variant5 != null:
         return variant5(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
           when variant6 != null:
         return variant6(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
           when variant7 != null:
         return variant7(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
           when variant8 != null:
         return variant8(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
           when variant9 != null:
         return variant9(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
           when variant10 != null:
         return variant10(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
           when variant11 != null:
         return variant11(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
           when variant12 != null:
         return variant12(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
           when variant13 != null:
         return variant13(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
           when variant14 != null:
         return variant14(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
           when variant15 != null:
         return variant15(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
           when variant16 != null:
         return variant16(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
           when variant17 != null:
         return variant17(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
           when variant18 != null:
         return variant18(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
           when variant19 != null:
         return variant19(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
           when variant20 != null:
         return variant20(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
           when variant21 != null:
         return variant21(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
           when variant22 != null:
         return variant22(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
           when variant23 != null:
         return variant23(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
           when variant24 != null:
         return variant24(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
           when variant25 != null:
         return variant25(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
           when variant26 != null:
         return variant26(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
           when variant27 != null:
         return variant27(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
           when variant28 != null:
         return variant28(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
           when variant29 != null:
         return variant29(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
           when variant30 != null:
         return variant30(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
           when variant31 != null:
         return variant31(_that);
       case _:
@@ -2429,199 +2429,199 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
                 value)
         variant0,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
                 value)
         variant1,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
                 value)
         variant2,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
                 value)
         variant3,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
                 value)
         variant4,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
                 value)
         variant5,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
                 value)
         variant6,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
                 value)
         variant7,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
                 value)
         variant8,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
                 value)
         variant9,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
                 value)
         variant10,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
                 value)
         variant11,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
                 value)
         variant12,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
                 value)
         variant13,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
                 value)
         variant14,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
                 value)
         variant15,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
                 value)
         variant16,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
                 value)
         variant17,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
                 value)
         variant18,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
                 value)
         variant19,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
                 value)
         variant20,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
                 value)
         variant21,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
                 value)
         variant22,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
                 value)
         variant23,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
                 value)
         variant24,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
                 value)
         variant25,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
                 value)
         variant26,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
                 value)
         variant27,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
                 value)
         variant28,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
                 value)
         variant29,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
                 value)
         variant30,
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
                 value)
         variant31,
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0():
         return variant0(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1():
         return variant1(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2():
         return variant2(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3():
         return variant3(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4():
         return variant4(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5():
         return variant5(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6():
         return variant6(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7():
         return variant7(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8():
         return variant8(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9():
         return variant9(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10():
         return variant10(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11():
         return variant11(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12():
         return variant12(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13():
         return variant13(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14():
         return variant14(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15():
         return variant15(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16():
         return variant16(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17():
         return variant17(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18():
         return variant18(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19():
         return variant19(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20():
         return variant20(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21():
         return variant21(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22():
         return variant22(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23():
         return variant23(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24():
         return variant24(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25():
         return variant25(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26():
         return variant26(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27():
         return variant27(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28():
         return variant28(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29():
         return variant29(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30():
         return variant30(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31():
         return variant31(_that);
     }
   }
@@ -2641,230 +2641,230 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
                 value)?
         variant0,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
                 value)?
         variant1,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
                 value)?
         variant2,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
                 value)?
         variant3,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
                 value)?
         variant4,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
                 value)?
         variant5,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
                 value)?
         variant6,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
                 value)?
         variant7,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
                 value)?
         variant8,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
                 value)?
         variant9,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
                 value)?
         variant10,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
                 value)?
         variant11,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
                 value)?
         variant12,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
                 value)?
         variant13,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
                 value)?
         variant14,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
                 value)?
         variant15,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
                 value)?
         variant16,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
                 value)?
         variant17,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
                 value)?
         variant18,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
                 value)?
         variant19,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
                 value)?
         variant20,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
                 value)?
         variant21,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
                 value)?
         variant22,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
                 value)?
         variant23,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
                 value)?
         variant24,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
                 value)?
         variant25,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
                 value)?
         variant26,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
                 value)?
         variant27,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
                 value)?
         variant28,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
                 value)?
         variant29,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
                 value)?
         variant30,
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
                 value)?
         variant31,
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
           when variant1 != null:
         return variant1(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
           when variant2 != null:
         return variant2(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
           when variant3 != null:
         return variant3(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
           when variant4 != null:
         return variant4(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
           when variant5 != null:
         return variant5(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
           when variant6 != null:
         return variant6(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
           when variant7 != null:
         return variant7(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
           when variant8 != null:
         return variant8(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
           when variant9 != null:
         return variant9(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
           when variant10 != null:
         return variant10(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
           when variant11 != null:
         return variant11(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
           when variant12 != null:
         return variant12(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
           when variant13 != null:
         return variant13(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
           when variant14 != null:
         return variant14(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
           when variant15 != null:
         return variant15(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
           when variant16 != null:
         return variant16(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
           when variant17 != null:
         return variant17(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
           when variant18 != null:
         return variant18(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
           when variant19 != null:
         return variant19(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
           when variant20 != null:
         return variant20(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
           when variant21 != null:
         return variant21(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
           when variant22 != null:
         return variant22(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
           when variant23 != null:
         return variant23(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
           when variant24 != null:
         return variant24(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
           when variant25 != null:
         return variant25(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
           when variant26 != null:
         return variant26(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
           when variant27 != null:
         return variant27(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
           when variant28 != null:
         return variant28(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
           when variant29 != null:
         return variant29(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
           when variant30 != null:
         return variant30(_that);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
           when variant31 != null:
         return variant31(_that);
       case _:
@@ -2922,100 +2922,100 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
           when variant1 != null:
         return variant1(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
           when variant2 != null:
         return variant2(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
           when variant3 != null:
         return variant3(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
           when variant4 != null:
         return variant4(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
           when variant5 != null:
         return variant5(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
           when variant6 != null:
         return variant6(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
           when variant7 != null:
         return variant7(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
           when variant8 != null:
         return variant8(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
           when variant9 != null:
         return variant9(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
           when variant10 != null:
         return variant10(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
           when variant11 != null:
         return variant11(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
           when variant12 != null:
         return variant12(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
           when variant13 != null:
         return variant13(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
           when variant14 != null:
         return variant14(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
           when variant15 != null:
         return variant15(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
           when variant16 != null:
         return variant16(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
           when variant17 != null:
         return variant17(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
           when variant18 != null:
         return variant18(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
           when variant19 != null:
         return variant19(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
           when variant20 != null:
         return variant20(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
           when variant21 != null:
         return variant21(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
           when variant22 != null:
         return variant22(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
           when variant23 != null:
         return variant23(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
           when variant24 != null:
         return variant24(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
           when variant25 != null:
         return variant25(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
           when variant26 != null:
         return variant26(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
           when variant27 != null:
         return variant27(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
           when variant28 != null:
         return variant28(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
           when variant29 != null:
         return variant29(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
           when variant30 != null:
         return variant30(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
           when variant31 != null:
         return variant31(_that.field0);
       case _:
@@ -3073,69 +3073,69 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0():
         return variant0(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1():
         return variant1(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2():
         return variant2(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3():
         return variant3(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4():
         return variant4(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5():
         return variant5(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6():
         return variant6(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7():
         return variant7(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8():
         return variant8(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9():
         return variant9(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10():
         return variant10(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11():
         return variant11(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12():
         return variant12(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13():
         return variant13(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14():
         return variant14(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15():
         return variant15(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16():
         return variant16(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17():
         return variant17(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18():
         return variant18(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19():
         return variant19(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20():
         return variant20(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21():
         return variant21(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22():
         return variant22(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23():
         return variant23(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24():
         return variant24(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25():
         return variant25(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26():
         return variant26(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27():
         return variant27(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28():
         return variant28(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29():
         return variant29(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30():
         return variant30(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31():
         return variant31(_that.field0);
     }
   }
@@ -3189,100 +3189,100 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1()
           when variant1 != null:
         return variant1(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2()
           when variant2 != null:
         return variant2(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3()
           when variant3 != null:
         return variant3(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4()
           when variant4 != null:
         return variant4(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5()
           when variant5 != null:
         return variant5(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6()
           when variant6 != null:
         return variant6(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7()
           when variant7 != null:
         return variant7(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8()
           when variant8 != null:
         return variant8(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9()
           when variant9 != null:
         return variant9(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10()
           when variant10 != null:
         return variant10(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11()
           when variant11 != null:
         return variant11(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12()
           when variant12 != null:
         return variant12(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13()
           when variant13 != null:
         return variant13(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14()
           when variant14 != null:
         return variant14(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15()
           when variant15 != null:
         return variant15(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16()
           when variant16 != null:
         return variant16(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17()
           when variant17 != null:
         return variant17(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18()
           when variant18 != null:
         return variant18(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19()
           when variant19 != null:
         return variant19(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20()
           when variant20 != null:
         return variant20(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21()
           when variant21 != null:
         return variant21(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22()
           when variant22 != null:
         return variant22(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23()
           when variant23 != null:
         return variant23(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24()
           when variant24 != null:
         return variant24(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25()
           when variant25 != null:
         return variant25(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26()
           when variant26 != null:
         return variant26(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27()
           when variant27 != null:
         return variant27(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28()
           when variant28 != null:
         return variant28(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29()
           when variant29 != null:
         return variant29(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30()
           when variant30 != null:
         return variant30(_that.field0);
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31()
           when variant31 != null:
         return variant31(_that.field0);
       case _:
@@ -3293,24 +3293,24 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0(
       this.field0)
       : super._();
 
   @override
   final AudioBufferSourceNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0>(
               this, _$identity);
 
   @override
@@ -3318,7 +3318,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3327,50 +3327,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant0(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant0(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl;
   @useResult
   $Res call({AudioBufferSourceNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant0(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3381,24 +3381,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1(
       this.field0)
       : super._();
 
   @override
   final AudioBufferSourceNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1>(
               this, _$identity);
 
   @override
@@ -3406,7 +3406,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3415,50 +3415,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant1(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant1(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl;
   @useResult
   $Res call({AudioBufferSourceNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant1(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3469,24 +3469,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2>(
               this, _$identity);
 
   @override
@@ -3494,7 +3494,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3503,50 +3503,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant2(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant2(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant2(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3557,24 +3557,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3>(
               this, _$identity);
 
   @override
@@ -3582,7 +3582,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3591,50 +3591,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant3(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant3(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant3(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3645,24 +3645,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4>(
               this, _$identity);
 
   @override
@@ -3670,7 +3670,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3679,50 +3679,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant4(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant4(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant4(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3733,24 +3733,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5>(
               this, _$identity);
 
   @override
@@ -3758,7 +3758,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3767,50 +3767,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant5(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant5(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant5(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3821,24 +3821,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6>(
               this, _$identity);
 
   @override
@@ -3846,7 +3846,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3855,50 +3855,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant6(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant6(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant6(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3909,24 +3909,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7>(
               this, _$identity);
 
   @override
@@ -3934,7 +3934,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -3943,50 +3943,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant7(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant7(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant7(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -3997,24 +3997,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8>(
               this, _$identity);
 
   @override
@@ -4022,7 +4022,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4031,50 +4031,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant8(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant8(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant8(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4085,24 +4085,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9>(
               this, _$identity);
 
   @override
@@ -4110,7 +4110,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4119,50 +4119,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant9(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant9(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant9(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4173,24 +4173,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10(
       this.field0)
       : super._();
 
   @override
   final AudioListener field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10>(
               this, _$identity);
 
   @override
@@ -4198,7 +4198,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4207,50 +4207,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant10(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant10(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl;
   @useResult
   $Res call({AudioListener field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant10(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4261,24 +4261,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11(
       this.field0)
       : super._();
 
   @override
   final BiquadFilterNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11>(
               this, _$identity);
 
   @override
@@ -4286,7 +4286,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4295,50 +4295,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant11(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant11(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl;
   @useResult
   $Res call({BiquadFilterNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant11(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4349,24 +4349,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12(
       this.field0)
       : super._();
 
   @override
   final BiquadFilterNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12>(
               this, _$identity);
 
   @override
@@ -4374,7 +4374,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4383,50 +4383,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant12(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant12(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl;
   @useResult
   $Res call({BiquadFilterNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant12(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4437,24 +4437,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13(
       this.field0)
       : super._();
 
   @override
   final BiquadFilterNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13>(
               this, _$identity);
 
   @override
@@ -4462,7 +4462,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4471,50 +4471,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant13(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant13(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl;
   @useResult
   $Res call({BiquadFilterNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant13(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4525,24 +4525,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14(
       this.field0)
       : super._();
 
   @override
   final BiquadFilterNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14>(
               this, _$identity);
 
   @override
@@ -4550,7 +4550,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4559,50 +4559,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant14(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant14(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl;
   @useResult
   $Res call({BiquadFilterNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant14(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4613,24 +4613,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15(
       this.field0)
       : super._();
 
   @override
   final ConstantSourceNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15>(
               this, _$identity);
 
   @override
@@ -4638,7 +4638,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4647,50 +4647,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant15(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant15(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl;
   @useResult
   $Res call({ConstantSourceNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant15(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4701,24 +4701,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16(
       this.field0)
       : super._();
 
   @override
   final DelayNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16>(
               this, _$identity);
 
   @override
@@ -4726,7 +4726,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4735,50 +4735,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant16(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant16(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl;
   @useResult
   $Res call({DelayNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant16(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4789,24 +4789,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17(
       this.field0)
       : super._();
 
   @override
   final DynamicsCompressorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17>(
               this, _$identity);
 
   @override
@@ -4814,7 +4814,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4823,50 +4823,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant17(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant17(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl;
   @useResult
   $Res call({DynamicsCompressorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant17(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4877,24 +4877,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18(
       this.field0)
       : super._();
 
   @override
   final DynamicsCompressorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18>(
               this, _$identity);
 
   @override
@@ -4902,7 +4902,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4911,50 +4911,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant18(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant18(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl;
   @useResult
   $Res call({DynamicsCompressorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant18(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -4965,24 +4965,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19(
       this.field0)
       : super._();
 
   @override
   final DynamicsCompressorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19>(
               this, _$identity);
 
   @override
@@ -4990,7 +4990,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -4999,50 +4999,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant19(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant19(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl;
   @useResult
   $Res call({DynamicsCompressorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant19(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5053,24 +5053,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20(
       this.field0)
       : super._();
 
   @override
   final DynamicsCompressorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20>(
               this, _$identity);
 
   @override
@@ -5078,7 +5078,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5087,50 +5087,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant20(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant20(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl;
   @useResult
   $Res call({DynamicsCompressorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant20(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5141,24 +5141,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21(
       this.field0)
       : super._();
 
   @override
   final DynamicsCompressorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21>(
               this, _$identity);
 
   @override
@@ -5166,7 +5166,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5175,50 +5175,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant21(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant21(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl;
   @useResult
   $Res call({DynamicsCompressorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant21(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5229,24 +5229,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22(
       this.field0)
       : super._();
 
   @override
   final GainNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22>(
               this, _$identity);
 
   @override
@@ -5254,7 +5254,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5263,50 +5263,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant22(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant22(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl;
   @useResult
   $Res call({GainNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant22(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5317,24 +5317,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23(
       this.field0)
       : super._();
 
   @override
   final OscillatorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23>(
               this, _$identity);
 
   @override
@@ -5342,7 +5342,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5351,50 +5351,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant23(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant23(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl;
   @useResult
   $Res call({OscillatorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant23(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5405,24 +5405,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24(
       this.field0)
       : super._();
 
   @override
   final OscillatorNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24>(
               this, _$identity);
 
   @override
@@ -5430,7 +5430,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5439,50 +5439,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant24(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant24(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl;
   @useResult
   $Res call({OscillatorNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant24(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5493,24 +5493,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25(
       this.field0)
       : super._();
 
   @override
   final PannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25>(
               this, _$identity);
 
   @override
@@ -5518,7 +5518,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5527,50 +5527,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant25(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant25(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl;
   @useResult
   $Res call({PannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant25(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5581,24 +5581,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26(
       this.field0)
       : super._();
 
   @override
   final PannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26>(
               this, _$identity);
 
   @override
@@ -5606,7 +5606,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5615,50 +5615,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant26(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant26(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl;
   @useResult
   $Res call({PannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant26(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5669,24 +5669,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27(
       this.field0)
       : super._();
 
   @override
   final PannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27>(
               this, _$identity);
 
   @override
@@ -5694,7 +5694,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5703,50 +5703,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant27(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant27(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl;
   @useResult
   $Res call({PannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant27(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5757,24 +5757,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28(
       this.field0)
       : super._();
 
   @override
   final PannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28>(
               this, _$identity);
 
   @override
@@ -5782,7 +5782,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5791,50 +5791,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant28(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant28(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl;
   @useResult
   $Res call({PannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant28(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5845,24 +5845,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29(
       this.field0)
       : super._();
 
   @override
   final PannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29>(
               this, _$identity);
 
   @override
@@ -5870,7 +5870,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5879,50 +5879,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant29(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant29(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl;
   @useResult
   $Res call({PannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant29(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -5933,24 +5933,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30(
       this.field0)
       : super._();
 
   @override
   final PannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30>(
               this, _$identity);
 
   @override
@@ -5958,7 +5958,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -5967,50 +5967,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant30(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant30(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl;
   @useResult
   $Res call({PannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant30(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -6021,24 +6021,24 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31(
       this.field0)
       : super._();
 
   @override
   final StereoPannerNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31>(
               this, _$identity);
 
   @override
@@ -6046,7 +6046,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -6055,50 +6055,50 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAud
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant31(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum.variant31(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl;
   @useResult
   $Res call({StereoPannerNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   $Res call({
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum_Variant31(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable
@@ -6108,20 +6108,20 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA
 }
 
 /// @nodoc
-mixin _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum {
+mixin _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum {
   MediaStreamAudioDestinationNode get field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum>(
               this
-                  as Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum,
+                  as Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum,
               _$identity);
 
   @override
@@ -6129,7 +6129,7 @@ mixin _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerM
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -6138,40 +6138,40 @@ mixin _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerM
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
     $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl;
   @useResult
   $Res call({MediaStreamAudioDestinationNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
@@ -6187,9 +6187,9 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerM
   }
 }
 
-/// Adds pattern-matching-related methods to [Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum].
-extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumPatterns
-    on Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum {
+/// Adds pattern-matching-related methods to [Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum].
+extension Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumPatterns
+    on Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum {
   /// A variant of `map` that fallback to returning `orElse`.
   ///
   /// It is equivalent to doing:
@@ -6205,14 +6205,14 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
                 value)?
         variant0,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that);
       case _:
@@ -6236,13 +6236,13 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
                 value)
         variant0,
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0():
         return variant0(_that);
     }
   }
@@ -6262,13 +6262,13 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(
-            Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
+            Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
                 value)?
         variant0,
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that);
       case _:
@@ -6295,7 +6295,7 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that.field0);
       case _:
@@ -6322,7 +6322,7 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0():
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0():
         return variant0(_that.field0);
     }
   }
@@ -6345,7 +6345,7 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
   }) {
     final _that = this;
     switch (_that) {
-      case Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
+      case Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0()
           when variant0 != null:
         return variant0(_that.field0);
       case _:
@@ -6356,25 +6356,25 @@ extension Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInne
 
 /// @nodoc
 
-class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
-    extends Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum {
-  const Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0(
+class Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
+    extends Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum {
+  const Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0(
       this.field0)
       : super._();
 
   @override
   final MediaStreamAudioDestinationNode field0;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
-  $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith<
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0>
+  $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith<
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0>
       get copyWith =>
-          _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl<
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0>(
+          _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl<
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0>(
               this, _$identity);
 
   @override
@@ -6382,7 +6382,7 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMed
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other
-                is Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0 &&
+                is Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0 &&
             (identical(other.field0, field0) || other.field0 == field0));
   }
 
@@ -6391,44 +6391,44 @@ class Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMed
 
   @override
   String toString() {
-    return 'Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum.variant0(field0: $field0)';
+    return 'Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum.variant0(field0: $field0)';
   }
 }
 
 /// @nodoc
-abstract mixin class $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith<
+abstract mixin class $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnumCopyWith<
             $Res> {
-  factory $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
+  factory $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith(
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
               value,
           $Res Function(
-                  Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0)
+                  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0)
               _then) =
-      _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl;
+      _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl;
   @override
   @useResult
   $Res call({MediaStreamAudioDestinationNode field0});
 }
 
 /// @nodoc
-class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl<
+class _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl<
         $Res>
     implements
-        $Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith<
+        $Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWith<
             $Res> {
-  _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl(
+  _$Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0CopyWithImpl(
       this._self, this._then);
 
-  final Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
+  final Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0
       _self;
   final $Res Function(
-          Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0)
+          Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0)
       _then;
 
-  /// Create a copy of Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
+  /// Create a copy of Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
   /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
@@ -6436,7 +6436,7 @@ class _$Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerM
     Object? field0 = null,
   }) {
     return _then(
-        Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0(
+        Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum_Variant0(
       null == field0
           ? _self.field0
           : field0 // ignore: cast_nullable_to_non_nullable

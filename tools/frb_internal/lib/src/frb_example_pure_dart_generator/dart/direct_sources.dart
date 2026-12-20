@@ -1,7 +1,7 @@
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/basic_type_infos.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/dart/benchmark.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/dart/builder.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/basic_type_infos.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/dart/benchmark.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/dart/builder.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
 import 'package:recase/recase.dart';
 
 Map<String, String> generateDartDirectSources(Package package) {

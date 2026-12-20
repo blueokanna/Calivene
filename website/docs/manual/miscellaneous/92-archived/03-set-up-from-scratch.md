@@ -2,7 +2,7 @@
 
 > This documentation is archived, though technically still correct. Have a look at `integrating with existing projects` chapters for a more detailed demonstration.
 
-I suggest that you can start with the [Flutter example](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/frb_example/with_flutter) first, and modify it to satisfy your needs. It can serve as a template for new projects. It is run against CI so we are sure it works.
+I suggest that you can start with the [Flutter example](https://github.com/blueokanna/Calivene#readme) first, and modify it to satisfy your needs. It can serve as a template for new projects. It is run against CI so we are sure it works.
 
 Indeed, this library is nothing but a code generator that helps your Flutter/Dart functions call Rust functions. Therefore, "how to create a Flutter app that can run Rust code" is actually out of the scope of this library, and there are already several tutorials on the Internet.
 
@@ -22,7 +22,7 @@ Edit `Cargo.toml` and add:
 
 ```diff
 [lib]
-name = "flutter_rust_bridge_example" # whatever you like
+name = "calivene_example" # whatever you like
 # notice this type. `cdylib` for android, and `staticlib` for iOS. I write down a script to change it before build.
 + crate-type = ["cdylib"]
 ```

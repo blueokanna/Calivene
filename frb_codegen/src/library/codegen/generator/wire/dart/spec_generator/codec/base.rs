@@ -1,6 +1,6 @@
 use crate::codegen::generator::acc::Acc;
-use crate::codegen::generator::codec::structs::get_interest_types_for_codec;
 use crate::codegen::generator::codec::structs::EncodeOrDecode;
+use crate::codegen::generator::codec::structs::get_interest_types_for_codec;
 use crate::codegen::generator::codec::structs::{BaseCodecEntrypointTrait, CodecMode};
 use crate::codegen::generator::wire::dart::spec_generator::base::WireDartGeneratorContext;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::entrypoint::CstWireDartCodecEntrypoint;
@@ -11,7 +11,7 @@ use crate::codegen::generator::wire::dart::spec_generator::output_code::WireDart
 use crate::codegen::ir::mir::func::MirFunc;
 use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::codegen_codec_structs;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use strum::IntoEnumIterator;
 
 codegen_codec_structs!(Dart);

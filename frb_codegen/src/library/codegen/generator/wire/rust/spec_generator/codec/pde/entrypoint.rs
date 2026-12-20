@@ -32,18 +32,21 @@ impl BaseCodecEntrypointTrait<WireRustGeneratorContext<'_>, WireRustCodecOutputS
         match mode {
             EncodeOrDecode::Encode => None,
             EncodeOrDecode::Decode => {
-                Some(generate_ffi_dispatcher(&context.mir_pack.funcs_with_impl()))
+                Some(generate_ffi_dispatcher(context.mir_pack.funcs_with_impl()))
             }
         }
     }
 }
 
-fn generate_ffi_dispatcher(funcs: &[MirFunc]) -> WireRustCodecOutputSpec {
+fn generate_ffi_dispatcher<'a>(
+    funcs: impl Iterator<Item = &'a MirFunc> + Clone,
+) -> WireRustCodecOutputSpec {
     let variants = FfiDispatcherMode::iter()
         .map(|mode| {
             (
                 mode,
-                (funcs.iter())
+                funcs
+                    .clone()
                     .filter(|f| f.codec_mode_pack.dart2rust == CodecMode::Pde)
                     .filter(|f| FfiDispatcherMode::from(&f.mode) == mode)
                     .map(|f| {
@@ -62,7 +65,7 @@ fn generate_ffi_dispatcher(funcs: &[MirFunc]) -> WireRustCodecOutputSpec {
             )
         })
         .collect();
-    let code = generate_ffi_dispatcher_raw(&variants, "flutter_rust_bridge");
+    let code = generate_ffi_dispatcher_raw(&variants, "calivene");
     WireRustCodecOutputSpec {
         inner: Acc::new_common(vec![code.into()]),
     }

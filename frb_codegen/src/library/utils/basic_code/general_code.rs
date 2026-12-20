@@ -1,37 +1,38 @@
 use crate::utils::basic_code::dart_header_code::DartHeaderCode;
 use crate::{impl_add_by_add_assign, simple_code_trait_impl};
-use serde::Serialize;
+use nextjson::NsonSerialize;
+use std::borrow::Cow;
 use std::ops::AddAssign;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub(crate) enum GeneralCode {
     Dart(GeneralDartCode),
     Rust(GeneralRustCode),
     C(GeneralCCode),
 }
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct GeneralDartCode {
     pub header: DartHeaderCode,
     pub body: String,
 }
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct GeneralRustCode {
     pub body: String,
 }
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct GeneralCCode {
     pub body: String,
 }
 
 impl GeneralCode {
-    pub(crate) fn all_code(&self) -> String {
+    pub(crate) fn all_code(&self) -> Cow<'_, str> {
         match self {
-            GeneralCode::Dart(inner) => inner.all_code(),
-            GeneralCode::Rust(inner) => inner.all_code(),
-            GeneralCode::C(inner) => inner.all_code(),
+            GeneralCode::Dart(inner) => Cow::Owned(inner.all_code()),
+            GeneralCode::Rust(inner) => Cow::Borrowed(&inner.body),
+            GeneralCode::C(inner) => Cow::Borrowed(&inner.body),
         }
     }
 
@@ -77,18 +78,6 @@ impl GeneralCode {
 impl GeneralDartCode {
     pub(crate) fn all_code(&self) -> String {
         format!("{}\n{}", self.header.all_code(), self.body)
-    }
-}
-
-impl GeneralRustCode {
-    pub(crate) fn all_code(&self) -> String {
-        self.body.clone()
-    }
-}
-
-impl GeneralCCode {
-    pub(crate) fn all_code(&self) -> String {
-        self.body.clone()
     }
 }
 

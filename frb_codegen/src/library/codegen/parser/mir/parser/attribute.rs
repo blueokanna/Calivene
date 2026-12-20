@@ -7,7 +7,7 @@ use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::if_then_some;
 use anyhow::Context;
 use itertools::Itertools;
-use serde::{Serialize, Serializer};
+use nextjson::{FormatEncoder, NsonSerialize};
 use syn::parse::{Lookahead1, Parse, ParseStream, Peek};
 use syn::punctuated::Punctuated;
 use syn::*;
@@ -262,7 +262,7 @@ impl FrbAttributes {
 
 fn transform_doc_comment(attr: &Attribute) -> anyhow::Result<Attribute> {
     if let Some(doc_comment) = extract_doc_comment(attr) {
-        if let Some(inner) = doc_comment.trim().strip_prefix("flutter_rust_bridge:") {
+        if let Some(inner) = doc_comment.trim().strip_prefix("calivene:") {
             return parse_syn_attribute(&format!("#[frb({inner})]"));
         }
     }
@@ -393,8 +393,8 @@ enum FrbAttribute {
 
 impl Parse for FrbAttribute {
     fn parse(input: ParseStream<'_>) -> Result<Self> {
-        use frb_keyword::*;
         use FrbAttribute::*;
+        use frb_keyword::*;
 
         let lookahead = input.lookahead1();
 
@@ -608,17 +608,17 @@ impl Parse for MirDartAnnotation {
     }
 }
 
-#[derive(Clone, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
 enum FrbAttributeDefaultValue {
-    #[serde(serialize_with = "serialize_litstr")]
+    #[njson(serialize_with = "serialize_litstr")]
     Str(syn::LitStr),
-    #[serde(serialize_with = "serialize_litbool")]
+    #[njson(serialize_with = "serialize_litbool")]
     Bool(syn::LitBool),
-    #[serde(serialize_with = "serialize_litint")]
+    #[njson(serialize_with = "serialize_litint")]
     Int(syn::LitInt),
-    #[serde(serialize_with = "serialize_litfloat")]
+    #[njson(serialize_with = "serialize_litfloat")]
     Float(syn::LitFloat),
-    #[serde(serialize_with = "serialize_punctuated")]
+    #[njson(serialize_with = "serialize_punctuated")]
     Vec(Punctuated<FrbAttributeDefaultValue, Token![,]>),
 }
 
@@ -676,42 +676,53 @@ impl FrbAttributeDefaultValue {
     }
 }
 
-fn serialize_litstr<S: Serializer>(
+fn serialize_litstr<S: FormatEncoder>(
     lit: &syn::LitStr,
-    s: S,
-) -> std::result::Result<S::Ok, S::Error> {
-    lit.value().serialize(s)
+    s: &mut S,
+) -> std::result::Result<(), S::Error> {
+    lit.value().nextencode(s)
 }
 
-fn serialize_litbool<S: Serializer>(
+fn serialize_litbool<S: FormatEncoder>(
     lit: &syn::LitBool,
-    s: S,
-) -> std::result::Result<S::Ok, S::Error> {
-    lit.value().serialize(s)
+    s: &mut S,
+) -> std::result::Result<(), S::Error> {
+    lit.value().nextencode(s)
 }
 
-fn serialize_litint<S: Serializer>(
+fn serialize_litint<S: FormatEncoder>(
     lit: &syn::LitInt,
-    s: S,
-) -> std::result::Result<S::Ok, S::Error> {
-    lit.base10_parse::<i64>().unwrap().serialize(s)
+    s: &mut S,
+) -> std::result::Result<(), S::Error> {
+    match lit.base10_parse::<i64>() {
+        Ok(value) => value.nextencode(s),
+        Err(_) => s.write_str(lit.base10_digits()),
+    }
 }
 
-fn serialize_litfloat<S: Serializer>(
+fn serialize_litfloat<S: FormatEncoder>(
     lit: &syn::LitFloat,
-    s: S,
-) -> std::result::Result<S::Ok, S::Error> {
-    lit.base10_parse::<f64>().unwrap().serialize(s)
+    s: &mut S,
+) -> std::result::Result<(), S::Error> {
+    match lit.base10_parse::<f64>() {
+        Ok(value) if value.is_finite() => value.nextencode(s),
+        _ => s.write_str(lit.base10_digits()),
+    }
 }
 
-fn serialize_punctuated<S: Serializer>(
+fn serialize_punctuated<S: FormatEncoder>(
     lit: &Punctuated<FrbAttributeDefaultValue, Token![,]>,
-    s: S,
-) -> std::result::Result<S::Ok, S::Error> {
-    lit.into_iter().collect_vec().serialize(s)
+    s: &mut S,
+) -> std::result::Result<(), S::Error> {
+    s.begin_array_len(lit.len())?;
+    for item in lit {
+        s.separator()?;
+        item.nextencode(s)?;
+    }
+    s.end_array()
 }
 
-#[derive(Clone, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
 struct FrbAttributeDartCode(String);
 
 impl Parse for FrbAttributeDartCode {
@@ -720,7 +731,7 @@ impl Parse for FrbAttributeDartCode {
     }
 }
 
-#[derive(Clone, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
 struct FrbAttributeInitDartCode(String);
 
 impl Parse for FrbAttributeInitDartCode {
@@ -729,7 +740,7 @@ impl Parse for FrbAttributeInitDartCode {
     }
 }
 
-#[derive(Clone, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
 struct FrbAttributeName(String);
 
 impl Parse for FrbAttributeName {
@@ -738,7 +749,7 @@ impl Parse for FrbAttributeName {
     }
 }
 
-#[derive(Clone, Serialize, Eq, PartialEq, Debug)]
+#[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
 pub(crate) struct FrbAttributeSerDes {
     pub dart_type: String,
     pub dart_code: String,
@@ -786,7 +797,7 @@ mod tests {
 
     #[test]
     fn test_double_colon() -> anyhow::Result<()> {
-        let parsed = parse("#[flutter_rust_bridge::frb(sync)]")?;
+        let parsed = parse("#[calivene::frb(sync)]")?;
         assert_eq!(parsed.0, vec![FrbAttribute::Sync]);
         Ok(())
     }
@@ -821,7 +832,7 @@ mod tests {
 
     #[test]
     fn test_comments() -> anyhow::Result<()> {
-        let actual = parse("/// flutter_rust_bridge:ignore\n")?;
+        let actual = parse("/// calivene:ignore\n")?;
         assert_eq!(actual, FrbAttributes(vec![FrbAttribute::Ignore]));
         Ok(())
     }
@@ -1079,6 +1090,15 @@ mod tests {
     }
 
     #[test]
+    fn default_value_dumps_preserve_out_of_range_literals() {
+        for raw in ["18446744073709551615", "1e400"] {
+            let value: FrbAttributeDefaultValue = syn::parse_str(raw).unwrap();
+            let encoded = nextjson::to_string(&value).unwrap();
+            assert!(encoded.contains(&format!("\"{raw}\"")));
+        }
+    }
+
+    #[test]
     fn test_frb_attribute_default_value() -> anyhow::Result<()> {
         for (text, expect_mir_default_value) in [
             (
@@ -1114,7 +1134,11 @@ mod tests {
         ] {
             let value: FrbAttributeDefaultValue = syn::parse_str(text)?;
             assert_eq!(value.to_mir_default_value(), expect_mir_default_value);
-            assert!(!serde_json::to_string(&value)?.is_empty());
+            assert!(
+                !nextjson::to_string(&value)
+                    .map_err(crate::utils::nson::json_error)?
+                    .is_empty()
+            );
         }
         Ok(())
     }

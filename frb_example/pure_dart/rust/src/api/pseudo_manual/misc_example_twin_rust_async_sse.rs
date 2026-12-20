@@ -3,7 +3,7 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::auxiliary::sample_types::MySize;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 #[derive(Debug, Clone)]
@@ -14,7 +14,7 @@ pub struct MyTreeNodeTwinRustAsyncSse {
     pub children: Vec<MyTreeNodeTwinRustAsyncSse>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_complex_struct_twin_rust_async_sse(
     s: MyTreeNodeTwinRustAsyncSse,
 ) -> MyTreeNodeTwinRustAsyncSse {
@@ -35,11 +35,11 @@ pub enum WeekdaysTwinRustAsyncSse {
 }
 
 //This seems to be a bug in the syn parser (v1), for whoever tries to fix it, after each failed build you need to manually remove all rust generated files (bridge_*)
-// #[flutter_rust_bridge::frb(serialize)] pub async fn test_raw_string_item_struct_with_raw_string_in_func_twin_rust_async_sse(r#type: String) -> RawStringItemStruct {
+// #[calivene::frb(serialize)] pub async fn test_raw_string_item_struct_with_raw_string_in_func_twin_rust_async_sse(r#type: String) -> RawStringItemStruct {
 //     RawStringItemStruct { r#type }
 // }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn list_of_primitive_enums_twin_rust_async_sse(
     weekdays: Vec<WeekdaysTwinRustAsyncSse>,
 ) -> Vec<WeekdaysTwinRustAsyncSse> {
@@ -52,7 +52,7 @@ pub struct MyNestedStructTwinRustAsyncSse {
     pub weekday: WeekdaysTwinRustAsyncSse,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_nested_struct_twin_rust_async_sse(
     s: MyNestedStructTwinRustAsyncSse,
 ) -> MyNestedStructTwinRustAsyncSse {
@@ -66,7 +66,7 @@ pub struct BigBuffersTwinRustAsyncSse {
     pub uint64: Vec<u64>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_big_buffers_twin_rust_async_sse() -> BigBuffersTwinRustAsyncSse {
     BigBuffersTwinRustAsyncSse {
         int64: vec![i64::MIN, i64::MAX],
@@ -93,7 +93,7 @@ pub enum AbcTwinRustAsyncSse {
     JustInt(i32),
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn test_abc_enum_twin_rust_async_sse(abc: AbcTwinRustAsyncSse) -> AbcTwinRustAsyncSse {
     abc
 }
@@ -103,7 +103,7 @@ pub struct StructWithEnumTwinRustAsyncSse {
     pub abc2: AbcTwinRustAsyncSse,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn test_struct_with_enum_twin_rust_async_sse(
     se: StructWithEnumTwinRustAsyncSse,
 ) -> StructWithEnumTwinRustAsyncSse {
@@ -113,26 +113,26 @@ pub async fn test_struct_with_enum_twin_rust_async_sse(
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_string_twin_rust_async_sse(s: String) -> String {
     info!("handle_string({})", &s);
     let s2 = s.clone();
     s + &s2
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_char_twin_rust_async_sse(arg: char) -> char {
     arg
 }
 
 // to check that `Vec<u8>` can be used as return type
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_vec_u8_twin_rust_async_sse(v: Vec<u8>) -> Vec<u8> {
     info!("handle_vec_u8(first few elements: {:?})", &v[..5]);
     v.repeat(2)
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_struct_twin_rust_async_sse(arg: MySize, boxed: Box<MySize>) -> MySize {
     info!("handle_struct({:?}, {:?})", &arg, &boxed);
     MySize {
@@ -150,7 +150,7 @@ pub struct MySizeFreezedTwinRustAsyncSse {
 
 // TODO move it to a non-auto-generated test
 // #[frb(sync)]
-// #[flutter_rust_bridge::frb(serialize)] pub async fn handle_struct_sync_freezed_twin_rust_async_sse(
+// #[calivene::frb(serialize)] pub async fn handle_struct_sync_freezed_twin_rust_async_sse(
 //     arg: MySizeFreezedTwinRustAsyncSse,
 //     boxed: Box<MySizeFreezedTwinRustAsyncSse>,
 // ) -> MySizeFreezedTwinRustAsyncSse {
@@ -166,7 +166,7 @@ pub struct MySizeFreezedTwinRustAsyncSse {
 pub(super) fn visibility_restricted_func_twin_rust_async_sse() {}
 
 #[frb(positional)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn positional_arguments_twin_rust_async_sse(a: i32, b: i32) -> i32 {
     a + b
 }

@@ -77,7 +77,7 @@ pub(crate) fn replace_string_content(content: &str, replacements: &HashMap<&str,
 #[cfg(test)]
 mod tests {
     use super::{compute_effective_path, overlay_dir, replace_file_content};
-    use include_dir::{include_dir, Dir};
+    use include_dir::{Dir, include_dir};
     use std::collections::HashMap;
     use std::fs;
     use std::path::{Path, PathBuf};
@@ -146,9 +146,11 @@ mod tests {
         );
         assert_eq!(fs::read(existing_path).unwrap(), b"existing");
         assert!(!target.join("rust_builder/cargokit/build_tool").exists());
-        assert!(!target
-            .join("rust_builder/cargokit/run_build_tool.cmd")
-            .exists());
+        assert!(
+            !target
+                .join("rust_builder/cargokit/run_build_tool.cmd")
+                .exists()
+        );
         assert!(target.join("rust_builder/ios/my_crate.podspec").exists());
     }
 }

@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/generalized_isolate/generalized_isolate.dart';
-import 'package:flutter_rust_bridge/src/utils/port_generator.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/generalized_isolate/generalized_isolate.dart';
+import 'package:calivene/src/utils/port_generator.dart';
 import 'package:meta/meta.dart';
 
 /// The Rust `StreamSink<T>` on the Dart side.
 class RustStreamSink<T> {
   _State<T>? _state;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   String setupAndSerialize({required BaseCodec<T, dynamic, dynamic> codec}) {
     _state ??= _setup(codec);
     return serializeNativePort(_state!.receivePort.sendPort.nativePort);
@@ -21,7 +21,7 @@ class RustStreamSink<T> {
     if (state == null) {
       throw StateError(
         'RustStreamSink.stream is not ready yet. Pass this RustStreamSink to a '
-        'generated flutter_rust_bridge API before accessing stream. Listening '
+        'generated calivene API before accessing stream. Listening '
         'before setup is not supported yet.',
       );
     }

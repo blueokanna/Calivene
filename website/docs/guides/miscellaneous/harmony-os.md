@@ -32,27 +32,83 @@ The repository's CI baseline is:
 | Integration backend | CargoKit |
 | Required ABI/build mode | arm64 release (`ohos-arm64` / `arm64-v8a`) |
 
-The CI workflow pins these values. Calivene 1.0.0 also built unsigned arm64 and
-x86_64 release HAPs locally on Windows using Rust 1.88.0 and Flutter
-`3.41.9+ohos-1.0.4`. Archive inspection confirmed the Flutter engine, app library,
-and Rust library for each selected ABI, along with the Rust FFI exports. Device
-execution requires a signed HAP and a device visible to `hdc`.
+The CI workflow pins these values. On Windows, CargoKit and Native Assets each
+produced unsigned ARM64 and x86-64 release HAPs with Flutter `3.41.9+ohos-1.0.4`.
+Each archive contained the Flutter engine, the compiled app and a Rust library
+with the bridge exports for the selected ABI. The `.text` section of each
+packaged Rust library matched its Rust 1.88.0 build. Device execution requires
+a signed HAP and a device visible to `hdc`.
 
-Use the CargoKit backend for OHOS builds. The Native Assets path still depends
-on `native_toolchain_rust` target mappings that do not cover OHOS, so selecting
-that backend does not provide a supported OHOS build today.
+CargoKit is the default and works with the OHOS Flutter FFI plugin and CMake.
+Native Assets also works with forks that pass the OHOS SDK compiler to build
+hooks and package bundled code assets into a HAP. The Dart runtime package
+requires Dart 3.9.2 or later. `calivene_hooks` and `calivene_utils` require
+Dart 3.10 or later. The Native Assets example apps use Dart 3.11 or later,
+including the Dart 3.11.5 SDK bundled with Flutter `3.41.9+ohos-1.0.4`.
+
+| Flutter target | HAP directory | Rust target |
+|---|---|---|
+| `ohos-arm64` | `libs/arm64-v8a` | `aarch64-unknown-linux-ohos` |
+| `ohos-x64` | `libs/x86_64` | `x86_64-unknown-linux-ohos` |
+
+Install the targets on the Rust toolchain that builds the crate. Hvigor can
+build both ABIs for a CargoKit plugin even when Flutter targets only one.
+The current toolchain rejects 32-bit `armeabi-v7a`.
+
+```shell
+rustup target add aarch64-unknown-linux-ohos x86_64-unknown-linux-ohos
+```
+
+Both routes require `cdylib` in `[lib].crate-type` in `Cargo.toml`.
+Unsigned arm64 release builds of the CargoKit integrate app and Native Assets
+create app were also checked on Windows with Flutter `3.41.9+ohos-1.0.4`,
+Rust `1.100.1` and the HarmonyOS 26 SDK. Both HAPs contained the Flutter
+engine, the compiled app and an AArch64 Rust library with the bridge exports.
+
+## Example applications and plugins
+
+Start in the Flutter host directory below, relative to [frb_example](https://github.com/blueokanna/Calivene/tree/main/frb_example).
+Use the OHOS Flutter fork to create the app runner with `flutter create --platforms=ohos .`
+only if the host has no `ohos/` directory. The `ohos/` directory inside a
+CargoKit plugin builds a native module and does not supply the app runner.
+
+| Flutter host | Rust crate relative to the host | Integration |
+|---|---|---|
+| `flutter_via_create`, `flutter_via_integrate` | `rust/` | CargoKit plugin in `rust_builder/` |
+| `flutter_via_create_native_assets`, `flutter_via_integrate_native_assets` | `rust/` | Native Assets hook |
+| `flutter_package/example` | `../rust/` | CargoKit plugin in the parent package |
+| `flutter_package_native_assets/example` | `../rust/` | Native Assets hook in the parent package |
+| `gallery` | `rust/` | CargoKit module `rust_builder` packages `librust_lib.so` |
+| `integrate_third_party` | `rust/` | CargoKit plugin in `rust_builder/` |
+| `rust_ui_counter/ui`, `rust_ui_todo_list/ui` | `../` | CargoKit plugin in `rust_builder/` |
+
+The ten hosts passed locked dependency resolution, static analysis and
+Flutter kernel compilation with the OHOS fork's Dart 3.11.5 SDK. The Rust UI
+bindings import the Material library bundled with Flutter. All seven CargoKit
+plugins passed CMake configuration for both ABIs. The Rust libraries for the
+two standalone plugins, the gallery, the third-party integration and both Rust
+UI apps also linked on both ABIs and exported the bridge entry points.
+
+The counter was additionally built as an unsigned ARM64 release HAP with a
+fresh OHOS runner. Its packaged Rust library matched the `.text` section of
+the Rust 1.88.0 build. The counter and todo interaction tests also passed on
+the OHOS SDK's Windows Flutter test engine with native Windows Rust libraries.
+These checks cover UI updates and disposal of the Rust state handle. Device
+behavior requires a signed HAP and a connected target. The other hosts still
+need individual packaging checks before deployment.
 
 ## `OHOS_SDK_HOME`
 
-In addition to the variables required by the OpenHarmony Flutter guide,
-flutter_rust_bridge needs `OHOS_SDK_HOME` when CargoKit cross-compiles Rust code
-for OHOS. Set it to the SDK's `native` directory, not to the SDK root.
+Set `OHOS_SDK_HOME` to the SDK's `native` directory containing `llvm` and
+`sysroot`. CargoKit can also use `OHOS_SDK_NATIVE` from the CMake toolchain
+when the environment variable is absent. The repository preflight requires
+`OHOS_SDK_HOME` explicitly.
 
 On Windows, add or update an environment variable named `OHOS_SDK_HOME`.
 It can be either a user environment variable or a system environment variable,
 as long as the terminal and IDE used for building can read it. Its value should
 be the SDK `native` directory, for example
-`D:\Huawei\SDK\18\native`.
+`D:\DevEco Studio\sdk\default\openharmony\native`.
 
 On macOS or Linux, add this to your shell profile, such as `~/.bashrc`,
 `~/.zshrc`, or `~/.profile`, so the variable persists after restarting the
@@ -111,18 +167,19 @@ You can perform the equivalent core checks locally before a build:
 ```shell
 flutter create --help | grep -w ohos
 test -x "$OHOS_SDK_HOME/llvm/bin/clang"
+test -x "$OHOS_SDK_HOME/llvm/bin/clang++"
 test -x "$OHOS_SDK_HOME/llvm/bin/llvm-ar"
 test -d "$OHOS_SDK_HOME/sysroot"
 jar --version || unzip -v
 ```
 
-On Windows, check for `clang.exe` and `llvm-ar.exe` in PowerShell or File
-Explorer instead of using the POSIX `test` commands.
+On Windows, check for `clang.exe`, `clang++.exe`, and `llvm-ar.exe` under
+`llvm\bin` in PowerShell or File Explorer.
 
 ## Creating an OHOS project
 
 If your project uses FVM to manage Flutter versions, always pass
-`--skip-fvm-install` when running flutter_rust_bridge commands for an OHOS
+`--skip-fvm-install` when running calivene commands for an OHOS
 project.
 
 HarmonyOS/OpenHarmony Flutter is a Huawei community fork of Flutter. Official
@@ -134,28 +191,58 @@ run.
 After the HarmonyOS toolchain is ready, create the project with OHOS enabled:
 
 ```shell
-flutter_rust_bridge_codegen create my_app --platforms ohos --skip-fvm-install
+calivene_codegen create my_app --platforms ohos --skip-fvm-install
 ```
 
 If you also want the usual Flutter mobile platforms, include them explicitly:
 
 ```shell
-flutter_rust_bridge_codegen create my_app --platforms android,ios,ohos --skip-fvm-install
+calivene_codegen create my_app --platforms android,ios,ohos --skip-fvm-install
 ```
 
-Use the same flag when integrating flutter_rust_bridge into an existing OHOS
+Use the same flag when integrating calivene into an existing OHOS
 project:
 
 ```shell
-flutter_rust_bridge_codegen integrate --platforms ohos --skip-fvm-install
+calivene_codegen integrate --platforms ohos --skip-fvm-install
 ```
 
-Then build or run the generated Flutter project with the OHOS Flutter toolchain,
-for example:
+### Native Assets applications
+
+To use Native Assets, choose one of the following commands. Use `create` for a
+new app or run `integrate` from an existing app with an `ohos` directory.
 
 ```shell
-cd my_app
-flutter build hap --debug
+calivene_codegen create my_app --platforms ohos --integration-backend native-assets --skip-fvm-install
+calivene_codegen integrate --platforms ohos --integration-backend native-assets --skip-fvm-install
+```
+
+For a checked-in Native Assets app without an `ohos` directory, run
+`flutter create --platforms=ohos .` in the app directory with the OHOS fork.
+Review the generated product settings before building. Keep the generated
+`hook/build.dart` or call `CaliveneNativeAssetsBuilder` from an existing hook.
+
+Hosted `code_assets` and `native_toolchain_rust` lack an OHOS target mapping.
+The Calivene hook recognizes an explicit `ohos` target and the `linux` target
+paired with the OHOS SDK compiler supplied by Flutter `3.41.9+ohos-1.0.4`.
+It runs Cargo for the matching OHOS triple and registers the crate's `.so`
+as a bundled code asset. Ordinary Linux builds keep the upstream Rust builder.
+If your fork supplies neither target information nor the OHOS compiler, or
+cannot package bundled code assets, use CargoKit.
+
+For a hook with an explicit `ohos` target and no compiler metadata, set
+`NIX_FRB_OHOS_SDK_HOME` to the native SDK directory. The Flutter hook runner
+filters ordinary environment variables. To override the Rust version pinned
+in `rust-toolchain.toml`, set `NIX_FRB_RUSTUP_TOOLCHAIN` to an installed
+toolchain such as `stable` with the selected OHOS targets installed.
+
+## Building and inspecting an unsigned HAP
+
+Run these commands in the app directory using the OHOS Flutter toolchain.
+
+```shell
+flutter pub get
+flutter build hap --release --target-platform ohos-arm64 --no-codesign
 ```
 
 To confirm that the Rust library was packaged into every HAP, inspect each
@@ -185,9 +272,24 @@ with underscores in the generated library filename; replace the example name in
 the command when your crate uses a different name. A HAP that contains only
 Flutter or system libraries cannot call the generated Rust bridge.
 
-If the Rust build fails with an OHOS SDK error, check `OHOS_SDK_HOME` first. It
-must point to the `native` SDK directory and the full path must not contain
-Chinese characters or whitespace.
+For a closer check, extract the Rust library from the unsigned archive into
+a clean inspection directory and inspect the ELF header and exported symbols.
+
+```bash
+hap="$PWD/build/ohos/hap/entry-default-unsigned.hap"
+lib=libs/arm64-v8a/librust_lib_my_app.so
+mkdir -p build/ohos/inspect
+(
+  cd build/ohos/inspect || exit 1
+  jar xf "$hap" "$lib" &&
+    "$OHOS_SDK_HOME/llvm/bin/llvm-readelf" -h --dyn-syms --wide "$lib" |
+    grep -E 'Machine:|frb_get_rust_content_hash|frb_pde_ffi_dispatcher_primary'
+)
+```
+
+For arm64, expect `AArch64` and the bridge exports. Also check for
+`libflutter.so` and `libapp.so` in the same ABI directory in a release HAP.
+A signed device run is needed to verify loading and executing the bridge.
 
 ## Running the signed HAP smoke test on a device
 
@@ -252,11 +354,7 @@ FRB_OHOS_TARGET_PLATFORM=ohos-x64 ./frb_internal build-flutter \
   --target ohos
 ```
 
-The supported target mapping is `ohos-arm64`/`arm64-v8a` and
-`ohos-x64`/`x86_64`. The current HarmonyOS Hvigor toolchain rejects the
-`armeabi-v7a` ABI, so `ohos-arm` is rejected before Flutter starts instead of
-failing late during HAP configuration. Keep the existing CMake mapping only as
-forward-compatible scaffolding for a future toolchain that supports armv7.
+The gate checks the selected ABI and rejects `ohos-arm` before Flutter starts.
 
 The build gate uses release mode by default. To validate the same packaging
 checks against a different Flutter mode, set `FRB_OHOS_BUILD_MODE` to `debug`,

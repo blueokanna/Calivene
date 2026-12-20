@@ -1,6 +1,6 @@
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/basic_type_infos.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/rust/benchmark.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/rust/builder.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/basic_type_infos.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/rust/benchmark.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/rust/builder.dart';
 
 Map<String, String> generateRustDirectSources() {
   return {

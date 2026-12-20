@@ -1,4 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+// Keep the legacy Material API for the older OHOS Flutter fork.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 import 'package:flutter_package_native_assets/flutter_package_native_assets.dart';
 
 Future<void> main() async {
@@ -13,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text('flutter_rust_bridge quickstart')),
+        appBar: AppBar(title: const Text('calivene quickstart')),
         body: Center(
           child: Text(
             'Action: Call Rust `greet("Tom")`\nResult: `${greet(name: "Tom")}`',

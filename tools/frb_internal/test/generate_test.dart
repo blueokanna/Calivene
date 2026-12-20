@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate.dart';
+import 'package:calivene_internal/src/makefile_dart/generate.dart';
 import 'package:test/test.dart';
 
 void main() {

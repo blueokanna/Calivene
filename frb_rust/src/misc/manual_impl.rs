@@ -1,12 +1,6 @@
 #[inline]
 pub fn decode_timestamp(ts: i64) -> Timestamp {
-    #[cfg(target_family = "wasm")]
-    const PRECISION: i64 = 1_000;
-    #[cfg(not(target_family = "wasm"))]
-    const PRECISION: i64 = 1_000_000;
-
-    let s = ts.div_euclid(PRECISION);
-    let ns = (ts.rem_euclid(PRECISION) * (1_000_000_000 / PRECISION)) as u32;
+    let (s, ns) = crate::wire::TimeUnit::CST_DCO.split_timestamp(ts);
     Timestamp { s, ns }
 }
 

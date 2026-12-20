@@ -37,7 +37,7 @@ if(typeof window === 'undefined') {
         }
 
         const headers = new Headers(r.headers);
-        // NOTE https://github.com/fzyzcjy/flutter_rust_bridge/issues/1618 changes to require-corp
+        // NOTE upstream issue #1618 changes to require-corp
         headers.set("Cross-Origin-Embedder-Policy", "require-corp"); // credentialless or require-corp
         headers.set("Cross-Origin-Opener-Policy", "same-origin");
 

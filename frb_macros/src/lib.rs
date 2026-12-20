@@ -1,4 +1,4 @@
-//! Main documentation is in https://github.com/fzyzcjy/flutter_rust_bridge
+//! Main documentation is in https://github.com/blueokanna/Calivene
 
 mod components;
 
@@ -9,7 +9,7 @@ use proc_macro::TokenStream;
 
 /// Attribute to guide code generation.
 ///
-/// For what it can do, please refer to <https://github.com/fzyzcjy/flutter_rust_bridge>.
+/// For what it can do, please refer to <https://github.com/blueokanna/Calivene>.
 // This is surely executed - otherwise how can one use any `#[frb]` macro
 // but coverage tool does not think so, possibly because it is done in build time
 // frb-coverage:ignore-start

@@ -20,7 +20,7 @@ pub struct MyNonEncodableType {
 ```
 
 Then you can have Rust functions and methods on it.
-Most, if not all, features of flutter_rust_bridge are supported,
+Most, if not all, features of calivene are supported,
 and here are a few examples:
 
 ```rust

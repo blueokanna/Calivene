@@ -1,468 +1,134 @@
-# VMware Windows local development environment
+# Calivene Windows desktop tests on VMware Fusion
 
-This directory contains the VMware Fusion + Vagrant + Packer workflow for local Windows 11 Arm
-validation of `flutter_rust_bridge`.
+[简体中文](README.zh-CN.md) · [Contributor tools](../README.md)
 
-Use this path only for Windows desktop validation. Keep using Docker for Linux/headless checks, Tart
-for macOS/iOS checks, and the host Android Emulator workflow for Android runtime checks.
+On an Apple silicon Mac, Packer builds a Windows 11 Arm base box. Vagrant uses that box to start a separate Fusion VM for each Git worktree. If you already have a compatible box, configure the host and go straight to the worktree steps. For macOS and iOS checks, see [Tart](../tart_macos/README.md).
 
-Configure a local storage root before creating or building VMs. The helper reads:
+## Check the Mac
 
-1. CLI flags, where available.
-2. Environment variables such as `FRB_WINDOWS_VM_ROOT`.
-3. The user config file, defaulting to `~/.config/flutter_rust_bridge/vmware_windows.json`.
+Run the examples in one zsh session at the repository root. The [Python helper](frb_vmware_windows_env.py) uses only the standard library. Define a shortcut for this session, then check the host without starting a VM.
 
-Example config:
+```zsh
+calivene_vm() {
+  python3 tools/vmware_windows/frb_vmware_windows_env.py "$@"
+}
+calivene_vm --help
+calivene_vm self-test
+calivene_vm check-host
+```
+
+`self-test` creates temporary test files. `check-host` checks only for `vmrun`, Vagrant and Packer. Look for an empty `missing` list. Install VMware Fusion Pro, open it once to finish setup, and install Vagrant and the Vagrant VMware Utility. macOS installers may require administrator approval. The VMware provider plugin must also be present in the Vagrant home used below.
+
+Building a box also needs `hdiutil`, `rsync`, `xorriso` and the Fusion Arm64 driver archive. The helper looks for `Contents/Library/isoimages/arm64/drivers-arm64.zip` inside `/Applications/VMware Fusion.app` as shipped with Fusion 26. Set `FRB_VMWARE_FUSION_ARM64_DRIVERS_ZIP` if it is elsewhere.
+
+## Configure storage and access
+
+Choose a private directory outside the checkout on a mounted external volume. Replace the example volume name below. `config --json` resolves settings without creating the VM directories. `init-root` checks the mount under `/Volumes` and requires 100 GiB free by default. `info --json` reports paths and free space and can create the root.
+
+```zsh
+export FRB_WINDOWS_VM_ROOT=/Volumes/BuildDisk/calivene-windows
+calivene_vm config --json
+calivene_vm init-root && calivene_vm info --json
+```
+
+Only continue after the storage check passes. The helper sets `VAGRANT_HOME` to `vagrant/home` under this root. Check that location and install the plugin there if missing.
+
+```zsh
+VAGRANT_HOME="$FRB_WINDOWS_VM_ROOT/vagrant/home" vagrant plugin list
+VAGRANT_HOME="$FRB_WINDOWS_VM_ROOT/vagrant/home" vagrant plugin install vagrant-vmware-desktop
+```
+
+For persistent settings, use `~/.config/calivene/vmware_windows.json` or select a file with `FRB_WINDOWS_CONFIG`. Command-specific options such as `--iso` take precedence over environment variables, which override JSON. The examples use the exported root for shell path expansion as well.
 
 ```json
 {
-  "vm_root": "/path/to/frb-windows-vmware",
-  "host_proxy_url": "http://localhost:PORT",
-  "iso_path": "/path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso",
-  "iso_sha256": "sha256:<digest>",
+  "vm_root": "/Volumes/BuildDisk/calivene-windows",
+  "vagrant_box": "frb/windows11-arm64",
   "vm_gui": true
 }
 ```
 
-Do not store long-lived Windows VM bundles or boxes on the internal disk. When the storage root is
-under `/Volumes/<name>/`, the helper refuses
-to create directories unless that volume is actually mounted, preventing accidental writes to the
-internal disk if an external drive is absent.
+- **Isolate the VM network.** [Guest setup](provision/prepare-guest-control.ps1) enables OpenSSH and allows unencrypted WinRM with Basic authentication. Keep control ports off untrusted networks. Do not use a personal password.
+- **Keep credentials consistent.** The helper checks `FRB_WINDOWS_VM_PASSWORD`, then `~/.secrets/FRB_WINDOWS_VM_PASSWORD`, then `credentials/guest-password.txt` under the VM root. It creates the last file if necessary. Keep the password used to build the box. Use the default account `frb` for builds. The helper can change the unattended account but does not forward `vm_username` to Packer's `guest_username` variable.
+- **Protect local files.** Generated `Autounattend.xml` contains the password in plaintext. Keep the staging tree, remastered ISO, boxes, upload ZIPs and logs private. Proxy URLs appear in diagnostic output. Avoid credentials in URLs or command arguments.
+- **Separate the proxies.** `FRB_WINDOWS_HOST_PROXY_URL` (`host_proxy_url`) covers host downloads during Packer operations. The wrapper and helper bypass the proxy for the WinRM host. `FRB_WINDOWS_GUEST_PROXY_URL` (`guest_proxy_url`) must be reachable from Windows and persists in the guest. Leave both unset for direct access.
 
-If host-side Windows VM downloads and Packer network operations need a proxy, set:
+## Build and import the base once
 
-```bash
-export FRB_WINDOWS_HOST_PROXY_URL=http://localhost:PORT
+Use Microsoft's Windows 11 Arm64 download page to obtain the English multi-edition ISO and its official SHA-256 for that exact release. The unattended installer uses `en-US`, selects image index 1 and **erases guest disk 0**. Use only the disposable VM created by the [Packer template](packer/windows11-arm64.pkr.hcl). Never boot this media on a machine with data you need.
+
+Place the ISO at the path below or set `FRB_WINDOWS_ISO` to its actual path. Enter the official digest as 64 hexadecimal characters when prompted. Continue only if `shasum` reports `OK`.
+
+```zsh
+export FRB_WINDOWS_ISO="$FRB_WINDOWS_VM_ROOT/downloads/iso/Windows11_Arm64.iso"
+read -r 'FRB_WINDOWS_ISO_CHECKSUM?Official SHA-256 > '
+export FRB_WINDOWS_ISO_CHECKSUM
+printf '%s  %s\n' "$FRB_WINDOWS_ISO_CHECKSUM" "$FRB_WINDOWS_ISO" | shasum -a 256 -c -
 ```
 
-Leave `host_proxy_url` unset when direct network access is preferred.
+The helper also accepts `iso_path` and `iso_sha256` in JSON or a `.sha256` file beside the ISO. A bare digest or `sha256:` prefix works for the helper. Without an explicit path it prefers `Windows11_Arm64.iso`, then a single `.iso` without `autounattend` in its name. A real build requires a source checksum, but by default the helper passes **the remastered ISO's own checksum** to Packer. Verify the source independently before remastering.
 
-## Model
+### Terminal wrapper
 
-The reusable base is built by Packer from a Windows 11 Arm ISO and then consumed by Vagrant on top
-of VMware Fusion:
+Both [run_packer_build.zsh](run_packer_build.zsh) and [validate_offline.zsh](validate_offline.zsh) execute the Python helper directly. Even with `zsh`, the helper needs execute permission. If it lacks that permission, `chmod u+x tools/vmware_windows/frb_vmware_windows_env.py` changes its local file mode. The direct Python commands below work without that change.
 
-```text
-Windows 11 Arm ISO
-  -> packer build ... frb-windows11-arm64.box
-  -> vagrant box add frb/windows11-arm64 <box>
-  -> vagrant up per-worktree VM under the configured VM root
+```zsh
+zsh tools/vmware_windows/run_packer_build.zsh --preflight-only
 ```
 
-The base box is immutable after promotion. Do not manually install Flutter, Rust, Visual Studio
-Build Tools, or other dependencies into the promoted base and then forget to update Packer. Manual
-experiments are allowed only as discovery; every durable base change must be reflected in the Packer
-template or provision scripts.
+Preflight writes a log under `logs/`, checks the ISO path, required executables, `packer/output` and free space on `/` and the storage volume. It does not verify the digest, remaster the ISO or start a VM. Run only one wrapper per storage root because it shares a PID file and stop marker. Archive any existing box and nonempty output directory before rebuilding.
 
-Use `tools/manual_tests/frb-local-vmware-windows-dev-env.md` for audit-ready local validation and
-execution records.
+After preflight succeeds, run the following command for a new base. Use `--prepare-only` instead of `--add-box` to stop after ISO preparation.
 
-## Quick Start
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py init-root
-tools/vmware_windows/frb_vmware_windows_env.py check-host
-tools/vmware_windows/frb_vmware_windows_env.py self-test
-tools/vmware_windows/frb_vmware_windows_env.py packer-init
-tools/vmware_windows/frb_vmware_windows_env.py prepare-iso \
-  --iso /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso
-tools/vmware_windows/frb_vmware_windows_env.py packer-build
-tools/vmware_windows/frb_vmware_windows_env.py vagrant-box-add \
-  --box-file /path/to/frb-windows-vmware/packer/boxes/frb-windows11-arm64.box
-tools/vmware_windows/frb_vmware_windows_env.py start
-tools/vmware_windows/frb_vmware_windows_env.py upload
-tools/vmware_windows/frb_vmware_windows_env.py test-flutter-windows --package frb_example/flutter_via_create
+```zsh
+zsh tools/vmware_windows/run_packer_build.zsh --add-box
 ```
 
-For the initial base-image build on a developer Mac, prefer the Terminal wrapper:
+The wrapper initializes Packer, regenerates the unattended ISO by default, shows the console and uses `--on-error abort`. It checks disk space every 300 seconds and attempts to stop the active child if either volume drops below 100 GiB. `FRB_WINDOWS_MIN_FREE_GB` adjusts the wrapper threshold. The Python build steps still require 100 GiB on the storage volume. Use `--no-force-prepare-iso` only when the source, credentials, drivers and setup scripts are unchanged.
 
-```bash
-tools/vmware_windows/run_packer_build.zsh \
-  --iso /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso \
-  --add-box
+### Direct Python alternative
+
+This path skips the wrapper's logging and disk monitor. Use fresh output paths. `packer-build --validate` can use a placeholder checksum and writes the answer file, so it cannot establish that the source ISO is valid. `prepare-iso` reuses existing media by default. Regenerate with `prepare-iso --force` only after checking which staged files will be replaced.
+
+```zsh
+calivene_vm packer-init &&
+  calivene_vm packer-build --validate &&
+  calivene_vm prepare-iso &&
+  calivene_vm packer-build --gui --on-error abort &&
+  calivene_vm vagrant-box-add --box-file "$FRB_WINDOWS_VM_ROOT/packer/boxes/frb-windows11-arm64.box"
 ```
 
-The wrapper uses the same helper, applies the configured host proxy when present, writes a full log
-under the configured VM root, shows the VMware console by default, and stops the active build if `/`
-or the VM storage root drops below 100GB free.
-When a host proxy is configured, it also adds the Packer WinRM guest host to `NO_PROXY` so local VM
-control traffic does not get sent through the host download proxy.
+Both paths put the remastered `*.frb-autounattend-uefi.iso` under `downloads/iso/` in the storage root. The default Vagrant box name is `frb/windows11-arm64`. Use `FRB_WINDOWS_VAGRANT_BOX` to test a new name while keeping a working box. Keep the base immutable. Make durable changes in the template or [toolchain installer](provision/install-frb-toolchain.ps1). The installer needs `winget`, requests Visual Studio 2022 Build Tools with ARM64 C++ support, Git, CMake, Ninja and stable Rust, and downloads Flutter 3.50.0 if Flutter is absent. Check the bundled Dart version in the guest.
 
-Before starting the long VMware build, the wrapper checks that the ISO exists, `hdiutil`, `xorriso`,
-Packer, Vagrant, and VMware `vmrun` are available, and the Packer output directory is not already
-occupied. Use `--preflight-only` to run only those wrapper checks without remastering an ISO,
-starting Packer, or booting VMware.
+## Run a worktree test
 
-## Host Installation
+Use the same storage root, box name and credentials as the import. The helper derives the VM identity from the absolute Git worktree path and copies the [Vagrantfile](Vagrantfile) into its project directory. Leave the GUI enabled for Fusion 26 unless testing headless startup.
 
-`tools/vmware_windows/frb_vmware_windows_env.py check-host` verifies VMware `vmrun`, Vagrant, and
-Packer. The helper itself uses only the Python standard library, so it does not need `uv`, `pip`, or
-a first-run Python package download. Packer can be installed with Homebrew. VMware Fusion Pro may
-require an authenticated Broadcom/VMware download, and Vagrant's macOS pkg may require an
-interactive sudo password. Install those tools through their normal macOS flows when non-interactive
-Homebrew installation is blocked.
-
-If your network requires a proxy for host-side downloads, configure it explicitly before preparing
-this VM workflow:
-
-```bash
-export HTTP_PROXY=http://localhost:PORT
-export HTTPS_PROXY=http://localhost:PORT
-export http_proxy=http://localhost:PORT
-export https_proxy=http://localhost:PORT
+```zsh
+calivene_vm info
+calivene_vm start
+calivene_vm exec -- powershell -NoProfile -Command 'flutter doctor -v'
+calivene_vm exec -- powershell -NoProfile -Command 'dart --version'
 ```
 
-If using Homebrew, keep auto-update disabled:
+**Review the host checkout before uploading.** The ZIP includes untracked and ignored files, except paths containing `.git`, `.dart_tool`, `.idea`, `.vscode`, `build` or `target` as a path component. Check symlinks, keep secrets out of the archive and make sure required submodules are present. The [extraction script](provision/expand-uploaded-worktree.ps1) deletes and replaces `C:\frb\worktree` on every upload. Save any guest-only work first. The host copy remains under `shared/<digest>/worktree-upload.zip`.
 
-```bash
-HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask vmware-fusion
-HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask vagrant
-HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask vagrant-vmware-utility
-HOMEBREW_NO_AUTO_UPDATE=1 brew install packer
-HOMEBREW_NO_AUTO_UPDATE=1 brew install xorriso
-vagrant plugin install vagrant-vmware-desktop
+```zsh
+calivene_vm upload &&
+  calivene_vm test-flutter-windows --package frb_example/flutter_via_create
 ```
 
-In practice, these host installers can require human action:
+The helper invokes `test-flutter-native` with `--device-id windows` in the guest checkout. Confirm the [integration test](../../frb_example/flutter_via_create/integration_test/simple_test.dart) passes in the Flutter output. If PowerShell cannot resolve the extensionless launcher or the test needs an interactive desktop, open PowerShell on the Windows desktop and run the batch file explicitly.
 
-- `vmware-fusion` may be disabled in Homebrew because Broadcom/VMware requires an authenticated
-  download. Download VMware Fusion Pro manually from the VMware/Broadcom portal, install `VMware
-  Fusion.app`, then verify `/Applications/VMware Fusion.app/Contents/Library/vmrun` exists.
-- `vagrant` is a macOS `.pkg` cask. A non-interactive agent shell can download it, but
-  installation may fail at `/usr/sbin/installer` because `sudo` needs an administrator password.
-  Install it manually with the macOS installer, or run the Homebrew cask command yourself from an
-  interactive terminal.
-- `vagrant-vmware-utility` is also a macOS `.pkg` cask and can require the same interactive
-  administrator installation path.
-- `packer` can be installed non-interactively with Homebrew and should appear as
-  `/opt/homebrew/bin/packer`.
-- `xorriso` is required to remaster the Windows ISO so `Autounattend.xml` is available from the
-  root of the boot media. Install it with `HOMEBREW_NO_AUTO_UPDATE=1 brew install xorriso`.
-- Vagrant's VMware provider requires both the Vagrant VMware Utility and the
-  `vagrant-vmware-desktop` plugin. Install the utility with
-  `brew install --cask vagrant-vmware-utility`, then install the plugin with Vagrant.
-- VMware Fusion 26 provides the Arm64 Windows drivers used during Packer setup at
-  `/Applications/VMware Fusion.app/Contents/Library/isoimages/arm64/drivers-arm64.zip`. The helper
-  injects those drivers into the remastered ISO and installs `vmxnet3.inf` during Windows setup so
-  the guest can obtain a NAT address before Packer waits for WinRM. Set
-  `FRB_VMWARE_FUSION_ARM64_DRIVERS_ZIP` only if Fusion stores the archive somewhere else.
-
-After installing VMware Fusion and Vagrant, install the VMware Vagrant provider utility and plugin:
-
-```bash
-HOMEBREW_NO_AUTO_UPDATE=1 brew install --cask vagrant-vmware-utility
-vagrant plugin install vagrant-vmware-desktop
+```powershell
+Set-Location C:\frb\worktree
+.\frb_internal.bat test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id windows'
 ```
 
-Then re-run:
+Back on the Mac, use `calivene_vm stop` when finished. `calivene_vm destroy` removes the worktree VM and its local changes. Verify the target with `calivene_vm info` before choosing that operation.
 
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py check-host
-```
+## Diagnose failures
 
-Expected result:
-
-```json
-{
-  "missing": [],
-  "tools": {
-    "packer": "/opt/homebrew/bin/packer",
-    "vagrant": "/opt/vagrant/bin/vagrant",
-    "vmrun": "/Applications/VMware Fusion.app/Contents/Library/vmrun"
-  }
-}
-```
-
-Validate the host without starting a VM:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py check-host
-tools/vmware_windows/frb_vmware_windows_env.py self-test
-tools/vmware_windows/validate_offline.zsh
-```
-
-`self-test` is a dependency-free helper check. It does not start VMware, Vagrant, Packer, or touch
-the external VM root; it only validates local helper logic such as path handling, checksum sidecars,
-and guest command argument normalization.
-
-`validate_offline.zsh` is the local no-VM regression check for this directory. It checks Python
-syntax and helper self-tests, the Packer build wrapper syntax, Vagrantfile syntax when Ruby is
-available, Packer formatting when Packer is available, website sidebar JavaScript syntax when Node
-is available, and whitespace errors.
-
-## Windows ISO
-
-Download the Windows 11 Arm ISO from Microsoft's official Arm64 download page:
-
-```text
-https://www.microsoft.com/software-download/windows11arm64
-```
-
-The page generates ISO links dynamically and those links expire. Choose `Windows 11 (multi-edition
-ISO for Arm64)`, then choose the language you want to install. For the default English base VM,
-choose `English`.
-
-Place the ISO under:
-
-```text
-/path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso
-```
-
-Set `FRB_WINDOWS_ISO` if using another filename. Do not commit ISO files or generated boxes. If
-`Windows11_Arm64.iso` is absent and exactly one non-`autounattend` `.iso` exists in the ISO
-directory, the helper and wrapper use that source ISO automatically.
-
-Provide a SHA-256 checksum before a real Packer build. Either set:
-
-```bash
-export FRB_WINDOWS_ISO_CHECKSUM=sha256:<digest>
-```
-
-or place the digest in:
-
-```text
-/path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso.sha256
-```
-
-For the current Microsoft Windows 11 Arm64 English ISO, the official verify table lists this
-SHA-256:
-
-```text
-638AA2C88E94385B00F4F178D071E3DF0B7D9E335577A83BD533B7F2EB65ADF0
-```
-
-Write the checksum file as either the bare digest or `sha256:<digest>`:
-
-```bash
-printf '%s\n' '638AA2C88E94385B00F4F178D071E3DF0B7D9E335577A83BD533B7F2EB65ADF0' \
-  > /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso.sha256
-```
-
-`packer-build --validate` uses a placeholder checksum only to validate template structure. A real
-`packer-build` fails fast until a checksum is provided.
-
-## Build The Base Box With Packer
-
-Initialize and build from the checked-in template:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py packer-init
-tools/vmware_windows/frb_vmware_windows_env.py prepare-iso
-tools/vmware_windows/frb_vmware_windows_env.py packer-build
-```
-
-The helper sets `PACKER_CACHE_DIR` under the external root and passes explicit variables for the
-ISO, checksum, generated unattended-install file, output directory, and provision scripts. By
-default, `packer-build` first remasters the source Windows ISO with `hdiutil` and `xorriso` so
-`Autounattend.xml` is present at the root of a UEFI-bootable install ISO; this matches Windows
-Setup's most reliable unattended-install discovery path under VMware Fusion on Apple Silicon. The
-template also exposes `Autounattend.xml` through both Packer floppy media and a secondary
-`AUTOUNATTEND` CD as a fallback. The template provisions guest command access, OpenSSH, PowerShell
-tooling, Rust, Flutter, CMake/Ninja, and Visual Studio Build Tools.
-
-Packer connects to the freshly installed guest over VMware Fusion NAT WinRM. The helper passes
-`FRB_WINDOWS_PACKER_WINRM_HOST` to the template, defaulting to `172.16.0.128`, which is the first
-lease observed for the generated Packer VM on VMware Fusion NAT. Override this value if another VM
-already occupies that address or if your Fusion NAT subnet assigns a different first lease:
-
-```bash
-export FRB_WINDOWS_PACKER_WINRM_HOST=172.16.0.128
-```
-
-When a host proxy is configured for downloads, the helper and wrapper add this WinRM host to
-`NO_PROXY` and `no_proxy`. Without that bypass, Packer's WinRM HTTP requests can be routed through
-the proxy and fail with `http response error: 502 - invalid content type`.
-
-The remastered ISO is stored next to the source ISO:
-
-```text
-/path/to/frb-windows-vmware/downloads/iso/<source>.frb-autounattend-uefi.iso
-```
-
-Use `prepare-iso --force` only when intentionally regenerating the remastered ISO after changing
-`Autounattend.xml` generation. Use `packer-build --no-remaster-iso` only for low-level
-troubleshooting of the original Microsoft ISO plus Packer's separate autounattend media.
-
-Packer requires the output directory to be absent before a build starts. The helper removes an empty
-stale output directory automatically, but it stops if that directory contains files so an existing
-box is not overwritten accidentally.
-
-For unattended first-run builds from an ordinary macOS Terminal, use:
-
-```bash
-tools/vmware_windows/run_packer_build.zsh \
-  --iso /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso \
-  --add-box
-```
-
-Useful variants:
-
-```bash
-tools/vmware_windows/run_packer_build.zsh --iso /path/to/Windows11_Arm64.iso
-tools/vmware_windows/run_packer_build.zsh --iso /path/to/Windows11_Arm64.iso --preflight-only
-tools/vmware_windows/run_packer_build.zsh --iso /path/to/Windows11_Arm64.iso --prepare-only
-tools/vmware_windows/run_packer_build.zsh --iso /path/to/Windows11_Arm64.iso --headless
-tools/vmware_windows/run_packer_build.zsh --iso /path/to/Windows11_Arm64.iso --no-force-prepare-iso
-tools/vmware_windows/run_packer_build.zsh --iso /path/to/Windows11_Arm64.iso --add-box --force-box
-```
-
-The wrapper is intentionally thin: it calls `init-root`, `check-host`, `packer-init`, `prepare-iso`,
-`packer-build`, and optionally `vagrant-box-add`. It exists to keep the proxy, log path, external
-storage root, preflight checks, and disk-space guard consistent during the long VMware build. Use
-`--preflight-only` to validate host readiness without starting the build; use `--prepare-only` to
-validate ISO remastering before starting VMware.
-
-If the first unattended install fails, keep the full Packer log under `logs/`, record the exact
-failure in the execution artifact, fix the template or scripts, and rerun. Do not fix the base by
-booting it and manually installing tools without updating the source files.
-
-After Packer produces a box, import it with:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py vagrant-box-add \
-  --box-file /path/to/frb-windows-vmware/packer/boxes/frb-windows11-arm64.box
-```
-
-The default box name is `frb/windows11-arm64`. Override with `FRB_WINDOWS_VAGRANT_BOX` only when
-intentionally testing another base.
-
-The base VM installs Flutter 3.50.0, Dart 3.14.0, Rust stable, Git, CMake, Ninja, and Visual Studio
-Build Tools with the C++ workload. Keep this list synchronized with
-`provision/install-frb-toolchain.ps1` when the repository raises its Windows toolchain floor.
-
-## Daily Use
-
-Run from the repository root:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py info
-tools/vmware_windows/frb_vmware_windows_env.py start
-tools/vmware_windows/frb_vmware_windows_env.py upload
-tools/vmware_windows/frb_vmware_windows_env.py exec -- powershell -NoProfile \
-  -Command "cd C:\frb\worktree; flutter --version"
-tools/vmware_windows/frb_vmware_windows_env.py stop
-```
-
-The Vagrantfile starts VMware Fusion with a visible GUI by default because VMware Fusion 26 on Apple
-Silicon can power off this Windows Arm guest shortly after boot in `nogui` mode. Set
-`FRB_WINDOWS_VM_GUI=false` only when explicitly revalidating headless startup on a newer Fusion or
-provider combination.
-
-`upload` creates a zip archive of the host checkout, uploads it through Vagrant's WinRM
-communicator, and expands it into a VM-local directory before heavy builds. Do not compile from a
-VMware shared folder because shared folders are slower for many small files, can distort build
-behavior, and are sensitive to Vagrant VMware provider compatibility.
-
-After the VM is running and code is uploaded:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py test-flutter-windows \
-  --package frb_example/flutter_via_create
-```
-
-## Credentials
-
-Do not put guest passwords in the repository. Use one of:
-
-```text
-FRB_WINDOWS_VM_USERNAME
-FRB_WINDOWS_VM_PASSWORD
-~/.secrets/FRB_WINDOWS_VM_PASSWORD
-```
-
-When a password is required, source it in the shell or pass it through the environment. Do not write
-it into command logs.
-
-Password resolution order is `FRB_WINDOWS_VM_PASSWORD`, then `~/.secrets/FRB_WINDOWS_VM_PASSWORD`,
-then the helper-generated fallback file.
-
-If `FRB_WINDOWS_VM_PASSWORD` is unset, the helper generates a local per-root fallback password at:
-
-```text
-/path/to/frb-windows-vmware/credentials/guest-password.txt
-```
-
-Treat that file as local machine state. It is not part of the repository, and the helper passes it
-to both Packer and Vagrant through environment variables.
-
-## Cleanup
-
-Stop the per-worktree VM when it is not needed:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py stop
-```
-
-Delete disposable per-worktree VMs only when intentionally reclaiming space:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py destroy
-```
-
-Keep the Packer-built base box and external caches unless rebuilding the Windows base.
-
-## Layout
-
-```text
-tools/vmware_windows/
-├── Vagrantfile
-├── frb_vmware_windows_env.py
-├── run_packer_build.zsh
-├── packer/
-│   ├── windows11-arm64.pkr.hcl
-└── provision/
-    ├── expand-uploaded-worktree.ps1
-    ├── install-frb-toolchain.ps1
-    └── prepare-guest-control.ps1
-```
-
-The checked-in scripts are source of truth. Manual changes inside a Windows base VM should be
-treated as experiments and then translated back into Packer or provision scripts.
-
-## Troubleshooting
-
-### VMware Cancels VM Startup
-
-If `packer-build` reaches `Powering on virtual machine...` and then fails with:
-
-```text
-error starting virtual machine: ... Error: The operation was canceled
-```
-
-open VMware Fusion once from `/Applications`, finish any first-run prompts, accept the license, and
-approve any macOS privacy, network, or helper permissions it requests. Then verify the command-line
-bridge still works:
-
-```bash
-/Applications/VMware\ Fusion.app/Contents/Library/vmrun -T fusion list
-launchctl print system/com.vagrant.vagrant-vmware-utility
-```
-
-After those commands work without permission dialogs, rerun:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py packer-build \
-  --iso /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso
-```
-
-If the VM still cancels immediately in headless mode, run once with `--gui` so VMware Fusion can
-show any remaining prompt:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py packer-build --gui \
-  --iso /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso
-```
-
-If VMware Fusion reports that the `lsilogic` device type for `scsi0` is not supported, keep the
-Packer template on the checked-in NVMe disk adapter and `pvscsi` VMX override. To preserve the
-failed VM directory and inspect `vmware.log`, rerun with:
-
-```bash
-tools/vmware_windows/frb_vmware_windows_env.py packer-build --gui --on-error=abort \
-  --iso /path/to/frb-windows-vmware/downloads/iso/Windows11_Arm64.iso
-```
-
-If the VM reaches UEFI Boot Manager instead of Windows Setup, the Packer boot command must select
-the SATA CDROM entry and send boot keys during the Windows ISO's short prompt window before WinRM
-can ever become available. Keep the checked-in boot command unless a future VMware Fusion release
-changes the Boot Manager entry order.
+- **Startup cancelled or guest powers off.** Finish Fusion's first-run prompts. Check `"/Applications/VMware Fusion.app/Contents/Library/vmrun" -T fusion list` and `launchctl print system/com.vagrant.vagrant-vmware-utility`. Use the GUI to inspect outstanding prompts.
+- **Setup stalls.** Keep the template's NVMe disk and `pvscsi` override. Check the UEFI CD boot sequence, the injected `vmxnet3` driver and the actual NAT lease. Set `FRB_WINDOWS_PACKER_WINRM_HOST` (`packer_winrm_host`) if the guest address differs from `172.16.0.128`. Check proxy bypass settings for WinRM HTTP 502 errors.
+- **Script regression.** `zsh tools/vmware_windows/validate_offline.zsh` runs Python compilation and self-tests, zsh syntax checks and `git diff --check`. It also checks Ruby, Packer and the website sidebar when the corresponding tools are available. It can write Python bytecode and temporary files. Use the [manual test plan](../manual_tests/frb-local-vmware-windows-dev-env.md) to record a real VM run, redacting credentials and private paths.

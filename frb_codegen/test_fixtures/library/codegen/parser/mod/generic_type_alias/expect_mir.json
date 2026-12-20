@@ -1,108 +1,48 @@
 {
-  "dart_code_of_type": {},
-  "enum_pool": {
-    "crate::api/AppError": {
-      "comments": [],
-      "ignore": false,
-      "mode": "Simple",
-      "name": "crate::api/AppError",
-      "needs_json_serializable": false,
-      "variants": [
-        {
-          "comments": [],
-          "kind": "Value",
-          "name": {
-            "dart_style": null,
-            "rust_style": "Bad"
-          },
-          "wrapper_name": {
-            "dart_style": null,
-            "rust_style": "AppError_Bad"
-          }
-        }
-      ],
-      "wrapper_name": null
-    },
-    "crate::api/MyErrorToTestResultAlias": {
-      "comments": [],
-      "ignore": false,
-      "mode": "Simple",
-      "name": "crate::api/MyErrorToTestResultAlias",
-      "needs_json_serializable": false,
-      "variants": [
-        {
-          "comments": [],
-          "kind": "Value",
-          "name": {
-            "dart_style": null,
-            "rust_style": "Shadowed"
-          },
-          "wrapper_name": {
-            "dart_style": null,
-            "rust_style": "MyErrorToTestResultAlias_Shadowed"
-          }
-        }
-      ],
-      "wrapper_name": null
-    }
-  },
-  "existing_handler": null,
-  "extra_dart_output_code": {
-    "body": "",
-    "header": {
-      "file_top": "",
-      "import": "",
-      "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
-  "extra_types_all": [],
   "funcs_all": [
     {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "generic_alias_named_result",
+        "dart_style": null
       },
-      "comments": [],
       "id": 1,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
       "inputs": [
         {
+          "ownership_mode": "Owned",
           "inner": {
-            "comments": [],
-            "default": null,
+            "ty": {
+              "type": "Primitive",
+              "safe_ident": "i_32",
+              "data": "I32"
+            },
+            "name": {
+              "rust_style": "input",
+              "dart_style": null
+            },
             "is_final": true,
             "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "input"
-            },
+            "comments": [
+
+            ],
+            "default": null,
             "settings": {
               "is_in_mirrored_enum": false,
               "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": "I32",
-              "safe_ident": "i_32",
-              "type": "Primitive"
             }
           },
-          "needs_extend_lifetime": false,
-          "ownership_mode": "Owned"
+          "needs_extend_lifetime": false
         }
       ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "generic_alias_named_result"
-      },
-      "namespace": "crate::api",
       "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "i_32",
+          "data": "I32"
+        },
         "error": {
+          "type": "Delegate",
+          "safe_ident": "my_error_to_test_result_alias",
           "data": {
             "PrimitiveEnum": {
               "mir": {
@@ -111,137 +51,145 @@
               },
               "repr": "I32"
             }
-          },
-          "safe_ident": "my_error_to_test_result_alias",
-          "type": "Delegate"
-        },
-        "normal": {
-          "data": "I32",
-          "safe_ident": "i_32",
-          "type": "Primitive"
+          }
         }
       },
       "owner": "Function",
-      "rust_aop_after": null,
+      "mode": "Normal",
+      "stream_dart_await": false,
       "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
+      "initializer": false,
+      "init_dart_code": null,
       "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
       "codec_mode_pack": {
         "dart2rust": "Cst",
         "rust2dart": "Dco"
       },
-      "comments": [],
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "generic_alias_option",
+        "dart_style": null
+      },
       "id": 2,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
       "inputs": [
         {
+          "ownership_mode": "Owned",
           "inner": {
-            "comments": [],
-            "default": null,
+            "ty": {
+              "type": "Primitive",
+              "safe_ident": "i_32",
+              "data": "I32"
+            },
+            "name": {
+              "rust_style": "input",
+              "dart_style": null
+            },
             "is_final": true,
             "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "input"
-            },
+            "comments": [
+
+            ],
+            "default": null,
             "settings": {
               "is_in_mirrored_enum": false,
               "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": "I32",
-              "safe_ident": "i_32",
-              "type": "Primitive"
             }
           },
-          "needs_extend_lifetime": false,
-          "ownership_mode": "Owned"
+          "needs_extend_lifetime": false
         }
       ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "generic_alias_option"
-      },
-      "namespace": "crate::api",
       "output": {
-        "error": null,
         "normal": {
+          "type": "Optional",
+          "safe_ident": "opt_box_autoadd_i_32",
           "data": {
             "inner": {
+              "type": "Boxed",
+              "safe_ident": "box_autoadd_i_32",
               "data": {
                 "exist_in_real_api": false,
                 "inner": {
-                  "data": "I32",
+                  "type": "Primitive",
                   "safe_ident": "i_32",
-                  "type": "Primitive"
+                  "data": "I32"
                 }
-              },
-              "safe_ident": "box_autoadd_i_32",
-              "type": "Boxed"
+              }
             }
-          },
-          "safe_ident": "opt_box_autoadd_i_32",
-          "type": "Optional"
-        }
+          }
+        },
+        "error": null
       },
       "owner": "Function",
-      "rust_aop_after": null,
+      "mode": "Normal",
+      "stream_dart_await": false,
       "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
+      "initializer": false,
+      "init_dart_code": null,
       "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
       "codec_mode_pack": {
         "dart2rust": "Cst",
         "rust2dart": "Dco"
       },
-      "comments": [],
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "generic_alias_result",
+        "dart_style": null
+      },
       "id": 3,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
       "inputs": [
         {
+          "ownership_mode": "Owned",
           "inner": {
-            "comments": [],
-            "default": null,
+            "ty": {
+              "type": "Primitive",
+              "safe_ident": "i_32",
+              "data": "I32"
+            },
+            "name": {
+              "rust_style": "input",
+              "dart_style": null
+            },
             "is_final": true,
             "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "input"
-            },
+            "comments": [
+
+            ],
+            "default": null,
             "settings": {
               "is_in_mirrored_enum": false,
               "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": "I32",
-              "safe_ident": "i_32",
-              "type": "Primitive"
             }
           },
-          "needs_extend_lifetime": false,
-          "ownership_mode": "Owned"
+          "needs_extend_lifetime": false
         }
       ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "generic_alias_result"
-      },
-      "namespace": "crate::api",
       "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "i_32",
+          "data": "I32"
+        },
         "error": {
+          "type": "Delegate",
+          "safe_ident": "app_error",
           "data": {
             "PrimitiveEnum": {
               "mir": {
@@ -250,24 +198,106 @@
               },
               "repr": "I32"
             }
-          },
-          "safe_ident": "app_error",
-          "type": "Delegate"
-        },
-        "normal": {
-          "data": "I32",
-          "safe_ident": "i_32",
-          "type": "Primitive"
+          }
         }
       },
       "owner": "Function",
-      "rust_aop_after": null,
+      "mode": "Normal",
+      "stream_dart_await": false,
       "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
       "rust_call_code": null,
-      "stream_dart_await": false
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
     }
   ],
-  "skips": [],
-  "struct_pool": {},
-  "trait_impls": []
+  "extra_types_all": [
+
+  ],
+  "struct_pool": {
+
+  },
+  "enum_pool": {
+    "crate::api/AppError": {
+      "name": "crate::api/AppError",
+      "wrapper_name": null,
+      "comments": [
+
+      ],
+      "variants": [
+        {
+          "name": {
+            "rust_style": "Bad",
+            "dart_style": null
+          },
+          "wrapper_name": {
+            "rust_style": "AppError_Bad",
+            "dart_style": null
+          },
+          "comments": [
+
+          ],
+          "kind": "Value"
+        }
+      ],
+      "mode": "Simple",
+      "ignore": false,
+      "needs_json_serializable": false
+    },
+    "crate::api/MyErrorToTestResultAlias": {
+      "name": "crate::api/MyErrorToTestResultAlias",
+      "wrapper_name": null,
+      "comments": [
+
+      ],
+      "variants": [
+        {
+          "name": {
+            "rust_style": "Shadowed",
+            "dart_style": null
+          },
+          "wrapper_name": {
+            "rust_style": "MyErrorToTestResultAlias_Shadowed",
+            "dart_style": null
+          },
+          "comments": [
+
+          ],
+          "kind": "Value"
+        }
+      ],
+      "mode": "Simple",
+      "ignore": false,
+      "needs_json_serializable": false
+    }
+  },
+  "dart_code_of_type": {
+
+  },
+  "existing_handler": null,
+  "skips": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "extra_rust_output_code": "",
+  "extra_dart_output_code": {
+    "header": {
+      "file_top": "",
+      "import": "",
+      "part": ""
+    },
+    "body": ""
+  }
 }

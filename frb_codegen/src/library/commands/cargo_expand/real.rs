@@ -1,13 +1,13 @@
 use super::CODEGEN_RUNNING_ENV;
-use crate::codegen::dumper::Dumper;
 use crate::codegen::ConfigDumpContent;
+use crate::codegen::dumper::Dumper;
 use crate::command_args;
 use crate::library::commands::command_runner::{
-    check_exit_code, execute_command, ExecuteCommandOptions,
+    ExecuteCommandOptions, check_exit_code, execute_command,
 };
 use crate::misc::ToolInstallMode;
 use crate::utils::crate_name::CrateName;
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use itertools::Itertools;
 use lazy_static::lazy_static;
 use log::{debug, info, warn};
@@ -157,7 +157,7 @@ fn run_raw(
             bail!(
                 "cargo-expand is required but not installed. Install it with \
                  `cargo install cargo-expand`, or run without `--skip-tool-install` \
-                 to let flutter_rust_bridge install it automatically."
+                 to let calivene install it automatically."
             );
             // frb-coverage:ignore-end
         }

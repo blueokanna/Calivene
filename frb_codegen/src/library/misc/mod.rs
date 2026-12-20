@@ -1,6 +1,6 @@
 pub(crate) mod consts;
 
-use serde::{Deserialize, Serialize};
+use crate::utils::nson::string_enum;
 
 /// Please refer to `TemplateArg` for doc
 #[derive(Debug, Copy, Clone, Eq, PartialEq)]
@@ -15,7 +15,9 @@ pub enum IntegrationBackend {
     NativeAssets,
 }
 
-#[derive(Debug, Copy, Clone, Eq, PartialEq, Serialize, Deserialize)]
+string_enum!(FvmInstallMode { Normal => "Normal", Skip => "Skip" });
+
+#[derive(Debug, Copy, Clone, Eq, PartialEq)]
 pub enum FvmInstallMode {
     Normal,
     Skip,
@@ -31,7 +33,9 @@ impl FvmInstallMode {
     }
 }
 
-#[derive(Debug, Copy, Clone, Eq, PartialEq, Serialize, Deserialize)]
+string_enum!(ToolInstallMode { Normal => "Normal", Skip => "Skip" });
+
+#[derive(Debug, Copy, Clone, Eq, PartialEq)]
 pub enum ToolInstallMode {
     Normal,
     Skip,

@@ -1,5 +1,5 @@
-use crate::codegen::dumper::internal_config::ConfigDumpContent;
 use crate::codegen::dumper::Dumper;
+use crate::codegen::dumper::internal_config::ConfigDumpContent;
 use crate::codegen::generator::misc::path_texts::{PathText, PathTexts};
 use crate::codegen::generator::wire::rust::spec_generator::base::WireRustGeneratorContext;
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::ExternFunc;
@@ -25,7 +25,9 @@ pub(crate) fn generate(
     (dumper.with_content(ConfigDumpContent::GeneratorSpec)).dump("wire_rust.json", &spec)?;
 
     let text = text_generator::generate(&spec, context.config)?;
-    (dumper.with_content(ConfigDumpContent::GeneratorText)).dump("wire_rust.rs", &text.text)?;
+    dumper
+        .with_content(ConfigDumpContent::GeneratorText)
+        .dump_str("wire_rust.rs", &text.text)?;
 
     Ok(GeneratorWireRustOutput {
         output_texts: PathTexts(vec![PathText {

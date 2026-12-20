@@ -110,13 +110,13 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 },
                 MirTypeDelegate::Uuid => "self.as_bytes().to_vec()".to_owned(),
                 MirTypeDelegate::JsonValue => {
-                    "flutter_rust_bridge::nextjson::to_string(&self).expect(\"Failed to serialize JSON value\")"
+                    "calivene::nextjson::to_string(&self).expect(\"Failed to serialize JSON value\")"
                         .to_owned()
                 }
                 MirTypeDelegate::StreamSink(_) => return Some(lang.throw_unimplemented("")),
                 MirTypeDelegate::BigPrimitive(_) => "self.to_string()".to_owned(),
                 MirTypeDelegate::RustAutoOpaqueExplicit(_ir) => {
-                    "flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_encode(self)"
+                    "calivene::for_generated::rust_auto_opaque_explicit_encode(self)"
                         .to_owned()
                 }
                 MirTypeDelegate::ProxyVariant(_)
@@ -194,7 +194,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
             }
             Lang::RustLang(_) => match &self.mir {
                 MirTypeDelegate::Array(_) => {
-                    "flutter_rust_bridge::for_generated::from_vec_to_array(inner)".to_owned()
+                    "calivene::for_generated::from_vec_to_array(inner)".to_owned()
                 }
                 MirTypeDelegate::String => "String::from_utf8(inner).unwrap()".to_owned(),
                 MirTypeDelegate::Char => "inner.chars().next().unwrap()".to_owned(),
@@ -205,27 +205,27 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     return Some(format!("{};", lang.throw_unreachable("")));
                 }
                 MirTypeDelegate::AnyhowException => {
-                    r#"flutter_rust_bridge::for_generated::anyhow::anyhow!("{}", inner)"#.to_owned()
+                    r#"calivene::for_generated::anyhow::anyhow!("{}", inner)"#.to_owned()
                 }
                 MirTypeDelegate::Map(_) => "inner.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Set(_) => "inner.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::Duration => "flutter_rust_bridge::tzcraft::Duration::microseconds(inner)".to_owned(),
-                    MirTypeDelegateTime::Date => r#"flutter_rust_bridge::tzcraft::CivilDateTime::from_timestamp_micros(inner).expect("invalid date").date()"#.to_owned(),
+                    MirTypeDelegateTime::Duration => "calivene::tzcraft::Duration::microseconds(inner)".to_owned(),
+                    MirTypeDelegateTime::Date => r#"calivene::tzcraft::CivilDateTime::from_timestamp_micros(inner).expect("invalid date").date()"#.to_owned(),
                     MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
-                        format!(r#"flutter_rust_bridge::tzcraft::{mir}::from_timestamp_micros(inner).expect("invalid timestamp")"#)
+                        format!(r#"calivene::tzcraft::{mir}::from_timestamp_micros(inner).expect("invalid timestamp")"#)
                     }
                 },
                 MirTypeDelegate::Uuid => {
                     r#"uuid::Uuid::from_slice(&inner).expect("fail to decode uuid")"#.to_owned()
                 }
                 MirTypeDelegate::JsonValue => {
-                    r#"flutter_rust_bridge::nextjson::from_str(&inner).expect("Failed to deserialize JSON value")"#.to_owned()
+                    r#"calivene::nextjson::from_str(&inner).expect("Failed to deserialize JSON value")"#.to_owned()
                 }
                 MirTypeDelegate::StreamSink(_) => "StreamSink::deserialize(inner)".to_owned(),
                 MirTypeDelegate::BigPrimitive(_) => "inner.parse().unwrap()".to_owned(),
                 MirTypeDelegate::RustAutoOpaqueExplicit(_ir) => {
-                    "flutter_rust_bridge::for_generated::rust_auto_opaque_explicit_decode(inner)"
+                    "calivene::for_generated::rust_auto_opaque_explicit_decode(inner)"
                         .to_owned()
                 }
                 MirTypeDelegate::ProxyVariant(_)

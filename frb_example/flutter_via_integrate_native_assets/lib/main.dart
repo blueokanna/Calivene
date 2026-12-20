@@ -1,6 +1,6 @@
 // The original content is temporarily commented out to allow generating a self-contained demo - feel free to uncomment later.
 
-// import 'package:material_ui/material_ui.dart';
+// import 'package:flutter/material.dart';
 //
 // void main() {
 //   runApp(const MyApp());
@@ -124,7 +124,9 @@
 // }
 //
 
-import 'package:material_ui/material_ui.dart';
+// Keep the legacy Material API for the older OHOS Flutter fork.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart';
 import 'package:flutter_via_integrate_native_assets/src/rust/api/simple.dart';
 import 'package:flutter_via_integrate_native_assets/src/rust/frb_generated.dart';
 
@@ -140,7 +142,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text('flutter_rust_bridge quickstart')),
+        appBar: AppBar(title: const Text('calivene quickstart')),
         body: Center(
           child: Text(
             'Action: Call Rust `greet("Tom")`\nResult: `${greet(name: "Tom")}`',

@@ -1,11 +1,11 @@
 # Cargo Workspaces
 
-You can add flutter_rust_bridge to an existing [Cargo Workspace](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html) by using the `--rust-crate-dir` option.
+You can add calivene to an existing [Cargo Workspace](https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html) by using the `--rust-crate-dir` option.
 
 To create a new Flutter project inside the workspace, run:
 
 ```sh
-flutter_rust_bridge_codegen create my_flutter_project --rust-crate-dir ../my_flutter_bridge
+calivene_codegen create my_flutter_project --rust-crate-dir ../my_flutter_bridge
 ```
 
 Where:
@@ -17,7 +17,7 @@ You can also apply the codegen to an existing Flutter project inside the workspa
 
 ```sh
 cd my_flutter_project
-flutter_rust_bridge_codegen integrate --rust-crate-dir ../my_flutter_bridge
+calivene_codegen integrate --rust-crate-dir ../my_flutter_bridge
 cd ..
 ```
 
@@ -41,6 +41,6 @@ cd my_flutter_project/
 flutter run
 ```
 
-If flutter_rust_bridge does not find the directory of compiled outputs,
+If calivene does not find the directory of compiled outputs,
 you can customize the [library loading](load-library.md) logic to explicitly specify the directory.
-Please refer to [#2460](https://github.com/fzyzcjy/flutter_rust_bridge/issues/2460#issuecomment-2557979425) for an example.
+Please refer to upstream issue #2460 for an example.

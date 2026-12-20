@@ -13,7 +13,7 @@ Optionally, you can use Docker and/or devcontainer to quickly get a standardized
 ### The `./frb_internal`
 
 The `./frb_internal whatever-command` (or `./frb_internal.bat`) delegates to the `./tools/frb_internal` dart package.
-It contains all scripts to work on flutter_rust_bridge development.
+It contains all scripts to work on calivene development.
 It as a similar role as [justfile](https://github.com/casey/just/blob/master/justfile), makefile, etc.
 For example, `./frb_internal precommit --mode fast` (or `--mode slow`) runs code generator, formatter, etc for you.
 
@@ -30,7 +30,7 @@ The final PR should run the normal CI surface again, so reviewers can trust that
 
 ### The `just codegen`
 
-To run the `flutter_rust_bridge_codegen`, but using the local code (instead of a released version),
+To run the `calivene_codegen`, but using the local code (instead of a released version),
 please replace it with `just codegen`.
 
 ## Draw a flamegraph for performance
@@ -58,7 +58,7 @@ Note that we need `--profile` to get stack traces.
 
 ```shell
 (cd frb_example/flutter_via_create && just codegen build-web && flutter build web --profile)
-(cd frb_utils && dart run flutter_rust_bridge_utils serve-web --web-root ../frb_example/flutter_via_create/build/web)
+(cd frb_utils && dart run calivene_utils serve-web --web-root ../frb_example/flutter_via_create/build/web)
 ```
 
 For the native-assets backend, replace `frb_example/flutter_via_create` with `frb_example/flutter_via_create_native_assets`.

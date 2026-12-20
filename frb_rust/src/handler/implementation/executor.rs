@@ -8,8 +8,8 @@ use crate::handler::handler::{TaskContext, TaskInfo, TaskRetFutTrait};
 use crate::handler::implementation::error_listener::handle_non_sync_panic_error;
 use crate::misc::panic_backtrace::{CatchUnwindWithBacktrace, PanicBacktrace};
 use crate::platform_types::MessagePort;
-use crate::rust2dart::sender::Rust2DartSender;
 use crate::rust_async::BaseAsyncRuntime;
+use crate::rust2dart::sender::Rust2DartSender;
 use crate::thread_pool::BaseThreadPool;
 use crate::transfer;
 #[cfg(feature = "rust-async")]
@@ -173,8 +173,8 @@ mod tests {
     use crate::thread_pool::SimpleThreadPool;
     use std::any::Any;
     use std::backtrace::Backtrace;
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Mutex;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     static CUSTOM_ERROR_COUNT: AtomicUsize = AtomicUsize::new(0);
     static TEST_LOCK: Mutex<()> = Mutex::new(());

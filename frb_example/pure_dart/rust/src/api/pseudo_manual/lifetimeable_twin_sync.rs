@@ -7,7 +7,7 @@
 #![allow(clippy::needless_lifetimes)]
 
 use crate::api::misc_no_twin_example_a::SimpleLogger;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 // --------------------------- struct definitions ---------------------------
 
@@ -73,7 +73,7 @@ impl Drop for LtNestedTypeWithLifetimeTwinSync<'_> {
 
 impl LtOwnedStructTwinSync {
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn create_twin_sync(value: String) -> Self {
         Self {
             sub: LtSubStructTwinSync {
@@ -84,7 +84,7 @@ impl LtOwnedStructTwinSync {
     }
 
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn create_with_logger_twin_sync(value: String, logger: &SimpleLogger) -> Self {
         Self {
             sub: LtSubStructTwinSync {
@@ -128,13 +128,13 @@ pub fn lt_compute_with_lifetime_function_twin_sync<'a>(
 
 impl LtSubStructTwinSync {
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_self_twin_sync(&self) -> String {
         self.value.clone()
     }
 
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> String {
         self.value.clone()
     }
@@ -143,14 +143,14 @@ impl LtSubStructTwinSync {
 impl LtTypeWithLifetimeTwinSync<'_> {
     /// `&T` where T is lifetimeable
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_self_twin_sync(&self) -> String {
         self.field.sub.value.clone()
     }
 
     /// `&mut T` where T is lifetimeable
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> String {
         self.field.sub.value.clone()
     }
@@ -174,13 +174,13 @@ impl LtTypeWithLifetimeTwinSync<'_> {
 
 impl LtNestedTypeWithLifetimeTwinSync<'_> {
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_self_twin_sync(&self) -> String {
         self.field.field.sub.value.clone()
     }
 
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> String {
         self.field.field.sub.value.clone()
     }
@@ -201,13 +201,13 @@ impl LtTypeWithMultiDepTwinSync<'_> {
     }
 
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_self_twin_sync(&self) -> Vec<String> {
         self.fields.iter().map(|x| x.sub.value.clone()).collect()
     }
 
     #[frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> Vec<String> {
         self.fields.iter().map(|x| x.sub.value.clone()).collect()
     }

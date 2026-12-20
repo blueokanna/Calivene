@@ -27,7 +27,7 @@ Here is a brief glance showing what the code generator can generate (non-exhaust
 | `type A = B`                                         | [type alias](lang_type_alias.md)                     |
 | [`(T, U, ..)`](lang_tuple.md)                        | [`(T, U, ..)`](https://dart.dev/language/records)    |
 
-Types from `chrono` crate are supported as a feature, see [here](lang_chrono.md).
+See [Tzcraft](lang_tzcraft.md) for time conversions.
 Types from `uuid` crate are supported as a feature, see [here](lang_uuid.md).
 
 Raw strings are supported for struct field names. For example, you can have `struct S { r#type: i32 }`. In dart, the `r#` prefix will be correctly removed. They are not yet supported for function arguments.

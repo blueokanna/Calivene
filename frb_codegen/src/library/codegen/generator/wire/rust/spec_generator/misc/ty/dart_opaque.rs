@@ -12,8 +12,8 @@ impl WireRustGeneratorMiscTrait for DartOpaqueWireRustGenerator<'_> {
     //                     ExternFuncParam {
     //                         name: "handle".to_owned(),
     //                         rust_type: match target {
-    //                             Target::Io => "flutter_rust_bridge::for_generated::dart_sys::Dart_Handle",
-    //                             Target::Web => "flutter_rust_bridge::for_generated::wasm_bindgen::JsValue",
+    //                             Target::Io => "calivene::for_generated::dart_sys::Dart_Handle",
+    //                             Target::Web => "calivene::for_generated::wasm_bindgen::JsValue",
     //                         }.into(),
     //                         dart_type: "Object".into(),
     //                     },
@@ -21,7 +21,7 @@ impl WireRustGeneratorMiscTrait for DartOpaqueWireRustGenerator<'_> {
     //                         name: "dart_handler_port".to_owned(),
     //                         rust_type: match target {
     //                             Target::Io => "i64",
-    //                             Target::Web => "flutter_rust_bridge::for_generated::MessagePort",
+    //                             Target::Web => "calivene::for_generated::MessagePort",
     //                         }.into(),
     //                         dart_type: "Object".into(),
     //                     },
@@ -30,7 +30,7 @@ impl WireRustGeneratorMiscTrait for DartOpaqueWireRustGenerator<'_> {
     //                     Target::Io => "*const std::ffi::c_void",
     //                     Target::Web => "usize",
     //                 }.into()),
-    //                 body: format!("unsafe {{ flutter_rust_bridge::for_generated::dart_opaque_dart2rust_encode(&*{HANDLER_NAME}, handle, dart_handler_port) as _ }}"),
+    //                 body: format!("unsafe {{ calivene::for_generated::dart_opaque_dart2rust_encode(&*{HANDLER_NAME}, handle, dart_handler_port) as _ }}"),
     //                 target,
     //             };
     //             vec![func].into()

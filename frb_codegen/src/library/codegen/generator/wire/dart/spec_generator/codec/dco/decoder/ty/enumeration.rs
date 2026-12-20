@@ -52,12 +52,12 @@ mod tests {
     use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::ty::test_utils;
     use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::ident::MirIdent;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::enumeration::{
         MirEnum, MirEnumIdent, MirEnumMode, MirEnumVariant, MirTypeEnumRef, MirVariantKind,
     };
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::structure::MirStruct;
-    use crate::codegen::ir::mir::ty::MirType;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
     fn field(name: &str) -> MirField {

@@ -4,7 +4,7 @@
 
 #![allow(unused)]
 
-use flutter_rust_bridge::DartOpaque;
+use calivene::DartOpaque;
 use lazy_static::lazy_static;
 use std::collections::HashMap;
 use std::sync::Mutex;

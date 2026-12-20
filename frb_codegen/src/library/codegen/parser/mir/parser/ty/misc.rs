@@ -1,5 +1,4 @@
 use crate::codegen::ir::mir::comment::MirComment;
-use itertools::Itertools;
 use syn::*;
 
 pub(crate) fn convert_ident_str(ty: &Type) -> Option<String> {
@@ -32,18 +31,15 @@ pub(crate) fn parse_comments(attrs: &[Attribute]) -> Vec<MirComment> {
 
 fn parse_comment(input: &str) -> MirComment {
     let input = input.trim_matches('\n');
-    MirComment(if input.contains('\n') {
-        // Dart's formatter has issues with block comments
-        // so we convert them ahead of time.
-        let formatted = input
-            .split('\n')
-            .map(|line| format!("///{line}"))
-            .collect_vec()
-            .join("\n");
-        formatted
-    } else {
-        format!("///{input}")
-    })
+    let mut comment = String::with_capacity(input.len() + 3);
+    for line in input.split('\n') {
+        if !comment.is_empty() {
+            comment.push('\n');
+        }
+        comment.push_str("///");
+        comment.push_str(line);
+    }
+    MirComment(comment)
 }
 
 #[cfg(test)]

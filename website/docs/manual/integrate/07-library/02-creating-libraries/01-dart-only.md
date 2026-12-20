@@ -13,11 +13,11 @@ The following script assumes a bash shell, which you should make sure to use to 
 Also, the script generates some ffi convenience files in your Dart `src/` which you should
 check out after the script completes.
 
-After the script runs, change the `flutter_rust_bridge` dependency in `/packages/library_name/pubspec.yaml` to the following:
+After the script runs, change the `calivene` dependency in `/packages/library_name/pubspec.yaml` to the following:
 ```yaml
-  flutter_rust_bridge: "1.62.1"
+  calivene: "1.62.1"
 ```
-Note: If you so choose, you can update the `flutter_rust_bridge` versions in
+Note: If you so choose, you can update the `calivene` versions in
 `/packages/library_name/native/Cargo.toml` and `/packages/library_name/pubspec.yaml`
 to the latest version available, but newer versions are not guaranteed to work
 with this section of the guide due to a lack of CI testing.
@@ -205,7 +205,7 @@ EOF
 # Dart setup
 DART_BASE=packages/$LIBNAME
 dart create --template=package $DART_BASE
-(cd $DART_BASE && dart pub add flutter_rust_bridge ffi && dart pub add ffigen --dev)
+(cd $DART_BASE && dart pub add calivene ffi && dart pub add ffigen --dev)
 rm $DART_BASE/analysis_options.yaml # we provide our own in repo root
 ( # ffi setup
 cd $DART_BASE
@@ -236,7 +236,7 @@ EOF
 
 cat << EOF >> lib/src/ffi/web.dart
 import 'package:$LIBNAME/src/bridge_generated.dart';
-import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:calivene/calivene.dart';
 
 typedef ExternalLibrary = WasmModule;
 
@@ -266,7 +266,7 @@ RUST_BASE=$DART_BASE/native
 mkdir -p $RUST_BASE/src
 
 cat << EOF >> $RUST_BASE/build.rs
-use lib_flutter_rust_bridge_codegen::{
+use lib_calivene_codegen::{
     config_parse, frb_codegen, get_symbols_if_no_duplicates, RawOpts,
 };
 
@@ -322,10 +322,10 @@ edition = "2018"
 crate-type = ["staticlib", "cdylib"]
 
 [build-dependencies]
-flutter_rust_bridge_codegen = "1.62.*"
+calivene_codegen = "1.62.*"
 
 [dependencies]
-flutter_rust_bridge = "1.62.*"
+calivene = "1.62.*"
 EOF
 
 touch $RUST_BASE/src/api.rs

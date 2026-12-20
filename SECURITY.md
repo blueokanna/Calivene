@@ -8,4 +8,4 @@
 
 ## Reporting a Vulnerability
 
-Please go to https://github.com/fzyzcjy/flutter_rust_bridge/security/advisories to report it.
+Please go to https://github.com/blueokanna/Calivene/security/advisories to report it.

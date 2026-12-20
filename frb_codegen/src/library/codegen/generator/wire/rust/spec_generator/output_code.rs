@@ -1,10 +1,10 @@
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::{ExternClass, ExternFunc};
 use crate::simple_code_trait_impl;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::ops::AddAssign;
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct WireRustOutputCode {
     pub(crate) body: String,
     pub(crate) extern_funcs: Vec<ExternFunc>,

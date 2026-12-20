@@ -118,13 +118,13 @@ class RustBuilder {
       rustup.installToolchain(toolchain);
     }
     final resolvedToolchain = rustup.resolveToolchain(toolchain);
-    if (toolchain == 'nightly') {
+    if (toolchain == 'nightly' || toolchain.startsWith('nightly-')) {
       rustup.installRustSrcForNightly(toolchain: resolvedToolchain);
     }
     if (!rustup.installedTargets(toolchain)!.contains(target.rust)) {
       rustup.installTarget(target.rust, toolchain: resolvedToolchain);
     }
-    if (environment.glibcVersion != null) {
+    if (target.ohos == null && environment.glibcVersion != null) {
       rustup.installZigBuild(resolvedToolchain);
     }
     _resolvedToolchain = resolvedToolchain;
@@ -133,8 +133,16 @@ class RustBuilder {
   CargoBuildOptions? get _buildOptions =>
       environment.crateOptions.cargo[environment.configuration];
 
-  String get _toolchain => _buildOptions?.toolchain.name ?? 'stable';
+  String get _toolchain =>
+      _buildOptions?.toolchain.name ??
+      Platform.environment['RUSTUP_TOOLCHAIN'] ??
+      'stable';
   String get _effectiveToolchain => _resolvedToolchain ?? _toolchain;
+
+  bool get _useZigBuild =>
+      target.android == null &&
+      target.ohos == null &&
+      environment.glibcVersion != null;
 
   /// Returns the path of directory containing build artifacts.
   Future<String> build() async {
@@ -144,9 +152,7 @@ class RustBuilder {
       'run',
       _effectiveToolchain,
       'cargo',
-      (target.android == null && environment.glibcVersion != null)
-          ? 'zigbuild'
-          : 'build',
+      _useZigBuild ? 'zigbuild' : 'build',
       ...extraArgs,
       '--manifest-path',
       manifestPath,
@@ -154,10 +160,7 @@ class RustBuilder {
       environment.crateInfo.packageName,
       if (!environment.configuration.isDebug) '--release',
       '--target',
-      target.rust +
-          ((target.android == null && environment.glibcVersion != null)
-              ? '.${environment.glibcVersion!}'
-              : ""),
+      target.rust + (_useZigBuild ? '.${environment.glibcVersion!}' : ''),
       '--target-dir',
       environment.targetTempDir,
     ], environment: await _buildEnvironment());
@@ -205,27 +208,30 @@ class RustBuilder {
   }
 
   Map<String, String> _buildOhosEnv() {
-    final sdkPath = environment.ohosSdkHome;
-    if (sdkPath == null) {
-      throw BuildException('OHOS SDK native path is not set');
+    final clangTarget = switch (target.ohos) {
+      'arm64-v8a' => 'aarch64-linux-ohos',
+      'x86_64' => 'x86_64-linux-ohos',
+      _ => throw BuildException('Unsupported OHOS ABI: ${target.ohos}'),
+    };
+    final sdkPath =
+        environment.ohosSdkHome ?? Platform.environment['OHOS_SDK_HOME'];
+    if (sdkPath == null || sdkPath.trim().isEmpty) {
+      throw BuildException('Set OHOS_SDK_HOME to the OHOS SDK native directory.');
     }
     final exe = Platform.isWindows ? '.exe' : '';
-    final clangPath = path.join(sdkPath, 'llvm', 'bin', 'clang$exe');
+    String tool(String name) => path.join(sdkPath, 'llvm', 'bin', '$name$exe');
     final sysroot = path.join(sdkPath, 'sysroot');
-    String clangTarget;
-    switch (target.ohos) {
-      case 'arm64-v8a':
-        clangTarget = 'aarch64-linux-ohos';
-        break;
-      case 'armeabi-v7a':
-        clangTarget = 'arm-linux-ohos';
-        break;
-      case 'x86_64':
-        clangTarget = 'x86_64-linux-ohos';
-        break;
-      default:
-        clangTarget = 'aarch64-linux-ohos';
+    for (final entry in [
+      Directory(sysroot),
+      File(tool('clang')),
+      File(tool('clang++')),
+      File(tool('llvm-ar')),
+    ]) {
+      if (!entry.existsSync()) {
+        throw BuildException('Missing ${entry.path}. Check OHOS_SDK_HOME.');
+      }
     }
+    final clangPath = tool('clang');
     final targetEnvName = target.rust.toUpperCase().replaceAll('-', '_');
     final linkerEnvVar = 'CARGO_TARGET_${targetEnvName}_LINKER';
     final rustFlagsEnvVar = 'CARGO_TARGET_${targetEnvName}_RUSTFLAGS';
@@ -246,8 +252,8 @@ class RustBuilder {
       'CARGO_ENCODED_RUSTFLAGS': rustFlags,
       linkerEnvVar: clangPath,
       'CC_${target.rust}': clangPath,
-      'CXX_${target.rust}': path.join(sdkPath, 'llvm', 'bin', 'clang++$exe'),
-      'AR_${target.rust}': path.join(sdkPath, 'llvm', 'bin', 'llvm-ar$exe'),
+      'CXX_${target.rust}': tool('clang++'),
+      'AR_${target.rust}': tool('llvm-ar'),
     };
   }
 }

@@ -3,10 +3,10 @@ use crate::codegen::ir::hir::misc::generation_source::HirGenerationSource;
 use crate::codegen::ir::hir::misc::serializers::serialize_vec_syn;
 use crate::utils::namespace::NamespacedName;
 
-#[derive(Clone, serde::Serialize, Debug)]
+#[derive(Clone, nextjson::NsonSerialize, Debug)]
 pub struct HirFlatTrait {
     pub(crate) name: NamespacedName,
-    #[serde(serialize_with = "serialize_vec_syn")]
+    #[njson(serialize_with = "serialize_vec_syn")]
     pub(crate) attrs: Vec<syn::Attribute>,
     pub(crate) sources: Vec<HirGenerationSource>,
 }

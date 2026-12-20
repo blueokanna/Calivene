@@ -1,13 +1,16 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_ohos_scaffold.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_ohos_scaffold.dart';
 import 'package:test/test.dart';
 
 void main() {
   for (final package in [
+    'frb_example/flutter_package/example',
+    'frb_example/flutter_package_native_assets/example',
     'frb_example/flutter_via_create',
     'frb_example/flutter_via_integrate',
     'frb_example/flutter_via_create_native_assets',
+    'frb_example/flutter_via_integrate_native_assets',
   ]) {
     test('design dependencies respect OHOS compatibility for $package', () {
       final temp = Directory.systemTemp.createTempSync('frb-ohos-design-');
@@ -25,7 +28,8 @@ dependencies:
       final sources = [
         for (final name in [
           'lib/main.dart',
-          if (!package.endsWith('flutter_via_create')) 'test/widget_test.dart',
+          if (package.contains('flutter_via_integrate'))
+            'test/widget_test.dart',
         ])
           File('${temp.path}/$name')
             ..createSync(recursive: true)
@@ -40,20 +44,13 @@ dependencies:
         generatedPackageDir: temp.path,
       );
 
-      if (package.endsWith('_native_assets')) {
-        expect(pubspec.readAsStringSync(), contains('material_ui: ^1.1.0'));
-        for (final file in sources) {
-          expect(file.readAsStringSync(), modernImport);
-        }
-      } else {
-        expect(pubspec.readAsStringSync(), isNot(contains('material_ui:')));
-        for (final file in sources) {
-          expect(file.readAsStringSync(), '''
+      expect(pubspec.readAsStringSync(), isNot(contains('material_ui:')));
+      for (final file in sources) {
+        expect(file.readAsStringSync(), '''
 // Keep the legacy Material API for the older OHOS Flutter fork.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 ''');
-        }
       }
 
       final firstManifest = pubspec.readAsStringSync();
@@ -87,6 +84,11 @@ import 'package:flutter/material.dart';
             '// Keep the legacy Material API for the older OHOS Flutter fork.\n'
             '// ignore: deprecated_member_use\n'
             "import 'package:flutter/material.dart';\n";
+        File('${temp.path}/pubspec.yaml')
+            .writeAsStringSync('dependencies:\n  flutter:\n    sdk: flutter\n');
+        File('${temp.path}/lib/main.dart')
+          ..createSync(recursive: true)
+          ..writeAsStringSync(expected);
         final source = File('${temp.path}/ohos/ohos_device_smoke_main.dart')
           ..createSync(recursive: true)
           ..writeAsStringSync(
@@ -200,17 +202,45 @@ import 'package:flutter/material.dart';
       'rust_builder/ohos',
       'rust_builder/pubspec.yaml',
     ]);
-    expect(
-      preservedOhosScaffoldPaths(
-        'frb_example/flutter_via_create_native_assets',
-      ),
-      ['ohos'],
-    );
+    for (final app in ['create', 'integrate']) {
+      expect(
+        preservedOhosScaffoldPaths(
+          'frb_example/flutter_via_${app}_native_assets',
+        ),
+        ['ohos'],
+      );
+    }
     expect(preservedOhosScaffoldPaths('frb_example/flutter_via_integrate'), [
       'ohos',
+      'rust_builder/ohos',
+      'rust_builder/pubspec.yaml',
     ]);
-    expect(preservedOhosScaffoldPaths('frb_example/flutter_package'), isEmpty);
+    expect(preservedOhosScaffoldPaths('frb_example/flutter_package'), ['ohos']);
   });
+
+  test(
+    'standalone FFI plugin refresh keeps its OHOS module and new manifest',
+    () async {
+      final temp = Directory.systemTemp.createTempSync('calivene-plugin-');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final module = File('${temp.path}/old/ohos/src/main/module.json5')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('{"module":{"name":"flutter_package"}}');
+      final manifest = File('${temp.path}/new/pubspec.yaml')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('name: flutter_package\n');
+      await preserveCheckedInOhosScaffold(
+        package: 'frb_example/flutter_package',
+        originalPackageDir: '${temp.path}/old',
+        generatedPackageDir: '${temp.path}/new',
+      );
+      expect(
+        File('${temp.path}/new/ohos/src/main/module.json5').readAsStringSync(),
+        module.readAsStringSync(),
+      );
+      expect(manifest.readAsStringSync(), 'name: flutter_package\n');
+    },
+  );
 
   test(
     'preserveCheckedInOhosScaffold restores files and directories',
@@ -380,40 +410,42 @@ import 'package:flutter/material.dart';
     );
   });
 
-  test('OHOS composition drops generated node modules', () async {
-    final tempDir = Directory.systemTemp.createTempSync(
-      'frb-retain-ohos-node-modules-',
-    );
-    addTearDown(() => tempDir.deleteSync(recursive: true));
+  for (final app in ['create', 'integrate']) {
+    test('Native Assets $app keeps OHOS sources and drops node modules', () async {
+      final tempDir = Directory.systemTemp.createTempSync(
+        'frb-retain-ohos-node-modules-',
+      );
+      addTearDown(() => tempDir.deleteSync(recursive: true));
 
-    final original = Directory('${tempDir.path}/original');
-    final generated = Directory('${tempDir.path}/generated');
-    File('${original.path}/generic.txt')
-      ..createSync(recursive: true)
-      ..writeAsStringSync('original');
-    File('${generated.path}/ohos/scaffold.txt')
-      ..createSync(recursive: true)
-      ..writeAsStringSync('generated-ohos');
-    File('${generated.path}/ohos/node_modules/flutter-hvigor-plugin/index.js')
-      ..createSync(recursive: true)
-      ..writeAsStringSync('generated-dependency');
+      final original = Directory('${tempDir.path}/original');
+      final generated = Directory('${tempDir.path}/generated');
+      File('${original.path}/generic.txt')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('original');
+      File('${generated.path}/ohos/scaffold.txt')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('generated-ohos');
+      File('${generated.path}/ohos/node_modules/flutter-hvigor-plugin/index.js')
+        ..createSync(recursive: true)
+        ..writeAsStringSync('generated-dependency');
 
-    await restoreOriginalPackageWithGeneratedOhosScaffold(
-      package: 'frb_example/flutter_via_create_native_assets',
-      originalPackageDir: original.path,
-      generatedPackageDir: generated.path,
-      temporaryDirectory: tempDir.path,
-    );
+      await restoreOriginalPackageWithGeneratedOhosScaffold(
+        package: 'frb_example/flutter_via_${app}_native_assets',
+        originalPackageDir: original.path,
+        generatedPackageDir: generated.path,
+        temporaryDirectory: tempDir.path,
+      );
 
-    expect(
-      File('${generated.path}/ohos/scaffold.txt').readAsStringSync(),
-      'generated-ohos',
-    );
-    expect(
-      Directory('${generated.path}/ohos/node_modules').existsSync(),
-      false,
-    );
-  });
+      expect(
+        File('${generated.path}/ohos/scaffold.txt').readAsStringSync(),
+        'generated-ohos',
+      );
+      expect(
+        Directory('${generated.path}/ohos/node_modules').existsSync(),
+        false,
+      );
+    });
+  }
 
   test('OHOS composition rejects missing source before package swap', () async {
     final tempDir = Directory.systemTemp.createTempSync(
@@ -574,7 +606,7 @@ import 'package:flutter/material.dart';
   test('OHOS composition rejects unconfigured packages', () async {
     await expectLater(
       restoreOriginalPackageWithGeneratedOhosScaffold(
-        package: 'frb_example/flutter_package',
+        package: 'frb_example/flutter_package_native_assets',
         originalPackageDir: '/unused/original',
         generatedPackageDir: '/unused/generated',
         temporaryDirectory: '/unused/temporary',

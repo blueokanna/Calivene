@@ -1,7 +1,7 @@
 # Stateful Rust
 
 What if our Rust code needs to be stateful?
-Here are some non-exhaustive possibilities using the flutter_rust_bridge features.
+Here are some non-exhaustive possibilities using the calivene features.
 
 ### Automatic arbitrary Rust types
 
@@ -19,7 +19,7 @@ Please refer to gallery demo for some in-action examples.
 
 The `lazy_static`, or any other static variable solution in Rust,
 can also be used to hold states in Rust.
-This is a Rust feature and is unrelated to flutter_rust_bridge.
+This is a Rust feature and is unrelated to calivene.
 
 ### Alternative: Copy data
 

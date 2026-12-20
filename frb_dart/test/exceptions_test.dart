@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge/src/exceptions.dart';
+import 'package:calivene/src/exceptions.dart';
 import 'package:test/test.dart';
 
 void main() {

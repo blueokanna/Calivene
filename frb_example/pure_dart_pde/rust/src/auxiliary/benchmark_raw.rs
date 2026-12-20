@@ -3,7 +3,7 @@
 #![allow(non_camel_case_types)]
 
 use crate::api::pseudo_manual::benchmark_api::benchmark_input_bytes_twin_normal;
-use flutter_rust_bridge::for_generated::{new_leak_vec_ptr, vec_from_leak_ptr};
+use calivene::for_generated::{new_leak_vec_ptr, vec_from_leak_ptr};
 
 #[no_mangle]
 pub extern "C" fn benchmark_raw_void_sync() {}
@@ -42,8 +42,8 @@ pub extern "C" fn benchmark_raw_output_bytes(port: i64, message_id: i32, size: i
     #[cfg(not(target_arch = "wasm32"))]
     {
         use byteorder::{BigEndian, WriteBytesExt};
-        use flutter_rust_bridge::for_generated::Channel;
-        use flutter_rust_bridge::{IntoDart, ZeroCopyBuffer};
+        use calivene::for_generated::Channel;
+        use calivene::{IntoDart, ZeroCopyBuffer};
         use std::io::Cursor;
 
         let vec = {

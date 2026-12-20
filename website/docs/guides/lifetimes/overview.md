@@ -13,6 +13,6 @@ and this part may contain bugs or missing features.
 If you want to discuss anything, feel free to open an issue on GitHub.
 :::
 
-Returning types with lifetimes are supported in `flutter_rust_bridge`.
+Returning types with lifetimes are supported in `calivene`.
 Currently, I have only implemented a subset of the features that I hope to implement,
 but the rest should be usually workaround-able, and is discussed in later pages.

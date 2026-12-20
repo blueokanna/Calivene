@@ -1,5 +1,5 @@
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/precommit_autofix_in_dev_container.dart';
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
+import 'package:calivene_internal/src/makefile_dart/precommit_autofix_in_dev_container.dart';
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -22,12 +22,12 @@ void main() {
             return const RunCommandOutput(stdout: '', stderr: '', exitCode: 0);
           },
       dockerfilePath: '/repo/.devcontainer/Dockerfile',
-      imageRef: 'fzyzcjy/flutter_rust_bridge_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
+      imageRef: 'blueokanna/calivene_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
     );
 
     expect(commands, [
-      "docker pull 'fzyzcjy/flutter_rust_bridge_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01'",
-      "docker build -f '/repo/.devcontainer/Dockerfile' -t 'fzyzcjy/flutter_rust_bridge_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01' '/repo/.devcontainer'",
+      "docker pull 'blueokanna/calivene_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01'",
+      "docker build -f '/repo/.devcontainer/Dockerfile' -t 'blueokanna/calivene_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01' '/repo/.devcontainer'",
     ]);
   });
 
@@ -105,7 +105,7 @@ void main() {
       githubHeadSha: 'abc123',
       githubRunId: '456',
       hasPatch: true,
-      imageRef: 'fzyzcjy/flutter_rust_bridge_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
+      imageRef: 'blueokanna/calivene_dev:flutter-3.50.0-rust-1.93.1-nightly-2025-02-01',
       outputPath: '/tmp/precommit-autofix.diff',
     );
 

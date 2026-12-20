@@ -14,7 +14,7 @@ pub fn lets_init_app_here() {
 }
 ```
 
-Indeed, the `flutter_rust_bridge_codegen create` already creates an init function, `init_app`, for you.
+Indeed, the `calivene_codegen create` already creates an init function, `init_app`, for you.
 
 Remark: The function needs to be inside your Rust input folder, otherwise it is simply ignored.
 

@@ -1,8 +1,8 @@
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_common.dart';
-import 'package:flutter_rust_bridge/src/consts.dart' show kIsWeb;
-import 'package:flutter_rust_bridge/src/cli/build_web/entrypoint.dart'
+import 'package:calivene/calivene_for_generated_common.dart';
+import 'package:calivene/src/consts.dart' show kIsWeb;
+import 'package:calivene/src/cli/build_web/entrypoint.dart'
     as build_web;
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

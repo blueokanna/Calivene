@@ -3,12 +3,12 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 /// This is single line comment
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn function_with_comments_triple_slash_single_line_twin_rust_async_sse() {}
 
 /// This is first line
 /// This is second line
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn function_with_comments_triple_slash_multi_line_twin_rust_async_sse() {}
 
 /**
@@ -16,7 +16,7 @@ pub async fn function_with_comments_triple_slash_multi_line_twin_rust_async_sse(
  but they are not preferred in Rust nor in Dart.
  Newlines are preserved.
 */
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn function_with_comments_slash_star_star_twin_rust_async_sse() {}
 
 /// Comments on simple enums
@@ -47,10 +47,10 @@ pub struct StructWithCommentsTwinRustAsyncSse {
 
 impl StructWithCommentsTwinRustAsyncSse {
     /// Documentation on a static method
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn static_method_twin_rust_async_sse() {}
 
     /// Documentation on an instance method
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn instance_method_twin_rust_async_sse(&self) {}
 }

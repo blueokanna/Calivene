@@ -144,7 +144,7 @@ final kCiJobs = [
         {'image': 'windows-2025', 'version': ''},
         {'image': 'ubuntu-latest', 'version': ''},
         {'image': 'ubuntu-latest', 'version': 'nightly'},
-        {'image': 'ubuntu-latest', 'version': '1.85.0'},
+        {'image': 'ubuntu-latest', 'version': '1.88.0'},
       ])
         {'info': info},
     ]),

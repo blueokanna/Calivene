@@ -55,7 +55,7 @@ fn parse_synthesized_syn_items(
 
 #[cfg(test)]
 mod tests {
-    use super::{inject_extra_codes, InjectExtraCodeBlock};
+    use super::{InjectExtraCodeBlock, inject_extra_codes};
     use crate::codegen::ir::hir::flat::pack::HirFlatPack;
     use crate::utils::namespace::Namespace;
 

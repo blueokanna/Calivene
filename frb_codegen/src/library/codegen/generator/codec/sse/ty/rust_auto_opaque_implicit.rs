@@ -62,9 +62,7 @@ pub(crate) fn generate_encode_rust_auto_opaque(
     variable: &str,
 ) -> String {
     let arc = mir.inner.codec.arc_ty();
-    format!(
-        "flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, {arc}<_>>({variable})"
-    )
+    format!("calivene::for_generated::rust_auto_opaque_encode::<_, {arc}<_>>({variable})")
 }
 
 pub(crate) fn generate_decode_rust_auto_opaque(
@@ -72,7 +70,7 @@ pub(crate) fn generate_decode_rust_auto_opaque(
     variable: &str,
 ) -> String {
     format!(
-        "flutter_rust_bridge::for_generated::rust_auto_opaque_decode_{}({variable})",
+        "calivene::for_generated::rust_auto_opaque_decode_{}({variable})",
         mir.ownership_mode.to_string().to_case(Case::Snake)
     )
 }

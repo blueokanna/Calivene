@@ -2,7 +2,7 @@
 //!
 //! please note that in the future this can probably be greatly simplified,
 //! and beware that Cargo and Dart interpret semantic versioning differently:
-//! see this [discussion](https://github.com/fzyzcjy/flutter_rust_bridge/pull/605#discussion_r935180160) for more information.
+//! see this upstream PR #605 for more information.
 
 use anyhow::{Context, anyhow, bail};
 use nextjson::formats::{Yaml, decode_with};
@@ -98,9 +98,9 @@ mod tests {
         },
         test_utils::get_test_fixture_dir,
     };
-    use cargo_metadata::VersionReq;
     use lazy_static::lazy_static;
     use semver::Op;
+    use semver::VersionReq;
     use std::{
         collections::BTreeMap,
         fs,

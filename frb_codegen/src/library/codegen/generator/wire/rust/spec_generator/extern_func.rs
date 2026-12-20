@@ -7,9 +7,9 @@ use crate::codegen::ir::mir::ty::MirType;
 use crate::library::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
 use crate::library::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::ty::WireRustCodecCstGeneratorDecoderTrait;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub(crate) struct ExternFunc {
     pub(crate) partial_func_name: String,
     pub(crate) params: Vec<ExternFuncParam>,
@@ -19,7 +19,7 @@ pub(crate) struct ExternFunc {
     pub(crate) needs_ffigen: bool,
 }
 
-#[derive(Clone, Debug, Serialize, PartialEq, Eq)]
+#[derive(Clone, Debug, NsonSerialize, PartialEq, Eq)]
 pub(crate) struct ExternFuncParam {
     pub(crate) name: String,
     pub(crate) rust_type: String,
@@ -126,14 +126,15 @@ mod tests {
             "#[unsafe(no_mangle)]\n                pub extern \"C\" fn frb_work(value: i32) -> i64"
         ));
         assert_eq!(web.func_name("frb_"), "work");
-        assert!(web
-            .generate("frb_")
-            .contains("#[wasm_bindgen]\n                pub  fn work(value: i32) -> i64"));
+        assert!(
+            web.generate("frb_")
+                .contains("#[wasm_bindgen]\n                pub  fn work(value: i32) -> i64")
+        );
     }
 }
 
 // TODO maybe move
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub(crate) struct ExternClass {
     pub name: String,
     pub mode: ExternClassMode,
@@ -141,7 +142,7 @@ pub(crate) struct ExternClass {
     pub needs_ffigen: bool,
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub(crate) enum ExternClassMode {
     Struct,
     Union,

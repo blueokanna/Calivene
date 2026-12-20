@@ -15,7 +15,7 @@ Run this after changing the FRB dev environment helper, host Android Emulator wo
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: clean checkout with submodules initialized. Intentional local changes are allowed only if the execution record lists them.
 - Required credentials or account state: Docker must be able to pull or use the configured FRB development image. Android SDK licenses must be accepted before installing or using emulator packages.
 - Required device or simulator state: prepared host Android Emulator environment with an AVD such as `FRB_API_35`; prepare it with `.claude/skills/frb-android-emulator-prepare/SKILL.md`.

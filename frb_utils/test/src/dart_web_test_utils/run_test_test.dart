@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_utils/src/dart_web_test_utils/run_test.dart';
-import 'package:flutter_rust_bridge_utils/src/dart_web_test_utils/static_content.dart';
+import 'package:calivene_utils/src/dart_web_test_utils/run_test.dart';
+import 'package:calivene_utils/src/dart_web_test_utils/static_content.dart';
 import 'package:puppeteer/puppeteer.dart' hide Response;
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;

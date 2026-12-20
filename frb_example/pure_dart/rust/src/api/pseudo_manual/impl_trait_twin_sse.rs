@@ -5,7 +5,7 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["rustAsync", "rustAsync sse"]}
 
 // use crate::frb_generated::SimpleTraitForDynTwinSseImplementor;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 pub trait SimpleTraitTwinSse {
     fn simple_trait_fn_twin_sse(value: i32) -> Self;

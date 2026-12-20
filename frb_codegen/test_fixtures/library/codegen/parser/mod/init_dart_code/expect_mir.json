@@ -1,55 +1,69 @@
 {
-  "dart_code_of_type": {},
-  "enum_pool": {},
-  "existing_handler": null,
-  "extra_dart_output_code": {
-    "body": "",
-    "header": {
-      "file_top": "",
-      "import": "",
-      "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
-  "extra_types_all": [],
   "funcs_all": [
     {
-      "accessor": null,
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "first_function",
+        "dart_style": null
+      },
+      "id": 1,
+      "inputs": [
+
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": "api.firstInit();",
       "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+        "/// calivene:init_dart_code = \"api.firstInit();\""
+      ],
       "codec_mode_pack": {
         "dart2rust": "Cst",
         "rust2dart": "Dco"
       },
-      "comments": [
-        "/// flutter_rust_bridge:init_dart_code = \"api.firstInit();\""
-      ],
-      "id": 1,
-      "impl_mode": "Normal",
-      "init_dart_code": "api.firstInit();",
-      "initializer": false,
-      "inputs": [],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "first_function"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
       "rust_call_code": null,
-      "stream_dart_await": false
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
     }
   ],
-  "skips": [],
-  "struct_pool": {},
-  "trait_impls": []
+  "extra_types_all": [
+
+  ],
+  "struct_pool": {
+
+  },
+  "enum_pool": {
+
+  },
+  "dart_code_of_type": {
+
+  },
+  "existing_handler": null,
+  "skips": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "extra_rust_output_code": "",
+  "extra_dart_output_code": {
+    "header": {
+      "file_top": "",
+      "import": "",
+      "part": ""
+    },
+    "body": ""
+  }
 }

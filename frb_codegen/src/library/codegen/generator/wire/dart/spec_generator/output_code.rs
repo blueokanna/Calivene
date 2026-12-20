@@ -5,10 +5,10 @@ use crate::utils::basic_code::dart_header_code::DartHeaderCode;
 use crate::utils::basic_code::general_code::GeneralDartCode;
 use crate::utils::basic_code::parser::parse_dart_code;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::ops::AddAssign;
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct WireDartOutputCode {
     pub header: DartHeaderCode,
     pub body_top: String,
@@ -33,7 +33,7 @@ impl AddAssign for WireDartOutputCode {
     }
 }
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct DartApiImplClassMethod {
     pub signature: String,
     pub body: Option<String>,

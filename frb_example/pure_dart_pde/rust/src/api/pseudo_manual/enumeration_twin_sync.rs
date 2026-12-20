@@ -5,7 +5,7 @@
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
 use crate::api::pseudo_manual::misc_example_twin_sync::WeekdaysTwinSync;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 pub enum EnumSimpleTwinSync {
@@ -13,7 +13,7 @@ pub enum EnumSimpleTwinSync {
     B,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_enum_simple_twin_sync(arg: EnumSimpleTwinSync) -> EnumSimpleTwinSync {
     arg
 }
@@ -24,7 +24,7 @@ pub enum EnumWithItemMixedTwinSync {
     C { c_field: String },
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_enum_with_item_mixed_twin_sync(
     arg: EnumWithItemMixedTwinSync,
 ) -> EnumWithItemMixedTwinSync {
@@ -36,7 +36,7 @@ pub enum EnumWithItemTupleTwinSync {
     B(i32),
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_enum_with_item_tuple_twin_sync(
     arg: EnumWithItemTupleTwinSync,
 ) -> EnumWithItemTupleTwinSync {
@@ -48,7 +48,7 @@ pub enum EnumWithItemStructTwinSync {
     B { b_field: Vec<i32> },
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_enum_with_item_struct_twin_sync(
     arg: EnumWithItemStructTwinSync,
 ) -> EnumWithItemStructTwinSync {
@@ -61,7 +61,7 @@ pub enum EnumWithDiscriminantTwinSync {
     Fifty = 50,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_enum_with_discriminant_twin_sync(
     arg: EnumWithDiscriminantTwinSync,
 ) -> EnumWithDiscriminantTwinSync {
@@ -76,13 +76,13 @@ pub struct NoteTwinSync {
     pub body: String,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn print_note_twin_sync(note: NoteTwinSync) -> Vec<u8> {
     info!("{:#?}", note);
     vec![1, 2, 3]
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_return_enum_twin_sync(input: String) -> Option<WeekdaysTwinSync> {
     match input.as_str() {
         "Monday" => Some(WeekdaysTwinSync::Monday),
@@ -96,7 +96,7 @@ pub fn handle_return_enum_twin_sync(input: String) -> Option<WeekdaysTwinSync> {
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_enum_parameter_twin_sync(weekday: WeekdaysTwinSync) -> WeekdaysTwinSync {
     info!("The weekday is {:?}", weekday);
     weekday
@@ -120,7 +120,7 @@ pub enum MeasureTwinSync {
     Distance(Box<DistanceTwinSync>),
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn multiply_by_ten_twin_sync(measure: MeasureTwinSync) -> Option<MeasureTwinSync> {
     match measure {
         MeasureTwinSync::Speed(b) => match *b {
@@ -165,7 +165,7 @@ pub enum KitchenSinkTwinSync {
     Enums(#[frb(default = "WeekdaysTwinSync.Sunday")] WeekdaysTwinSync),
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_enum_struct_twin_sync(val: KitchenSinkTwinSync) -> KitchenSinkTwinSync {
     use KitchenSinkTwinSync::*;
     use WeekdaysTwinSync::*;

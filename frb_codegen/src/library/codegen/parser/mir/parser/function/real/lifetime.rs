@@ -33,7 +33,10 @@ pub(crate) fn parse_function_lifetime(
             })
             .collect_vec(),
     };
-    log::debug!("parse_function_lifetime name={name} inputs_lifetimes={inputs_lifetimes:?} output_lifetimes={output_lifetimes:?} ans={ans:?}", name = sig.ident);
+    log::debug!(
+        "parse_function_lifetime name={name} inputs_lifetimes={inputs_lifetimes:?} output_lifetimes={output_lifetimes:?} ans={ans:?}",
+        name = sig.ident
+    );
     Ok(ans)
 }
 
@@ -52,8 +55,7 @@ fn ensure_one_lifetime(
         .collect::<HashSet<_>>();
     ensure!(
         all_lifetimes.len() <= 1,
-        "Only support <=1 lifetime specifiers yet, but see {:?}",
-        all_lifetimes
+        "Expected at most one lifetime specifier, found {all_lifetimes:?}"
     );
     Ok(())
 }

@@ -1,7 +1,7 @@
 # Customize Rust library loading
 
 By default, during initialization,
-the flutter_rust_bridge Dart/Flutter code checks places that should contain
+the calivene Dart/Flutter code checks places that should contain
 the compiled Rust library in various scenarios (Flutter real app, Flutter test, Dart test, ...).
 
 However, there is nothing to stop you from customizing this logic.

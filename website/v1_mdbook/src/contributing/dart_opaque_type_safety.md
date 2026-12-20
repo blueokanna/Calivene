@@ -5,12 +5,12 @@
 
 From the moment the opaque type is passed, Rust will own a persistent representation of the dart object (`Dart_PersistentHandle` or `JsValue`).
 This means that while Rust owns `DartOpaque` the object will not be cleared by GC.
-Also flutter_rust_bridge provides a thread-safe drop for `DartOpaque`: Rust delegates the drop to the Dart side using the Dart port.
+Also calivene provides a thread-safe drop for `DartOpaque`: Rust delegates the drop to the Dart side using the Dart port.
 
 
-## Dispose flutter_rust_bridge Api before all `DartOpaques` are cleaned.
+## Dispose calivene Api before all `DartOpaques` are cleaned.
 
-If there is an attempt to delegate the drop to the Dart side after the drop port (Api.dispose()) has been closed. flutter_rust_bridge will issue a warning in the logs, the memory behind the object will leak.
+If there is an attempt to delegate the drop to the Dart side after the drop port (Api.dispose()) has been closed. calivene will issue a warning in the logs, the memory behind the object will leak.
 
 
 ## Example

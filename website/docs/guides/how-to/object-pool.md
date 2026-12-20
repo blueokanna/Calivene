@@ -10,7 +10,7 @@ and there is *no operation* needed to take care of the scenario.
 
 ## (Legacy) Real object pools
 
-However, for legacy reasons (flutter_rust_bridge V1) and for completeness,
+However, for legacy reasons (calivene V1) and for completeness,
 here we also document an alternative solution (object pool):
 By using object pools,
 you only pass around a "object handle" (just a few integers) between Rust and Dart,

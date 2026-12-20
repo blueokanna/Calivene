@@ -66,7 +66,7 @@ fn my_rust_function(data: WhateverType) { ... }
 ### A timer
 
 Credits: [this](https://gist.github.com/Desdaemon/be5da0a1c6b4724f20093ef434959744)
-and [#347](https://github.com/fzyzcjy/flutter_rust_bridge/issues/347).
+and upstream issue #347.
 
 <details>
 
@@ -191,4 +191,4 @@ pub fn f(arr: Vec<StreamSink<i32>>, st: MyStruct) {}
 
 ## Web limitation
 
-Rust-to-Dart streams can be flaky on Web. If you need this combination, please [open an issue](https://github.com/fzyzcjy/flutter_rust_bridge/issues/new/choose).
+Rust-to-Dart streams can be flaky on Web. If you need this combination, please [open an issue](https://github.com/blueokanna/Calivene/issues/new/choose).

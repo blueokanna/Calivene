@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/src/logging/frb_logging.dart';
+import 'package:calivene/src/logging/frb_logging.dart';
 import 'package:logging/logging.dart';
 import 'package:test/test.dart';
 
@@ -121,7 +121,7 @@ void main() {
       expect(receivedRecords.single.level, Level.SEVERE);
       expect(receivedRecords.single.message, 'Error in Rust log stream');
       expect(receivedRecords.single.error, same(error));
-      expect(receivedRecords.single.loggerName, 'flutter_rust_bridge.logging');
+      expect(receivedRecords.single.loggerName, 'calivene.logging');
     } finally {
       Logger.root.level = previousLevel;
       await subscription.cancel();

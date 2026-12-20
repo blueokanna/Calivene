@@ -5,7 +5,7 @@
 #[allow(unused_imports)]
 use crate::frb_generated::RustAutoOpaque;
 use crate::frb_generated::StreamSink;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
@@ -226,7 +226,7 @@ impl NonCloneSimpleTwinNormal {
 pub struct StructWithGoodAndOpaqueFieldTwinNormal {
     pub good: String,
     pub opaque: NonCloneSimpleTwinNormal,
-    // Reproduce https://github.com/fzyzcjy/flutter_rust_bridge/issues/1792#issuecomment-1972804379
+    // Reproduce upstream issue #1792
     pub option_opaque: Option<NonCloneSimpleTwinNormal>,
 }
 

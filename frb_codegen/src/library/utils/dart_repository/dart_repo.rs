@@ -2,10 +2,10 @@ use crate::utils::dart_repository::dart_toolchain::DartToolchain;
 use crate::utils::dart_repository::decode_project_yaml;
 use crate::utils::dart_repository::pubspec::*;
 use anyhow::{Context, anyhow, bail};
-use cargo_metadata::{Version, VersionReq};
 use log::{debug, warn};
 use nextjson::NsonDeserialize;
 use semver::{Comparator, Op};
+use semver::{Version, VersionReq};
 use std::collections::BTreeMap;
 use std::convert::TryFrom;
 use std::fmt::Display;
@@ -163,7 +163,7 @@ impl DartRepository {
         match version {
             DartPackageVersion::Exact(_) if version.matches_requirement(requirement) => Ok(()),
             DartPackageVersion::Range(_) => {
-                bail!("unexpected version range for {package} in {}", filename)
+                bail!("unexpected version range for {package} in {filename}")
             }
             _ => Err(error_invalid_dep(package, manager, requirement)),
         }

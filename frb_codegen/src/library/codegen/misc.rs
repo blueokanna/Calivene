@@ -1,4 +1,4 @@
-use crate::utils::console::{progress_bar_message, SimpleProgressBar};
+use crate::utils::console::{SimpleProgressBar, progress_bar_message};
 use crate::utils::crate_name::CrateName;
 use crate::utils::namespace::Namespace;
 use lazy_static::lazy_static;

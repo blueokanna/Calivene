@@ -1,12 +1,12 @@
 @TestOn('vm')
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/exceptions.dart';
-import 'package:flutter_rust_bridge/src/main_components/api_impl.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/task.dart';
-import 'package:flutter_rust_bridge/src/utils/timeout_handler_mixin.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/exceptions.dart';
+import 'package:calivene/src/main_components/api_impl.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/task.dart';
+import 'package:calivene/src/utils/timeout_handler_mixin.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

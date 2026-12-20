@@ -1,12 +1,12 @@
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
-import 'package:flutter_rust_bridge/src/cli/build_web/executor.dart';
+import 'package:calivene/src/cli/build_web/executor.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
 
 part 'entrypoint.g.dart';
 
-/// {@macro flutter_rust_bridge.cli}
+/// {@macro calivene.cli}
 class BuildWebCommand extends _$ConfigCommand<void> {
   @override
   String get name => 'build-web';
@@ -20,16 +20,16 @@ class BuildWebCommand extends _$ConfigCommand<void> {
   }
 }
 
-/// {@template flutter_rust_bridge.cli}
+/// {@template calivene.cli}
 /// This is mainly used for cli, not for direct function call.
 /// {@endtemplate}
 @CliOptions(createCommand: true)
 class Config {
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(help: 'Root folder of dart package')
   late String? dartRoot;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(
     abbr: 'c',
     help: 'Directory of the rust package',
@@ -37,55 +37,55 @@ class Config {
   )
   late String rustRoot;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(abbr: 'o', help: 'Output path', valueHelp: 'PKG')
   late String? output;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(help: 'Compile in release mode', negatable: false)
   late bool release;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(abbr: 'v', help: 'Display more verbose information')
   late bool verbose;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(help: 'Arguments passed to cargo-build')
   late List<String> cargoBuildArgs;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(help: 'Arguments passed to wasm-bindgen')
   late List<String> wasmBindgenArgs;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(
     help:
         'Override RUSTUP_TOOLCHAIN environment variable when running wasm-pack',
   )
   late String? wasmPackRustupToolchain;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(
     help:
         'Override WebAssembly target Rust compiler flags when running wasm-pack',
   )
   late String? wasmPackRustflags;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(
     help:
         'If specified, compile Dart into JavaScript and use this option as entrypoint',
   )
   late String? dartCompileJsEntrypoint;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(
     help:
         'If specified, compile Dart into WebAssembly and use this option as entrypoint',
   )
   late String? dartCompileWasmEntrypoint;
 
-  /// {@macro flutter_rust_bridge.cli}
+  /// {@macro calivene.cli}
   @CliOption(
     help:
         'Do not automatically install missing tools (wasm-pack, wasm-bindgen-cli)',
@@ -94,13 +94,13 @@ class Config {
   late bool skipToolInstall;
 
   // migrate to `wasmPackArgs`
-  // /// {@macro flutter_rust_bridge.cli}
+  // /// {@macro calivene.cli}
   // @CliOption(
   //   help: 'A comma-separated list of features to pass to `cargo build`.',
   // )
   // late String? features;
   //
-  // /// {@macro flutter_rust_bridge.cli}
+  // /// {@macro calivene.cli}
   // @CliOption(
   //   help: 'Whether to disable all features, useful with --features',
   //   negatable: false,
@@ -108,14 +108,14 @@ class Config {
   // late bool noDefaultFeatures;
 
   // migrate to `wasmPackArgs`
-  // /// {@macro flutter_rust_bridge.cli}
+  // /// {@macro calivene.cli}
   // @CliOption(
   //   help: 'Enable the weak references proposal\n'
   //       'Requires wasm-bindgen in path',
   // )
   // late bool weakRefs;
   //
-  // /// {@macro flutter_rust_bridge.cli}
+  // /// {@macro calivene.cli}
   // @CliOption(
   //   help: 'Enable the reference types proposal\n'
   //       'Requires wasm-bindgen in path',

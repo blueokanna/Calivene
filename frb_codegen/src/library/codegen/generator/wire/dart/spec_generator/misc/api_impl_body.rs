@@ -1,7 +1,7 @@
 use crate::codegen::generator::api_dart;
 use crate::codegen::generator::api_dart::spec_generator::base::ApiDartGenerator;
 use crate::codegen::generator::api_dart::spec_generator::function::{
-    compute_params_str, ApiDartGeneratedFunction,
+    ApiDartGeneratedFunction, compute_params_str,
 };
 use crate::codegen::generator::wire::dart::spec_generator::base::WireDartGeneratorContext;
 use crate::codegen::generator::wire::dart::spec_generator::codec::base::WireDartCodecEntrypoint;
@@ -187,8 +187,8 @@ mod tests {
         MirFuncImplMode, MirFuncInput, MirFuncOutput, MirFuncOwnerInfo,
     };
     use crate::codegen::ir::mir::ident::MirIdent;
-    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::MirType;
+    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::utils::namespace::Namespace;
 
     fn func(mode: MirFuncMode, error: Option<MirType>) -> MirFunc {

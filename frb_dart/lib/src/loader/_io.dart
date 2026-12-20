@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/loader/_common.dart';
-import 'package:flutter_rust_bridge/src/platform_types/_io.dart';
+import 'package:calivene/src/loader/_common.dart';
+import 'package:calivene/src/platform_types/_io.dart';
 import 'package:meta/meta.dart';
 
 /// Load the [ExternalLibrary], with the following cases in mind:
@@ -32,7 +32,7 @@ ExternalLibrary loadExternalLibraryRaw({
 }) {
   // ref
   // * https://flutter.dev/docs/development/platform-integration/c-interop
-  // * https://github.com/fzyzcjy/flutter_rust_bridge/pull/898
+  // * upstream PR #898
   // * https://github.com/flutter/flutter/blob/8b6277e63868c2029f1e2327879b7899be44fbe2/packages/flutter_tools/templates/plugin_ffi/lib/projectName.dart.tmpl#L47-L58
 
   ExternalLibrary openLibrary(
@@ -49,8 +49,9 @@ ExternalLibrary loadExternalLibraryRaw({
         ExternalLibrary.open(path, debugInfo: debugInfo),
   );
 
-  if (Platform.isAndroid || Platform.operatingSystem == 'ohos') {
-    return ExternalLibrary.open('lib$stem.so');
+  final bundledName = bundledLibraryName(Platform.operatingSystem, stem);
+  if (bundledName != null) {
+    return ExternalLibrary.open(bundledName);
   }
 
   if (Platform.isWindows) {
@@ -104,6 +105,15 @@ extension on String {
 }
 
 // coverage:ignore-end
+
+/// Libraries resolved directly by the mobile package's dynamic linker.
+@visibleForTesting
+String? bundledLibraryName(String operatingSystem, String stem) =>
+    switch (operatingSystem) {
+      'ohos' => 'lib${stem.replaceAll('-', '_')}.so',
+      'android' => 'lib$stem.so',
+      _ => null,
+    };
 
 /// Open the library file [name], preferring the packaged copy.
 ///

@@ -1,5 +1,5 @@
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/task.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/task.dart';
 import 'package:meta/meta.dart';
 
 /// Add a timeout to [executeNormal]
@@ -31,7 +31,7 @@ mixin TimeoutHandlerMixin on BaseHandler {
   Duration? get timeLimitForExecuteNormal;
 }
 
-/// Exception when timeout happens using [FlutterRustBridgeTimeoutMixin]
+/// Exception when timeout happens using [CaliveneTimeoutMixin]
 @immutable
 class FrbTimeoutException {
   /// The duration to trigger timeout

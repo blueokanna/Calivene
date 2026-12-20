@@ -10,3 +10,6 @@ license.workspace = true
 nextjson.workspace = true
 rustbinary.workspace = true
 tzcraft.workspace = true
+
+[lints]
+workspace = true

@@ -5,7 +5,7 @@ pub(crate) mod utils;
 use crate::for_generated::{BaseArc, StdArc};
 use std::marker::PhantomData;
 
-/// Please refer to [RustOpaque] for doc.
+/// Shared implementation of the generated `RustOpaque` handle.
 #[repr(transparent)]
 #[derive(Debug)]
 pub struct RustOpaqueBase<T: ?Sized + 'static, A: BaseArc<T>> {
@@ -22,18 +22,19 @@ pub type RustOpaqueNom<T> = RustOpaqueBase<T, StdArc<T>>;
 #[macro_export]
 macro_rules! frb_generated_rust_opaque_def {
     (default_rust_opaque = $default_rust_opaque:ident) => {
-        use $crate::for_generated::StdArc;
         use $crate::RustOpaqueNom;
+        use $crate::for_generated::StdArc;
 
         /// Please refer to `RustOpaque` for doc.
         pub type RustOpaqueMoi<T> = $crate::for_generated::RustOpaqueBase<T, MoiArc<T>>;
 
-        /// A wrapper to support [arbitrary Rust types](https://cjycode.com/flutter_rust_bridge/guides/types/arbitrary).
+        /// Passes arbitrary Rust values through opaque handles.
+        /// See [Calivene’s RustOpaque guide](https://github.com/blueokanna/Calivene/blob/main/website/docs/guides/types/arbitrary/rust-opaque.md).
         pub type RustOpaque<T> = $default_rust_opaque<T>;
     };
 }
 
-// https://github.com/fzyzcjy/flutter_rust_bridge/pull/1574
+// Upstream PR #1574 made DartSafe unnecessary.
 #[deprecated(note = "It is empty trait and can be directly deleted")]
 pub trait DartSafe {}
 

@@ -1,7 +1,7 @@
+use crate::codegen::generator::api_dart::spec_generator::class::ApiDartGeneratedClass;
 use crate::codegen::generator::api_dart::spec_generator::class::field::{
     generate_field_default, generate_field_required_modifier,
 };
-use crate::codegen::generator::api_dart::spec_generator::class::ApiDartGeneratedClass;
 use crate::codegen::generator::api_dart::spec_generator::misc::{
     generate_dart_comments, generate_dart_maybe_implements_exception,
 };
@@ -87,15 +87,14 @@ impl EnumRefApiDartGenerator<'_> {
     }
 
     fn generate_variant_struct_unnamed(&self, st: &MirStruct) -> String {
+        let optional_boundary = optional_boundary_index(&st.fields);
         let types = st
             .fields
             .iter()
             .map(|field| {
                 // If no split, default values are not valid.
-                let default = if optional_boundary_index(&st.fields).is_some() {
-                    {
-                        generate_field_default(field, true, self.context.config.dart_enums_style)
-                    }
+                let default = if optional_boundary.is_some() {
+                    generate_field_default(field, true, self.context.config.dart_enums_style)
                 } else {
                     Default::default()
                 };
@@ -107,7 +106,7 @@ impl EnumRefApiDartGenerator<'_> {
             })
             .collect_vec();
 
-        if let Some(idx) = optional_boundary_index(&st.fields) {
+        if let Some(idx) = optional_boundary {
             let before = &types[..idx];
             let after = &types[idx..];
             format!("{}[{}]", before.join(""), after.join(""))
@@ -175,9 +174,9 @@ mod tests {
     use super::*;
     use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::ident::MirIdent;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::optional::MirTypeOptional;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     fn field(optional: bool) -> MirField {
         MirField {

@@ -3,9 +3,9 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::frb_generated::StreamSink;
-use crate::frb_generated::FLUTTER_RUST_BRIDGE_HANDLER;
-use flutter_rust_bridge::for_generated::BaseThreadPool;
-use flutter_rust_bridge::{frb, transfer};
+use crate::frb_generated::CALIVENE_HANDLER;
+use calivene::for_generated::BaseThreadPool;
+use calivene::{frb, transfer};
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinRustAsync {
@@ -42,7 +42,7 @@ impl ConcatenateWithTwinRustAsync {
         sink: StreamSink<Log2TwinRustAsync>,
     ) {
         let a = self.a.clone();
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..max {
                 sink.add(Log2TwinRustAsync {
                     key,
@@ -54,7 +54,7 @@ impl ConcatenateWithTwinRustAsync {
     }
 
     pub async fn handle_some_stream_sink_at_1_twin_rust_async(&self, sink: StreamSink<u32>) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();
             }
@@ -66,7 +66,7 @@ impl ConcatenateWithTwinRustAsync {
         max: u32,
         sink: StreamSink<Log2TwinRustAsync>,
     ) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..max {
                 sink.add(Log2TwinRustAsync {
                     key,
@@ -78,7 +78,7 @@ impl ConcatenateWithTwinRustAsync {
     }
 
     pub async fn handle_some_static_stream_sink_single_arg_twin_rust_async(sink: StreamSink<u32>) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();
             }

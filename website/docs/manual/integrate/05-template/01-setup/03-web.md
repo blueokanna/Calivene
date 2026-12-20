@@ -16,17 +16,17 @@ curl https://wasm-bindgen.github.io/wasm-pack/installer/init.sh -sSf | sh
 cargo install wasm-pack
 ```
 
-Optionally (but highly recommended), install `flutter_rust_bridge_serve`
+Optionally (but highly recommended), install `calivene_serve`
 to expedite the process of building the WASM binary and setting up HTTP headers:
 
 ```bash
 # in your Flutter/Dart package
-flutter pub add flutter_rust_bridge
+flutter pub add calivene
 # then run this instead of "flutter web -d chrome"
-dart run flutter_rust_bridge:serve
+dart run calivene:serve
 # or install globally
-dart pub global activate flutter_rust_bridge
-flutter_rust_bridge_serve
+dart pub global activate calivene
+calivene_serve
 ```
 
 ## Limitations of WASM

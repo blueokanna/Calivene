@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/platform_types/_io.dart';
-import 'package:flutter_rust_bridge/src/third_party/flutter_foundation_serialization/read_buffer.dart';
-import 'package:flutter_rust_bridge/src/third_party/flutter_foundation_serialization/write_buffer.dart';
+import 'package:calivene/src/platform_types/_io.dart';
+import 'package:calivene/src/third_party/flutter_foundation_serialization/read_buffer.dart';
+import 'package:calivene/src/third_party/flutter_foundation_serialization/write_buffer.dart';
 
 /// Extensions for ReadBuffer
 extension ExtReadBuffer on ReadBuffer {

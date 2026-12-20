@@ -32,8 +32,7 @@ pub fn create(config: CreateConfig) -> anyhow::Result<()> {
     // frb-coverage:ignore-start
     ensure!(
         !dart_root.exists(),
-        "The target folder {:?} already exists. Please use the `integrate` command in this case",
-        dart_root,
+        "The target folder {dart_root:?} already exists. Please use the `integrate` command in this case",
     );
     // frb-coverage:ignore-end
 
@@ -56,7 +55,7 @@ pub fn create(config: CreateConfig) -> anyhow::Result<()> {
         }
     }
 
-    info!("Step: Inject flutter_rust_bridge related code");
+    info!("Step: Inject calivene related code");
     integrator::integrate(IntegrateConfig {
         enable_write_lib: true,
         enable_integration_test: true,
@@ -197,7 +196,11 @@ fn remove_files_in_dir(dir: &Path) -> anyhow::Result<()> {
         if path.is_file() {
             fs::remove_file(&path)?;
         } else if path.is_dir() {
-            bail!("Directory '{:?}' was expected to contain only files but directory '{:?}' was encountered", dir.display(), path.display());
+            bail!(
+                "Directory '{:?}' was expected to contain only files but directory '{:?}' was encountered",
+                dir.display(),
+                path.display()
+            );
         }
     }
     Ok(())
@@ -231,14 +234,18 @@ mod tests {
 
         assert!(dart_root.join("lib").is_dir());
         assert!(dart_root.join("test").is_dir());
-        assert!(fs::read_dir(dart_root.join("lib"))
-            .unwrap()
-            .next()
-            .is_none());
-        assert!(fs::read_dir(dart_root.join("test"))
-            .unwrap()
-            .next()
-            .is_none());
+        assert!(
+            fs::read_dir(dart_root.join("lib"))
+                .unwrap()
+                .next()
+                .is_none()
+        );
+        assert!(
+            fs::read_dir(dart_root.join("test"))
+                .unwrap()
+                .next()
+                .is_none()
+        );
     }
 
     #[test]
@@ -387,11 +394,13 @@ dev_dependencies:
         assert!(!dart_root.join("src").exists());
         assert!(dart_root.join("hook").join("build.dart").exists());
         assert!(dart_root.join("test").join("sample_test.dart").exists());
-        assert!(dart_root
-            .join("example")
-            .join("web")
-            .join("index.html")
-            .exists());
+        assert!(
+            dart_root
+                .join("example")
+                .join("web")
+                .join("index.html")
+                .exists()
+        );
         assert!(dart_root.join("README.md").exists());
         let pubspec = fs::read_to_string(dart_root.join("pubspec.yaml")).unwrap();
         assert!(pubspec.contains("code_assets:"));

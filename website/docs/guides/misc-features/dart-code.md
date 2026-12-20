@@ -61,7 +61,7 @@ Any valid Dart Code for a class body is allowed in the `#[frb(dart_code =...)]`.
 
 ## Works only if rust code is callable
 
-As usual, if a struct is not used by any functions, flutter_rust_bridge will automatically ignore it, avoiding generating useless structs.
+As usual, if a struct is not used by any functions, calivene will automatically ignore it, avoiding generating useless structs.
 This means that, at the current stage, your annotated rust struct needs to be callable by Dart - otherwise no code will be generated.
 This may be improved in the future, i.e. auto detect such scenario and generate code for it (feel free to create an issue if this is needed for you!).
 

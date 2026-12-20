@@ -130,7 +130,9 @@ fn transform_module_by_pub_use_single(
         // frb-coverage:ignore-end
 
         if src_mod.meta.is_public() {
-            log::debug!("transform_module_by_pub_use_single skip `{pub_use_info:?}` since src mod already public");
+            log::debug!(
+                "transform_module_by_pub_use_single skip `{pub_use_info:?}` since src mod already public"
+            );
             return Ok(());
         }
 
@@ -253,7 +255,7 @@ mod tests {
             }],
         );
 
-        // https://github.com/fzyzcjy/flutter_rust_bridge/issues/2102#issuecomment-2179595124
+        // upstream issue #2102
         body(
             "pub use one::two::{x, y, z};",
             vec![
@@ -272,7 +274,7 @@ mod tests {
             ],
         );
 
-        // https://github.com/fzyzcjy/flutter_rust_bridge/issues/2102#issuecomment-2179595124
+        // upstream issue #2102
         body(
             "pub use one::two::{x, u::{v, w}};",
             vec![

@@ -32,7 +32,7 @@ impl AudioParam {
 }
 ```
 
-`flutter_rust_bridge` will not be able to generate code for it, since the return type being a reference type
+`calivene` will not be able to generate code for it, since the return type being a reference type
 is not supported yet (and if implemented, may have problems such as "borrowing for too long").
 However, if we add `#[frb(proxy)]` to the `fn`, then it will work well.
 

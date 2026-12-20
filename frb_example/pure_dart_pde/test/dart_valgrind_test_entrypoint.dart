@@ -12,7 +12,6 @@ import 'api/async_misc_test.dart' as async_misc_test;
 import 'api/async_spawn_test.dart' as async_spawn_test;
 import 'api/attribute_test.dart' as attribute_test;
 import 'api/casted_primitive_test.dart' as casted_primitive_test;
-import 'api/chrono_type_test.dart' as chrono_type_test;
 import 'api/collection_equality_test.dart' as collection_equality_test;
 import 'api/comment_test.dart' as comment_test;
 import 'api/constructor_test.dart' as constructor_test;
@@ -40,6 +39,7 @@ import 'api/misc_no_twin_example_a_test.dart' as misc_no_twin_example_a_test;
 import 'api/misc_no_twin_example_b_test.dart' as misc_no_twin_example_b_test;
 import 'api/misc_type_test.dart' as misc_type_test;
 import 'api/newtype_pattern_test.dart' as newtype_pattern_test;
+import 'api/nextjson_type_test.dart' as nextjson_type_test;
 import 'api/optional_primitive_misc_test.dart' as optional_primitive_misc_test;
 import 'api/optional_test.dart' as optional_test;
 import 'api/ownership_test.dart' as ownership_test;
@@ -72,10 +72,6 @@ import 'api/pseudo_manual/basic_test.dart' as basic_test;
 import 'api/pseudo_manual/basic_twin_rust_async_test.dart'
     as basic_twin_rust_async_test;
 import 'api/pseudo_manual/basic_twin_sync_test.dart' as basic_twin_sync_test;
-import 'api/pseudo_manual/chrono_type_twin_rust_async_test.dart'
-    as chrono_type_twin_rust_async_test;
-import 'api/pseudo_manual/chrono_type_twin_sync_test.dart'
-    as chrono_type_twin_sync_test;
 import 'api/pseudo_manual/collection_equality_twin_rust_async_test.dart'
     as collection_equality_twin_rust_async_test;
 import 'api/pseudo_manual/collection_equality_twin_sync_test.dart'
@@ -130,6 +126,10 @@ import 'api/pseudo_manual/newtype_pattern_twin_rust_async_test.dart'
     as newtype_pattern_twin_rust_async_test;
 import 'api/pseudo_manual/newtype_pattern_twin_sync_test.dart'
     as newtype_pattern_twin_sync_test;
+import 'api/pseudo_manual/nextjson_type_twin_rust_async_test.dart'
+    as nextjson_type_twin_rust_async_test;
+import 'api/pseudo_manual/nextjson_type_twin_sync_test.dart'
+    as nextjson_type_twin_sync_test;
 import 'api/pseudo_manual/optional_primitive_misc_twin_rust_async_test.dart'
     as optional_primitive_misc_twin_rust_async_test;
 import 'api/pseudo_manual/optional_primitive_misc_twin_sync_test.dart'
@@ -162,10 +162,6 @@ import 'api/pseudo_manual/rust_opaque_twin_rust_async_test.dart'
     as rust_opaque_twin_rust_async_test;
 import 'api/pseudo_manual/rust_opaque_twin_sync_test.dart'
     as rust_opaque_twin_sync_test;
-import 'api/pseudo_manual/serde_json_type_twin_rust_async_test.dart'
-    as serde_json_type_twin_rust_async_test;
-import 'api/pseudo_manual/serde_json_type_twin_sync_test.dart'
-    as serde_json_type_twin_sync_test;
 import 'api/pseudo_manual/simple_twin_rust_async_test.dart'
     as simple_twin_rust_async_test;
 import 'api/pseudo_manual/simple_twin_sync_test.dart' as simple_twin_sync_test;
@@ -182,6 +178,10 @@ import 'api/pseudo_manual/type_alias_twin_rust_async_test.dart'
     as type_alias_twin_rust_async_test;
 import 'api/pseudo_manual/type_alias_twin_sync_test.dart'
     as type_alias_twin_sync_test;
+import 'api/pseudo_manual/tzcraft_type_twin_rust_async_test.dart'
+    as tzcraft_type_twin_rust_async_test;
+import 'api/pseudo_manual/tzcraft_type_twin_sync_test.dart'
+    as tzcraft_type_twin_sync_test;
 import 'api/pseudo_manual/uuid_type_twin_rust_async_test.dart'
     as uuid_type_twin_rust_async_test;
 import 'api/pseudo_manual/uuid_type_twin_sync_test.dart'
@@ -191,13 +191,13 @@ import 'api/rust_auto_opaque_test.dart' as rust_auto_opaque_test;
 import 'api/rust_opaque_sync_test.dart' as rust_opaque_sync_test;
 import 'api/rust_opaque_test.dart' as rust_opaque_test;
 import 'api/rust_opaque_web_locking_test.dart' as rust_opaque_web_locking_test;
-import 'api/serde_json_type_test.dart' as serde_json_type_test;
 import 'api/simple_test.dart' as simple_test;
 import 'api/stream_misc_test.dart' as stream_misc_test;
 import 'api/stream_test.dart' as stream_test;
 import 'api/structure_test.dart' as structure_test;
 import 'api/tuple_test.dart' as tuple_test;
 import 'api/type_alias_test.dart' as type_alias_test;
+import 'api/tzcraft_type_test.dart' as tzcraft_type_test;
 import 'api/uuid_type_test.dart' as uuid_type_test;
 
 Future<void> main() async {
@@ -230,7 +230,6 @@ Future<void> callFileEntrypoints({
     async_spawn_test.main,
     attribute_test.main,
     casted_primitive_test.main,
-    chrono_type_test.main,
     collection_equality_test.main,
     comment_test.main,
     constructor_test.main,
@@ -258,6 +257,7 @@ Future<void> callFileEntrypoints({
     misc_no_twin_example_b_test.main,
     misc_type_test.main,
     newtype_pattern_test.main,
+    nextjson_type_test.main,
     optional_primitive_misc_test.main,
     optional_test.main,
     ownership_test.main,
@@ -280,8 +280,6 @@ Future<void> callFileEntrypoints({
     basic_test.main,
     basic_twin_rust_async_test.main,
     basic_twin_sync_test.main,
-    chrono_type_twin_rust_async_test.main,
-    chrono_type_twin_sync_test.main,
     collection_equality_twin_rust_async_test.main,
     collection_equality_twin_sync_test.main,
     comment_twin_rust_async_test.main,
@@ -310,6 +308,8 @@ Future<void> callFileEntrypoints({
     misc_type_twin_sync_test.main,
     newtype_pattern_twin_rust_async_test.main,
     newtype_pattern_twin_sync_test.main,
+    nextjson_type_twin_rust_async_test.main,
+    nextjson_type_twin_sync_test.main,
     optional_primitive_misc_twin_rust_async_test.main,
     optional_primitive_misc_twin_sync_test.main,
     optional_twin_rust_async_test.main,
@@ -329,14 +329,12 @@ Future<void> callFileEntrypoints({
               skipDisposedRustAutoOpaqueArgumentTest,
         ),
     ({bool skipRustLibInit = false}) => rust_auto_opaque_twin_sync_test.main(
-          skipRustLibInit: skipRustLibInit,
-          skipDisposedRustAutoOpaqueArgumentTest:
-              skipDisposedRustAutoOpaqueArgumentTest,
-        ),
+      skipRustLibInit: skipRustLibInit,
+      skipDisposedRustAutoOpaqueArgumentTest:
+          skipDisposedRustAutoOpaqueArgumentTest,
+    ),
     rust_opaque_twin_rust_async_test.main,
     rust_opaque_twin_sync_test.main,
-    serde_json_type_twin_rust_async_test.main,
-    serde_json_type_twin_sync_test.main,
     simple_twin_rust_async_test.main,
     simple_twin_sync_test.main,
     stream_twin_rust_async_test.main,
@@ -346,6 +344,8 @@ Future<void> callFileEntrypoints({
     tuple_twin_sync_test.main,
     type_alias_twin_rust_async_test.main,
     type_alias_twin_sync_test.main,
+    tzcraft_type_twin_rust_async_test.main,
+    tzcraft_type_twin_sync_test.main,
     uuid_type_twin_rust_async_test.main,
     uuid_type_twin_sync_test.main,
     raw_string_test.main,
@@ -353,13 +353,13 @@ Future<void> callFileEntrypoints({
     rust_opaque_sync_test.main,
     rust_opaque_test.main,
     rust_opaque_web_locking_test.main,
-    serde_json_type_test.main,
     simple_test.main,
     stream_misc_test.main,
     stream_test.main,
     structure_test.main,
     tuple_test.main,
     type_alias_test.main,
+    tzcraft_type_test.main,
     uuid_type_test.main,
   ];
 

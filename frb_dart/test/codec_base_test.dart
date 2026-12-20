@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge/src/codec/base.dart';
+import 'package:calivene/src/codec/base.dart';
 import 'package:test/test.dart';
 
 void main() {

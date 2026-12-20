@@ -17,7 +17,7 @@ impl MirTypeTrait for MirTypeDynamic {
     }
 
     fn rust_api_type(&self) -> String {
-        "flutter_rust_bridge::for_generated::DartAbi".to_owned()
+        "calivene::for_generated::DartAbi".to_owned()
     }
 
     fn cloned_getter_semantics_reasonable(&self) -> bool {
@@ -35,10 +35,7 @@ mod tests {
         let ty = MirTypeDynamic;
 
         assert_eq!(ty.safe_ident(), "dartabi");
-        assert_eq!(
-            ty.rust_api_type(),
-            "flutter_rust_bridge::for_generated::DartAbi"
-        );
+        assert_eq!(ty.rust_api_type(), "calivene::for_generated::DartAbi");
         assert!(ty.cloned_getter_semantics_reasonable());
     }
 }

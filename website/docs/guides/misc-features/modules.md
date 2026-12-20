@@ -10,7 +10,7 @@ However, such changes are usually trivial to migrate.
 
 ## Support of modules
 
-Since `flutter_rust_bridge` utilizes cargo-expand to understand the source code,
+Since `calivene` utilizes cargo-expand to understand the source code,
 many Rust module grammar are supported automatically.
 For example, `mod something;` and `mod another_inline_module { ... }` are both allowed.
 

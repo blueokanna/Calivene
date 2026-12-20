@@ -2,7 +2,7 @@
 
 #![allow(clippy::new_without_default)]
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 pub struct ConstructorTranslatableStructTwinNormal {
     pub one: String,

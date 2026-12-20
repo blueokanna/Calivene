@@ -1,8 +1,8 @@
-import 'package:flutter_rust_bridge/src/rust_arc/_common.dart';
-import 'package:flutter_rust_bridge/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/rust_arc/_common.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:meta/meta.dart';
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 abstract class RustOpaqueInterface {
   /// Dispose the underlying `Arc`.
   void dispose();
@@ -22,7 +22,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
 
   set move(bool? move) => _move = move;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @internal
   RustOpaque.frbInternalDcoDecode(
     List<dynamic> wire,
@@ -33,7 +33,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
         staticData: staticData,
       );
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @internal
   RustOpaque.frbInternalSseDecode(
     BigInt ptr,
@@ -55,7 +55,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
          staticData: staticData,
        );
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @internal
   int frbInternalCstEncode({bool? move}) {
     assert(
@@ -68,7 +68,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
     return target.intoRaw();
   }
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @internal
   BigInt frbInternalSseEncode({bool? move}) =>
       BigInt.from(frbInternalCstEncode(move: move)).toUnsigned(64);

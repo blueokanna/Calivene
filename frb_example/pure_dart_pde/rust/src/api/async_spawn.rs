@@ -2,19 +2,19 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use crate::frb_generated::{StreamSink, FLUTTER_RUST_BRIDGE_HANDLER};
+use crate::frb_generated::{StreamSink, CALIVENE_HANDLER};
 
 pub async fn simple_use_async_spawn(arg: String) -> String {
     // ref demo in https://docs.rs/tokio/latest/tokio/task/fn.spawn.html
-    let handle = flutter_rust_bridge::spawn(async move { arg.repeat(2) });
+    let handle = calivene::spawn(async move { arg.repeat(2) });
     handle.await.unwrap()
 }
 
 pub async fn simple_use_async_spawn_blocking(arg: String) -> String {
     // ref demo in https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html
-    let handle = flutter_rust_bridge::spawn_blocking_with(
+    let handle = calivene::spawn_blocking_with(
         move || arg.repeat(2),
-        FLUTTER_RUST_BRIDGE_HANDLER.thread_pool(),
+        CALIVENE_HANDLER.thread_pool(),
     );
     handle.await.unwrap()
 }
@@ -22,7 +22,7 @@ pub async fn simple_use_async_spawn_blocking(arg: String) -> String {
 // NOTE: Often the `spawn` and `spawn_blocking` is enough
 pub async fn simple_use_async_spawn_local(arg: String, sink: StreamSink<String>) {
     let core = || async move {
-        let handle = flutter_rust_bridge::spawn_local(async move { arg.repeat(2) });
+        let handle = calivene::spawn_local(async move { arg.repeat(2) });
         sink.add(handle.await.unwrap()).unwrap();
     };
 

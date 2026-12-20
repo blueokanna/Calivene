@@ -24,7 +24,7 @@ pub(crate) fn report(hints: &[SanityCheckHint]) {
 
     info!(
         "To use the automatically generated getters of the following fields of opaque types, \
-        it is suggested to read https://fzyzcjy.github.io/flutter_rust_bridge/guides/types/arbitrary/rust-auto-opaque/properties to know more details. \
+        it is suggested to read https://github.com/blueokanna/Calivene/blob/main/website/docs/guides/types/arbitrary/rust-auto-opaque/properties.md to know more details. \
         (Related fields: {})",
         hints.iter().map(|x| &x.name).join(", ")
     )
@@ -41,6 +41,7 @@ mod tests {
     use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::ident::MirIdent;
     use crate::codegen::ir::mir::llfetime_aware_type::MirLifetimeAwareType;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::boxed::MirTypeBoxed;
     use crate::codegen::ir::mir::ty::dart_opaque::MirTypeDartOpaque;
     use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
@@ -51,7 +52,6 @@ mod tests {
     use crate::codegen::ir::mir::ty::rust_opaque::{
         MirRustOpaqueInner, MirTypeRustOpaque, RustOpaqueCodecMode,
     };
-    use crate::codegen::ir::mir::ty::MirType;
     use crate::library::codegen::ir::mir::ty::MirTypeTrait;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
@@ -69,11 +69,13 @@ mod tests {
             settings: MirFieldSettings::default(),
         };
 
-        assert!(check_field(
-            &struct_name,
-            &field("value", MirType::Primitive(MirTypePrimitive::F32)),
-        )
-        .is_none());
+        assert!(
+            check_field(
+                &struct_name,
+                &field("value", MirType::Primitive(MirTypePrimitive::F32)),
+            )
+            .is_none()
+        );
         assert_eq!(
             check_field(
                 &struct_name,
@@ -107,25 +109,31 @@ mod tests {
     /// Identifies types whose cloned getter behavior is reasonable.
     #[test]
     fn test_cloned_getter_semantics_reasonable() {
-        assert!(MirType::Boxed(MirTypeBoxed {
-            exist_in_real_api: true,
-            inner: Box::new(MirType::Primitive(MirTypePrimitive::F32))
-        })
-        .cloned_getter_semantics_reasonable());
+        assert!(
+            MirType::Boxed(MirTypeBoxed {
+                exist_in_real_api: true,
+                inner: Box::new(MirType::Primitive(MirTypePrimitive::F32))
+            })
+            .cloned_getter_semantics_reasonable()
+        );
 
-        assert!(MirType::RustOpaque(MirTypeRustOpaque {
-            namespace: Namespace::new_raw("".to_owned()),
-            inner: MirRustOpaqueInner(MirLifetimeAwareType::new("".to_owned())),
-            codec: RustOpaqueCodecMode::Nom,
-            dart_api_type: None,
-            brief_name: true,
-        })
-        .cloned_getter_semantics_reasonable());
+        assert!(
+            MirType::RustOpaque(MirTypeRustOpaque {
+                namespace: Namespace::new_raw("".to_owned()),
+                inner: MirRustOpaqueInner(MirLifetimeAwareType::new("".to_owned())),
+                codec: RustOpaqueCodecMode::Nom,
+                dart_api_type: None,
+                brief_name: true,
+            })
+            .cloned_getter_semantics_reasonable()
+        );
 
-        assert!(MirType::Optional(MirTypeOptional {
-            inner: Box::new(MirType::Primitive(MirTypePrimitive::F32))
-        })
-        .cloned_getter_semantics_reasonable());
+        assert!(
+            MirType::Optional(MirTypeOptional {
+                inner: Box::new(MirType::Primitive(MirTypePrimitive::F32))
+            })
+            .cloned_getter_semantics_reasonable()
+        );
 
         assert!(MirType::Dynamic(MirTypeDynamic).cloned_getter_semantics_reasonable());
 

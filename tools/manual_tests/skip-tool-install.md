@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Verify that `--skip-tool-install` stops `flutter_rust_bridge_codegen` from running `cargo install` for missing tools: `generate` must fail with an install hint instead of installing `cargo-expand`, and `build-web` must fail with an install hint instead of installing `wasm-pack`.
+Verify that `--skip-tool-install` stops `calivene_codegen` from running `cargo install` for missing tools: `generate` must fail with an install hint instead of installing `cargo-expand`, and `build-web` must fail with an install hint instead of installing `wasm-pack`.
 
 ## Source
 
-- Context: [#3468](https://github.com/fzyzcjy/flutter_rust_bridge/issues/3468) (opt out of automatic tool installation), [#3476](https://github.com/fzyzcjy/flutter_rust_bridge/pull/3476)
+- Context: upstream issue #3468 (opt out of automatic tool installation), upstream PR #3476
 - Related docs or skills: `website/docs/quickstart.md`, `frb_codegen/src/library/commands/cargo_expand/real.rs`, `frb_dart/lib/src/cli/build_web/executor.dart`
 
 ## When To Run
@@ -15,7 +15,7 @@ Run this after changing tool detection or auto-install logic for `cargo-expand`,
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: clean checkout with submodules initialized.
 - Required credentials or account state: none.
 - Required device or simulator state: none.
@@ -97,7 +97,7 @@ The test passes when all of the following are true:
 - Step 2 prints `exit=` with a non-zero value and contains this error:
 
   ```text
-  Error: cargo-expand is required but not installed. Install it with `cargo install cargo-expand`, or run without `--skip-tool-install` to let flutter_rust_bridge install it automatically.
+  Error: cargo-expand is required but not installed. Install it with `cargo install cargo-expand`, or run without `--skip-tool-install` to let calivene install it automatically.
   ```
 
 - Step 2 does not contain `Cargo expand is not installed. Automatically install and re-run.`
@@ -131,7 +131,7 @@ The test fails if any of the following happens:
 
 - If step 1 prints a tool path instead of `all tools hidden`, the tool exists in more than one `PATH` directory. Rerun step 1 until `all tools hidden` is printed; each rerun appends the next location to `paths.txt`.
 - If step 2 fails with `Could not find Cargo.toml` or similar, check that the command runs inside `frb_example/dart_minimal`.
-- If step 4 fails because `dart run` cannot find `flutter_rust_bridge`, rerun `(cd frb_example/dart_minimal && dart pub get)`.
+- If step 4 fails because `dart run` cannot find `calivene`, rerun `(cd frb_example/dart_minimal && dart pub get)`.
 - If steps fail to compile on macOS with linker errors such as `unknown architecture`, the Xcode and Command Line Tools SDK versions may not match; record the error and mark the run as blocked.
 
 ## Cleanup

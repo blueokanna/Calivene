@@ -1,11 +1,11 @@
 # Stack Traces
 
 :::tip
-This is standard Rust behavior, and is unrelated to flutter_rust_bridge.
+This is standard Rust behavior, and is unrelated to calivene.
 However, we do provide defaults to be "battery included".
 
-If using the template by `flutter_rust_bridge_codegen create/integrate`, this is already configured by default,
-via the auto-generated call to `flutter_rust_bridge::setup_default_user_utils()`.
+If using the template by `calivene_codegen create/integrate`, this is already configured by default,
+via the auto-generated call to `calivene::setup_default_user_utils()`.
 :::
 
 ## Errors (`Result`)
@@ -31,6 +31,6 @@ This will be especially useful for your app in production.
 ## Behavior on Windows
 
 It seems that Rust+Windows(+Flutter) does not handle stack traces well,
-which is not a bug of flutter_rust_bridge, but something on upstream.
+which is not a bug of calivene, but something on upstream.
 
-The current discussions and workarounds are in https://github.com/fzyzcjy/flutter_rust_bridge/issues/2200.
+The current discussions and workarounds are in upstream issue #2200.

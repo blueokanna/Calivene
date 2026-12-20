@@ -5,7 +5,7 @@ When having a large project, it is often insufficient to put everything in a sin
 Basically, just specify all input Rust files and all output locations and we are done. Here is an example:
 
 ```shell
-flutter_rust_bridge_codegen \
+calivene_codegen \
   --rust-input "$REPO_DIR/native/src/api_1.rs" "$REPO_DIR/native/src/api_2.rs" \
   --dart-output "$REPO_DIR/lib/bridge_generated_api_1.dart" "$REPO_DIR/lib/bridge_generated_api_2.dart" \
   --class-name ApiClass1 ApiClass2 \

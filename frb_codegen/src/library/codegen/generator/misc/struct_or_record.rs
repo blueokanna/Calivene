@@ -39,8 +39,8 @@ mod tests {
     use crate::codegen::generator::codec::sse::lang::{dart::DartLang, rust::RustLang};
     use crate::codegen::ir::mir::field::MirFieldSettings;
     use crate::codegen::ir::mir::ident::MirIdent;
-    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::MirType;
+    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 
     fn field() -> MirField {
         MirField {

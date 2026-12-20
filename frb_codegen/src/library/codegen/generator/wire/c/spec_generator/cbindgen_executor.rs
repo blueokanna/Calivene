@@ -1,7 +1,7 @@
 use crate::codegen::generator::misc::path_texts::PathTexts;
 use crate::codegen::generator::wire::c::internal_config::GeneratorWireCInternalConfig;
 use crate::codegen::misc::GeneratorProgressBarPack;
-use crate::library::commands::cbindgen::{cbindgen, CbindgenArgs};
+use crate::library::commands::cbindgen::generate_header;
 use crate::utils::file_utils::temp_change_file;
 
 pub(crate) fn execute(
@@ -16,22 +16,18 @@ pub(crate) fn execute(
         .0
         .iter()
         .map(|rust_output_text| {
-            temp_change_file(rust_output_text.path.clone(), |_| {
-                rust_output_text.text.all_code()
-            })
+            temp_change_file(
+                rust_output_text.path.clone(),
+                &rust_output_text.text.all_code(),
+            )
         })
         .collect::<anyhow::Result<Vec<_>>>()?;
 
-    let ans = cbindgen(CbindgenArgs {
-        rust_crate_dir: &config.rust_crate_dir,
-        c_struct_names: extern_struct_names,
-        exclude_symbols: vec![],
-        after_includes: EXTRA_CODE.to_owned(),
-    })?;
-
-    drop(changed_file_handles); // do not drop too early
-
-    Ok(ans)
+    let result = generate_header(&config.rust_crate_dir, extern_struct_names, EXTRA_CODE);
+    for change in changed_file_handles {
+        change.restore()?;
+    }
+    result
 }
 
 // Please keep in sync with frb_rust and allo-isolate

@@ -1,16 +1,19 @@
 use crate::enum_map;
+use crate::utils::nson::string_enum;
 use anyhow::bail;
-use serde::Serialize;
 use std::convert::{TryFrom, TryInto};
 use strum_macros::{Display, EnumIter};
 
-#[derive(Debug, Clone, Copy, Eq, PartialEq, EnumIter, Display, Serialize, Hash)]
+#[derive(Debug, Clone, Copy, Eq, PartialEq, EnumIter, Display, Hash)]
 pub enum Target {
     Io,
     Web,
 }
 
-#[derive(Debug, Clone, Copy, Eq, PartialEq, EnumIter, Display, Serialize, Hash)]
+string_enum!(Target { Io => "Io", Web => "Web" });
+string_enum!(TargetOrCommon { Common => "Common", Io => "Io", Web => "Web" });
+
+#[derive(Debug, Clone, Copy, Eq, PartialEq, EnumIter, Display, Hash)]
 pub enum TargetOrCommon {
     Common,
     Io,

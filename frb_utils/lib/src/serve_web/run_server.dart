@@ -3,8 +3,8 @@
 import 'dart:io';
 
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:flutter_rust_bridge_utils/src/commands/serve_web_command.dart';
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_utils/src/commands/serve_web_command.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart';
 import 'package:shelf_static/shelf_static.dart';
@@ -35,7 +35,7 @@ Future<String> runServer(
         headers: {
           'Cross-Origin-Opener-Policy': 'same-origin',
           // TODO add back this flag `shouldRelaxCoep` after refactor
-          // See https://github.com/fzyzcjy/flutter_rust_bridge/issues/1618 for details
+          // See upstream issue #1618 for details
           'Cross-Origin-Embedder-Policy': 'require-corp',
           // shouldRelaxCoep ? 'credentialless' : 'require-corp',
           // TODO rm

@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:meta/meta.dart';
 
 enum QuickstartSmokeTarget { web, desktop, android, ios }

@@ -7,8 +7,8 @@ use crate::codegen::generator::wire::rust::spec_generator::extern_func::{
 };
 use crate::codegen::generator::wire::rust::spec_generator::misc::ty::WireRustGeneratorMiscTrait;
 use crate::codegen::generator::wire::rust::spec_generator::output_code::WireRustOutputCode;
-use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::codegen::ir::mir::ty::MirTypeTrait;
+use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::utils::namespace::Namespace;
 use itertools::Itertools;
 
@@ -27,12 +27,14 @@ impl WireRustGeneratorMiscTrait for RustOpaqueWireRustGenerator<'_> {
                         "rust_arc_{op}_strong_count_{}",
                         self.mir.safe_ident()
                     ),
-                    params: vec![ExternFuncParam {
-                        name: "ptr".to_owned(),
-                        rust_type: "*const std::ffi::c_void".to_owned(),
-                        dart_type: "int".into(),
-                    }
-                    .clone()],
+                    params: vec![
+                        ExternFuncParam {
+                            name: "ptr".to_owned(),
+                            rust_type: "*const std::ffi::c_void".to_owned(),
+                            dart_type: "int".into(),
+                        }
+                        .clone(),
+                    ],
                     return_type: None,
                     body: generate_maybe_unsafe(
                         &format!(
@@ -51,7 +53,7 @@ impl WireRustGeneratorMiscTrait for RustOpaqueWireRustGenerator<'_> {
 
         let common = if self.mir.codec == RustOpaqueCodecMode::Moi {
             format!(
-                "flutter_rust_bridge::frb_generated_moi_arc_impl_value!({});\n",
+                "calivene::frb_generated_moi_arc_impl_value!({});\n",
                 self.mir.inner.0.with_static_lifetime()
             )
         } else {

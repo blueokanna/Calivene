@@ -2,16 +2,16 @@ use crate::codegen::generator::acc::Acc;
 use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::wire::rust::spec_generator::codec::cst::base::*;
 use crate::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::misc::{
-    generate_class_from_fields, JS_VALUE,
+    JS_VALUE, generate_class_from_fields,
 };
 use crate::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::ty::WireRustCodecCstGeneratorDecoderTrait;
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::{
     ExternFunc, ExternFuncParam,
 };
 use crate::codegen::generator::wire::rust::spec_generator::output_code::WireRustOutputCode;
+use crate::codegen::ir::mir::ty::MirTypeTrait;
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::primitive_list::MirTypePrimitiveList;
-use crate::codegen::ir::mir::ty::MirTypeTrait;
 
 impl WireRustCodecCstGeneratorDecoderTrait for PrimitiveListWireRustCodecCstGenerator<'_> {
     fn generate_decoder_class(&self) -> Option<WireRustOutputCode> {
@@ -35,8 +35,8 @@ impl WireRustCodecCstGeneratorDecoderTrait for PrimitiveListWireRustCodecCstGene
             web: self.mir.strict_dart_type.then(|| "self.into_vec()".into()),
             io: Some(
                 "unsafe {
-                    let wrap = flutter_rust_bridge::for_generated::box_from_leak_ptr(self);
-                    flutter_rust_bridge::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
+                    let wrap = calivene::for_generated::box_from_leak_ptr(self);
+                    calivene::for_generated::vec_from_leak_ptr(wrap.ptr, wrap.len)
                 }"
                 .into(),
             ),
@@ -85,8 +85,8 @@ impl WireRustCodecCstGeneratorDecoderTrait for PrimitiveListWireRustCodecCstGene
                     self.rust_wire_type(Target::Io)
                 )),
                 body: format!(
-                    "let ans = {} {{ ptr: flutter_rust_bridge::for_generated::new_leak_vec_ptr(Default::default(), len), len }};
-                    flutter_rust_bridge::for_generated::new_leak_box_ptr(ans)",
+                    "let ans = {} {{ ptr: calivene::for_generated::new_leak_vec_ptr(Default::default(), len), len }};
+                    calivene::for_generated::new_leak_box_ptr(ans)",
                     self.rust_wire_type(Target::Io),
                 ),
                 target: Target::Io,
@@ -114,23 +114,21 @@ impl WireRustCodecCstGeneratorDecoderTrait for PrimitiveListWireRustCodecCstGene
 
 fn rust_web_wire_type(mir: &MirTypePrimitiveList) -> &str {
     match &mir.primitive {
-        MirTypePrimitive::U8 => "flutter_rust_bridge::for_generated::js_sys::Uint8Array",
-        MirTypePrimitive::I8 => "flutter_rust_bridge::for_generated::js_sys::Int8Array",
-        MirTypePrimitive::U16 => "flutter_rust_bridge::for_generated::js_sys::Uint16Array",
-        MirTypePrimitive::I16 => "flutter_rust_bridge::for_generated::js_sys::Int16Array",
+        MirTypePrimitive::U8 => "calivene::for_generated::js_sys::Uint8Array",
+        MirTypePrimitive::I8 => "calivene::for_generated::js_sys::Int8Array",
+        MirTypePrimitive::U16 => "calivene::for_generated::js_sys::Uint16Array",
+        MirTypePrimitive::I16 => "calivene::for_generated::js_sys::Int16Array",
         MirTypePrimitive::U32 | MirTypePrimitive::Usize => {
-            "flutter_rust_bridge::for_generated::js_sys::Uint32Array"
+            "calivene::for_generated::js_sys::Uint32Array"
         }
         MirTypePrimitive::I32 | MirTypePrimitive::Isize => {
-            "flutter_rust_bridge::for_generated::js_sys::Int32Array"
+            "calivene::for_generated::js_sys::Int32Array"
         }
-        MirTypePrimitive::U64 => "flutter_rust_bridge::for_generated::js_sys::BigUint64Array",
-        MirTypePrimitive::I64 => "flutter_rust_bridge::for_generated::js_sys::BigInt64Array",
-        MirTypePrimitive::F32 => "flutter_rust_bridge::for_generated::js_sys::Float32Array",
-        MirTypePrimitive::F64 => "flutter_rust_bridge::for_generated::js_sys::Float64Array",
-        MirTypePrimitive::Bool | MirTypePrimitive::Unit => {
-            "flutter_rust_bridge::for_generated::js_sys::Array"
-        }
+        MirTypePrimitive::U64 => "calivene::for_generated::js_sys::BigUint64Array",
+        MirTypePrimitive::I64 => "calivene::for_generated::js_sys::BigInt64Array",
+        MirTypePrimitive::F32 => "calivene::for_generated::js_sys::Float32Array",
+        MirTypePrimitive::F64 => "calivene::for_generated::js_sys::Float64Array",
+        MirTypePrimitive::Bool | MirTypePrimitive::Unit => "calivene::for_generated::js_sys::Array",
     }
 }
 

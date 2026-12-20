@@ -1,9 +1,10 @@
 use crate::misc::FvmInstallMode;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct PolisherInternalConfig {
+    #[njson(with = "crate::utils::nson::path")]
     pub duplicated_c_output_path: Vec<PathBuf>,
     pub dart_format_line_length: u32,
     pub dart_format: bool,
@@ -13,10 +14,15 @@ pub(crate) struct PolisherInternalConfig {
     pub build_runner: bool,
     pub enable_build_runner_filter: bool,
     pub web_enabled: bool,
+    #[njson(with = "crate::utils::nson::path")]
     pub dart_output: PathBuf,
+    #[njson(with = "crate::utils::nson::path")]
     pub dart_root: PathBuf,
+    #[njson(with = "crate::utils::nson::path")]
     pub rust_crate_dir: PathBuf,
+    #[njson(with = "crate::utils::nson::path")]
     pub rust_output_path: PathBuf,
+    #[njson(with = "crate::utils::nson::path")]
     pub c_output_path: Option<PathBuf>,
     pub enable_auto_upgrade: bool,
     pub fvm_install_mode: FvmInstallMode,
@@ -30,7 +36,7 @@ mod tests {
 
     /// Round-trips the polisher declaration without invoking polishing commands.
     #[test]
-    fn test_polisher_internal_config_is_a_serde_declaration_carrier() {
+    fn polisher_config_round_trips_through_nextjson() {
         let config = PolisherInternalConfig {
             duplicated_c_output_path: vec![PathBuf::from("duplicate.h")],
             dart_format_line_length: 100,
@@ -50,9 +56,9 @@ mod tests {
             fvm_install_mode: FvmInstallMode::Skip,
         };
 
-        let encoded = serde_json::to_string(&config).unwrap();
+        let encoded = nextjson::to_string(&config).unwrap();
         assert_eq!(
-            serde_json::from_str::<PolisherInternalConfig>(&encoded).unwrap(),
+            nextjson::from_str::<PolisherInternalConfig>(&encoded).unwrap(),
             config
         );
     }

@@ -7,11 +7,11 @@ use crate::codegen::ir::mir::ty::rust_opaque::{
     MirRustOpaqueInner, MirTypeRustOpaque, RustOpaqueCodecMode,
 };
 use crate::codegen::ir::mir::ty::{MirType, MirTypeTrait};
+use crate::codegen::parser::mir::parser::ty::TypeParserWithContext;
 use crate::codegen::parser::mir::parser::ty::path_data::extract_path_data;
 use crate::codegen::parser::mir::parser::ty::rust_opaque::{
     GeneralizedRustOpaqueParserInfo, RustOpaqueParserTypeInfo,
 };
-use crate::codegen::parser::mir::parser::ty::TypeParserWithContext;
 use crate::utils::namespace::Namespace;
 use anyhow::Result;
 use lazy_static::lazy_static;
@@ -126,7 +126,7 @@ fn parse_type_rust_auto_opaque_common_raw(
             // TODO when all usages of a type do not require `&mut`, can drop this Mutex
             // TODO similarly, can use std instead of `tokio`'s lock
             inner: MirRustOpaqueInner(MirLifetimeAwareType::new(format!(
-                "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<{inner_str}>"
+                "calivene::for_generated::RustAutoOpaqueInner<{inner_str}>"
             ))),
             codec,
             dart_api_type,

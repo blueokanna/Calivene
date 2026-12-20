@@ -1,0 +1,43 @@
+// NOTE: This file is mimicking how a human developer writes tests,
+// and is auto-generated from `nextjson_type.rs` by frb_internal
+// Please do not modify manually, but modify the origin and re-run frb_internal generator
+
+use calivene::nextjson;
+
+#[derive(Debug, Clone)]
+pub struct FeatureNextJsonTwinSse {
+    pub data: nextjson::Value,
+}
+
+#[calivene::frb(serialize)]
+pub fn handle_next_json_value_twin_sse(val: nextjson::Value) -> anyhow::Result<nextjson::Value> {
+    Ok(val)
+}
+
+#[calivene::frb(serialize)]
+pub fn handle_option_next_json_value_twin_sse(
+    val: Option<nextjson::Value>,
+) -> anyhow::Result<Option<nextjson::Value>> {
+    Ok(val)
+}
+
+#[calivene::frb(serialize)]
+pub fn handle_vec_next_json_value_twin_sse(
+    val: Vec<nextjson::Value>,
+) -> anyhow::Result<Vec<nextjson::Value>> {
+    Ok(val)
+}
+
+#[calivene::frb(serialize)]
+pub fn handle_map_next_json_value_twin_sse(
+    val: std::collections::HashMap<String, nextjson::Value>,
+) -> anyhow::Result<std::collections::HashMap<String, nextjson::Value>> {
+    Ok(val)
+}
+
+#[calivene::frb(serialize)]
+pub fn handle_nested_next_json_value_twin_sse(
+    wrapper: FeatureNextJsonTwinSse,
+) -> anyhow::Result<FeatureNextJsonTwinSse> {
+    Ok(wrapper)
+}

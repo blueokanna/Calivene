@@ -1,23 +1,23 @@
 import 'dart:io';
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 String err(String msg) {
   // return stderr.supportsAnsiEscapes ? Colorize(msg).red().bold().toString() : msg; // #1262
   return msg;
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 void eprint([Object? msg = 'unspecified']) {
   stderr.writeln('${err('error')}: $msg');
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 Never bail([String? message]) {
   eprint(message);
   exit(1);
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 Future<String> findDartPackageDirectory(String startingDir) async {
   var tentativeDir = Directory(startingDir);
   while (!_isRootDir(tentativeDir)) {

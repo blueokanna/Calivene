@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/pubspec_normalizer.dart';
+import 'package:calivene_internal/src/makefile_dart/pubspec_normalizer.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -21,19 +21,14 @@ environment:
       },
     );
 
-    test('pubspec lock normalization keeps Dart $version app floor stable', () {
-      expect(
-        normalizePubspecLockText('''
+    test('preserves the resolved Dart $version and Flutter requirements', () {
+      final lock =
+          '''
 sdks:
   dart: ">=$version <4.0.0"
   flutter: ">=3.18.0-18.0.pre.54"
-'''),
-        '''
-sdks:
-  dart: ">=3.11.0 <4.0.0"
-  flutter: ">=3.18.0-18.0.pre.54"
-''',
-      );
+''';
+      expect(normalizePubspecLockText(lock), lock);
     });
   }
 
@@ -53,38 +48,33 @@ dependencies:
   $package: ^1.1.0
 ''',
       );
-      expect(
-        normalizePubspecLockText('''
+      final lock =
+          '''
 packages:
   $package:
     dependency: "direct main"
 sdks:
   dart: ">=3.14.0 <4.0.0"
-'''),
-        '''
-packages:
-  $package:
-    dependency: "direct main"
-sdks:
-  dart: ">=3.13.0 <4.0.0"
-''',
-      );
+''';
+      expect(normalizePubspecLockText(lock), lock);
     });
   }
 
-  test('pubspec lock normalization keeps older example floor stable', () {
-    expect(
-      normalizePubspecLockText('''
+  test('preserves prerelease SDK bounds when replacing a mirror URL', () {
+    for (final sdk in ['3.10.0-0', '3.11.0-0']) {
+      final lock =
+          '''
+description:
+  url: "https://pub.flutter-io.cn"
 sdks:
-  dart: ">=3.11.0-0 <4.0.0"
+  dart: ">=$sdk <4.0.0"
   flutter: ">=3.18.0-18.0.pre.54"
-'''),
-      '''
-sdks:
-  dart: ">=3.9.2 <4.0.0"
-  flutter: ">=3.18.0-18.0.pre.54"
-''',
-    );
+''';
+      expect(
+        normalizePubspecLockText(lock),
+        lock.replaceFirst('pub.flutter-io.cn', 'pub.dev'),
+      );
+    }
   });
 
   test('pubspec lock normalization canonicalizes pub host', () {
@@ -128,7 +118,7 @@ environment:
 ''');
     expect(File('${package.path}/pubspec.lock').readAsStringSync(), '''
 sdks:
-  dart: ">=3.11.0 <4.0.0"
+  dart: ">=3.13.0 <4.0.0"
 ''');
   });
 

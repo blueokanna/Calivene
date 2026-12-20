@@ -1,5 +1,5 @@
 use crate::auxiliary::sample_types::MySize;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 #[derive(Debug, Clone)]

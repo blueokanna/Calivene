@@ -9,7 +9,7 @@ pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 use crate::frb_generated::{RustOpaque, RustOpaqueMoi};
 use anyhow::Result;
 #[allow(unused_imports)]
-use flutter_rust_bridge::{opaque_dyn, RustOpaqueNom};
+use calivene::{opaque_dyn, RustOpaqueNom};
 use std::fmt::Debug;
 use std::ops::Deref;
 pub use std::sync::{Mutex, RwLock};
@@ -42,14 +42,14 @@ pub struct OpaqueNestedTwinSyncMoi {
     pub second: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>,
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn create_opaque_twin_sync_moi() -> crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi> {
     crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncMoi(HideDataRaw::new()))
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn create_option_opaque_twin_sync_moi(
     opaque: Option<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>>,
 ) -> Option<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>> {
@@ -57,12 +57,12 @@ pub fn create_option_opaque_twin_sync_moi(
 }
 
 // TODO about sync
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(sync)] pub fn sync_create_opaque_twin_sync_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>> {
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(sync)] pub fn sync_create_opaque_twin_sync_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>> {
 //     SyncReturn(crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncMoi(HideDataRaw::new())))
 // }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn create_array_opaque_enum_twin_sync_moi() -> [EnumOpaqueTwinSyncMoi; 5] {
     [
         EnumOpaqueTwinSyncMoi::Struct(crate::frb_generated::RustOpaqueMoi::new(
@@ -79,8 +79,8 @@ pub fn create_array_opaque_enum_twin_sync_moi() -> [EnumOpaqueTwinSyncMoi; 5] {
     ]
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn run_enum_opaque_twin_sync_moi(opaque: EnumOpaqueTwinSyncMoi) -> String {
     match opaque {
         EnumOpaqueTwinSyncMoi::Struct(s) => s.0.hide_data(),
@@ -96,16 +96,16 @@ pub fn run_enum_opaque_twin_sync_moi(opaque: EnumOpaqueTwinSyncMoi) -> String {
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn run_opaque_twin_sync_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>,
 ) -> String {
     opaque.0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn run_opaque_with_delay_twin_sync_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>,
 ) -> String {
@@ -117,8 +117,8 @@ pub fn run_opaque_with_delay_twin_sync_moi(
     opaque.0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn opaque_array_twin_sync_moi() -> [crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>; 2]
 {
     [
@@ -128,13 +128,13 @@ pub fn opaque_array_twin_sync_moi() -> [crate::frb_generated::RustOpaqueMoi<Hide
 }
 
 // TODO about sync
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(sync)] pub fn sync_create_non_clone_twin_sync_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinSyncMoi>> {
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(sync)] pub fn sync_create_non_clone_twin_sync_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinSyncMoi>> {
 //     SyncReturn(crate::frb_generated::RustOpaqueMoi::new(NonCloneDataTwinSyncMoi::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn run_non_clone_twin_sync_moi(
     clone: crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinSyncMoi>,
 ) -> String {
@@ -143,8 +143,8 @@ pub fn run_non_clone_twin_sync_moi(
     clone.clone().0.hide_data()
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn opaque_array_run_twin_sync_moi(
     data: [crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>; 2],
 ) {
@@ -153,8 +153,8 @@ pub fn opaque_array_run_twin_sync_moi(
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn opaque_vec_twin_sync_moi() -> Vec<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>> {
     vec![
         crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncMoi(HideDataRaw::new())),
@@ -162,8 +162,8 @@ pub fn opaque_vec_twin_sync_moi() -> Vec<crate::frb_generated::RustOpaqueMoi<Hid
     ]
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn opaque_vec_run_twin_sync_moi(
     data: Vec<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>>,
 ) {
@@ -172,8 +172,8 @@ pub fn opaque_vec_run_twin_sync_moi(
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn create_nested_opaque_twin_sync_moi() -> OpaqueNestedTwinSyncMoi {
     OpaqueNestedTwinSyncMoi {
         first: crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncMoi(HideDataRaw::new())),
@@ -181,15 +181,15 @@ pub fn create_nested_opaque_twin_sync_moi() -> OpaqueNestedTwinSyncMoi {
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn run_nested_opaque_twin_sync_moi(opaque: OpaqueNestedTwinSyncMoi) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn unwrap_rust_opaque_twin_sync_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncMoi>,
 ) -> Result<String> {
@@ -202,8 +202,8 @@ pub fn unwrap_rust_opaque_twin_sync_moi(
 /// Function to check the code generator.
 /// FrbOpaqueReturn must be only return type.
 /// FrbOpaqueReturn must not be used as an argument.
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(sync)]
 pub fn frb_generator_test_twin_sync_moi(
 ) -> crate::frb_generated::RustOpaqueMoi<FrbOpaqueReturnTwinSyncMoi> {
     panic!("dummy code");

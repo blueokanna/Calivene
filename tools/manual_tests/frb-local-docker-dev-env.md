@@ -15,7 +15,7 @@ Run this after changing the FRB Docker image, devcontainer setup, per-worktree D
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: clean checkout with submodules initialized. Intentional local changes are allowed only if the execution record lists them.
 - Required credentials or account state: Docker must be able to pull or use the configured FRB development image. Docker Hub credentials are required only if the local setup needs authenticated pulls.
 - Required device or simulator state: none. This test does not require Android devices, Android emulators, iOS simulators, or visible desktop GUI sessions.

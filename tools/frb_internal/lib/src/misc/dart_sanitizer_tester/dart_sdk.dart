@@ -3,9 +3,9 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
 import 'package:path/path.dart' as path;
 
 const kDefaultSanitizedDartReleaseName = 'Build_2026.11.28_06-10-46';
@@ -273,7 +273,7 @@ Future<void> _downloadSanitizedDartArtifactToFile({
         headers: {
           HttpHeaders.authorizationHeader: 'Bearer $token',
           HttpHeaders.acceptHeader: 'application/octet-stream',
-          HttpHeaders.userAgentHeader: 'flutter-rust-bridge-ci',
+          HttpHeaders.userAgentHeader: 'calivene-ci',
         },
       ),
     );
@@ -292,7 +292,7 @@ Future<int> _findGitHubReleaseAssetId({
       headers: {
         HttpHeaders.authorizationHeader: 'Bearer $token',
         HttpHeaders.acceptHeader: 'application/vnd.github+json',
-        HttpHeaders.userAgentHeader: 'flutter-rust-bridge-ci',
+        HttpHeaders.userAgentHeader: 'calivene-ci',
       },
     ),
   );

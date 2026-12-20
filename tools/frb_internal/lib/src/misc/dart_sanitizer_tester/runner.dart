@@ -2,10 +2,10 @@
 
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/dart_sdk.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/dart_sdk.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
 import 'package:path/path.dart' as path;
 
 // for rust san also ref

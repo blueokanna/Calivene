@@ -2,11 +2,22 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/cli/build_web/executor.dart';
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
+import 'package:calivene/src/cli/build_web/executor.dart';
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Web compiler override takes precedence over the CI pin and host', () {
+    const env = {
+      'CALIVENE_WASM_TOOLCHAIN': 'nightly-2026-11-08',
+      'RUSTUP_TOOLCHAIN': 'stable',
+    };
+    expect(resolveWasmToolchain(null, env), 'nightly-2026-11-08');
+    expect(resolveWasmToolchain('custom', env), 'custom');
+    expect(resolveWasmToolchain(null, const {'RUSTUP_TOOLCHAIN': 'stable'}), 'nightly');
+    expect(resolveWasmToolchain(null, const {'CALIVENE_WASM_TOOLCHAIN': '  '}), 'nightly');
+  });
+
   test('wasm-pack retains unrelated wrappers without cargo llvm-cov', () {
     expect(
       computeWasmPackRemovedParentEnvKeys(const {'RUSTC_WRAPPER': 'sccache'}),
@@ -198,7 +209,10 @@ void main() {
         containsAllInOrder(['--out-name', 'demo_crate']),
       );
       expect(wasmPack.arguments, containsAll(['--features', 'demo_feature']));
-      expect(wasmPack.env, containsPair('RUSTUP_TOOLCHAIN', 'nightly'));
+      expect(
+        wasmPack.env,
+        containsPair('RUSTUP_TOOLCHAIN', resolveWasmToolchain(null, Platform.environment)),
+      );
       expect(
         wasmPack.env,
         containsPair(

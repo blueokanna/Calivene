@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Verify that a flutter_rust_bridge checkout is usable at the most basic level: the repository is clean, submodules are initialized, and the internal development entrypoint can start and print help.
+Verify that a calivene checkout is usable at the most basic level: the repository is clean, submodules are initialized, and the internal development entrypoint can start and print help.
 
 ## Source
 
@@ -15,7 +15,7 @@ Run this as a lightweight smoke test after cloning a new checkout, switching to 
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: upstream checkout (historical report)
 - Required branch state: clean checkout with submodules initialized.
 - Required credentials or account state: none.
 - Required device or simulator state: none.

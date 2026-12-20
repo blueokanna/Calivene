@@ -1,8 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/codec/sse.dart';
-import 'package:flutter_rust_bridge/src/exceptions.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/codec/sse.dart';
+import 'package:calivene/src/exceptions.dart';
+import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -76,6 +77,45 @@ void main() {
     expect(decoded.offsetInBytes, bytes.offsetInBytes + 1);
     bytes[2] = 48;
     expect(decoded, [12, 48]);
+  });
+
+  test(
+    'Aligned 64-bit results share storage only when borrowing is enabled',
+    () {
+      final bytes = ByteData(16);
+      final maxUnsigned = (BigInt.one << 64) - BigInt.one;
+      final minSigned = -(BigInt.one << 63);
+      byteDataSetUint64(bytes, 0, maxUnsigned, Endian.host);
+      byteDataSetInt64(bytes, 8, minSigned, Endian.host);
+
+      final borrowed = SseDeserializer(bytes, copyLists: false).buffer;
+      final owned = SseDeserializer(bytes).buffer;
+      final borrowedUnsigned = borrowed.getUint64List(1);
+      final borrowedSigned = borrowed.getInt64List(1);
+      final ownedUnsigned = owned.getUint64List(1);
+      final ownedSigned = owned.getInt64List(1);
+
+      expect(borrowedUnsigned.single, maxUnsigned);
+      expect(borrowedSigned.single, minSigned);
+      borrowedUnsigned[0] = BigInt.from(42);
+      byteDataSetInt64(bytes, 8, -BigInt.one, Endian.host);
+      expect(byteDataGetUint64(bytes, 0, Endian.host), BigInt.from(42));
+      expect(borrowedSigned.single, -BigInt.one);
+      expect(ownedUnsigned.single, maxUnsigned);
+      expect(ownedSigned.single, minSigned);
+    },
+  );
+
+  test('Unaligned 64-bit reads preserve payload boundaries', () {
+    final bytes = ByteData(10)..setUint8(9, 42);
+    byteDataSetInt64(bytes, 1, -BigInt.one, Endian.host);
+    final buffer = SseDeserializer(bytes, copyLists: false).buffer;
+    buffer.getUint8();
+
+    expect(() => buffer.getInt64List(2), throwsRangeError);
+    expect(buffer.getInt64List(1).single, -BigInt.one);
+    expect(buffer.getUint8(), 42);
+    expect(buffer.hasRemaining, isFalse);
   });
 
   test('SseCodec fallback reports DCO panic messages', () {

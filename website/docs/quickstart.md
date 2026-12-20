@@ -8,7 +8,7 @@ import TabItem from '@theme/TabItem';
 If you like to setup in one command:
 
 ```shell
-cargo install flutter_rust_bridge_codegen && flutter_rust_bridge_codegen create my_app && cd my_app && flutter run
+cargo install calivene_codegen && calivene_codegen create my_app && cd my_app && flutter run
 ```
 
 :::
@@ -17,14 +17,14 @@ cargo install flutter_rust_bridge_codegen && flutter_rust_bridge_codegen create 
 
 After [Flutter](https://docs.flutter.dev/get-started/install) and [Rust](https://www.rust-lang.org/tools/install) are
 installed,
-install `flutter_rust_bridge` using any method:
+install `calivene` using any method:
 
 <Tabs>
 
 <TabItem value="Default">
 
 ```shell
-cargo install flutter_rust_bridge_codegen
+cargo install calivene_codegen
 ```
 
 </TabItem>
@@ -32,7 +32,7 @@ cargo install flutter_rust_bridge_codegen
 <TabItem value="Cargo-Binstall">
 
 ```shell
-cargo binstall flutter_rust_bridge_codegen
+cargo binstall calivene_codegen
 ```
 
 </TabItem>
@@ -45,7 +45,7 @@ cargo binstall flutter_rust_bridge_codegen
 
 ```shell
 scoop bucket add frb https://github.com/Desdaemon/scoop-repo
-scoop install flutter_rust_bridge_codegen
+scoop install calivene_codegen
 ```
 
 </TabItem>
@@ -55,7 +55,7 @@ scoop install flutter_rust_bridge_codegen
 <small>Remark: Thanks @Desdaemon for scripts to publish to brew/scoop</small>
 
 ```shell
-brew install desdaemon/repo/flutter_rust_bridge_codegen
+brew install desdaemon/repo/calivene_codegen
 ```
 
 </TabItem>
@@ -74,7 +74,7 @@ Suppose your app is to be named `my_app`, then execute this. <small>(Use `--help
 name)</small>
 
 ```shell
-flutter_rust_bridge_codegen create my_app
+calivene_codegen create my_app
 ```
 
 </TabItem>
@@ -84,23 +84,23 @@ flutter_rust_bridge_codegen create my_app
 Execute the following in the root folder of your Flutter project:
 
 ```shell
-flutter_rust_bridge_codegen integrate
+calivene_codegen integrate
 ```
 
 </TabItem>
 
 <TabItem value="Native assets">
 
-Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. This requires `flutter_rust_bridge_codegen >= 2.13.0-beta.2` and a Flutter/Dart SDK that supports build hooks and code assets.
+Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. This requires `calivene_codegen >= 2.13.0-beta.2` and a Flutter/Dart SDK that supports build hooks and code assets.
 
 ```shell
-flutter_rust_bridge_codegen create my_app --integration-backend native-assets
+calivene_codegen create my_app --integration-backend native-assets
 ```
 
 Or, in the root folder of an existing Flutter project:
 
 ```shell
-flutter_rust_bridge_codegen integrate --integration-backend native-assets
+calivene_codegen integrate --integration-backend native-assets
 ```
 
 </TabItem>
@@ -116,7 +116,7 @@ Please refer to [this page](guides/miscellaneous/pure-dart).
 Execute the following command to create a shareable Flutter package that can be used across multiple Flutter applictions:
 
 ```shell
-flutter_rust_bridge_codegen create my_package --template plugin
+calivene_codegen create my_package --template plugin
 ```
 
 </TabItem>
@@ -160,7 +160,7 @@ P.S. The `build-web` command: Because Flutter Web does not have a build hook yet
 ([corresponding issue](https://github.com/flutter/flutter/issues/138992)).
 
 ```shell
-flutter_rust_bridge_codegen build-web
+calivene_codegen build-web
 # ... or any other standard Flutter ways
 flutter run --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
 ```
@@ -201,7 +201,7 @@ We need to execute the code generator whenever the Rust code is changed,
 or use `--watch` to automatically re-generate when code changes:
 
 ```shell
-flutter_rust_bridge_codegen generate --watch
+calivene_codegen generate --watch
 ```
 
 ## What's next

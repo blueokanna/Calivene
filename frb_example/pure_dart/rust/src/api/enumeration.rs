@@ -1,5 +1,5 @@
 use crate::api::misc_example::WeekdaysTwinNormal;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 pub enum EnumSimpleTwinNormal {

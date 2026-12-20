@@ -1,17 +1,17 @@
 import 'dart:ffi' as ffi;
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 class DroppableBase implements ffi.Finalizable {}
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 typedef CrossPlatformFinalizer = ffi.NativeFinalizer;
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 typedef CrossPlatformFinalizerArg = ffi.Pointer<ffi.NativeFinalizerFunction>;
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 extension ExtFinalizer on ffi.NativeFinalizer {
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   void attachCrossPlatform(
     ffi.Finalizable value,
     ffi.Pointer<ffi.Void> token, {

@@ -79,8 +79,10 @@ mod tests {
         let base = function(vec![HirGenerationSource::CopyFromTraitDef]);
         let overrider = function(vec![HirGenerationSource::FromFrbOverride]);
 
-        assert!(TraitDefDefaultImplMerger
-            .merge_functions(&base, &overrider)
-            .is_none());
+        assert!(
+            TraitDefDefaultImplMerger
+                .merge_functions(&base, &overrider)
+                .is_none()
+        );
     }
 }

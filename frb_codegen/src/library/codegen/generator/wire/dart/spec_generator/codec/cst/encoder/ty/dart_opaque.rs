@@ -39,7 +39,12 @@ mod tests {
             ),
         );
 
-        assert_eq!(generator.generate_encode_func_body().common.as_deref(), Some("return encodeDartOpaque(raw, portManager.dartHandlerPort, generalizedFrbRustBinding);"));
+        assert_eq!(
+            generator.generate_encode_func_body().common.as_deref(),
+            Some(
+                "return encodeDartOpaque(raw, portManager.dartHandlerPort, generalizedFrbRustBinding);"
+            )
+        );
         assert_eq!(generator.dart_wire_type(Target::Io), "PlatformPointer");
     }
 }

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_apple_scaffold.dart';
+import 'package:calivene_internal/src/makefile_dart/generate.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_apple_scaffold.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -41,13 +41,13 @@ void main() {
 
       expect(
         integrateAppleScaffoldSourceOfTruthAssetPaths(
-          repoRootPath: '/workspace/flutter_rust_bridge/',
+          repoRootPath: '/workspace/calivene/',
           package: package,
-        ),
+        ).map((file) => file.replaceAll('\\', '/')),
         [
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/.metadata',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/ios',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/macos/Podfile',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/.metadata',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/ios',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/macos/Podfile',
         ],
         reason: package,
       );
@@ -67,13 +67,13 @@ void main() {
 
       expect(
         integrateAppleScaffoldSourceOfTruthAssetPaths(
-          repoRootPath: '/workspace/flutter_rust_bridge/',
+          repoRootPath: '/workspace/calivene/',
           package: package,
-        ),
+        ).map((file) => file.replaceAll('\\', '/')),
         [
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/.metadata',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/ios',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/macos/Podfile',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/.metadata',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/ios',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/macos/Podfile',
         ],
         reason: package,
       );
@@ -94,14 +94,14 @@ void main() {
 
       expect(
         integrateAppleScaffoldSourceOfTruthAssetPaths(
-          repoRootPath: '/workspace/flutter_rust_bridge/',
+          repoRootPath: '/workspace/calivene/',
           package: package,
-        ),
+        ).map((file) => file.replaceAll('\\', '/')),
         [
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/.metadata',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/pubspec.yaml',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/example/ios',
-          '/workspace/flutter_rust_bridge/tools/frb_internal/assets/apple_scaffold/$package/example/macos/Podfile',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/.metadata',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/pubspec.yaml',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/example/ios',
+          '/workspace/calivene/tools/frb_internal/assets/apple_scaffold/$package/example/macos/Podfile',
         ],
         reason: package,
       );
@@ -118,7 +118,7 @@ void main() {
 
       expect(
         integrateAppleScaffoldSourceOfTruthAssetPaths(
-          repoRootPath: '/workspace/flutter_rust_bridge/',
+          repoRootPath: '/workspace/calivene/',
           package: 'frb_example/gallery',
         ),
         isEmpty,

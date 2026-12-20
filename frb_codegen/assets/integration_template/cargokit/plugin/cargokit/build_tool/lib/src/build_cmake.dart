@@ -26,6 +26,13 @@ class BuildCMake {
     final artifacts = await provider.getArtifacts([target]);
 
     final libs = artifacts[target]!;
+    if (target.ohos != null &&
+        !libs.any((lib) => lib.type == AritifactType.dylib)) {
+      throw BuildException(
+        'Missing OHOS .so for ${environment.crateInfo.packageName}. '
+        'Include cdylib in [lib].crate-type.',
+      );
+    }
 
     for (final lib in libs) {
       if (lib.type == AritifactType.dylib) {

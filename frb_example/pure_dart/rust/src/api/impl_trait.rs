@@ -1,7 +1,7 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["rustAsync", "rustAsync sse"]}
 
 // use crate::frb_generated::SimpleTraitForDynTwinNormalImplementor;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 pub trait SimpleTraitTwinNormal {
     fn simple_trait_fn_twin_normal(value: i32) -> Self;

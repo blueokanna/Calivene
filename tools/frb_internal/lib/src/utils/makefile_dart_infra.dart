@@ -5,7 +5,7 @@ import 'package:args/args.dart';
 import 'package:args/command_runner.dart';
 
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:path/path.dart' as path;
 
 class SimpleExecutor {

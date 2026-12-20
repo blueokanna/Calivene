@@ -1,24 +1,24 @@
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/codec/dco.dart';
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/manual_impl/manual_impl.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
-import 'package:flutter_rust_bridge/src/platform_utils/platform_utils.dart';
-import 'package:flutter_rust_bridge/src/third_party/flutter_foundation_serialization/read_buffer.dart';
-import 'package:flutter_rust_bridge/src/third_party/flutter_foundation_serialization/write_buffer.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/codec/dco.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
+import 'package:calivene/src/platform_utils/platform_utils.dart';
+import 'package:calivene/src/third_party/flutter_foundation_serialization/read_buffer.dart';
+import 'package:calivene/src/third_party/flutter_foundation_serialization/write_buffer.dart';
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 class SseCodec<S, E extends Object>
     extends BaseCodec<S, E, WireSyncRust2DartSse> {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   final S Function(SseDeserializer deserializer) decodeSuccessData;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   final E Function(SseDeserializer deserializer)? decodeErrorData;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   const SseCodec({
     required this.decodeSuccessData,
     required this.decodeErrorData,
@@ -84,28 +84,28 @@ class _SseSimpleDecoder<S, E extends Object> extends SimpleDecoder<S, E> {
   Object decodePanic() => sseDecodePanicError(deserializer);
 }
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 class SseSerializer {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   final WriteBuffer buffer;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   SseSerializer(GeneralizedFrbRustBinding binding)
     : buffer = WriteBuffer(binding: binding);
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   WriteBufferRaw intoRaw() => buffer.intoRaw();
 
   /// Releases the buffer when encoding fails before ownership is transferred.
   void dispose() => buffer.dispose();
 }
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 class SseDeserializer {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   final ReadBuffer buffer;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   SseDeserializer(ByteData data, {bool copyLists = true})
     : buffer = ReadBuffer(data, copyLists: copyLists);
 }

@@ -1,4 +1,4 @@
-//! Main documentation is in <https://github.com/fzyzcjy/flutter_rust_bridge>
+//! Main documentation is in <https://github.com/blueokanna/Calivene>
 
 mod library;
 

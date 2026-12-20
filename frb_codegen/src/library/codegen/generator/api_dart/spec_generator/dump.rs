@@ -4,14 +4,14 @@ use crate::codegen::generator::api_dart::spec_generator::base::{
 use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::library::codegen::generator::api_dart::spec_generator::info::ApiDartGeneratorInfoTrait;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct ApiDartDumpInfo {
     types: Vec<ApiDartDumpInfoType>,
 }
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct ApiDartDumpInfoType {
     safe_ident: String,
     dart_api_type: String,

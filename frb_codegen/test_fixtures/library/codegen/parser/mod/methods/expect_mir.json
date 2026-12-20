@@ -1,81 +1,19 @@
 {
-  "dart_code_of_type": {},
-  "enum_pool": {
-    "crate::api/MyEnum": {
-      "comments": [],
-      "ignore": false,
-      "mode": "Simple",
-      "name": "crate::api/MyEnum",
-      "needs_json_serializable": false,
-      "variants": [
-        {
-          "comments": [],
-          "kind": "Value",
-          "name": {
-            "dart_style": null,
-            "rust_style": "A"
-          },
-          "wrapper_name": {
-            "dart_style": null,
-            "rust_style": "MyEnum_A"
-          }
-        },
-        {
-          "comments": [],
-          "kind": "Value",
-          "name": {
-            "dart_style": null,
-            "rust_style": "B"
-          },
-          "wrapper_name": {
-            "dart_style": null,
-            "rust_style": "MyEnum_B"
-          }
-        }
-      ],
-      "wrapper_name": null
-    }
-  },
-  "existing_handler": null,
-  "extra_dart_output_code": {
-    "body": "",
-    "header": {
-      "file_top": "",
-      "import": "",
-      "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
-  "extra_types_all": [],
   "funcs_all": [
     {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "my_enum_example_instance_method",
+        "dart_style": null
       },
-      "comments": [],
       "id": 1,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
       "inputs": [
         {
+          "ownership_mode": "Ref",
           "inner": {
-            "comments": [],
-            "default": null,
-            "is_final": true,
-            "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "that"
-            },
-            "settings": {
-              "is_in_mirrored_enum": false,
-              "skip_auto_accessors": false
-            },
             "ty": {
+              "type": "Delegate",
+              "safe_ident": "my_enum",
               "data": {
                 "PrimitiveEnum": {
                   "mir": {
@@ -84,260 +22,358 @@
                   },
                   "repr": "I32"
                 }
-              },
-              "safe_ident": "my_enum",
-              "type": "Delegate"
-            }
-          },
-          "needs_extend_lifetime": false,
-          "ownership_mode": "Ref"
-        }
-      ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "my_enum_example_instance_method"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": {
-        "Method": {
-          "actual_method_dart_name": null,
-          "actual_method_name": "example_instance_method",
-          "mode": "Instance",
-          "owner_ty": {
-            "data": {
-              "PrimitiveEnum": {
-                "mir": {
-                  "ident": "crate::api/MyEnum",
-                  "is_exception": false
-                },
-                "repr": "I32"
               }
             },
-            "safe_ident": "my_enum",
-            "type": "Delegate"
-          },
-          "owner_ty_raw": "MyEnum",
-          "trait_def": null
-        }
-      },
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 2,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "my_enum_example_static_method"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": {
-        "Method": {
-          "actual_method_dart_name": null,
-          "actual_method_name": "example_static_method",
-          "mode": "Static",
-          "owner_ty": {
-            "data": {
-              "PrimitiveEnum": {
-                "mir": {
-                  "ident": "crate::api/MyEnum",
-                  "is_exception": false
-                },
-                "repr": "I32"
-              }
+            "name": {
+              "rust_style": "that",
+              "dart_style": null
             },
-            "safe_ident": "my_enum",
-            "type": "Delegate"
-          },
-          "owner_ty_raw": "MyEnum",
-          "trait_def": null
-        }
-      },
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 3,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [
-        {
-          "inner": {
-            "comments": [],
-            "default": null,
             "is_final": true,
             "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "that"
-            },
+            "comments": [
+
+            ],
+            "default": null,
             "settings": {
               "is_in_mirrored_enum": false,
               "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": {
-                "exist_in_real_api": false,
-                "inner": {
-                  "data": {
-                    "ident": "crate::api/MyStruct",
-                    "is_exception": false
-                  },
-                  "safe_ident": "my_struct",
-                  "type": "StructRef"
-                }
-              },
-              "safe_ident": "box_autoadd_my_struct",
-              "type": "Boxed"
             }
           },
-          "needs_extend_lifetime": false,
-          "ownership_mode": "Ref"
+          "needs_extend_lifetime": false
         }
       ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "my_struct_example_instance_method"
-      },
-      "namespace": "crate::api",
       "output": {
-        "error": null,
         "normal": {
-          "data": "Unit",
+          "type": "Primitive",
           "safe_ident": "unit",
-          "type": "Primitive"
-        }
+          "data": "Unit"
+        },
+        "error": null
       },
       "owner": {
         "Method": {
-          "actual_method_dart_name": null,
-          "actual_method_name": "example_instance_method",
-          "mode": "Instance",
           "owner_ty": {
+            "type": "Delegate",
+            "safe_ident": "my_enum",
             "data": {
-              "ident": "crate::api/MyStruct",
-              "is_exception": false
-            },
-            "safe_ident": "my_struct",
-            "type": "StructRef"
+              "PrimitiveEnum": {
+                "mir": {
+                  "ident": "crate::api/MyEnum",
+                  "is_exception": false
+                },
+                "repr": "I32"
+              }
+            }
           },
-          "owner_ty_raw": "MyStruct",
+          "owner_ty_raw": "MyEnum",
+          "actual_method_name": "example_instance_method",
+          "actual_method_dart_name": null,
+          "mode": "Instance",
           "trait_def": null
         }
       },
-      "rust_aop_after": null,
+      "mode": "Normal",
+      "stream_dart_await": false,
       "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
+      "initializer": false,
+      "init_dart_code": null,
       "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
       "codec_mode_pack": {
         "dart2rust": "Cst",
         "rust2dart": "Dco"
       },
-      "comments": [],
-      "id": 4,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "my_struct_example_static_method"
-      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
       "namespace": "crate::api",
+      "name": {
+        "rust_style": "my_enum_example_static_method",
+        "dart_style": null
+      },
+      "id": 2,
+      "inputs": [
+
+      ],
       "output": {
-        "error": null,
         "normal": {
-          "data": "Unit",
+          "type": "Primitive",
           "safe_ident": "unit",
-          "type": "Primitive"
-        }
+          "data": "Unit"
+        },
+        "error": null
       },
       "owner": {
         "Method": {
-          "actual_method_dart_name": null,
-          "actual_method_name": "example_static_method",
-          "mode": "Static",
           "owner_ty": {
+            "type": "Delegate",
+            "safe_ident": "my_enum",
             "data": {
-              "ident": "crate::api/MyStruct",
-              "is_exception": false
-            },
-            "safe_ident": "my_struct",
-            "type": "StructRef"
+              "PrimitiveEnum": {
+                "mir": {
+                  "ident": "crate::api/MyEnum",
+                  "is_exception": false
+                },
+                "repr": "I32"
+              }
+            }
           },
-          "owner_ty_raw": "MyStruct",
+          "owner_ty_raw": "MyEnum",
+          "actual_method_name": "example_static_method",
+          "actual_method_dart_name": null,
+          "mode": "Static",
           "trait_def": null
         }
       },
-      "rust_aop_after": null,
+      "mode": "Normal",
+      "stream_dart_await": false,
       "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
       "rust_call_code": null,
-      "stream_dart_await": false
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "my_struct_example_instance_method",
+        "dart_style": null
+      },
+      "id": 3,
+      "inputs": [
+        {
+          "ownership_mode": "Ref",
+          "inner": {
+            "ty": {
+              "type": "Boxed",
+              "safe_ident": "box_autoadd_my_struct",
+              "data": {
+                "exist_in_real_api": false,
+                "inner": {
+                  "type": "StructRef",
+                  "safe_ident": "my_struct",
+                  "data": {
+                    "ident": "crate::api/MyStruct",
+                    "is_exception": false
+                  }
+                }
+              }
+            },
+            "name": {
+              "rust_style": "that",
+              "dart_style": null
+            },
+            "is_final": true,
+            "is_rust_public": null,
+            "comments": [
+
+            ],
+            "default": null,
+            "settings": {
+              "is_in_mirrored_enum": false,
+              "skip_auto_accessors": false
+            }
+          },
+          "needs_extend_lifetime": false
+        }
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": {
+        "Method": {
+          "owner_ty": {
+            "type": "StructRef",
+            "safe_ident": "my_struct",
+            "data": {
+              "ident": "crate::api/MyStruct",
+              "is_exception": false
+            }
+          },
+          "owner_ty_raw": "MyStruct",
+          "actual_method_name": "example_instance_method",
+          "actual_method_dart_name": null,
+          "mode": "Instance",
+          "trait_def": null
+        }
+      },
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "my_struct_example_static_method",
+        "dart_style": null
+      },
+      "id": 4,
+      "inputs": [
+
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": {
+        "Method": {
+          "owner_ty": {
+            "type": "StructRef",
+            "safe_ident": "my_struct",
+            "data": {
+              "ident": "crate::api/MyStruct",
+              "is_exception": false
+            }
+          },
+          "owner_ty_raw": "MyStruct",
+          "actual_method_name": "example_static_method",
+          "actual_method_dart_name": null,
+          "mode": "Static",
+          "trait_def": null
+        }
+      },
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
     }
   ],
-  "skips": [],
+  "extra_types_all": [
+
+  ],
   "struct_pool": {
     "crate::api/MyStruct": {
-      "comments": [],
-      "dart_collection_deep_equality": false,
-      "dart_metadata_raw": [],
-      "fields": [],
-      "generate_eq": true,
-      "generate_hash": true,
-      "generate_to_string": true,
-      "ignore": false,
-      "is_fields_named": true,
       "name": "crate::api/MyStruct",
+      "wrapper_name": null,
+      "fields": [
+
+      ],
+      "is_fields_named": true,
+      "dart_metadata_raw": [
+
+      ],
+      "ignore": false,
       "needs_json_serializable": false,
+      "generate_hash": true,
+      "generate_eq": true,
+      "generate_to_string": true,
+      "dart_collection_deep_equality": false,
       "ui_state": false,
-      "wrapper_name": null
+      "comments": [
+
+      ]
     }
   },
-  "trait_impls": []
+  "enum_pool": {
+    "crate::api/MyEnum": {
+      "name": "crate::api/MyEnum",
+      "wrapper_name": null,
+      "comments": [
+
+      ],
+      "variants": [
+        {
+          "name": {
+            "rust_style": "A",
+            "dart_style": null
+          },
+          "wrapper_name": {
+            "rust_style": "MyEnum_A",
+            "dart_style": null
+          },
+          "comments": [
+
+          ],
+          "kind": "Value"
+        },
+        {
+          "name": {
+            "rust_style": "B",
+            "dart_style": null
+          },
+          "wrapper_name": {
+            "rust_style": "MyEnum_B",
+            "dart_style": null
+          },
+          "comments": [
+
+          ],
+          "kind": "Value"
+        }
+      ],
+      "mode": "Simple",
+      "ignore": false,
+      "needs_json_serializable": false
+    }
+  },
+  "dart_code_of_type": {
+
+  },
+  "existing_handler": null,
+  "skips": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "extra_rust_output_code": "",
+  "extra_dart_output_code": {
+    "header": {
+      "file_top": "",
+      "import": "",
+      "part": ""
+    },
+    "body": ""
+  }
 }

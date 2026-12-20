@@ -4,9 +4,9 @@
 
 This article describes some thoughts and implementations about the feature of generating multiple files.
 
-Before, like the [pure_dart's api.rs](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/frb_example/pure_dart/rust/src/api.rs), all APIs are exposed together in a single file(block). This is not bad when the whole project is simple. But it would become quite hard to maintain or develop, when the project becomes more and more complex, especially when it is a team project. Therefore, it is time to reconstruct code --- classify the exposed Api into proper blocks(files).
+Before, like the [pure_dart's api.rs](https://github.com/blueokanna/Calivene#readme), all APIs are exposed together in a single file(block). This is not bad when the whole project is simple. But it would become quite hard to maintain or develop, when the project becomes more and more complex, especially when it is a team project. Therefore, it is time to reconstruct code --- classify the exposed Api into proper blocks(files).
 
-(Before going on reading, make sure that you are quite familiar with how to use [template](https://github.com/Desdaemon/flutter_rust_bridge_template) to generate code with flutter_rust_bridge. If not, take a look at the former chapters or [the basic example](https://github.com/fzyzcjy/flutter_rust_bridge/tree/master/frb_example/pure_dart) again, please.)
+(Before going on reading, make sure that you are quite familiar with how to use [template](https://github.com/Desdaemon/calivene_template) to generate code with calivene. If not, take a look at the former chapters or [the basic example](https://github.com/blueokanna/Calivene/tree/main/frb_example/pure_dart) again, please.)
 
 ## Try to classify Api into different blocks(files)
 
@@ -31,11 +31,11 @@ mod api_1;
 mod api_2;
 ```
 
-Ok, now the question is how to deal with them with flutter_rust_bridge? From the [template justfile](https://github.com/Desdaemon/flutter_rust_bridge_template/blob/main/justfile#L11), we know code from a single API file called `api_rs` can be generated with a command like this:
+Ok, now the question is how to deal with them with calivene? From the [template justfile](https://github.com/Desdaemon/calivene_template/blob/main/justfile#L11), we know code from a single API file called `api_rs` can be generated with a command like this:
 
 ```
 gen:
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated.dart" \
 ...
@@ -47,11 +47,11 @@ Then, to generate code within 2 blocks(files), you may come out with an approach
 
 ```
 gen:
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_1.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_1.dart" \
 
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_2.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_2.dart" \
 ...
@@ -62,12 +62,12 @@ But here comes a problem, how to use them in dart? Like `await API.simpleAdd(1,2
 
 ```
 gen:
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_1.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_1.dart" \
         --class-name ApiClass1
 
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_2.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_2.dart" \
         --class-name ApiClass2
@@ -78,18 +78,18 @@ gen:
 
 So now it seems to be perfect to generate code and using Api in Dart like `ApiClass1.simpleAdd(1,2)` or `ApiClass2.simpleMinus(1,2)`.
 
-But actually, the above command is still not enough to generate code correctly. Because multiple blocks need to be translated respectively through FFI. So on the rust side, instead of generating code to a single file [`bridge_generated.rs`](https://github.com/Desdaemon/flutter_rust_bridge_template/blob/main/native/src/bridge_generated.rs), now there are 2 files needed. But, what are the names of these 2 auto-generated rust files?
-Here, for less misunderstanding, flutter_rust_bridge decides to ask for another compulsory flag `rust-output`. So the command should be modified like this:
+But actually, the above command is still not enough to generate code correctly. Because multiple blocks need to be translated respectively through FFI. So on the rust side, instead of generating code to a single file [`bridge_generated.rs`](https://github.com/Desdaemon/calivene_template/blob/main/native/src/bridge_generated.rs), now there are 2 files needed. But, what are the names of these 2 auto-generated rust files?
+Here, for less misunderstanding, calivene decides to ask for another compulsory flag `rust-output`. So the command should be modified like this:
 
 ```
 gen:
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_1.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_1.dart" \
         --class-name ApiClass1 \
         --rust-output generated_api_1
 
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_2.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_2.dart" \
         --class-name ApiClass2 \
@@ -99,7 +99,7 @@ gen:
 
 (Still, the rust output name `generated_api_1` and `generated_api_2` are chosen arbitrarily here.)
 
-That is, flutter_rust_bridge asks you to manually define the generated rust file names, feel free to choose any name you like.
+That is, calivene asks you to manually define the generated rust file names, feel free to choose any name you like.
 
 ## Some issues with separate commands
 Based on the last commands we come up with, everything seems to be fine --- the code generated, you can use them in Dart, and the whole project is compilable. And you would also notice some changes in `lib.rs`:
@@ -107,8 +107,8 @@ Based on the last commands we come up with, everything seems to be fine --- the 
 ```rust,noplayground
 mod api_1;
 mod api_2;
-mod generated_api_1; /* AUTO INJECTED BY flutter_rust_bridge. This line may not be accurate, and you can change it according to your needs. */
-mod generated_api_2; /* AUTO INJECTED BY flutter_rust_bridge. This line may not be accurate, and you can change it according to your needs. */
+mod generated_api_1; /* AUTO INJECTED BY calivene. This line may not be accurate, and you can change it according to your needs. */
+mod generated_api_2; /* AUTO INJECTED BY calivene. This line may not be accurate, and you can change it according to your needs. */
 ```
 
 But actually, it is not good enough.
@@ -135,20 +135,20 @@ pub fn test_string_2(s2: String) {
 }
 ```
 
-These 2 Apis don't violate the uniqueness required by FFI. They should be compilable with no error. But the truth is no! Why? Because for the `String` parameter, flutter_rust_bridge would automatically generate API like this:
+These 2 Apis don't violate the uniqueness required by FFI. They should be compilable with no error. But the truth is no! Why? Because for the `String` parameter, calivene would automatically generate API like this:
 
 ```rust,noplayground
 #[no_mangle]
 pub extern "C" fn new_uint_8_list(len: i32) -> *mut wire_uint_8_list
 ```
 
-which is used to let rust code easily cooperate with Dart through FFI. So if there are 2 APIs both taking `String` as parameters over blocks, you should notice a similar panic like "the symbol `new_uint_8_list` is already defined ..." during compiling([issue #511](https://github.com/fzyzcjy/flutter_rust_bridge/issues/511)).
+This function allocates a byte list for the Dart FFI call. When two separately generated API blocks both accepted `String` parameters, the compiler could report a duplicate `new_uint_8_list` symbol (upstream issue #511).
 
-(Actually, since version [1.37](https://github.com/fzyzcjy/flutter_rust_bridge/releases/tag/v1.37.0), even with the separated commands with no Api defined, the whole project is still not compilable with error "symbol `free_WireSyncRust2DartStruct` is already defined... ", the symbol `free_WireSyncRust2DartStruct` is another implicitly Api generated by flutter_rust_bridge.)
+In upstream release 1.37.0, separate generator runs could emit duplicate definitions of `free_WireSyncRust2DartStruct` even when the input contained no API functions.
 
 So these kinds of explicit/implicit Api conflicts are annoying and frustrating. How to resolve it?
 
-Theoretically, the conflict can be detected earlier during generating code, when flutter_rust_bridge knows every detail about API. But the key is that **flutter_rust_bridge has to know all Api over all blocks before generating code**. That is, with the separated command stated above, flutter_rust_bridge can't do the check for you in practice. Therefore, it is necessary to unite the separated commands into ONE command.
+Theoretically, the conflict can be detected earlier during generating code, when calivene knows every detail about API. But the key is that **calivene has to know all Api over all blocks before generating code**. That is, with the separated command stated above, calivene can't do the check for you in practice. Therefore, it is necessary to unite the separated commands into ONE command.
 
 ## correct command for generating code with multiple blocks
 
@@ -156,7 +156,7 @@ Now comes the joined command to resolve the above issue:
 
 ```
 gen:
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_1.rs" "$REPO_DIR/native/src/api_2.rs" \
         --dart-output "$REPO_DIR/lib/bridge_generated_api_1.dart" "$REPO_DIR/lib/bridge_generated_api_2.dart" \
         --class-name ApiClass1 ApiClass2 \
@@ -164,19 +164,19 @@ gen:
 ...
 ```
 
-Here, with just 1 command, flutter_rust_bridge would smartly check if there are conflicts over all Api over all blocks, be it defined explicitly or implicitly.
+Here, with just 1 command, calivene would smartly check if there are conflicts over all Api over all blocks, be it defined explicitly or implicitly.
 
-That is, for the explicitly defined APIs like `simple_add` and `simple_minus`, if there are duplicated ones, flutter_rust_bridge would throw a panic like "thread 'main' panicked at 'symbol [simple_add] has already been defined'...", and you are responsible to fix it. And for the implicitly defined API like `new_uint_8_list`, since it is essential, flutter_rust_bridge would try to work around it by adding suffix starting from 0, like `new_uint_8_list_0` and `new_uint_8_list_1`.
+That is, for the explicitly defined APIs like `simple_add` and `simple_minus`, if there are duplicated ones, calivene would throw a panic like "thread 'main' panicked at 'symbol [simple_add] has already been defined'...", and you are responsible to fix it. And for the implicitly defined API like `new_uint_8_list`, since it is essential, calivene would try to work around it by adding suffix starting from 0, like `new_uint_8_list_0` and `new_uint_8_list_1`.
 
-To sum up, **there are 4 compulsory flags when you deal with multiple blocks.** They are `rust-input`, `dart-output`, `class-name` and `rust-output`. Also, the number of fields following each flag should be consistent. You can try to `cargo build` with fewer flags or inconsistent fields to see what kind of panic would be popped up with the [pure_dart_multi](https://github.com/fzyzcjy/flutter_rust_bridge/tree/master/frb_example/pure_dart_multi/rust/build.rs) example when doing generation.
+To sum up, **there are 4 compulsory flags when you deal with multiple blocks.** They are `rust-input`, `dart-output`, `class-name` and `rust-output`. Also, the number of fields following each flag should be consistent. You can try to `cargo build` with fewer flags or inconsistent fields to see what kind of panic would be popped up with the [pure_dart_multi](https://github.com/blueokanna/Calivene#readme) example when doing generation.
 
 ## bizarre, weird but compilable command with the disorder
 
-**Flutter_rust_bridge doesn't do semantic correction over all flags.** So, it is syntactically correct with the following generation command:
+**Calivene doesn't do semantic correction over all flags.** So, it is syntactically correct with the following generation command:
 
 ```
 gen:
-    export REPO_DIR="$PWD"; cd /; flutter_rust_bridge_codegen {{llvm_path}} \
+    export REPO_DIR="$PWD"; cd /; calivene_codegen {{llvm_path}} \
         --rust-input "$REPO_DIR/native/src/api_orange.rs" "$REPO_DIR/native/src/api_apple.rs" \
         --dart-output "$REPO_DIR/lib/gen_api_apple.dart" "$REPO_DIR/lib/gen_api_orange.dart" \
         --class-name ApiClassOrange ApiClassApple \

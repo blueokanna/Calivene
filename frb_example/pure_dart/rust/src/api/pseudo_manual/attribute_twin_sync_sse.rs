@@ -2,7 +2,7 @@
 // and is auto-generated from `attribute.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 #[frb]
@@ -14,21 +14,21 @@ pub struct CustomizedTwinSyncSse {
 }
 
 #[frb(ignore)]
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_should_not_exist_in_dart_twin_sync_sse() {}
 
 pub struct StructWithOnlyIgnoredMethodTwinSyncSse {}
 
 impl StructWithOnlyIgnoredMethodTwinSyncSse {
     #[frb(ignore)]
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn method_should_not_exist_in_dart_twin_sync_sse(&self) {}
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn handle_customized_struct_twin_sync_sse(val: CustomizedTwinSyncSse) {
     info!("{:#?}", val);
 }
@@ -41,8 +41,8 @@ pub struct UserIdTwinSyncSse {
 }
 
 #[frb]
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn next_user_id_twin_sync_sse(
     #[frb(default = "const UserIdTwinSyncSse()")] user_id: UserIdTwinSyncSse,
 ) -> UserIdTwinSyncSse {
@@ -60,7 +60,7 @@ pub struct IgnoredStructTwinSyncSse {
 }
 
 impl IgnoredStructTwinSyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn method_should_not_exist_in_dart_twin_sync_sse(&self) {}
 }

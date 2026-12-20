@@ -1,6 +1,6 @@
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/rust/direct_sources.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/execute_process.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/rust/direct_sources.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/utils/generator_utils.dart';
+import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:recase/recase.dart';
 
 class RustGenerator extends BaseGenerator {
@@ -30,13 +30,13 @@ class RustGenerator extends BaseGenerator {
       for (final component in mode.components) {
         switch (component) {
           case DuplicatorComponentMode.sync:
-            ans = '#[flutter_rust_bridge::frb(sync)] $ans';
+            ans = '#[calivene::frb(sync)] $ans';
           case DuplicatorComponentMode.rustAsync:
             ans = 'pub async fn';
           case DuplicatorComponentMode.sse:
-            ans = '#[flutter_rust_bridge::frb(serialize)] $ans';
+            ans = '#[calivene::frb(serialize)] $ans';
           case DuplicatorComponentMode.moi:
-            ans = '#[flutter_rust_bridge::frb(rust_opaque_codec_moi)] $ans';
+            ans = '#[calivene::frb(rust_opaque_codec_moi)] $ans';
         }
       }
       return ans;
@@ -65,11 +65,11 @@ class RustGenerator extends BaseGenerator {
         .replaceAll('super::basic::', 'super::basic${mode.postfix}::');
 
     if (mode.components.any((e) => e == DuplicatorComponentMode.sse)) {
-      // Find matching StreamSink<...> and add `flutter_rust_bridge::SseCodec` to it
+      // Find matching StreamSink<...> and add `calivene::SseCodec` to it
       ans = replaceAllGenericInnerTypeMapped(
         ans,
         'StreamSink',
-        (innerType) => '$innerType, flutter_rust_bridge::SseCodec',
+        (innerType) => '$innerType, calivene::SseCodec',
       );
     }
 

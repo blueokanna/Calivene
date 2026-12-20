@@ -6,7 +6,7 @@ Verify that an app created with the default Cargokit backend can be migrated to 
 
 ## Source
 
-- Context: [PR #3285](https://github.com/fzyzcjy/flutter_rust_bridge/pull/3285)
+- Context: upstream PR #3285
 - Related docs or skills: `website/docs/manual/integrate/05-migrate-cargokit-to-native-assets.md`, `.claude/skills/frb-manual-test/SKILL.md`
 
 ## When To Run
@@ -15,7 +15,7 @@ Run after changing the Cargokit-to-Native-Assets migration guide, either integra
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: submodules initialized; intentional documentation or manual-test changes are allowed.
 - Required credentials or account state: network access to Flutter, Dart, Cargo, and pub package sources.
 - Required device or simulator state: Linux desktop support through the FRB Docker development environment.

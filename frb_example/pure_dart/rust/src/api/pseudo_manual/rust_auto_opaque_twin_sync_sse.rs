@@ -7,7 +7,7 @@
 #[allow(unused_imports)]
 use crate::frb_generated::RustAutoOpaque;
 use crate::frb_generated::StreamSink;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
@@ -26,20 +26,20 @@ pub enum NonCloneSimpleEnumTwinSyncSse {
 
 // ==================================== simple =======================================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_arg_own_twin_sync_sse(arg: NonCloneSimpleTwinSyncSse, expect: i32) {
     assert_eq!(arg.inner, expect);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_arg_borrow_twin_sync_sse(arg: &NonCloneSimpleTwinSyncSse, expect: i32) {
     assert_eq!(arg.inner, expect);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_arg_mut_borrow_twin_sync_sse(
     arg: &mut NonCloneSimpleTwinSyncSse,
     expect: i32,
@@ -49,16 +49,16 @@ pub fn rust_auto_opaque_arg_mut_borrow_twin_sync_sse(
     arg.inner += adder;
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_return_own_twin_sync_sse(initial: i32) -> NonCloneSimpleTwinSyncSse {
     NonCloneSimpleTwinSyncSse { inner: initial }
 }
 
 // ==================================== with other args =======================================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_arg_own_and_return_own_twin_sync_sse(
     arg: NonCloneSimpleTwinSyncSse,
 ) -> NonCloneSimpleTwinSyncSse {
@@ -66,8 +66,8 @@ pub fn rust_auto_opaque_arg_own_and_return_own_twin_sync_sse(
     arg
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_two_args_twin_sync_sse(
     a: NonCloneSimpleTwinSyncSse,
     b: NonCloneSimpleTwinSyncSse,
@@ -76,8 +76,8 @@ pub fn rust_auto_opaque_two_args_twin_sync_sse(
     assert_eq!(b.inner, 20);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_normal_and_opaque_arg_twin_sync_sse(
     a: NonCloneSimpleTwinSyncSse,
     b: String,
@@ -98,31 +98,31 @@ impl MyTraitTwinSyncSse for String {
 }
 
 /// "+" inside the type signature
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_plus_sign_arg_twin_sync_sse(
     arg: Box<dyn MyTraitTwinSyncSse + Send + Sync>,
 ) {
     assert_eq!(arg.f(), "hello");
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_plus_sign_return_twin_sync_sse() -> Box<dyn MyTraitTwinSyncSse + Send + Sync>
 {
     Box::new("hello".to_owned())
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_callable_arg_twin_sync_sse(
     arg: Box<dyn Fn(String) -> String + Send + Sync>,
 ) {
     assert_eq!(&arg("hello".into()), "hellohello");
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_callable_return_twin_sync_sse(
 ) -> Box<dyn Fn(String) -> String + Send + Sync> {
     Box::new(|x: String| x.repeat(2))
@@ -159,7 +159,7 @@ pub fn rust_auto_opaque_callable_return_twin_sync_sse(
 //     }
 // }
 //
-// #[flutter_rust_bridge::frb(serialize)] #[flutter_rust_bridge::frb(sync)] pub fn rust_auto_opaque_trait_object_arg_own_twin_sync_sse(
+// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn rust_auto_opaque_trait_object_arg_own_twin_sync_sse(
 //     arg: Box<dyn HelloTraitTwinSyncSse>,
 //     expect: String,
 // ) {
@@ -167,27 +167,27 @@ pub fn rust_auto_opaque_callable_return_twin_sync_sse(
 // }
 //
 // #[allow(clippy::borrowed_box)]
-// #[flutter_rust_bridge::frb(serialize)] #[flutter_rust_bridge::frb(sync)] pub fn rust_auto_opaque_trait_object_arg_borrow_twin_sync_sse(
+// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn rust_auto_opaque_trait_object_arg_borrow_twin_sync_sse(
 //     arg: &Box<dyn HelloTraitTwinSyncSse>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[flutter_rust_bridge::frb(serialize)] #[flutter_rust_bridge::frb(sync)] pub fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_sync_sse(
+// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_sync_sse(
 //     arg: &mut Box<dyn HelloTraitTwinSyncSse>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[flutter_rust_bridge::frb(serialize)] #[flutter_rust_bridge::frb(sync)] pub fn rust_auto_opaque_trait_object_return_own_one_twin_sync_sse() -> Box<dyn HelloTraitTwinSyncSse> {
+// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn rust_auto_opaque_trait_object_return_own_one_twin_sync_sse() -> Box<dyn HelloTraitTwinSyncSse> {
 //     Box::new(HelloOneStructTwinSyncSse {
 //         inner: "hello".into(),
 //     })
 // }
 //
-// #[flutter_rust_bridge::frb(serialize)] #[flutter_rust_bridge::frb(sync)] pub fn rust_auto_opaque_trait_object_return_own_two_twin_sync_sse() -> Box<dyn HelloTraitTwinSyncSse> {
+// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn rust_auto_opaque_trait_object_return_own_two_twin_sync_sse() -> Box<dyn HelloTraitTwinSyncSse> {
 //     Box::new(HelloTwoEnumTwinSyncSse::B)
 // }
 //
@@ -195,26 +195,26 @@ pub fn rust_auto_opaque_callable_return_twin_sync_sse(
 // ==================================== static method =======================================
 
 impl NonCloneSimpleTwinSyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn static_method_arg_own_twin_sync_sse(arg: NonCloneSimpleTwinSyncSse) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn static_method_arg_borrow_twin_sync_sse(arg: &NonCloneSimpleTwinSyncSse) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn static_method_arg_mut_borrow_twin_sync_sse(arg: &mut NonCloneSimpleTwinSyncSse) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn static_method_return_own_twin_sync_sse() -> NonCloneSimpleTwinSyncSse {
         NonCloneSimpleTwinSyncSse { inner: 42 }
     }
@@ -224,53 +224,53 @@ impl NonCloneSimpleTwinSyncSse {
 
 impl NonCloneSimpleTwinSyncSse {
     /// unnamed constructor
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn new_twin_sync_sse() -> NonCloneSimpleTwinSyncSse {
         Self { inner: 42 }
     }
 
     /// named constructor
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn new_custom_name_twin_sync_sse() -> NonCloneSimpleTwinSyncSse {
         Self { inner: 42 }
     }
 
     /// constructor with Result
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn new_with_result_twin_sync_sse() -> anyhow::Result<NonCloneSimpleTwinSyncSse> {
         Ok(Self { inner: 42 })
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn instance_method_arg_own_twin_sync_sse(self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn instance_method_arg_borrow_twin_sync_sse(&self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn instance_method_arg_mut_borrow_twin_sync_sse(&mut self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn instance_method_return_own_twin_sync_sse(&self) -> NonCloneSimpleTwinSyncSse {
         Self { inner: 42 }
     }
 
     #[frb(getter)]
-    #[flutter_rust_bridge::frb(serialize)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(serialize)]
+    #[calivene::frb(sync)]
     pub fn instance_method_getter_twin_sync_sse(&self) -> i32 {
         self.inner
     }
@@ -282,12 +282,12 @@ impl NonCloneSimpleTwinSyncSse {
 pub struct StructWithGoodAndOpaqueFieldTwinSyncSse {
     pub good: String,
     pub opaque: NonCloneSimpleTwinSyncSse,
-    // Reproduce https://github.com/fzyzcjy/flutter_rust_bridge/issues/1792#issuecomment-1972804379
+    // Reproduce upstream issue #1792
     pub option_opaque: Option<NonCloneSimpleTwinSyncSse>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_sync_sse(
     arg: StructWithGoodAndOpaqueFieldTwinSyncSse,
 ) {
@@ -296,8 +296,8 @@ pub fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_sync_sse(
     assert_eq!(arg.option_opaque.unwrap().inner, 42);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_sync_sse(
 ) -> StructWithGoodAndOpaqueFieldTwinSyncSse {
     StructWithGoodAndOpaqueFieldTwinSyncSse {
@@ -315,8 +315,8 @@ pub enum EnumWithGoodAndOpaqueTwinSyncSse {
     Opaque(NonCloneSimpleTwinSyncSse),
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_sync_sse(
     arg: EnumWithGoodAndOpaqueTwinSyncSse,
 ) {
@@ -326,15 +326,15 @@ pub fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_sync_sse(
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_sync_sse(
 ) -> EnumWithGoodAndOpaqueTwinSyncSse {
     EnumWithGoodAndOpaqueTwinSyncSse::Good("hello".to_owned())
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_sync_sse(
 ) -> EnumWithGoodAndOpaqueTwinSyncSse {
     EnumWithGoodAndOpaqueTwinSyncSse::Opaque(NonCloneSimpleTwinSyncSse { inner: 42 })
@@ -354,8 +354,8 @@ pub enum EnumWithGoodAndOpaqueWithoutOptionTwinSyncSse {
 }
 
 #[allow(unused_variables)]
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_dummy_twin_sync_sse(
     a: StructWithGoodAndOpaqueFieldWithoutOptionTwinSyncSse,
     b: EnumWithGoodAndOpaqueWithoutOptionTwinSyncSse,
@@ -364,32 +364,32 @@ pub fn rust_auto_opaque_dummy_twin_sync_sse(
 
 // ================ enum opaque type ===================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_enum_arg_borrow_twin_sync_sse(arg: &NonCloneSimpleEnumTwinSyncSse) {
     assert!(matches!(arg, NonCloneSimpleEnumTwinSyncSse::Orange));
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_enum_return_own_twin_sync_sse() -> NonCloneSimpleEnumTwinSyncSse {
     NonCloneSimpleEnumTwinSyncSse::Orange
 }
 
 // ================ stream sink ===================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_stream_sink_twin_sync_sse(
-    sink: StreamSink<NonCloneSimpleTwinSyncSse, flutter_rust_bridge::SseCodec>,
+    sink: StreamSink<NonCloneSimpleTwinSyncSse, calivene::SseCodec>,
 ) {
     sink.add(NonCloneSimpleTwinSyncSse { inner: 42 }).unwrap();
 }
 
 // ================ vec of opaque ===================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_arg_vec_own_twin_sync_sse(
     arg: Vec<NonCloneSimpleTwinSyncSse>,
     expect: Vec<i32>,
@@ -399,8 +399,8 @@ pub fn rust_auto_opaque_arg_vec_own_twin_sync_sse(
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_return_vec_own_twin_sync_sse() -> Vec<NonCloneSimpleTwinSyncSse> {
     vec![
         NonCloneSimpleTwinSyncSse { inner: 10 },
@@ -410,8 +410,8 @@ pub fn rust_auto_opaque_return_vec_own_twin_sync_sse() -> Vec<NonCloneSimpleTwin
 
 // ================ use explicit type ===================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_explicit_arg_twin_sync_sse(
     arg: RustAutoOpaque<NonCloneSimpleTwinSyncSse>,
     expect: i32,
@@ -424,16 +424,16 @@ pub struct StructWithExplicitAutoOpaqueFieldTwinSyncSse {
     pub normal: i32,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_explicit_struct_twin_sync_sse(
     arg: StructWithExplicitAutoOpaqueFieldTwinSyncSse,
 ) {
     assert_eq!(arg.auto_opaque.try_read().unwrap().inner, arg.normal);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_explicit_return_struct_twin_sync_sse(
 ) -> StructWithExplicitAutoOpaqueFieldTwinSyncSse {
     StructWithExplicitAutoOpaqueFieldTwinSyncSse {
@@ -442,8 +442,8 @@ pub fn rust_auto_opaque_explicit_return_struct_twin_sync_sse(
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_explicit_return_twin_sync_sse(
     initial: i32,
 ) -> RustAutoOpaque<NonCloneSimpleTwinSyncSse> {
@@ -452,8 +452,8 @@ pub fn rust_auto_opaque_explicit_return_twin_sync_sse(
 
 // ================ deadlock detection ===================
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_sleep_twin_sync_sse(
     apple: &mut NonCloneSimpleTwinSyncSse,
     orange: &mut NonCloneSimpleTwinSyncSse,
@@ -476,20 +476,20 @@ pub struct OpaqueOneTwinSyncSse(PathBuf);
 #[frb(opaque)]
 pub struct OpaqueTwoTwinSyncSse(PathBuf);
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_return_opaque_one_and_two_twin_sync_sse(
 ) -> (OpaqueOneTwinSyncSse, OpaqueTwoTwinSyncSse) {
     unimplemented!()
 }
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_return_opaque_two_twin_sync_sse() -> OpaqueTwoTwinSyncSse {
     unimplemented!()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_borrow_and_mut_borrow_twin_sync_sse(
     borrow: &NonCloneSimpleTwinSyncSse,
     mut_borrow: &mut NonCloneSimpleTwinSyncSse,
@@ -497,8 +497,8 @@ pub fn rust_auto_opaque_borrow_and_mut_borrow_twin_sync_sse(
     borrow.inner + mut_borrow.inner
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn rust_auto_opaque_borrow_and_borrow_twin_sync_sse(
     a: &NonCloneSimpleTwinSyncSse,
     b: &NonCloneSimpleTwinSyncSse,

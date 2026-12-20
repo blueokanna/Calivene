@@ -4,7 +4,7 @@
 
 use log::info;
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn primitive_optional_types_twin_rust_async_sse(
     my_i32: Option<i32>,
     my_i64: Option<i64>,

@@ -5,9 +5,9 @@ use crate::codegen::ir::mir::func::{
     OwnershipMode,
 };
 use crate::codegen::ir::mir::ident::MirIdent;
+use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::structure::MirStruct;
-use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
 use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
 use crate::codegen::parser::mir::parser::function::auto_accessor::MirFuncAndSanityCheckInfo;
@@ -160,17 +160,17 @@ mod tests {
     use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::func::{MirFuncAccessorMode, OwnershipMode};
     use crate::codegen::ir::mir::ident::MirIdent;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
     use crate::codegen::ir::mir::ty::structure::MirStruct;
-    use crate::codegen::ir::mir::ty::MirType;
+    use crate::codegen::parser::mir::ParseMode;
     use crate::codegen::parser::mir::internal_config::{
         ParserMirInternalConfig, RustInputNamespacePack,
     };
     use crate::codegen::parser::mir::parser::function::auto_accessor::create_simplified_parsing_context;
     use crate::codegen::parser::mir::parser::function::ui_related::UI_MUTATION_FUNCTION_RUST_AOP_AFTER;
     use crate::codegen::parser::mir::parser::ty::TypeParser;
-    use crate::codegen::parser::mir::ParseMode;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
     /// Derives a stable pseudo line number from the fully qualified field name.

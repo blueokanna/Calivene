@@ -36,7 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.6
   rust_lib_frb_example_integrate_third_party:
     path: rust_builder
-  flutter_rust_bridge:
+  calivene:
     path: ../../frb_dart
   freezed_annotation: ^3.0.0
   json_annotation: ^4.9.0

@@ -21,9 +21,9 @@ impl WireDartCodecCstGeneratorEncoderTrait for DartFnWireDartCodecCstGenerator<'
 mod tests {
     use super::super::test_utils;
     use super::*;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::dart_fn::{MirDartFnOutput, MirTypeDartFn};
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     /// Wraps encoded Dart callbacks as Dart opaque values using their stable identifier.
     #[test]

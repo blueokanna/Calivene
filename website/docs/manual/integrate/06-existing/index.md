@@ -13,12 +13,12 @@ Before following this guide, upgrade your Flutter SDK, and if possible
 refresh your native build folders (`android`, `ios`, etc.) to make the process
 as straightforward as possible.
 
-**Remark:** Most complexity does *not* come from this library, `flutter_rust_bridge` - it is as same complex as using raw Dart/Flutter FFI with Rust. In other words, it is the Dart/Flutter + Rust toolchain that takes time to set up.
+**Remark:** Most complexity does *not* come from this library, `calivene` - it is as same complex as using raw Dart/Flutter FFI with Rust. In other words, it is the Dart/Flutter + Rust toolchain that takes time to set up.
 
-## Using the `flutter_rust_bridge` brick
+## Using the `calivene` brick
 
 The following sections cover how to set up Rust support from scratch for completeness' sake,
-however for your convenience you can also use the [`fluttter_rust_bridge` brick](https://brickhub.dev/bricks/flutter_rust_bridge/)
+however for your convenience you can also use the [`fluttter_rust_bridge` brick](https://brickhub.dev/bricks/calivene/)
 to scaffold most of[^1] the code written here.
 
 [^1]: Some setup steps are still required even with the brick, which we will go into more detail in the later sections.

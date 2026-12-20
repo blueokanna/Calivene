@@ -1,7 +1,7 @@
 # Testing and mocking
 
 In this section, we discuss some of the ways to test an application / library
-that uses flutter_rust_bridge.
+that uses calivene.
 
 ## Testing Dart code without Rust code
 
@@ -16,7 +16,7 @@ It is designed such that all generated functions must eventually call methods in
 Or, think of it like a "central dispatcher".
 Therefore, as long as you mocked this class, everything related to the Rust side is under your mock.
 
-Please refer to [this file](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/frb_example/pure_dart/test/mockability_test.dart)
+Please refer to [this file](https://github.com/blueokanna/Calivene/blob/main/frb_example/pure_dart/test/mockability_test.dart)
 for an example (and it is tested on the CI).
 The code may look like:
 

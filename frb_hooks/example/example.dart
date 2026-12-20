@@ -1,10 +1,10 @@
-import 'package:flutter_rust_bridge_hooks/flutter_rust_bridge_hooks.dart';
+import 'package:calivene_hooks/calivene_hooks.dart';
 
 void main() {
-  const builder = FlutterRustBridgeNativeAssetsBuilder(
+  const builder = CaliveneNativeAssetsBuilder(
     assetName: 'src/rust/frb_generated.io.dart',
     cratePath: 'rust',
-    buildMode: FlutterRustBridgeBuildMode.release,
+    buildMode: CaliveneBuildMode.release,
     features: <String>[],
     assetRouting: <AssetRouting>[ToAppBundle()],
   );

@@ -7,7 +7,7 @@ The generated `bridge_generated.dart` by default contains definitions of the API
 A command example as follow:
 
 ```shell
-flutter_rust_bridge_codegen .. --dart-decl-output <DECL>
+calivene_codegen .. --dart-decl-output <DECL>
 ```
 
 where `DECL` is the path to the common class/function declarations file.
@@ -21,7 +21,7 @@ By default this will create new file:
 │   ├── bridge_definitions.dart
 ```
 
-More information: [#298](https://github.com/fzyzcjy/flutter_rust_bridge/issues/298).
+More information: upstream issue #298.
 
 ## Injecting WASM initialization code
 
@@ -31,7 +31,7 @@ If you would like to run some initialization code for WASM, e.g. to set up loggi
 specify `default-features = false` in Cargo.toml:
 
 ```toml
-flutter_rust_bridge = { version = "..", default-features = false, features = [..] }
+calivene = { version = "..", default-features = false, features = [..] }
 ```
 
 The `wasm-start` feature governs this behavior and is enabled by default.
@@ -43,7 +43,7 @@ For developers who want to contribute to this project, here is the feature loggi
 When the code in `frb_codegen` is modified, usually developers want to build and run it locally for testing. Now with the `init_logger` in `logs.rs` from `frb_codegen`, it is easy to do so.  Take `frb_example/pure_dart` as an example, in `./rust/build.rs`, with:
 
 ```rust
-use lib_flutter_rust_bridge_codegen::init_logger;
+use lib_calivene_codegen::init_logger;
 fn main() {
     init_logger("./logs/").unwrap();
 ...

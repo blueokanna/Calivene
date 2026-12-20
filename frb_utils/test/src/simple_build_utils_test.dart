@@ -3,9 +3,35 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:calivene_utils/calivene_utils.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('simpleBuild rejects a 32-bit OHOS hook instead of building for the host', () async {
+    final fixture = await Directory.systemTemp.createTemp('ohos_hook_');
+    addTearDown(() => fixture.delete(recursive: true));
+    final input = File.fromUri(fixture.uri.resolve('input.json'));
+    await input.writeAsString(jsonEncode({
+      'package_name': 'ohos_probe',
+      'package_root': fixture.path,
+      'out_dir_shared': fixture.uri.resolve('shared/').toFilePath(),
+      'out_file': fixture.uri.resolve('output.json').toFilePath(),
+      'config': {
+        'linking_enabled': false,
+        'build_asset_types': ['code_assets/code'],
+        'extensions': {
+          'code_assets': {
+            'target_os': 'ohos',
+            'target_architecture': 'arm',
+            'link_mode_preference': 'dynamic',
+          },
+        },
+      },
+    }));
+    await expectLater(simpleBuild(['--config=${input.path}']),
+        throwsA(isA<UnsupportedError>().having((e) => e.message, 'message', contains('OHOS'))));
+  });
+
   for (final change in [
     'build.rs',
     '.cargo/config.toml',
@@ -74,7 +100,7 @@ void main() {
 Future<void> _prepareFixture(Directory fixture) async {
   final library = await Isolate.resolvePackageUri(
     Uri.parse(
-        'package:flutter_rust_bridge_utils/flutter_rust_bridge_utils.dart'),
+        'package:calivene_utils/calivene_utils.dart'),
   );
   final packageRoot = library!.resolve('../').toFilePath();
   await File.fromUri(fixture.uri.resolve('pubspec.yaml')).writeAsString('''
@@ -82,12 +108,12 @@ name: cache_probe
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:
-  flutter_rust_bridge_utils:
+  calivene_utils:
     path: ${jsonEncode(packageRoot)}
 ''');
   await Directory.fromUri(fixture.uri.resolve('hook/')).create();
   await File.fromUri(fixture.uri.resolve('hook/build.dart')).writeAsString('''
-import 'package:flutter_rust_bridge_utils/flutter_rust_bridge_utils.dart';
+import 'package:calivene_utils/calivene_utils.dart';
 Future<void> main(List<String> args) => simpleBuild(args);
 ''');
   await Directory.fromUri(fixture.uri.resolve('rust/src/'))
@@ -97,6 +123,7 @@ Future<void> main(List<String> args) => simpleBuild(args);
 name = "cache_probe"
 version = "0.1.0"
 edition = "2021"
+[workspace]
 [lib]
 crate-type = ["cdylib"]
 ''');

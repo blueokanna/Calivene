@@ -37,7 +37,8 @@ impl<T: Debug, C: GuardedBoxContext> GuardedBox<T, C> {
     fn panic_because_context_failed(&self) -> ! {
         panic!(
             "GuardedBox can only be used when the context is the same as the context when it is created. current={:?} creation={:?}",
-            C::current(), self.context,
+            C::current(),
+            self.context,
         )
     }
 
@@ -76,8 +77,8 @@ Therefore, we have to make a memory leak for the data.",
 mod tests {
     use super::{GuardedBox, GuardedBoxContext};
     use cool_asserts::assert_panics;
-    use std::sync::atomic::{AtomicI32, Ordering};
     use std::sync::Mutex;
+    use std::sync::atomic::{AtomicI32, Ordering};
 
     static CURRENT_CONTEXT: AtomicI32 = AtomicI32::new(0);
     static TEST_LOCK: Mutex<()> = Mutex::new(());

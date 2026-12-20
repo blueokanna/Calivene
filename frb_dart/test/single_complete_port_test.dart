@@ -1,7 +1,7 @@
 @TestOn('vm')
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/src/utils/single_complete_port.dart';
+import 'package:calivene/src/utils/single_complete_port.dart';
 import 'package:test/test.dart';
 
 void main() {

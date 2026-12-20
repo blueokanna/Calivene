@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:logging/logging.dart';
 
-/// A normalized Rust log record received through flutter_rust_bridge.
+/// A normalized Rust log record received through calivene.
 class FrbLogRecordData {
   /// The Rust `log` level name, for example `INFO` or `WARN`.
   final String level;
@@ -78,7 +78,7 @@ class FrbDartLogging {
       },
       onError: (Object error, StackTrace stackTrace) {
         Logger(
-          'flutter_rust_bridge.logging',
+          'calivene.logging',
         ).severe('Error in Rust log stream', error, stackTrace);
       },
     );

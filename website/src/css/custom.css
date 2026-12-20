@@ -6,24 +6,24 @@
 
 /* https://docusaurus.io/docs/styling-layout#styling-your-site-with-infima */
 :root {
-    --ifm-color-primary: #2196f3;
-    --ifm-color-primary-dark: #0d89ec;
-    --ifm-color-primary-darker: #0c81df;
-    --ifm-color-primary-darkest: #0a6bb7;
-    --ifm-color-primary-light: #3ba2f4;
-    --ifm-color-primary-lighter: #48a9f5;
-    --ifm-color-primary-lightest: #70bbf7;
+    --ifm-color-primary: #493de3;
+    --ifm-color-primary-dark: #3628d9;
+    --ifm-color-primary-darker: #3023cc;
+    --ifm-color-primary-darkest: #271ca8;
+    --ifm-color-primary-light: #6156e7;
+    --ifm-color-primary-lighter: #6c62e8;
+    --ifm-color-primary-lightest: #9088ee;
     --docusaurus-highlighted-code-line-bg: rgb(230, 230, 230);
 }
 
 [data-theme='dark'] {
-    --ifm-color-primary: #2196f3;
-    --ifm-color-primary-dark: #0d89ec;
-    --ifm-color-primary-darker: #0c81df;
-    --ifm-color-primary-darkest: #0a6bb7;
-    --ifm-color-primary-light: #3ba2f4;
-    --ifm-color-primary-lighter: #48a9f5;
-    --ifm-color-primary-lightest: #70bbf7;
+    --ifm-color-primary: #40dcc3;
+    --ifm-color-primary-dark: #27d8bc;
+    --ifm-color-primary-darker: #25ccb2;
+    --ifm-color-primary-darkest: #1fa892;
+    --ifm-color-primary-light: #58e0cb;
+    --ifm-color-primary-lighter: #64e3ce;
+    --ifm-color-primary-lightest: #88e9d9;
     --docusaurus-highlighted-code-line-bg: rgb(100, 100, 100);
 }
 
@@ -39,7 +39,7 @@
 .my-simple-spin {
     margin-left: 8px;
     border: 1px solid #f3f3f3;
-    border-top: 1px solid #2196f3;
+    border-top: 1px solid var(--ifm-color-primary);
     border-radius: 50%;
     width: 12px;
     height: 12px;

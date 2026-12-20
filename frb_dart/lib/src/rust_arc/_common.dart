@@ -1,5 +1,5 @@
-import 'package:flutter_rust_bridge/src/droppable/droppable.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/droppable/droppable.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 
 /// The Rust `std::sync::Arc` on the Dart side.
 // Note: Use `extends`, instead of making the `_Droppable` a field,

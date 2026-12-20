@@ -20,7 +20,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_CONFIG_PATH = Path("~/.config/flutter_rust_bridge/vmware_windows.json")
+DEFAULT_CONFIG_PATH = Path("~/.config/calivene/vmware_windows.json")
 DEFAULT_BOX_NAME = "frb/windows11-arm64"
 DEFAULT_VM_USERNAME = "frb"
 DEFAULT_MEMORY_MB = 16384

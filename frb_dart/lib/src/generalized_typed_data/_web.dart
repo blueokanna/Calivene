@@ -1,12 +1,13 @@
+import 'dart:collection';
 import 'dart:typed_data' hide Int64List, Uint64List;
 
-import 'package:flutter_rust_bridge/src/generalized_typed_data/common.dart';
+import 'package:calivene/src/generalized_typed_data/common.dart';
 
 class _Int64OrUint64List extends TypedList<BigInt, BigInt> {
   @override
   final List<BigInt> inner;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   _Int64OrUint64List.raw(this.inner);
 
   @override
@@ -22,7 +23,7 @@ class _Int64OrUint64List extends TypedList<BigInt, BigInt> {
 
 /// A list whose elements are Int64
 class Int64List extends _Int64OrUint64List {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   Int64List.raw(super.inner) : super.raw();
 
   /// Construct a list
@@ -32,6 +33,10 @@ class Int64List extends _Int64OrUint64List {
   /// Construct a list
   factory Int64List.fromList(List<int> list) =>
       Int64List.raw(list.map(BigInt.from).toList());
+
+  /// Views bytes containing signed integers in host byte order.
+  Int64List.fromHostBytes(Uint8List bytes)
+    : this.raw(_HostInt64View(bytes, signed: true));
 
   // /// Construct a list
   // factory Int64List.view(ByteBuffer buffer, [int offset = 0, int? length]) =>
@@ -45,7 +50,7 @@ class Int64List extends _Int64OrUint64List {
 
 /// A list whose elements are Uint64
 class Uint64List extends _Int64OrUint64List {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   Uint64List.raw(super.inner) : super.raw();
 
   /// Construct a list
@@ -55,6 +60,10 @@ class Uint64List extends _Int64OrUint64List {
   /// Construct a list
   factory Uint64List.fromList(List<int> list) =>
       Uint64List.raw(list.map(BigInt.from).toList());
+
+  /// Views bytes containing unsigned integers in host byte order.
+  Uint64List.fromHostBytes(Uint8List bytes)
+    : this.raw(_HostInt64View(bytes, signed: false));
 
   // /// Construct a list
   // factory Uint64List.view(ByteBuffer buffer, [int offset = 0, int? length]) =>
@@ -66,7 +75,41 @@ class Uint64List extends _Int64OrUint64List {
   //     Uint64List.from(BigUint64Array.sublistView(array, offset, length));
 }
 
-/// {@macro flutter_rust_bridge.internal}
+class _HostInt64View extends ListBase<BigInt> {
+  _HostInt64View(Uint8List bytes, {required this.signed})
+    : _data = ByteData.sublistView(bytes),
+      length = bytes.lengthInBytes ~/ 8 {
+    if (bytes.lengthInBytes % 8 != 0) {
+      throw ArgumentError('The byte length must be a multiple of eight');
+    }
+  }
+
+  final ByteData _data;
+  final bool signed;
+
+  @override
+  final int length;
+
+  @override
+  set length(int value) => throw UnsupportedError('Fixed-length integer view');
+
+  @override
+  BigInt operator [](int index) {
+    RangeError.checkValidIndex(index, this);
+    final offset = index * 8;
+    return signed
+        ? byteDataGetInt64(_data, offset, Endian.host)
+        : byteDataGetUint64(_data, offset, Endian.host);
+  }
+
+  @override
+  void operator []=(int index, BigInt value) {
+    RangeError.checkValidIndex(index, this);
+    byteDataSetInt64(_data, index * 8, value.toSigned(64), Endian.host);
+  }
+}
+
+/// {@macro calivene.internal}
 void byteDataSetUint64(
   ByteData byteData,
   int byteOffset,
@@ -74,7 +117,7 @@ void byteDataSetUint64(
   Endian endian,
 ) => byteDataSetInt64(byteData, byteOffset, value.toSigned(64), endian);
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 void byteDataSetInt64(
   ByteData byteData,
   int byteOffset,
@@ -97,7 +140,7 @@ void byteDataSetInt64(
   }
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 BigInt byteDataGetUint64(ByteData byteData, int byteOffset, Endian endian) {
   final lo = BigInt.from(byteData.getUint32(byteOffset, endian));
   final hi = BigInt.from(byteData.getUint32(byteOffset + 4, endian));
@@ -110,7 +153,7 @@ BigInt byteDataGetUint64(ByteData byteData, int byteOffset, Endian endian) {
   }
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 BigInt byteDataGetInt64(ByteData byteData, int byteOffset, Endian endian) {
   // Just a quick hack, should improve if used frequently in the future
   var ans = byteDataGetUint64(byteData, byteOffset, endian);

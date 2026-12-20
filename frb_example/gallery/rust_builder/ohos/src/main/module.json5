@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "rust_builder",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

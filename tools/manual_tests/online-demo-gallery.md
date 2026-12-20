@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Verify that the published flutter_rust_bridge website demo at `https://cjycode.com/flutter_rust_bridge/demo/` loads the embedded Flutter web gallery, accepts the Start action, and renders the Mandelbrot animation instead of staying on the placeholder or a broken loading state.
+Verify that the published calivene website demo at `$CALIVENE_SITE/Calivene/demo/` loads the embedded Flutter web gallery, accepts the Start action, and renders the Mandelbrot animation instead of staying on the placeholder or a broken loading state.
 
 ## Source
 
@@ -15,11 +15,11 @@ Run this before publishing or announcing a release, after changing the website d
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: not required; the browser verification targets the published website, not local files.
 - Required credentials or account state: none.
 - Required device or simulator state: none.
-- Required network state: outbound HTTPS access to `https://cjycode.com`.
+- Required network state: access to the site under test. Set `CALIVENE_SITE` to its HTTPS origin, without a trailing slash.
 
 ## Environment
 
@@ -35,17 +35,17 @@ Run this before publishing or announcing a release, after changing the website d
 Open the published demo page in a fresh browser tab or clean browser context.
 
 ```text
-https://cjycode.com/flutter_rust_bridge/demo/
+$CALIVENE_SITE/Calivene/demo/
 ```
 
 ## Test Data
 
 - Input files, API examples, account fixtures, or generated assets: none.
-- Reset procedure before each run: reload `https://cjycode.com/flutter_rust_bridge/demo/` in a fresh tab or clean browser context.
+- Reset procedure before each run: reload `$CALIVENE_SITE/Calivene/demo/` in a fresh tab or clean browser context.
 
 ## Steps
 
-1. Navigate to `https://cjycode.com/flutter_rust_bridge/demo/`.
+1. Navigate to `$CALIVENE_SITE/Calivene/demo/`.
 
 2. Wait for the page to finish its initial load. If GitHub Pages causes the documented one-time refresh, wait for that refresh to complete before judging the demo.
 
@@ -67,7 +67,7 @@ https://cjycode.com/flutter_rust_bridge/demo/
 
 The test passes when all of the following are true:
 
-- The page loads `https://cjycode.com/flutter_rust_bridge/demo/` without browser crash, visible Docusaurus error, or permanent `Loading...` state.
+- The page loads `$CALIVENE_SITE/Calivene/demo/` without browser crash, visible Docusaurus error, or permanent `Loading...` state.
 - The embedded gallery controls are visible before starting.
 - Clicking `Start` causes the right-hand preview square to stop showing `Tap to start`.
 - Within 20 seconds, the preview square displays a colored Mandelbrot render with a dark central region and colored fractal bands.

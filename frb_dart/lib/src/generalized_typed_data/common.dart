@@ -1,18 +1,18 @@
 import 'dart:collection';
 
-import 'package:flutter_rust_bridge/src/exceptions.dart';
+import 'package:calivene/src/exceptions.dart';
 import 'package:meta/meta.dart';
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 abstract class TypedList<T, TInner> extends ListMixin<T> {
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   List<TInner> get inner;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @protected
   T inner2outer(TInner value);
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @protected
   TInner outer2inner(Object? value);
 

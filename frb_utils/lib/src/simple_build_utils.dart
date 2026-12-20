@@ -3,8 +3,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:hooks/hooks.dart';
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_hooks/calivene_hooks.dart';
 
 /// New simpleBuild for Dart 3.10+ hooks.
 ///
@@ -13,6 +13,8 @@ import 'package:hooks/hooks.dart';
 /// - `NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS` → extra cargo args (space-separated)
 /// - `NIX_FRB_SIMPLE_BUILD_SKIP` → skip build
 /// - `NIX_FRB_RUSTFLAGS` → RUSTFLAGS (set in cargo command)
+/// - `NIX_FRB_OHOS_SDK_HOME` → OHOS native SDK when the hook has no compiler
+/// - `NIX_FRB_RUSTUP_TOOLCHAIN` → optional Rust toolchain for OHOS builds
 ///
 /// Note: Old environment variables (FRB_*) are no longer supported because
 /// new hooks run in a semi-hermetic environment.
@@ -36,6 +38,20 @@ Future<void> simpleBuild(
 
     if (skip) {
       print('frb_utils::simpleBuild SKIP BUILD (NIX_FRB_SIMPLE_BUILD_SKIP=1)');
+      return;
+    }
+
+    if (isOhosBuild(input)) {
+      await CaliveneNativeAssetsBuilder(
+        cratePath: rustCrateName,
+        features: features,
+        extraCargoBuildArgs: cargoExtraArgs,
+        extraCargoEnvironmentVariables: {
+          if (cargoNightly) 'RUSTUP_TOOLCHAIN': 'nightly',
+          if (rustflags != null) 'RUSTFLAGS': rustflags,
+          if (Platform.isWindows) 'CARGO_INCREMENTAL': '0',
+        },
+      ).run(input: input, output: output);
       return;
     }
 

@@ -8,8 +8,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DartOpaqueWireRustCodecCstGenerat
     fn generate_impl_decode_body(&self) -> Acc<Option<String>> {
         Acc::new(|target| match target {
             TargetOrCommon::Io | TargetOrCommon::Web => Some(
-                "unsafe { flutter_rust_bridge::for_generated::cst_decode_dart_opaque(self as _) }"
-                    .to_owned(),
+                "unsafe { calivene::for_generated::cst_decode_dart_opaque(self as _) }".to_owned(),
             ),
             TargetOrCommon::Common => None,
         })
@@ -48,9 +47,7 @@ mod tests {
 
         assert_eq!(
             generator.generate_impl_decode_body().io.as_deref(),
-            Some(
-                "unsafe { flutter_rust_bridge::for_generated::cst_decode_dart_opaque(self as _) }"
-            )
+            Some("unsafe { calivene::for_generated::cst_decode_dart_opaque(self as _) }")
         );
         assert_eq!(
             generator.generate_impl_decode_body().web,

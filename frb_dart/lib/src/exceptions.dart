@@ -1,4 +1,4 @@
-/// Base class for exceptions in flutter_rust_bridge
+/// Base class for exceptions in calivene
 class FrbException implements Exception {}
 
 /// The rust code is panicked

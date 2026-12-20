@@ -5,10 +5,10 @@
 //! https://github.com/Ducolnd/rust-mandelbrot/blob/master/src/main.rs
 
 use crate::api::mandelbrot::{Point, Size};
-use crate::frb_generated::FLUTTER_RUST_BRIDGE_HANDLER;
+use crate::frb_generated::CALIVENE_HANDLER;
 use anyhow::*;
-use flutter_rust_bridge::for_generated::futures::future::try_join_all;
-use flutter_rust_bridge::spawn_blocking_with;
+use calivene::for_generated::futures::future::try_join_all;
+use calivene::spawn_blocking_with;
 use image::codecs::png::PngEncoder;
 use image::*;
 use num::Complex;
@@ -181,7 +181,7 @@ pub async fn mandelbrot(
 
                 band
             },
-            FLUTTER_RUST_BRIDGE_HANDLER.thread_pool(),
+            CALIVENE_HANDLER.thread_pool(),
         ));
     }
 

@@ -2,7 +2,7 @@
 
 ## Update Packages
 
-Several different issues are related to outdated libraries (e.g. https://github.com/fzyzcjy/flutter_rust_bridge/discussions/2953). The first suggested step is to update them. For example, to update Rust, from the root of your project:
+Several different issues are related to outdated libraries (e.g. upstream discussion #2953). The first suggested step is to update them. For example, to update Rust, from the root of your project:
 
 ```
 cd rust && cargo update && cd ..
@@ -27,13 +27,13 @@ To something like:
 Or other libraries that you need (e.g. `-framework SystemConfiguration`, `-framework AudioToolbox`, etc).
 
 Please refer to these issues for more
-details: [cargokit#52](https://github.com/irondash/cargokit/issues/52), [bridge#1610](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1610).
+details: [cargokit#52](https://github.com/irondash/cargokit/issues/52), upstream issue #1610.
 
-Another example, which solves the error when using `cpal`, can be found in [#1835](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1835#issuecomment-2020299630).
+Another example, which solves the error when using `cpal`, can be found in upstream issue #1835.
 
 ## Issues with glibc (e.g. `version GLIBC_2.33 not found`)
 
-As is discussed in [this issue](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1753#issuecomment-1948241309)
+As is discussed in this issue (upstream issue #1753)
 and [this issue](https://github.com/irondash/cargokit/issues/55):
 
 > This is a https://github.com/canonical/flutter-snap/issues/109 with Flutter Snap not being able to do LTO builds. Just
@@ -50,22 +50,22 @@ generated rs file is not included when building is being done.
 
 ## Google Play reports missing 16 KB page size support
 
-For Native Assets, try upgrading Android Gradle Plugin (AGP) to **8.5.1+** and using **NDK r28+**, then rebuild. This resolved [#3421](https://github.com/fzyzcjy/flutter_rust_bridge/issues/3421) without changing linker flags.
+For Native Assets, try upgrading Android Gradle Plugin (AGP) to **8.5.1+** and using **NDK r28+**, then rebuild. This resolved upstream issue #3421 without changing linker flags.
 
 See the [Android guide](https://developer.android.com/guide/practices/page-sizes#build) for verification and prebuilt dependency requirements.
 
 ## Error running `cargo ndk`: `ld: error: unable to find library -lgcc`
 
 Downgrade Android NDK to version 22. This is an [ongoing issue](https://github.com/bbqsrc/cargo-ndk/issues/22)
-with `cargo-ndk`, a library unrelated to flutter_rust_bridge but solely used to build the examples, when using Android
-NDK version 23. (See [#149](https://github.com/fzyzcjy/flutter_rust_bridge/issues/149))
+with `cargo-ndk`, a library unrelated to calivene but solely used to build the examples, when using Android
+NDK version 23. (See upstream issue #149)
 
-## Fail to run `flutter_rust_bridge_codegen` on MacOS, "Please supply one or more path/to/llvm..."
+## Fail to run `calivene_codegen` on MacOS, "Please supply one or more path/to/llvm..."
 
 If you are running macOS, you will need to specify a path to your llvm:
 
 ```shell
-flutter_rust_bridge_codegen --rust-input path/to/your/api.rs --dart-output path/to/file/being/bridge_generated.dart --llvm-path /usr/local/homebrew/opt/llvm/
+calivene_codegen --rust-input path/to/your/api.rs --dart-output path/to/file/being/bridge_generated.dart --llvm-path /usr/local/homebrew/opt/llvm/
 ```
 
 You can install llvm using `brew install llvm` and it will be installed at `/usr/local/homebrew/opt/llvm/` by default.
@@ -78,13 +78,13 @@ By default the invocation runs `build_runner` without output filters, so every e
 
 Code generation streams child command output, including `build_runner`, when run with `--verbose`. If Polish looks stuck, re-run with `--verbose` and look at those lines first (for example `freezed on N inputs` or an analyzer exception).
 
-Related: https://github.com/fzyzcjy/flutter_rust_bridge/issues/330
+Related: upstream issue #330
 
 ## `Can't create typedef from non-function type.`
 
 Ensure min sdk version of Flutter `pubspec.yaml` is at least 2.17.0 to let `ffigen` happy.
 
-https://github.com/fzyzcjy/flutter_rust_bridge/issues/334
+upstream issue #334
 
 ## Imported from both `bridge_definitions.dart` and `bridge_generated.io.dart`
 
@@ -113,7 +113,7 @@ Dart SDK `>=2.15.0` is supported by this library, but by the latest version of t
 Therefore, write `sdk: ">=2.17.0 <3.0.0"` in the `environment` section of `pubspec.yaml`. If you do not want that,
 consider installing a older version of the `ffigen` tool.
 
-## Why doesn't `flutter_rust_bridge_serve` work on Firefox?
+## Why doesn't `calivene_serve` work on Firefox?
 
 This is a known issue stemming from Firefox's stricter rules regarding cross-origin requests. Use Chromium for testing,
 and check out
@@ -157,13 +157,13 @@ Try to uninstall the rust toolchain and install it again from the scratch:
 2. `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
 3. `flutter clean && flutter pub get && flutter run -d macos`
 
-Check [the related issue on GitHub](https://github.com/fzyzcjy/flutter_rust_bridge/issues/2348) for the context.
+Check the related issue on GitHub (upstream issue #2348) for the context.
 
 ## Warning: unexpected `cfg` condition name: `frb_expand`
 
-Please refer to [#2425](https://github.com/fzyzcjy/flutter_rust_bridge/issues/2425) for more details.
+Please refer to upstream issue #2425 for more details.
 
-Shortly speaking, it seems flutter_rust_bridge cannot do much, just like the same scenario in [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz/issues/372).
+Shortly speaking, it seems calivene cannot do much, just like the same scenario in [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz/issues/372).
 Instead, users may need to add the section below in `Cargo.toml`:
 
 ```
@@ -171,15 +171,15 @@ Instead, users may need to add the section below in `Cargo.toml`:
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
 ```
 
-## `flutter_rust_bridge_codegen` is running forever
+## `calivene_codegen` is running forever
 
-A debug approach is to use `RUST_LOG=debug flutter_rust_bridge_codegen your_args` to get more logs.
+A debug approach is to use `RUST_LOG=debug calivene_codegen your_args` to get more logs.
 For example, suppose it is stuck at executing `fvm flutter pub get ...`,
 then maybe try to execute that command directly in the shell and see whether it also get stuck.
 
 ## Failed to load dynamic library 'librust_lib_my_app.so': dlopen failed: library "librust_lib_my_app.so"
 
-flutter_rust_bridge is compatible with both old and new Flutter. If you see error like `Flutter plugin not found, CargoKit plugin will not be applied.` or `dlopen failed: library "librust_lib_my_app.so" not found` in `flutter run --verbose`, then it is probably because the Cargokit (`rust_builder/cargokit`) version in your project () does not match the Flutter version and need the following changes:
+calivene is compatible with both old and new Flutter. If you see error like `Flutter plugin not found, CargoKit plugin will not be applied.` or `dlopen failed: library "librust_lib_my_app.so" not found` in `flutter run --verbose`, then it is probably because the Cargokit (`rust_builder/cargokit`) version in your project () does not match the Flutter version and need the following changes:
 
 ## Cargokit compatibility with Flutter
 
@@ -187,9 +187,9 @@ flutter_rust_bridge is compatible with both old and new Flutter. If you see erro
 * To match Flutter >=3.32.0: use Cargokit after that commit or just use it
 * Or change by yourself like https://github.com/irondash/cargokit/pull/118
 
-Related issue: https://github.com/fzyzcjy/flutter_rust_bridge/issues/2802
+Related issue: upstream issue #2802
 
 ## Other problems?
 
-Don't hesitate to [open an issue](https://github.com/fzyzcjy/flutter_rust_bridge/issues/new/choose)! I usually reply
+Don't hesitate to [open an issue](https://github.com/blueokanna/Calivene/issues/new/choose)! I usually reply
 within minutes or hours (except when sleeping, of course).

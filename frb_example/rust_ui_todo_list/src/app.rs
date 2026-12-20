@@ -1,6 +1,6 @@
 // NOTE: Multi-file is supported (e.g. put in submodules of crate::app, or configure frb input mod)
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 #[frb(ui_state)]
 pub struct RustState {
@@ -31,10 +31,9 @@ impl RustState {
         self.next_id += 1;
         self.items.push(Item {
             id,
-            content: self.input_text.clone(),
+            content: std::mem::take(&mut self.input_text),
             completed: false,
         });
-        self.input_text.clear();
     }
 
     pub fn remove(&mut self, id: i32) {
@@ -42,8 +41,9 @@ impl RustState {
     }
 
     pub fn toggle(&mut self, id: i32) {
-        let entry = self.items.iter_mut().find(|x| x.id == id).unwrap();
-        entry.completed = !entry.completed;
+        if let Some(entry) = self.items.iter_mut().find(|x| x.id == id) {
+            entry.completed = !entry.completed;
+        }
     }
 }
 

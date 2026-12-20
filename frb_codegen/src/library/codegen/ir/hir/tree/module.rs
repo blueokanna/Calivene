@@ -2,19 +2,27 @@ use crate::codegen::ir::hir::misc::serializers::serialize_vec_syn;
 use crate::codegen::ir::hir::misc::visibility::HirVisibility;
 use crate::utils::namespace::Namespace;
 use itertools::concat;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub struct HirTreeModule {
     pub meta: HirTreeModuleMeta,
+    #[njson(serialize_with = "serialize_modules")]
     pub modules: Vec<HirTreeModule>,
-    #[serde(serialize_with = "serialize_vec_syn")]
+    #[njson(serialize_with = "serialize_vec_syn")]
     pub items: Vec<syn::Item>,
+}
+
+fn serialize_modules<E: nextjson::FormatEncoder>(
+    modules: &[HirTreeModule],
+    encoder: &mut E,
+) -> Result<(), E::Error> {
+    modules.nextencode(encoder)
 }
 
 // This is surely used, but not counted by coverage tools
 // frb-coverage:ignore-start
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, NsonSerialize)]
 pub struct HirTreeModuleMeta {
     pub parent_vis: Vec<HirVisibility>,
     pub vis: HirVisibility,

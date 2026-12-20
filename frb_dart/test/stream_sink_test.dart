@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/src/codec/dco.dart';
-import 'package:flutter_rust_bridge/src/stream/stream_sink.dart';
+import 'package:calivene/src/codec/dco.dart';
+import 'package:calivene/src/stream/stream_sink.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -37,7 +37,7 @@ void main() {
           'message',
           allOf(
             contains('RustStreamSink.stream is not ready yet'),
-            contains('generated flutter_rust_bridge API'),
+            contains('generated calivene API'),
           ),
         ),
       ),

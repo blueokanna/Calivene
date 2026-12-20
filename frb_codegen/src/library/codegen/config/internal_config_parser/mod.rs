@@ -151,6 +151,7 @@ impl InternalConfig {
             },
             dumper: DumperInternalConfig {
                 dump_contents: parse_dump_contents(config),
+                dump_format: config.dump_format,
                 dump_directory,
             },
         })
@@ -211,18 +212,18 @@ mod tests {
         generate_default_rust_opaque_codec, generate_default_stream_sink_codec,
         parse_dump_contents,
     };
+    use crate::codegen::Config;
     use crate::codegen::config::config::MetaConfig;
     use crate::codegen::config::internal_config::InternalConfig;
     use crate::codegen::dumper::internal_config::ConfigDumpContent;
     use crate::codegen::generator::codec::structs::CodecMode;
     use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
-    use crate::codegen::Config;
     use crate::utils::logs::configure_opinionated_test_logging;
     use crate::utils::test_utils::{
-        create_path_sanitizers, get_test_fixture_dir, json_golden_test, CurrentDirGuard,
+        CurrentDirGuard, create_path_sanitizers, get_test_fixture_dir, json_golden_test,
     };
     use log::info;
-    use serde_json::Value;
+    use nextjson::Value;
     use serial_test::serial;
     use std::env;
     use std::fs;
@@ -278,8 +279,10 @@ mod tests {
 
         let internal_config = InternalConfig::parse(&config, &MetaConfig { watch: false })?;
 
-        let actual_string = serde_json::to_string_pretty(&internal_config)?;
-        let actual_json: Value = serde_json::from_str(&actual_string)?;
+        let actual_string =
+            nextjson::to_string_pretty(&internal_config).map_err(crate::utils::nson::json_error)?;
+        let actual_json: Value =
+            nextjson::from_str(&actual_string).map_err(crate::utils::nson::json_error)?;
 
         json_golden_test(
             &actual_json,
@@ -298,9 +301,11 @@ mod tests {
 
         assert!(result.is_err());
         let error = result.err().unwrap();
-        assert!(error
-            .to_string()
-            .contains("Rust output path needs to include the file name."));
+        assert!(
+            error
+                .to_string()
+                .contains("Rust output path needs to include the file name.")
+        );
         Ok(())
     }
 

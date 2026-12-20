@@ -3,7 +3,7 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_rust_async_sse::WeekdaysTwinRustAsyncSse;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 pub enum EnumSimpleTwinRustAsyncSse {
@@ -11,7 +11,7 @@ pub enum EnumSimpleTwinRustAsyncSse {
     B,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn func_enum_simple_twin_rust_async_sse(
     arg: EnumSimpleTwinRustAsyncSse,
 ) -> EnumSimpleTwinRustAsyncSse {
@@ -24,7 +24,7 @@ pub enum EnumWithItemMixedTwinRustAsyncSse {
     C { c_field: String },
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn func_enum_with_item_mixed_twin_rust_async_sse(
     arg: EnumWithItemMixedTwinRustAsyncSse,
 ) -> EnumWithItemMixedTwinRustAsyncSse {
@@ -36,7 +36,7 @@ pub enum EnumWithItemTupleTwinRustAsyncSse {
     B(i32),
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn func_enum_with_item_tuple_twin_rust_async_sse(
     arg: EnumWithItemTupleTwinRustAsyncSse,
 ) -> EnumWithItemTupleTwinRustAsyncSse {
@@ -48,7 +48,7 @@ pub enum EnumWithItemStructTwinRustAsyncSse {
     B { b_field: Vec<i32> },
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn func_enum_with_item_struct_twin_rust_async_sse(
     arg: EnumWithItemStructTwinRustAsyncSse,
 ) -> EnumWithItemStructTwinRustAsyncSse {
@@ -61,7 +61,7 @@ pub enum EnumWithDiscriminantTwinRustAsyncSse {
     Fifty = 50,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn func_enum_with_discriminant_twin_rust_async_sse(
     arg: EnumWithDiscriminantTwinRustAsyncSse,
 ) -> EnumWithDiscriminantTwinRustAsyncSse {
@@ -76,13 +76,13 @@ pub struct NoteTwinRustAsyncSse {
     pub body: String,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn print_note_twin_rust_async_sse(note: NoteTwinRustAsyncSse) -> Vec<u8> {
     info!("{:#?}", note);
     vec![1, 2, 3]
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_return_enum_twin_rust_async_sse(
     input: String,
 ) -> Option<WeekdaysTwinRustAsyncSse> {
@@ -98,7 +98,7 @@ pub async fn handle_return_enum_twin_rust_async_sse(
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_enum_parameter_twin_rust_async_sse(
     weekday: WeekdaysTwinRustAsyncSse,
 ) -> WeekdaysTwinRustAsyncSse {
@@ -124,7 +124,7 @@ pub enum MeasureTwinRustAsyncSse {
     Distance(Box<DistanceTwinRustAsyncSse>),
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn multiply_by_ten_twin_rust_async_sse(
     measure: MeasureTwinRustAsyncSse,
 ) -> Option<MeasureTwinRustAsyncSse> {
@@ -171,7 +171,7 @@ pub enum KitchenSinkTwinRustAsyncSse {
     Enums(#[frb(default = "WeekdaysTwinRustAsyncSse.Sunday")] WeekdaysTwinRustAsyncSse),
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_enum_struct_twin_rust_async_sse(
     val: KitchenSinkTwinRustAsyncSse,
 ) -> KitchenSinkTwinRustAsyncSse {

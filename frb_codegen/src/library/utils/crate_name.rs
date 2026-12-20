@@ -1,9 +1,9 @@
 use crate::utils::namespace::Namespace;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 
 /// e.g. `web-audio-api` (note the `-` instead of `_`)
-#[derive(Debug, Clone, Serialize, Deserialize, Hash, PartialEq, Eq)]
-#[serde(transparent)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, Hash, PartialEq, Eq)]
+#[njson(transparent)]
 pub(crate) struct CrateName(String);
 
 impl CrateName {
@@ -64,8 +64,9 @@ mod tests {
     /// Serializes and deserializes crate names transparently.
     fn serializes_transparently() -> anyhow::Result<()> {
         let original = CrateName::new("web-audio-api".to_owned());
-        let serialized = serde_json::to_string(&original)?;
-        let restored: CrateName = serde_json::from_str(&serialized)?;
+        let serialized = nextjson::to_string(&original).map_err(crate::utils::nson::json_error)?;
+        let restored: CrateName =
+            nextjson::from_str(&serialized).map_err(crate::utils::nson::json_error)?;
 
         assert_eq!(serialized, r#""web-audio-api""#);
         assert_eq!(restored, original);

@@ -38,9 +38,9 @@ impl WireDartCodecCstGeneratorEncoderTrait for OptionalWireDartCodecCstGenerator
 mod tests {
     use super::super::test_utils;
     use super::*;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::optional::MirTypeOptional;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     /// Emits platform-specific null sentinels before encoding optional inner values.
     #[test]

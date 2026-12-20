@@ -5,7 +5,7 @@
 use crate::api::pseudo_manual::misc_example_twin_rust_async_sse::WeekdaysTwinRustAsyncSse;
 use crate::api::pseudo_manual::newtype_pattern_twin_rust_async_sse::NewTypeIntTwinRustAsyncSse;
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_optional_return_twin_rust_async_sse(left: f64, right: f64) -> Option<f64> {
     if right == 0. {
         None
@@ -28,7 +28,7 @@ pub struct AttributeTwinRustAsyncSse {
     pub value: String,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_optional_struct_twin_rust_async_sse(
     document: Option<String>,
 ) -> Option<ElementTwinRustAsyncSse> {
@@ -68,7 +68,7 @@ pub struct ExoticOptionalsTwinRustAsyncSse {
     pub newtypeint: Option<NewTypeIntTwinRustAsyncSse>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_optional_increment_twin_rust_async_sse(
     opt: Option<ExoticOptionalsTwinRustAsyncSse>,
 ) -> Option<ExoticOptionalsTwinRustAsyncSse> {
@@ -118,7 +118,7 @@ pub async fn handle_optional_increment_twin_rust_async_sse(
     })
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_increment_boxed_optional_twin_rust_async_sse(opt: Option<Box<f64>>) -> f64 {
     match opt {
         Some(e) => *e + 1.,
@@ -133,7 +133,7 @@ pub struct OptVecsTwinRustAsyncSse {
     pub buffers: Vec<Option<Vec<i32>>>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_vec_of_opts_twin_rust_async_sse(
     opt: OptVecsTwinRustAsyncSse,
 ) -> OptVecsTwinRustAsyncSse {
@@ -151,7 +151,7 @@ pub async fn handle_vec_of_opts_twin_rust_async_sse(
 
 // Option<Box<T>> can't be sent to Dart,
 // but instead can be received by Rust.
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn handle_option_box_arguments_twin_rust_async_sse(
     i8box: Option<Box<i8>>,
     u8box: Option<Box<u8>>,
@@ -169,11 +169,11 @@ pub async fn handle_option_box_arguments_twin_rust_async_sse(
 
 // TODO move it to a non-auto-generated test
 // #[frb(sync)]
-// #[flutter_rust_bridge::frb(serialize)] pub async fn sync_option_twin_rust_async_sse() -> anyhow::Result<Option<String>> {
+// #[calivene::frb(serialize)] pub async fn sync_option_twin_rust_async_sse() -> anyhow::Result<Option<String>> {
 //     Ok(Some("42".to_owned()))
 // }
 //
 // #[frb(sync)]
-// #[flutter_rust_bridge::frb(serialize)] pub async fn sync_option_null_twin_rust_async_sse() -> anyhow::Result<Option<String>> {
+// #[calivene::frb(serialize)] pub async fn sync_option_null_twin_rust_async_sse() -> anyhow::Result<Option<String>> {
 //     Ok(None)
 // }

@@ -16,8 +16,8 @@ pub struct VecOfPrimitivePackTwinSyncSse {
     pub bool_list: Vec<bool>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn handle_vec_of_primitive_twin_sync_sse(n: i32) -> VecOfPrimitivePackTwinSyncSse {
     VecOfPrimitivePackTwinSyncSse {
         int8list: vec![42i8; n as usize],
@@ -48,7 +48,7 @@ pub fn handle_vec_of_primitive_twin_sync_sse(n: i32) -> VecOfPrimitivePackTwinSy
 //     pub float64list: ZeroCopyBuffer<Vec<f64>>,
 // }
 //
-// #[flutter_rust_bridge::frb(serialize)] #[flutter_rust_bridge::frb(sync)] pub fn handle_zero_copy_vec_of_primitive_twin_sync_sse(
+// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn handle_zero_copy_vec_of_primitive_twin_sync_sse(
 //     n: i32,
 // ) -> ZeroCopyVecOfPrimitivePackTwinSyncSse {
 //     ZeroCopyVecOfPrimitivePackTwinSyncSse {

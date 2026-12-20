@@ -42,8 +42,7 @@ impl WireRustCodecEntrypointTrait<'_> for SseWireRustCodecEntrypoint {
         _context: WireRustGeneratorContext,
     ) -> Acc<Vec<ExternFuncParam>> {
         Acc::new(|target| {
-            let mut params =
-                generate_platform_generalized_uint8list_params(target, "flutter_rust_bridge");
+            let mut params = generate_platform_generalized_uint8list_params(target, "calivene");
 
             if let Some(param) = create_maybe_port_param(func.mode, target) {
                 params.insert(0, param);
@@ -77,8 +76,8 @@ impl WireRustCodecEntrypointTrait<'_> for SseWireRustCodecEntrypoint {
             .join("\n");
         format!(
             "
-            let message = unsafe {{ flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) }};
-            let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let message = unsafe {{ calivene::for_generated::Dart2RustMessageSse::from_wire(ptr_, rust_vec_len_, data_len_) }};
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             {primary}deserializer.end();"
         )
     }
@@ -88,7 +87,7 @@ pub(crate) fn create_maybe_port_param(
     mode: MirFuncMode,
     target: TargetOrCommon,
 ) -> Option<ExternFuncParam> {
-    has_port_argument(mode).then(|| create_port_param(target, "flutter_rust_bridge"))
+    has_port_argument(mode).then(|| create_port_param(target, "calivene"))
 }
 
 pub(crate) fn create_port_param(target: TargetOrCommon, crate_name: &str) -> ExternFuncParam {

@@ -1,7 +1,7 @@
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 
-/// {@macro flutter_rust_bridge.only_for_generated_code}
+/// {@macro calivene.only_for_generated_code}
 Object decodeDartOpaqueCommon(
   dynamic raw,
   GeneralizedFrbRustBinding generalizedFrbRustBinding,
@@ -14,7 +14,7 @@ Object decodeDartOpaqueCommon(
   return generalizedFrbRustBinding.dartOpaqueRust2DartDecode(raw);
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 PlatformPointer encodeDartOpaqueCommon(
   Object raw,
   NativePortType dartHandlerPort,

@@ -1,9 +1,9 @@
 @TestOn('browser')
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/generalized_uint8list/adapted_uint8list.dart';
-import 'package:flutter_rust_bridge/src/platform_types/_web.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_uint8list/adapted_uint8list.dart';
+import 'package:calivene/src/platform_types/_web.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

@@ -1,5 +1,5 @@
-name: flutter_rust_bridge_internal
-description: Tools for development of flutter_rust_bridge (not for end users)
+name: calivene_internal
+description: Tools for development of calivene (not for end users)
 version: 1.0.0
 publish_to: none
 
@@ -13,7 +13,7 @@ dependencies:
   dio: ^5.4.0
   glob: ^2.1.2
   recase: ^4.0.0
-  flutter_rust_bridge:
+  calivene:
     path: ../../frb_dart
   path: ^1.8.1
   meta: ^1.8.0

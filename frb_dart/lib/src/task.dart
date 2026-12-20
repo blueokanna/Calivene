@@ -1,11 +1,11 @@
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/main_components/api_impl.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/main_components/api_impl.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 import 'package:meta/meta.dart';
 
 /// Base class for various kinds of tasks.
 ///
-/// {@template flutter_rust_bridge.not_manually_create}
+/// {@template calivene.not_manually_create}
 /// Normally you do not manually create instances of this task (or its brothers), but instead
 /// it is generated automatically by the codegen.
 /// {@endtemplate}
@@ -40,7 +40,7 @@ abstract class BaseTask<S, E extends Object, WireSyncType> {
 
 /// A task to call FFI function.
 ///
-/// {@macro flutter_rust_bridge.not_manually_create}
+/// {@macro calivene.not_manually_create}
 @immutable
 class NormalTask<S, E extends Object> extends BaseTask<S, E, dynamic> {
   /// The underlying function to call FFI function, usually the generated wire function
@@ -58,7 +58,7 @@ class NormalTask<S, E extends Object> extends BaseTask<S, E, dynamic> {
 
 /// A task to call FFI function, but it is synchronous.
 ///
-/// {@macro flutter_rust_bridge.not_manually_create}
+/// {@macro calivene.not_manually_create}
 @immutable
 class SyncTask<S, E extends Object, WireSyncType>
     extends BaseTask<S, E, WireSyncType> {

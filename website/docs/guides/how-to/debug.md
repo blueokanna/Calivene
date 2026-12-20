@@ -9,9 +9,9 @@ Since Rust is nothing but a compiled binary file (e.g. `something.so`) added to 
 all Flutter utilities can be used as normal (for both native and web platform).
 
 On the other hand, Rust code can also be debugged.
-For example, [here](https://github.com/fzyzcjy/flutter_rust_bridge/issues/2055#issuecomment-2181822181)
+For example, upstream issue #2055
 is a demo to debug Rust code using VSCode,
-and [here](https://github.com/fzyzcjy/flutter_rust_bridge/issues/2055#issuecomment-2156639742)
+and upstream issue #2055
 is another demo to debug using XCode.
 
 ## Debugging by printing

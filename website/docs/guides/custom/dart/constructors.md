@@ -1,6 +1,6 @@
 # Constructor parameters
 
-As we know (and auto injected when using `flutter_rust_bridge_codegen create/integrate` command),
+As we know (and auto injected when using `calivene_codegen create/integrate` command),
 we need to initialize the system via `await RustLib.init();` (or your own lib name).
 This constructor allows some customization, i.e.
 

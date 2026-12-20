@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_diff_exclusions.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_diff_exclusions.dart';
 import 'package:test/test.dart';
 
 void main() {

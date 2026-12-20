@@ -19,7 +19,7 @@ Becomes:
 
 ```Dart
 class SumWith {
-  final FlutterRustBridgeExampleSingleBlockTest bridge;
+  final CaliveneExampleSingleBlockTest bridge;
   final int x;
 
   SumWith({

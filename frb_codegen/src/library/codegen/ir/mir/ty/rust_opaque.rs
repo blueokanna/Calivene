@@ -5,9 +5,9 @@ use crate::utils::namespace::Namespace;
 use convert_case::{Case, Casing};
 use itertools::Itertools;
 use lazy_static::lazy_static;
+use nextjson::{FormatEncoder, NsonSerialize};
 use quote::ToTokens;
 use regex::Regex;
-use serde::{Deserialize, Serialize, Serializer};
 use strum_macros::{Display, EnumIter};
 use syn::Type;
 
@@ -20,26 +20,17 @@ pub struct MirTypeRustOpaque {
     pub brief_name: bool,
 }
 
+#[njson(transparent)]
 pub struct MirRustOpaqueInner(pub MirLifetimeAwareType);
 }
 
-#[derive(
-    Clone,
-    Copy,
-    Debug,
-    PartialEq,
-    Eq,
-    Serialize,
-    Deserialize,
-    nextjson::NsonDeserialize,
-    Hash,
-    Display,
-    EnumIter,
-)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Display, EnumIter)]
 pub enum RustOpaqueCodecMode {
     Nom,
     Moi,
 }
+
+crate::utils::nson::string_enum!(RustOpaqueCodecMode { Nom => "Nom", Moi => "Moi" });
 
 impl RustOpaqueCodecMode {
     pub(crate) fn arc_ty(self) -> &'static str {
@@ -116,18 +107,21 @@ impl MirRustOpaqueInner {
 
 // TODO move
 /// A component of a fully qualified name and any type arguments for it
-#[derive(Debug, Clone, Hash, Eq, PartialEq, Serialize)]
+#[derive(Debug, Clone, Hash, Eq, PartialEq, NsonSerialize)]
 pub struct NameComponent {
     pub ident: String,
-    #[serde(serialize_with = "serialize_vec_syn")]
+    #[njson(serialize_with = "serialize_vec_syn")]
     pub args: Vec<Type>,
 }
 
-fn serialize_vec_syn<T: ToTokens, S: Serializer>(values: &[T], s: S) -> Result<S::Ok, S::Error> {
+fn serialize_vec_syn<T: ToTokens, S: FormatEncoder>(
+    values: &[T],
+    s: &mut S,
+) -> Result<(), S::Error> {
     let str = (values.iter())
         .map(|value| quote::quote!(#value).to_string())
         .join(", ");
-    str.serialize(s)
+    str.nextencode(s)
 }
 
 fn rust_type_to_sanitized_type(raw: &str, brief_name: bool) -> String {
@@ -164,14 +158,14 @@ mod tests {
         assert_eq!(&rust_type_to_sanitized_type("SomeType", true), "SomeType");
         assert_eq!(
             &rust_type_to_sanitized_type(
-                "flutter_rust_bridge::for_generated::rust_async::RwLock<crate::api::simple::AnotherOpaqueType>",
+                "calivene::for_generated::rust_async::RwLock<crate::api::simple::AnotherOpaqueType>",
                 true
             ),
             "AnotherOpaqueType"
         );
         assert_eq!(
             &rust_type_to_sanitized_type(
-                "flutter_rust_bridge::for_generated::rust_async::RwLock<(crate::api::simple::MyOpaqueType,crate::api::simple::AnotherOpaqueType,)>",
+                "calivene::for_generated::rust_async::RwLock<(crate::api::simple::MyOpaqueType,crate::api::simple::AnotherOpaqueType,)>",
                 true
             ),
             "MyOpaqueTypeAnotherOpaqueType"

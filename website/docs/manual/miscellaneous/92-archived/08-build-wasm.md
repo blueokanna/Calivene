@@ -16,7 +16,7 @@ Continue reading for more details.
 
 ---
 
-`flutter_rust_bridge_codegen` expects a certain setup that is modeled after the
+`calivene_codegen` expects a certain setup that is modeled after the
 [wasm_bindgen raytracing example](https://github.com/rustwasm/wasm-bindgen/tree/main/examples/raytrace-parallel)
 and by extension consumes the [`wasm_bindgen`] library and its ecosystem.
 The requirements are:
@@ -41,7 +41,7 @@ to configure your web server to respond with these two headers:
 - [`Cross-Origin-Resource-Policy`] set to `same-origin`
 - [`Cross-Origin-Embedder-Policy`] set to `require-corp`[^1]
 
-Here is a sample web server that accomplishes this task (excerpt from `flutter_rust_bridge_serve`):
+Here is a sample web server that accomplishes this task (excerpt from `calivene_serve`):
 
 ```dart
 import 'package:shelf/shelf.dart';

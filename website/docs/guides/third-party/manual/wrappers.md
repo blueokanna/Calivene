@@ -1,6 +1,6 @@
 # Wrappers
 
-This is not a `flutter_rust_bridge` feature,
+This is not a `calivene` feature,
 but an approach that can be useful here,
 and is discussed for completeness.
 

@@ -1,3 +1,4 @@
+use crate::codegen::ConfigDumpContent::GeneratorInfo;
 use crate::codegen::dumper::Dumper;
 use crate::codegen::generator::acc::Acc;
 use crate::codegen::generator::codec::structs::EncodeOrDecode::{Decode, Encode};
@@ -13,9 +14,8 @@ use crate::codegen::generator::wire::dart::spec_generator::output_code::{
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::ExternFunc;
 use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::codegen::misc::GeneratorProgressBarPack;
-use crate::codegen::ConfigDumpContent::GeneratorInfo;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::path::PathBuf;
 
 pub(crate) mod base;
@@ -25,7 +25,7 @@ pub(crate) mod misc;
 pub(crate) mod output_code;
 pub(super) mod wire_class;
 
-#[derive(Clone, Serialize)]
+#[derive(Clone, NsonSerialize)]
 pub(crate) struct WireDartOutputSpec {
     pub(super) misc: WireDartOutputSpecMisc,
     pub(super) rust2dart: WireDartCodecOutputSpec,
@@ -45,7 +45,7 @@ pub(crate) fn generate(
     let cache = MirPackComputedCache::compute(context.mir_pack);
 
     (dumper.with_content(GeneratorInfo))
-        .dump("wire_dart.json", &generate_dump_info(&cache, context))?;
+        .dump_lazy("wire_dart.json", || generate_dump_info(&cache, context))?;
 
     Ok(WireDartOutputSpec {
         misc: misc::generate(
@@ -74,9 +74,9 @@ fn auto_add_base_class_abstract_method(raw: WireDartCodecOutputSpec) -> WireDart
     } = raw.inner;
 
     let extra_abstract_methods = (common.iter())
-        .flat_map(|x| x.api_impl_class_methods.clone())
+        .flat_map(|x| &x.api_impl_class_methods)
         .map(|method| DartApiImplClassMethod {
-            signature: method.signature,
+            signature: method.signature.clone(),
             body: None,
         })
         .collect_vec();

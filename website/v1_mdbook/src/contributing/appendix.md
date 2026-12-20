@@ -12,10 +12,10 @@ just release
 
 ## Sample commands to run code generator
 
-Just copied from [CI codegen.yml](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/.github/workflows/codegen.yml).
+Just copied from [CI codegen.yml](https://github.com/blueokanna/Calivene#readme).
 
 ```
-(cd frb_codegen && cargo run --package flutter_rust_bridge_codegen --bin flutter_rust_bridge_codegen -- --rust-input ../frb_example/pure_dart/rust/src/api.rs --dart-output ../frb_example/pure_dart/dart/lib/bridge_generated.dart --dart-format-line-length 120 && cargo run --package flutter_rust_bridge_codegen --bin flutter_rust_bridge_codegen -- --rust-input ../frb_example/with_flutter/rust/src/api.rs --dart-output ../frb_example/with_flutter/lib/bridge_generated.dart --c-output ../frb_example/with_flutter/ios/Runner/bridge_generated.h --dart-format-line-length 120)
+(cd frb_codegen && cargo run --package calivene_codegen --bin calivene_codegen -- --rust-input ../frb_example/pure_dart/rust/src/api.rs --dart-output ../frb_example/pure_dart/dart/lib/bridge_generated.dart --dart-format-line-length 120 && cargo run --package calivene_codegen --bin calivene_codegen -- --rust-input ../frb_example/with_flutter/rust/src/api.rs --dart-output ../frb_example/with_flutter/lib/bridge_generated.dart --c-output ../frb_example/with_flutter/ios/Runner/bridge_generated.h --dart-format-line-length 120)
 ```
 
 ## Format and lint everything
@@ -30,7 +30,7 @@ Just copied from [CI codegen.yml](https://github.com/fzyzcjy/flutter_rust_bridge
 ## Upgrade dependency in your dependent project
 
 ```
-flutter pub upgrade flutter_rust_bridge
-cargo update -p flutter_rust_bridge
+flutter pub upgrade calivene
+cargo update -p calivene
 ```
 

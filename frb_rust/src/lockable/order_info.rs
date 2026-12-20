@@ -20,8 +20,8 @@ impl LockableOrderInfo {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::for_generated::Lockable;
     use crate::RustAutoOpaqueNom;
+    use crate::for_generated::Lockable;
 
     #[test]
     /// Records the source order, argument index, and mutability.

@@ -12,7 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow = { version = "1.0.103", features = ["backtrace"] }
-flutter_rust_bridge = { path = "../../../frb_rust" }
+calivene = { path = "../../../frb_rust" }
 log = "0.4.19"
 
 [lints.rust]

@@ -7,7 +7,7 @@
 #[allow(unused_imports)]
 use crate::frb_generated::RustAutoOpaque;
 use crate::frb_generated::StreamSink;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
@@ -26,8 +26,8 @@ pub enum NonCloneSimpleEnumTwinRustAsyncSseMoi {
 
 // ==================================== simple =======================================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_arg_own_twin_rust_async_sse_moi(
     arg: NonCloneSimpleTwinRustAsyncSseMoi,
     expect: i32,
@@ -35,8 +35,8 @@ pub async fn rust_auto_opaque_arg_own_twin_rust_async_sse_moi(
     assert_eq!(arg.inner, expect);
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_arg_borrow_twin_rust_async_sse_moi(
     arg: &NonCloneSimpleTwinRustAsyncSseMoi,
     expect: i32,
@@ -44,8 +44,8 @@ pub async fn rust_auto_opaque_arg_borrow_twin_rust_async_sse_moi(
     assert_eq!(arg.inner, expect);
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_arg_mut_borrow_twin_rust_async_sse_moi(
     arg: &mut NonCloneSimpleTwinRustAsyncSseMoi,
     expect: i32,
@@ -55,8 +55,8 @@ pub async fn rust_auto_opaque_arg_mut_borrow_twin_rust_async_sse_moi(
     arg.inner += adder;
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_return_own_twin_rust_async_sse_moi(
     initial: i32,
 ) -> NonCloneSimpleTwinRustAsyncSseMoi {
@@ -65,8 +65,8 @@ pub async fn rust_auto_opaque_return_own_twin_rust_async_sse_moi(
 
 // ==================================== with other args =======================================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_arg_own_and_return_own_twin_rust_async_sse_moi(
     arg: NonCloneSimpleTwinRustAsyncSseMoi,
 ) -> NonCloneSimpleTwinRustAsyncSseMoi {
@@ -74,8 +74,8 @@ pub async fn rust_auto_opaque_arg_own_and_return_own_twin_rust_async_sse_moi(
     arg
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_two_args_twin_rust_async_sse_moi(
     a: NonCloneSimpleTwinRustAsyncSseMoi,
     b: NonCloneSimpleTwinRustAsyncSseMoi,
@@ -84,8 +84,8 @@ pub async fn rust_auto_opaque_two_args_twin_rust_async_sse_moi(
     assert_eq!(b.inner, 20);
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_normal_and_opaque_arg_twin_rust_async_sse_moi(
     a: NonCloneSimpleTwinRustAsyncSseMoi,
     b: String,
@@ -106,31 +106,31 @@ impl MyTraitTwinRustAsyncSseMoi for String {
 }
 
 /// "+" inside the type signature
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_plus_sign_arg_twin_rust_async_sse_moi(
     arg: Box<dyn MyTraitTwinRustAsyncSseMoi + Send + Sync>,
 ) {
     assert_eq!(arg.f(), "hello");
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_plus_sign_return_twin_rust_async_sse_moi(
 ) -> Box<dyn MyTraitTwinRustAsyncSseMoi + Send + Sync> {
     Box::new("hello".to_owned())
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_callable_arg_twin_rust_async_sse_moi(
     arg: Box<dyn Fn(String) -> String + Send + Sync>,
 ) {
     assert_eq!(&arg("hello".into()), "hellohello");
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_callable_return_twin_rust_async_sse_moi(
 ) -> Box<dyn Fn(String) -> String + Send + Sync> {
     Box::new(|x: String| x.repeat(2))
@@ -167,7 +167,7 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_sse_moi(
 //     }
 // }
 //
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(serialize)] pub async fn rust_auto_opaque_trait_object_arg_own_twin_rust_async_sse_moi(
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] pub async fn rust_auto_opaque_trait_object_arg_own_twin_rust_async_sse_moi(
 //     arg: Box<dyn HelloTraitTwinRustAsyncSseMoi>,
 //     expect: String,
 // ) {
@@ -175,27 +175,27 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_sse_moi(
 // }
 //
 // #[allow(clippy::borrowed_box)]
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(serialize)] pub async fn rust_auto_opaque_trait_object_arg_borrow_twin_rust_async_sse_moi(
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] pub async fn rust_auto_opaque_trait_object_arg_borrow_twin_rust_async_sse_moi(
 //     arg: &Box<dyn HelloTraitTwinRustAsyncSseMoi>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(serialize)] pub async fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_rust_async_sse_moi(
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] pub async fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_rust_async_sse_moi(
 //     arg: &mut Box<dyn HelloTraitTwinRustAsyncSseMoi>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(serialize)] pub async fn rust_auto_opaque_trait_object_return_own_one_twin_rust_async_sse_moi() -> Box<dyn HelloTraitTwinRustAsyncSseMoi> {
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] pub async fn rust_auto_opaque_trait_object_return_own_one_twin_rust_async_sse_moi() -> Box<dyn HelloTraitTwinRustAsyncSseMoi> {
 //     Box::new(HelloOneStructTwinRustAsyncSseMoi {
 //         inner: "hello".into(),
 //     })
 // }
 //
-// #[flutter_rust_bridge::frb(rust_opaque_codec_moi)] #[flutter_rust_bridge::frb(serialize)] pub async fn rust_auto_opaque_trait_object_return_own_two_twin_rust_async_sse_moi() -> Box<dyn HelloTraitTwinRustAsyncSseMoi> {
+// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] pub async fn rust_auto_opaque_trait_object_return_own_two_twin_rust_async_sse_moi() -> Box<dyn HelloTraitTwinRustAsyncSseMoi> {
 //     Box::new(HelloTwoEnumTwinRustAsyncSseMoi::B)
 // }
 //
@@ -203,32 +203,32 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_sse_moi(
 // ==================================== static method =======================================
 
 impl NonCloneSimpleTwinRustAsyncSseMoi {
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn static_method_arg_own_twin_rust_async_sse_moi(
         arg: NonCloneSimpleTwinRustAsyncSseMoi,
     ) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn static_method_arg_borrow_twin_rust_async_sse_moi(
         arg: &NonCloneSimpleTwinRustAsyncSseMoi,
     ) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn static_method_arg_mut_borrow_twin_rust_async_sse_moi(
         arg: &mut NonCloneSimpleTwinRustAsyncSseMoi,
     ) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn static_method_return_own_twin_rust_async_sse_moi(
     ) -> NonCloneSimpleTwinRustAsyncSseMoi {
         NonCloneSimpleTwinRustAsyncSseMoi { inner: 42 }
@@ -239,47 +239,47 @@ impl NonCloneSimpleTwinRustAsyncSseMoi {
 
 impl NonCloneSimpleTwinRustAsyncSseMoi {
     /// unnamed constructor
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn new_twin_rust_async_sse_moi() -> NonCloneSimpleTwinRustAsyncSseMoi {
         Self { inner: 42 }
     }
 
     /// named constructor
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn new_custom_name_twin_rust_async_sse_moi() -> NonCloneSimpleTwinRustAsyncSseMoi {
         Self { inner: 42 }
     }
 
     /// constructor with Result
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn new_with_result_twin_rust_async_sse_moi(
     ) -> anyhow::Result<NonCloneSimpleTwinRustAsyncSseMoi> {
         Ok(Self { inner: 42 })
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn instance_method_arg_own_twin_rust_async_sse_moi(self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn instance_method_arg_borrow_twin_rust_async_sse_moi(&self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn instance_method_arg_mut_borrow_twin_rust_async_sse_moi(&mut self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn instance_method_return_own_twin_rust_async_sse_moi(
         &self,
     ) -> NonCloneSimpleTwinRustAsyncSseMoi {
@@ -287,8 +287,8 @@ impl NonCloneSimpleTwinRustAsyncSseMoi {
     }
 
     #[frb(getter)]
-    #[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(rust_opaque_codec_moi)]
+    #[calivene::frb(serialize)]
     pub async fn instance_method_getter_twin_rust_async_sse_moi(&self) -> i32 {
         self.inner
     }
@@ -300,12 +300,12 @@ impl NonCloneSimpleTwinRustAsyncSseMoi {
 pub struct StructWithGoodAndOpaqueFieldTwinRustAsyncSseMoi {
     pub good: String,
     pub opaque: NonCloneSimpleTwinRustAsyncSseMoi,
-    // Reproduce https://github.com/fzyzcjy/flutter_rust_bridge/issues/1792#issuecomment-1972804379
+    // Reproduce upstream issue #1792
     pub option_opaque: Option<NonCloneSimpleTwinRustAsyncSseMoi>,
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_rust_async_sse_moi(
     arg: StructWithGoodAndOpaqueFieldTwinRustAsyncSseMoi,
 ) {
@@ -314,8 +314,8 @@ pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_rus
     assert_eq!(arg.option_opaque.unwrap().inner, 42);
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_rust_async_sse_moi(
 ) -> StructWithGoodAndOpaqueFieldTwinRustAsyncSseMoi {
     StructWithGoodAndOpaqueFieldTwinRustAsyncSseMoi {
@@ -333,8 +333,8 @@ pub enum EnumWithGoodAndOpaqueTwinRustAsyncSseMoi {
     Opaque(NonCloneSimpleTwinRustAsyncSseMoi),
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_rust_async_sse_moi(
     arg: EnumWithGoodAndOpaqueTwinRustAsyncSseMoi,
 ) {
@@ -344,15 +344,15 @@ pub async fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_rust_async_
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_rust_async_sse_moi(
 ) -> EnumWithGoodAndOpaqueTwinRustAsyncSseMoi {
     EnumWithGoodAndOpaqueTwinRustAsyncSseMoi::Good("hello".to_owned())
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_rust_async_sse_moi(
 ) -> EnumWithGoodAndOpaqueTwinRustAsyncSseMoi {
     EnumWithGoodAndOpaqueTwinRustAsyncSseMoi::Opaque(NonCloneSimpleTwinRustAsyncSseMoi {
@@ -374,8 +374,8 @@ pub enum EnumWithGoodAndOpaqueWithoutOptionTwinRustAsyncSseMoi {
 }
 
 #[allow(unused_variables)]
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_dummy_twin_rust_async_sse_moi(
     a: StructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsyncSseMoi,
     b: EnumWithGoodAndOpaqueWithoutOptionTwinRustAsyncSseMoi,
@@ -384,16 +384,16 @@ pub async fn rust_auto_opaque_dummy_twin_rust_async_sse_moi(
 
 // ================ enum opaque type ===================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_enum_arg_borrow_twin_rust_async_sse_moi(
     arg: &NonCloneSimpleEnumTwinRustAsyncSseMoi,
 ) {
     assert!(matches!(arg, NonCloneSimpleEnumTwinRustAsyncSseMoi::Orange));
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_enum_return_own_twin_rust_async_sse_moi(
 ) -> NonCloneSimpleEnumTwinRustAsyncSseMoi {
     NonCloneSimpleEnumTwinRustAsyncSseMoi::Orange
@@ -401,10 +401,10 @@ pub async fn rust_auto_opaque_enum_return_own_twin_rust_async_sse_moi(
 
 // ================ stream sink ===================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_stream_sink_twin_rust_async_sse_moi(
-    sink: StreamSink<NonCloneSimpleTwinRustAsyncSseMoi, flutter_rust_bridge::SseCodec>,
+    sink: StreamSink<NonCloneSimpleTwinRustAsyncSseMoi, calivene::SseCodec>,
 ) {
     sink.add(NonCloneSimpleTwinRustAsyncSseMoi { inner: 42 })
         .unwrap();
@@ -412,8 +412,8 @@ pub async fn rust_auto_opaque_stream_sink_twin_rust_async_sse_moi(
 
 // ================ vec of opaque ===================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_arg_vec_own_twin_rust_async_sse_moi(
     arg: Vec<NonCloneSimpleTwinRustAsyncSseMoi>,
     expect: Vec<i32>,
@@ -423,8 +423,8 @@ pub async fn rust_auto_opaque_arg_vec_own_twin_rust_async_sse_moi(
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_return_vec_own_twin_rust_async_sse_moi(
 ) -> Vec<NonCloneSimpleTwinRustAsyncSseMoi> {
     vec![
@@ -435,8 +435,8 @@ pub async fn rust_auto_opaque_return_vec_own_twin_rust_async_sse_moi(
 
 // ================ use explicit type ===================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_explicit_arg_twin_rust_async_sse_moi(
     arg: crate::frb_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncSseMoi>,
     expect: i32,
@@ -449,16 +449,16 @@ pub struct StructWithExplicitAutoOpaqueFieldTwinRustAsyncSseMoi {
     pub normal: i32,
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_explicit_struct_twin_rust_async_sse_moi(
     arg: StructWithExplicitAutoOpaqueFieldTwinRustAsyncSseMoi,
 ) {
     assert_eq!(arg.auto_opaque.try_read().unwrap().inner, arg.normal);
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_explicit_return_struct_twin_rust_async_sse_moi(
 ) -> StructWithExplicitAutoOpaqueFieldTwinRustAsyncSseMoi {
     StructWithExplicitAutoOpaqueFieldTwinRustAsyncSseMoi {
@@ -469,8 +469,8 @@ pub async fn rust_auto_opaque_explicit_return_struct_twin_rust_async_sse_moi(
     }
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_explicit_return_twin_rust_async_sse_moi(
     initial: i32,
 ) -> crate::frb_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncSseMoi> {
@@ -481,8 +481,8 @@ pub async fn rust_auto_opaque_explicit_return_twin_rust_async_sse_moi(
 
 // ================ deadlock detection ===================
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_sleep_twin_rust_async_sse_moi(
     apple: &mut NonCloneSimpleTwinRustAsyncSseMoi,
     orange: &mut NonCloneSimpleTwinRustAsyncSseMoi,
@@ -505,21 +505,21 @@ pub struct OpaqueOneTwinRustAsyncSseMoi(PathBuf);
 #[frb(opaque)]
 pub struct OpaqueTwoTwinRustAsyncSseMoi(PathBuf);
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_return_opaque_one_and_two_twin_rust_async_sse_moi(
 ) -> (OpaqueOneTwinRustAsyncSseMoi, OpaqueTwoTwinRustAsyncSseMoi) {
     unimplemented!()
 }
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_return_opaque_two_twin_rust_async_sse_moi(
 ) -> OpaqueTwoTwinRustAsyncSseMoi {
     unimplemented!()
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_borrow_and_mut_borrow_twin_rust_async_sse_moi(
     borrow: &NonCloneSimpleTwinRustAsyncSseMoi,
     mut_borrow: &mut NonCloneSimpleTwinRustAsyncSseMoi,
@@ -527,8 +527,8 @@ pub async fn rust_auto_opaque_borrow_and_mut_borrow_twin_rust_async_sse_moi(
     borrow.inner + mut_borrow.inner
 }
 
-#[flutter_rust_bridge::frb(rust_opaque_codec_moi)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(rust_opaque_codec_moi)]
+#[calivene::frb(serialize)]
 pub async fn rust_auto_opaque_borrow_and_borrow_twin_rust_async_sse_moi(
     a: &NonCloneSimpleTwinRustAsyncSseMoi,
     b: &NonCloneSimpleTwinRustAsyncSseMoi,

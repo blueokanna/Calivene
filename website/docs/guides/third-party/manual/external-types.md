@@ -10,7 +10,7 @@ This boilerplate is only needed for translatable types.
 For [arbitrary types](../../types/arbitrary), everything is automatic.
 
 In short, you need to define the type again mirroring the external type that you want
-to use. That definition is only used at code-generation time to tell `flutter_rust_bridge` type information.
+to use. That definition is only used at code-generation time to tell `calivene` type information.
 
 ## Remarks
 
@@ -19,11 +19,6 @@ This is because compile errors will happen if your mirrored type is not exactly 
 
 When multiple structs have the same fields, you can mirror them *once* using grammar
 like `#[frb(mirror(FirstStruct, SecondStruct, ThirdStruct))]`.
-
-When it comes to types in other crates,
-[serde](https://crates.io/crates/serde) also has a similar developer-facing API,
-requiring users to write down the details of the remote struct:
-https://serde.rs/remote-derive.html.
 
 ## Example
 
@@ -92,7 +87,7 @@ pub struct Id(pub [u8; 32]);
 
 ## Traits
 
-Before flutter_rust_bridge supports more advanced parsing,
+Before calivene supports more advanced parsing,
 traits in external third-party packages can be utilized
 through a proxy/wrapper/newtype design pattern as illustrated through the following example. 
 
@@ -100,7 +95,7 @@ through a proxy/wrapper/newtype design pattern as illustrated through the follow
 
 In this example,
 assume there is an external crate/package called 'calc' that contains a trait by name `Calc` (and an implementation `CalcImpl`),
-and we demonstrate how to use this trait and implementation in our `flutter_rust_bridge` based package.
+and we demonstrate how to use this trait and implementation in our `calivene` based package.
 
 #### External crate
 

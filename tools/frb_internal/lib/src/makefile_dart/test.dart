@@ -4,17 +4,16 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/misc.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/post_release.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/quickstart_smoke.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/release.dart';
-import 'package:flutter_rust_bridge_internal/src/misc/dart_sanitizer_tester/runner.dart'
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/generate.dart';
+import 'package:calivene_internal/src/makefile_dart/misc.dart';
+import 'package:calivene_internal/src/makefile_dart/post_release.dart';
+import 'package:calivene_internal/src/makefile_dart/quickstart_smoke.dart';
+import 'package:calivene_internal/src/makefile_dart/release.dart';
+import 'package:calivene_internal/src/misc/dart_sanitizer_tester/runner.dart'
     as dart_sanitizer_tester;
-import 'package:flutter_rust_bridge_internal/src/utils/codecov_transformer.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/execute_process.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene_internal/src/utils/codecov_transformer.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:meta/meta.dart';
 import 'package:retry/retry.dart';
 import 'package:toml/toml.dart';
@@ -363,7 +362,7 @@ Future<void> testUpgrade() async {
     final pubspecYaml = loadYaml(
       File('${baseDir}pubspec.yaml').readAsStringSync(),
     );
-    final dartVersion = pubspecYaml['dependencies']['flutter_rust_bridge'];
+    final dartVersion = pubspecYaml['dependencies']['calivene'];
     if (dartVersion != expectVersion) {
       throw Exception(
         'checkVersion failed. dartVersion=$dartVersion expectVersion=$expectVersion',
@@ -373,7 +372,7 @@ Future<void> testUpgrade() async {
     final cargoToml = TomlDocument.parse(
       File('${baseDir}rust/Cargo.toml').readAsStringSync(),
     ).toMap();
-    final rustVersion = cargoToml['dependencies']['flutter_rust_bridge'];
+    final rustVersion = cargoToml['dependencies']['calivene'];
     if (rustVersion != '=$expectVersion') {
       throw Exception('rustVersion=$rustVersion expectVersion=$expectVersion');
     }
@@ -580,7 +579,7 @@ Future<void> testDartWeb(TestDartWebConfig config) async {
   } else {
     final features = getRustFeaturesOfPackage(config.package);
     await exec(
-      'dart run flutter_rust_bridge_utils test-web --entrypoint ../$package/test/dart_web_test_entrypoint.dart ${features != null ? "--rust-features $features" : ""} ${config.wasm ? "--wasm" : ""}',
+      'dart run calivene_utils test-web --entrypoint ../$package/test/dart_web_test_entrypoint.dart ${features != null ? "--rust-features $features" : ""} ${config.wasm ? "--wasm" : ""}',
       relativePwd: 'frb_utils',
       // extraEnv: kEnvEnableRustBacktrace,
     );
@@ -736,9 +735,7 @@ Future<void> testFlutterWeb(TestFlutterWebConfig config) async {
 
   final buildWebPackage = resolveBuildWebPackage(config.package);
   await executeFrbCodegen(
-    'build-web '
-    '${config.coverage ? "--dart-coverage" : ""} '
-    '--wasm-pack-rustup-toolchain $kPinnedRustfmtNightly',
+    'build-web${config.coverage ? " --dart-coverage" : ""}',
     relativePwd: buildWebPackage,
     coverage: config.coverage,
     coverageName: 'TestFlutterWeb',

@@ -1,92 +1,26 @@
-# flutter_package
+# Calivene Flutter FFI plugin · `flutter_package`
 
-A new Flutter FFI plugin project.
+[简体中文](README.zh-CN.md) · [Native Assets version](../flutter_package_native_assets/README.md)
 
-## Getting Started
+This package shows how to distribute a Rust API through a Flutter plugin. The [public library](lib/flutter_package.dart) exports `RustLib` and the [generated API](lib/src/rust/api/simple.dart). The [example app](example/README.md) depends on this directory by path and imports `package:flutter_package/flutter_package.dart`.
 
-This project is a starting point for a Flutter
-[FFI plugin](https://flutter.dev/to/ffi-package),
-a specialized package that includes native code directly invoked with Dart FFI.
+## Run the consumer app
 
-## Project structure
+Use Rust 1.88 or later, Cargo and the native build tools for your target. The [package](pubspec.yaml) requires Dart `^3.11.0`. The [example lockfile](example/pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. Start in this package directory in the full checkout. Replace `windows` with a native device ID and quit the app before starting the test.
 
-This template uses the following structure:
-
-* `src`: Contains the native source code, and a CmakeFile.txt file for building
-  that source code into a dynamic library.
-
-* `lib`: Contains the Dart code that defines the API of the plugin, and which
-  calls into the native code using `dart:ffi`.
-
-* platform folders (`android`, `ios`, `windows`, etc.): Contains the build files
-  for building and bundling the native code library with the platform application.
-
-## Building and bundling native code
-
-The `pubspec.yaml` specifies FFI plugins as follows:
-
-```yaml
-  plugin:
-    platforms:
-      some_platform:
-        ffiPlugin: true
+```sh
+flutter pub get
+cd example
+flutter pub get
+flutter devices
+flutter run -d windows
+flutter test integration_test/simple_test.dart -d windows
 ```
 
-This configuration invokes the native build for the various target platforms
-and bundles the binaries in Flutter applications using these FFI plugins.
+After `await RustLib.init()`, the [test](example/integration_test/simple_test.dart) calls `greet(name: 'Tom')` synchronously and expects `Hello, Tom!`.
 
-This can be combined with dartPluginClass, such as when FFI is used for the
-implementation of one platform in a federated plugin:
+## How the plugin builds
 
-```yaml
-  plugin:
-    implements: some_other_plugin
-    platforms:
-      some_platform:
-        dartPluginClass: SomeClass
-        ffiPlugin: true
-```
+The package declares `ffiPlugin: true` for Android, iOS, Linux, macOS, Windows and [HarmonyOS](ohos/src/main/cpp/CMakeLists.txt). The platform scripts invoke CargoKit directly from the plugin. See [Gradle](android/build.gradle), the [iOS podspec](ios/flutter_package.podspec) and [CMake](linux/CMakeLists.txt) for how they locate the [Rust crate](rust/Cargo.toml) and its `flutter_package` library.
 
-A plugin can have both FFI and method channels:
-
-```yaml
-  plugin:
-    platforms:
-      some_platform:
-        pluginClass: SomeName
-        ffiPlugin: true
-```
-
-The native build systems that are invoked by FFI (and method channel) plugins are:
-
-* For Android: Gradle, which invokes the Android NDK for native builds.
-  * See the documentation in android/build.gradle.
-* For iOS and MacOS: Xcode, via CocoaPods.
-  * See the documentation in ios/flutter_package.podspec.
-  * See the documentation in macos/flutter_package.podspec.
-* For Linux and Windows: CMake.
-  * See the documentation in linux/CMakeLists.txt.
-  * See the documentation in windows/CMakeLists.txt.
-
-## Binding to native code
-
-To use the native code, bindings in Dart are needed.
-To avoid writing these by hand, they are generated from the header file
-(`src/flutter_package.h`) by `package:ffigen`.
-Regenerate the bindings by running `dart run ffigen --config ffigen.yaml`.
-
-## Invoking native code
-
-Very short-running native functions can be directly invoked from any isolate.
-For example, see `sum` in `lib/flutter_package.dart`.
-
-Longer-running functions should be invoked on a helper isolate to avoid
-dropping frames in Flutter applications.
-For example, see `sumAsync` in `lib/flutter_package.dart`.
-
-## Flutter help
-
-For help getting started with Flutter, view our
-[online documentation](https://docs.flutter.dev), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-
+After changing [the Rust API](rust/src/api/simple.rs), return to the package root. With [the Calivene generator](../README.md) and `cargo-expand` installed, run `calivene_codegen generate`. [calivene.yaml](calivene.yaml) selects `crate::api` in `rust/` and writes Dart bindings under [lib/src/rust](lib/src/rust) and Rust glue in [frb_generated.rs](rust/src/frb_generated.rs). Export new modules through the public library and rebuild the consumer app.

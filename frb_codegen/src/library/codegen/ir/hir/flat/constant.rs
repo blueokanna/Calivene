@@ -1,12 +1,12 @@
 use crate::codegen::ir::hir::flat::component::HirFlatComponent;
 use crate::codegen::ir::hir::misc::serializers::serialize_syn;
 use crate::utils::namespace::Namespace;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, NsonSerialize)]
 pub(crate) struct HirFlatConstant {
     pub(crate) namespace: Namespace,
-    #[serde(serialize_with = "serialize_syn")]
+    #[njson(serialize_with = "serialize_syn")]
     pub(crate) item_const: syn::ItemConst,
 }
 

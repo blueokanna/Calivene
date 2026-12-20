@@ -1,5 +1,5 @@
 /// This is copied from Cargokit (which is the official way to use it currently)
-/// Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin
+/// Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md
 
 import 'dart:io';
 
@@ -132,13 +132,13 @@ class RustBuilder {
       rustup.installToolchain(toolchain);
     }
     final resolvedToolchain = rustup.resolveToolchain(toolchain);
-    if (toolchain == 'nightly') {
+    if (toolchain == 'nightly' || toolchain.startsWith('nightly-')) {
       rustup.installRustSrcForNightly(toolchain: resolvedToolchain);
     }
     if (!rustup.installedTargets(toolchain)!.contains(target.rust)) {
       rustup.installTarget(target.rust, toolchain: resolvedToolchain);
     }
-    if (environment.glibcVersion != null) {
+    if (target.ohos == null && environment.glibcVersion != null) {
       rustup.installZigBuild(resolvedToolchain);
     }
     _resolvedToolchain = resolvedToolchain;
@@ -147,8 +147,16 @@ class RustBuilder {
   CargoBuildOptions? get _buildOptions =>
       environment.crateOptions.cargo[environment.configuration];
 
-  String get _toolchain => _buildOptions?.toolchain.name ?? 'stable';
+  String get _toolchain =>
+      _buildOptions?.toolchain.name ??
+      Platform.environment['RUSTUP_TOOLCHAIN'] ??
+      'stable';
   String get _effectiveToolchain => _resolvedToolchain ?? _toolchain;
+
+  bool get _useZigBuild =>
+      target.android == null &&
+      target.ohos == null &&
+      environment.glibcVersion != null;
 
   /// Returns the path of directory containing build artifacts.
   Future<String> build() async {
@@ -160,7 +168,7 @@ class RustBuilder {
         'run',
         _effectiveToolchain,
         'cargo',
-        (target.android == null && environment.glibcVersion != null)
+        _useZigBuild
             ? 'zigbuild'
             : 'build',
         ...extraArgs,
@@ -171,7 +179,7 @@ class RustBuilder {
         if (!environment.configuration.isDebug) '--release',
         '--target',
         target.rust +
-            ((target.android == null && environment.glibcVersion != null)
+            (_useZigBuild
                 ? '.${environment.glibcVersion!}'
                 : ""),
         '--target-dir',
@@ -223,39 +231,51 @@ class RustBuilder {
   }
 
   Map<String, String> _buildOhosEnv() {
-    final sdkPath = environment.ohosSdkHome;
-    if (sdkPath == null) {
-      throw BuildException('OHOS SDK native path is not set');
+    final clangTarget = switch (target.ohos) {
+      'arm64-v8a' => 'aarch64-linux-ohos',
+      'x86_64' => 'x86_64-linux-ohos',
+      _ => throw BuildException('Unsupported OHOS ABI: ${target.ohos}'),
+    };
+    final sdkPath =
+        environment.ohosSdkHome ?? Platform.environment['OHOS_SDK_HOME'];
+    if (sdkPath == null || sdkPath.trim().isEmpty) {
+      throw BuildException('Set OHOS_SDK_HOME to the OHOS SDK native directory.');
     }
     final exe = Platform.isWindows ? '.exe' : '';
-    final clangPath = path.join(sdkPath, 'llvm', 'bin', 'clang$exe');
+    String tool(String name) => path.join(sdkPath, 'llvm', 'bin', '$name$exe');
     final sysroot = path.join(sdkPath, 'sysroot');
-    String clangTarget;
-    switch (target.ohos) {
-      case 'arm64-v8a':
-        clangTarget = 'aarch64-linux-ohos';
-        break;
-      case 'armeabi-v7a':
-        clangTarget = 'arm-linux-ohos';
-        break;
-      case 'x86_64':
-        clangTarget = 'x86_64-linux-ohos';
-        break;
-      default:
-        clangTarget = 'aarch64-linux-ohos';
+    for (final entry in [
+      Directory(sysroot),
+      File(tool('clang')),
+      File(tool('clang++')),
+      File(tool('llvm-ar')),
+    ]) {
+      if (!entry.existsSync()) {
+        throw BuildException('Missing ${entry.path}. Check OHOS_SDK_HOME.');
+      }
     }
+    final clangPath = tool('clang');
     final targetEnvName = target.rust.toUpperCase().replaceAll('-', '_');
     final linkerEnvVar = 'CARGO_TARGET_${targetEnvName}_LINKER';
     final rustFlagsEnvVar = 'CARGO_TARGET_${targetEnvName}_RUSTFLAGS';
-    final rustFlags = '-C link-arg=--target=$clangTarget '
-        '-C link-arg=-fuse-ld=lld '
-        '-C link-arg=--sysroot=$sysroot '
-        '-C link-arg=-D__MUSL__';
+    const separator = '\u001f';
+    final inherited = Platform.environment;
+    final inheritedRustFlags =
+        inherited['CARGO_ENCODED_RUSTFLAGS']?.split(separator) ??
+            (inherited['RUSTFLAGS'] ?? inherited[rustFlagsEnvVar] ?? '')
+                .split(RegExp(r'\s+'));
+    final rustFlags = [
+      ...inheritedRustFlags,
+      '-Clink-arg=--target=$clangTarget',
+      '-Clink-arg=-fuse-ld=lld',
+      '-Clink-arg=--sysroot=$sysroot',
+    ].where((flag) => flag.isNotEmpty).join(separator);
     return {
-      rustFlagsEnvVar: rustFlags,
+      'CARGO_ENCODED_RUSTFLAGS': rustFlags,
       linkerEnvVar: clangPath,
       'CC_${target.rust}': clangPath,
-      'AR_${target.rust}': path.join(sdkPath, 'llvm', 'bin', 'llvm-ar$exe'),
+      'CXX_${target.rust}': tool('clang++'),
+      'AR_${target.rust}': tool('llvm-ar'),
     };
   }
 }

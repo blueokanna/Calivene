@@ -1,5 +1,5 @@
 use crate::for_generated::BaseArc;
-use crate::rust_auto_opaque::{inner::RustAutoOpaqueInner, RustAutoOpaqueBase};
+use crate::rust_auto_opaque::{RustAutoOpaqueBase, inner::RustAutoOpaqueInner};
 use crate::rust_opaque::RustOpaqueBase;
 
 pub fn rust_auto_opaque_explicit_decode<T, A: BaseArc<RustAutoOpaqueInner<T>>>(
@@ -11,8 +11,8 @@ pub fn rust_auto_opaque_explicit_decode<T, A: BaseArc<RustAutoOpaqueInner<T>>>(
 #[cfg(test)]
 mod tests {
     use super::rust_auto_opaque_explicit_decode;
-    use crate::for_generated::rust_auto_opaque_explicit_encode;
     use crate::RustAutoOpaqueNom;
+    use crate::for_generated::rust_auto_opaque_explicit_encode;
 
     /// Retains access to the same value after an explicit decode.
     #[test]

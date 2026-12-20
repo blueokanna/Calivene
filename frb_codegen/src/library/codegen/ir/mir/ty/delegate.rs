@@ -241,21 +241,19 @@ impl MirTypeTrait for MirTypeDelegate {
             // MirTypeDelegate::StringList => "Vec<String>".to_owned(),
             // MirTypeDelegate::ZeroCopyBufferVecPrimitive(_) => {
             //     format!(
-            //         "flutter_rust_bridge::ZeroCopyBuffer<{}>",
+            //         "calivene::ZeroCopyBuffer<{}>",
             //         self.get_delegate().rust_api_type()
             //     )
             // }
             MirTypeDelegate::PrimitiveEnum(MirTypeDelegatePrimitiveEnum { mir, .. }) => {
                 mir.rust_api_type()
             }
-            MirTypeDelegate::Time(mir) => format!("flutter_rust_bridge::tzcraft::{mir}"),
+            MirTypeDelegate::Time(mir) => format!("calivene::tzcraft::{mir}"),
             MirTypeDelegate::Uuid => "uuid::Uuid".to_owned(),
             // MirTypeDelegate::Uuids => "Vec<uuid::Uuid>".to_owned(),
-            MirTypeDelegate::JsonValue => "flutter_rust_bridge::nextjson::Value".to_owned(),
+            MirTypeDelegate::JsonValue => "calivene::nextjson::Value".to_owned(),
             MirTypeDelegate::Backtrace => "backtrace::Backtrace".to_owned(),
-            MirTypeDelegate::AnyhowException => {
-                "flutter_rust_bridge::for_generated::anyhow::Error".to_owned()
-            }
+            MirTypeDelegate::AnyhowException => "calivene::for_generated::anyhow::Error".to_owned(),
             MirTypeDelegate::Map(mir) => {
                 format!(
                     "std::collections::HashMap<{}, {}{postfix}>",
@@ -281,7 +279,7 @@ impl MirTypeTrait for MirTypeDelegate {
             }
             MirTypeDelegate::StreamSink(mir) => {
                 format!(
-                    "StreamSink<{},flutter_rust_bridge::for_generated::{codec}Codec>",
+                    "StreamSink<{},calivene::for_generated::{codec}Codec>",
                     mir.inner_ok.rust_api_type(),
                     codec = mir.codec,
                 )

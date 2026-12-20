@@ -3,7 +3,7 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::auxiliary::sample_types::MySize;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 #[derive(Debug, Clone)]
@@ -14,7 +14,7 @@ pub struct MyTreeNodeTwinSync {
     pub children: Vec<MyTreeNodeTwinSync>,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_complex_struct_twin_sync(s: MyTreeNodeTwinSync) -> MyTreeNodeTwinSync {
     // info!("handle_complex_struct({:?})", &s);
     let _s_cloned = s.clone();
@@ -33,11 +33,11 @@ pub enum WeekdaysTwinSync {
 }
 
 //This seems to be a bug in the syn parser (v1), for whoever tries to fix it, after each failed build you need to manually remove all rust generated files (bridge_*)
-// #[flutter_rust_bridge::frb(sync)] pub fn test_raw_string_item_struct_with_raw_string_in_func_twin_sync(r#type: String) -> RawStringItemStruct {
+// #[calivene::frb(sync)] pub fn test_raw_string_item_struct_with_raw_string_in_func_twin_sync(r#type: String) -> RawStringItemStruct {
 //     RawStringItemStruct { r#type }
 // }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn list_of_primitive_enums_twin_sync(weekdays: Vec<WeekdaysTwinSync>) -> Vec<WeekdaysTwinSync> {
     weekdays
 }
@@ -48,7 +48,7 @@ pub struct MyNestedStructTwinSync {
     pub weekday: WeekdaysTwinSync,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_nested_struct_twin_sync(s: MyNestedStructTwinSync) -> MyNestedStructTwinSync {
     println!("handle_nested_struct({s:?})");
     let _s_cloned = s.clone();
@@ -60,7 +60,7 @@ pub struct BigBuffersTwinSync {
     pub uint64: Vec<u64>,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_big_buffers_twin_sync() -> BigBuffersTwinSync {
     BigBuffersTwinSync {
         int64: vec![i64::MIN, i64::MAX],
@@ -87,7 +87,7 @@ pub enum AbcTwinSync {
     JustInt(i32),
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn test_abc_enum_twin_sync(abc: AbcTwinSync) -> AbcTwinSync {
     abc
 }
@@ -97,7 +97,7 @@ pub struct StructWithEnumTwinSync {
     pub abc2: AbcTwinSync,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn test_struct_with_enum_twin_sync(se: StructWithEnumTwinSync) -> StructWithEnumTwinSync {
     StructWithEnumTwinSync {
         abc1: se.abc2,
@@ -105,26 +105,26 @@ pub fn test_struct_with_enum_twin_sync(se: StructWithEnumTwinSync) -> StructWith
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_string_twin_sync(s: String) -> String {
     info!("handle_string({})", &s);
     let s2 = s.clone();
     s + &s2
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_char_twin_sync(arg: char) -> char {
     arg
 }
 
 // to check that `Vec<u8>` can be used as return type
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_vec_u8_twin_sync(v: Vec<u8>) -> Vec<u8> {
     info!("handle_vec_u8(first few elements: {:?})", &v[..5]);
     v.repeat(2)
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_struct_twin_sync(arg: MySize, boxed: Box<MySize>) -> MySize {
     info!("handle_struct({:?}, {:?})", &arg, &boxed);
     MySize {
@@ -142,7 +142,7 @@ pub struct MySizeFreezedTwinSync {
 
 // TODO move it to a non-auto-generated test
 // #[frb(sync)]
-// #[flutter_rust_bridge::frb(sync)] pub fn handle_struct_sync_freezed_twin_sync(
+// #[calivene::frb(sync)] pub fn handle_struct_sync_freezed_twin_sync(
 //     arg: MySizeFreezedTwinSync,
 //     boxed: Box<MySizeFreezedTwinSync>,
 // ) -> MySizeFreezedTwinSync {
@@ -158,7 +158,7 @@ pub struct MySizeFreezedTwinSync {
 pub(super) fn visibility_restricted_func_twin_sync() {}
 
 #[frb(positional)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn positional_arguments_twin_sync(a: i32, b: i32) -> i32 {
     a + b
 }

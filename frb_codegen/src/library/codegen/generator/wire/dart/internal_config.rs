@@ -1,17 +1,20 @@
 use crate::codegen::generator::misc::target::TargetOrCommonMap;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct GeneratorWireDartInternalConfig {
     pub(crate) has_ffigen: bool,
-    #[serde(default, skip_serializing_if = "String::is_empty")]
+    #[njson(default, skip_serializing_if = "String::is_empty")]
     pub native_symbol_prefix: String,
     pub web_enabled: bool,
+    #[njson(with = "crate::utils::nson::path")]
     pub llvm_path: Vec<PathBuf>,
     pub llvm_compiler_opts: String,
+    #[njson(with = "crate::utils::nson::path")]
     pub dart_root: PathBuf,
     pub extra_headers: String,
+    #[njson(with = "crate::utils::nson::path")]
     pub dart_impl_output_path: TargetOrCommonMap<PathBuf>,
     pub dart_output_class_name_pack: DartOutputClassNamePack,
     pub default_external_library_loader:
@@ -19,7 +22,7 @@ pub(crate) struct GeneratorWireDartInternalConfig {
     pub(crate) c_symbol_prefix: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct GeneratorWireDartDefaultExternalLibraryLoaderInternalConfig {
     pub stem: String,
     pub io_directory: String,
@@ -27,7 +30,7 @@ pub(crate) struct GeneratorWireDartDefaultExternalLibraryLoaderInternalConfig {
     pub wasm_bindgen_name: String,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct DartOutputClassNamePack {
     pub entrypoint_class_name: String,
     pub api_class_name: String,

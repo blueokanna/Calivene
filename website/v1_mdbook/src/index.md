@@ -1,1 +1,1 @@
-The documentation of flutter_rust_bridge v1.
+The documentation of calivene v1.

@@ -1,5 +1,5 @@
-Usage: flutter_rust_bridge_codegen [OPTIONS] --rust-input <RUST_INPUT>... --dart-output <DART_OUTPUT>...
-       flutter_rust_bridge_codegen [CONFIG_FILE]
+Usage: calivene_codegen [OPTIONS] --rust-input <RUST_INPUT>... --dart-output <DART_OUTPUT>...
+       calivene_codegen [CONFIG_FILE]
 
 Arguments:
   [CONFIG_FILE]

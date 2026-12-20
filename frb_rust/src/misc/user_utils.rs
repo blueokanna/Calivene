@@ -19,7 +19,7 @@ pub fn setup_backtrace() {
 /// # Example
 ///
 /// ```rust,no_run
-/// flutter_rust_bridge::setup_log_to_console(
+/// calivene::setup_log_to_console(
 ///     if cfg!(debug_assertions) { log::LevelFilter::Trace } else { log::LevelFilter::Warn }
 /// );
 /// ```

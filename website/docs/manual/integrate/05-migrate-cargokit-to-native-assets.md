@@ -7,7 +7,7 @@ Native Assets changes how the Rust library is built and bundled; the Rust and Da
 1. Run the integration command from the Flutter package root:
 
    ```bash
-   flutter_rust_bridge_codegen integrate --integration-backend native-assets
+   calivene_codegen integrate --integration-backend native-assets
    ```
 
 2. Check the generated `hook/build.dart` and the [Rust crate requirements](native-assets#rust-crate-requirements).
@@ -21,7 +21,7 @@ Native Assets changes how the Rust library is built and bundled; the Rust and Da
 
    ```bash
    flutter pub get
-   flutter_rust_bridge_codegen generate
+   calivene_codegen generate
    ```
 
 Keep the Rust crate, generated bridge code, and your own Dart and Rust code. Test every platform supported by the project after migrating.

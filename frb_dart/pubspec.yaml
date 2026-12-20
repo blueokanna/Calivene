@@ -1,9 +1,9 @@
-name: flutter_rust_bridge
-description: Flutter/Dart <-> Rust binding generator, feature-rich, but seamless and simple
+name: calivene
+description: Calivene runtime for generated Dart and Flutter bindings to Rust libraries.
 version: 1.0.0
-repository: https://github.com/fzyzcjy/flutter_rust_bridge
+repository: https://github.com/blueokanna/Calivene
 environment:
-  # OHOS currently only supports Dart 3.9.2.
+  # Keep the runtime usable on older OHOS forks without build hooks.
   sdk: ">=3.9.2 <4.0.0"
 dependencies:
   args: ^2.3.1

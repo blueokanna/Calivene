@@ -81,7 +81,7 @@ fn strip_prefix_rhash(raw: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::MirIdent;
-    use crate::codegen::generator::codec::sse::lang::{dart::DartLang, Lang};
+    use crate::codegen::generator::codec::sse::lang::{Lang, dart::DartLang};
 
     /// Exposes explicit and derived Rust, Dart, and generic styles.
     #[test]

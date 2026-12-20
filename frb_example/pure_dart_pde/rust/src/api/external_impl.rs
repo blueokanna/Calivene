@@ -4,7 +4,7 @@
 
 #![allow(unused_variables)]
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 pub use frb_example_pure_dart_example_external_lib::{
     SimpleOpaqueExternalStructWithMethod, SimpleTranslatableExternalStructWithMethod,
 };

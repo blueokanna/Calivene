@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
 
 String? sanitizerRustflagsForTesting(Sanitizer sanitizer) =>
     sanitizer.rustflags;

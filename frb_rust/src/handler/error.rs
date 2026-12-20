@@ -40,7 +40,7 @@ pub(crate) fn error_to_string(
 
 #[cfg(test)]
 mod tests {
-    use super::{error_to_string, Error};
+    use super::{Error, error_to_string};
 
     /// Formats custom, string, and opaque panic payloads predictably.
     #[test]

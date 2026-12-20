@@ -36,7 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   rust_lib_flutter_via_create:
     path: rust_builder
-  flutter_rust_bridge:
+  calivene:
     path: ../../frb_dart
 
 dev_dependencies:

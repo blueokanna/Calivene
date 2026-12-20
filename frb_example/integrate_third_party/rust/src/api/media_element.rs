@@ -1,5 +1,5 @@
 use delegate_attr::delegate;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::sync::Mutex;
 
 // TODO: Dart rename `MyMediaElement` -> `MediaElement`

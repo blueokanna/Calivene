@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/src/codec/sse.dart';
-import 'package:flutter_rust_bridge/src/consts.dart';
-import 'package:flutter_rust_bridge/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/codec/sse.dart';
+import 'package:calivene/src/consts.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:test/test.dart';
 
 void main() {

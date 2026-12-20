@@ -7,9 +7,12 @@
 - Support SDK paths containing spaces in the HarmonyOS CargoKit build and stage shared objects by ABI.
 - Avoid copying asynchronous SSE byte lists and validate message framing in release builds.
 
+# Upstream history
+
+The entries below predate Calivene. Version numbers, issue numbers and credits refer to the upstream project.
+
 ## 2.14.0-beta.2
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix `StreamSubscription.cancel()` hanging for an idle `RustStreamSink` #3366 (thanks @dbsxdbsx)
 * Document Dart WebAssembly support #3437
 * Support Dart Wasm output in `build-web` #3431
@@ -23,7 +26,6 @@
 
 ## 2.14.0-beta.1
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Stream `build_runner` output during codegen polish #3353 (thanks @dbsxdbsx)
 * Preserve OHOS scaffolds transactionally during integration #3417
 * Restore `build_cli` state after internal generation #3397
@@ -38,7 +40,6 @@
 
 ## 2.13.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Generate regular Dart package documentation files #3359
 * Refresh vendored Dart API headers #3336
 * Fix ffigen 21 struct removal #3357
@@ -109,7 +110,6 @@
 
 ## 2.13.0-beta.6
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support generic type aliases and qualify generated `Result` #3242 (thanks @dbsxdbsx)
 * Require release contributor description coverage #3332
 * Preserve web `StreamSink` message ordering #3233
@@ -117,7 +117,6 @@
 
 ## 2.13.0-beta.5
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Clarify the uninitialized RustStreamSink stream error #3280 (thanks @ShuttleSpace)
 * Support fallback iOS simulator runtimes and update the iOS CI simulator #3284 #3283
 * Improve CI stability and release submodule checks #3282 #3275 #3262
@@ -125,12 +124,10 @@
 
 ## 2.13.0-beta.4
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix CargoKit integration template packaging in the codegen crate
 
 ## 2.13.0-beta.3
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix Dart prerelease caret dependency checks #3249
 * Improve frb_hooks pub score checks #3259
 * Improve native assets post-release validation #3260 #3258
@@ -138,7 +135,6 @@
 
 ## 2.13.0-beta.2
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Improve OHOS and HarmonyOS docs and tooling #3246 #3236 (thanks @star4277)
 * Support native assets integration backend #3181
 * Sync frb_hooks release version #3256
@@ -149,7 +145,6 @@
 
 ## 2.13.0-beta.1
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Update git clone URL for flutter-ohos setup #3157 (thanks @star4277)
 * Add Rust-to-Dart logging bridge #3114 #3111 #3079 #2766 (thanks @patmuk)
 * Rename `ObjectId` to `MoiObjectId` in `frb_generated_moi_arc_def!` #3106 (thanks @ganeshrvel)
@@ -182,20 +177,19 @@
 
 ## 2.12.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
-* Add `no_dart_fix`, `no_dart_format` and `no_write_lib` to `flutter_rust_bridge_codegen integrate` #2790 (thanks @xuxiaocheng0201)
+* Add `no_dart_fix`, `no_dart_format` and `no_write_lib` to `calivene_codegen integrate` #2790 (thanks @xuxiaocheng0201)
 * Check for target dependencies when auto upgrading in codegen #2805 (thanks @turtletongue)
 * Update troubleshooting.md #2806
 * Run scheduled CIs only when the repo owner is correct #2817 (thanks @AlexV525)
-* Use `fvm install` to prevent `flutter_rust_bridge_codegen generate` from hanging #2834 (thanks @ethicnology)
+* Use `fvm install` to prevent `calivene_codegen generate` from hanging #2834 (thanks @ethicnology)
 * Support having a different crate name than the Flutter plugin #2859 (thanks @NathanKolbas)
 * Update GitHub CI workflow to use new iOS simulators #2866 (thanks @NathanKolbas)
 * Add resolution in yaml struct and workspace root resolution logic #2872 (thanks @AadamZ5)
 * Update actions versions of all workflows #2876 (thanks @h3x4d3c1m4l)
 * Add support for optional publish tag in release workflow #2877 (thanks @h3x4d3c1m4l)
-* Support multiple flutter_rust_bridge packages on web #2903 (thanks @dt-iohk)
+* Support multiple calivene packages on web #2903 (thanks @dt-iohk)
 * Add encoded types DCO support #2905 (thanks @SilverMira)
-* Fix Windows 10 `flutter_rust_bridge_codegen build-web` failure #2906 (thanks @marcmcd)
+* Fix Windows 10 `calivene_codegen build-web` failure #2906 (thanks @marcmcd)
 * Use `Vec::with_capacity` instead of `vec![]` in SSE vector decode #2926 (thanks @Shadowcat650)
 * Fix unhandled error in dart_fn_handle_output when sending message #2941 (thanks @khangah)
 * Upgrade versions and CI #2951 #2934 #2810 #2918 #2932 #2811
@@ -213,12 +207,10 @@
 
 ## 2.11.1
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Patch release to fix installation error. For feature updates please refer to changelog of 2.11.0.
 
 ## 2.11.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix codegen installation error caused by breaking change in dependency #2794
 * Uses the output path of Dart when executing formats #2743 (thanks @AlexV525)
 * Allow bypassing codegen version check and produce log when enabled assertion #2737 (thanks @AlexV525)
@@ -230,7 +222,6 @@
 
 ## 2.10.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Implement `#[frb(ignore)]` for struct fields #2721 #2726 (thanks @kyrias)
 * Fix folder not created #2707 (thanks @ski0090)
 * Fix for strict-casts lint #2639 #2676 (thanks @PaulGrandperrin)
@@ -242,7 +233,6 @@
 
 ## 2.9.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Add support for the optional hasher argument on HashMap and HashSet #2567 #2603 (thanks @anlumo)
 * Support worker_js_preamble in web workers #2609
 * Add parse_const config #2604
@@ -253,7 +243,6 @@
 
 ## 2.8.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support unignoring a struct or enum #2542
 * Support JSON serialization on Dart side #2488 (thanks @satvikpendem) and #2538
 * Support converting constants into getters #2539
@@ -264,7 +253,6 @@
 
 ## 2.7.1
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Replace format! with concat! for string literals #2454 (thanks @Integral-Tech)
 * chore: fix cargo clippy warnings #2457 (thanks @Integral-Tech)
 * chore: downgrade rust version in frb_codegen (thanks @Integral-Tech)
@@ -272,7 +260,6 @@
 
 ## 2.7.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Remove default case in enums #2439 (thanks @Tienisto)
 * Switch from dart-sys-fork to dart-sys #2438 (thanks @evdokimovs)
 * Fix call build-web with fvm support #2429 (thanks @SirKrlos)
@@ -283,7 +270,6 @@
 
 ## 2.6.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Update syn as a transitive dependency to version 2.0 #2371 (thanks @anlumo)
 * Auto detect and use fvm #2390
 * More full support of raw identifiers #2391
@@ -292,12 +278,10 @@
 
 ## 2.5.1
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Upgrade allo-isolate to fix upstream bugs #2363
 
 ## 2.5.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Add commandline option for passing features to cargo expand during codegen #2284 (thanks @fmeef)
 * Support providing relative paths to configuration file #2320 (thanks @patmuk)
 * Use portable-atomic in frb_rust #2323 (thanks @kyrias)
@@ -309,7 +293,6 @@
 
 ## 2.4.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Adds dart fix when generating files #2182 (thanks @AlexV525)
 * Fix segfault when passing DartOpaque through ffi boundaries #2259 (thanks @alexlapa)
 * Use @generated in files to follow rustfmt #2263 (thanks @atezet)
@@ -322,23 +305,20 @@
 
 ## 2.3.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support default logging in MacOS #2235 (thanks @wxitcode)
 * Support Dart runtime to run mock mode without Rust binaries #2248 #2250 (thanks @Tienisto)
 * Make log crate feature enabled by default #2245
 
 ## 2.2.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix geneartion of async functions when default_dart_async: false ; Update frb_example/integrate_third_party #2190 (
   thanks @Larpoux)
 * Don't try to cleanup folders that don't exist #2210 (thanks @Markus43)
 * Allow users to override the automatic function rename #2227
-* Export more objects to allow custom thread pool without using flutter_rust_bridge::for_generated namespace #2228
+* Export more objects to allow custom thread pool without using calivene::for_generated namespace #2228
 
 ## 2.1.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Add the ability to generate plugins from the CLI tool #2144 (thanks @mcmah309)
 * Fix codegen halt when having boxed trait objects #2180
 * Add attribute `#[frb(dart_async)]` #2181
@@ -357,11 +337,9 @@
 
 ## 2.0.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 
 ## 2.0.0-dev.42
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support brackets and nesting in pub use (such as pub use `a::{b, x::{y,z}}`) #2120
 * Support providing configuration both by command line and by config file at the same time #2119
 * Tell user reasons when skipping traits #2121
@@ -371,7 +349,6 @@
 
 ## 2.0.0-dev.41
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Use dart.library.js_interop rather than dart.library.html #2113 (thanks @aran)
 * Auto skip methods in trait definitions that has Self as inputs because it cannot be translated to Dart #2099
 * Add type_64bit_int to config #2096
@@ -384,7 +361,6 @@
 
 ## 2.0.0-dev.40
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support returning types with non-static lifetime (i.e. borrowed types / reference types) #2088 #2093
 * Loosen config field `rust_input` syntax with delimit `,` #2092 (thanks @dbsxdbsx)
 * Add prefix for automatically generated get/set methods of `#[frb(opaque)]` types to avoid conflicting with existing
@@ -395,7 +371,6 @@
 
 ## 2.0.0-dev.39
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Do not create empty logs directory when not in verbose mode #2057
 * Automatically strip prefix set_/get_ when it is a setter/getter function #2058
 * Support adding errors to stream sink #2059
@@ -410,7 +385,6 @@
 
 ## 2.0.0-dev.38
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix dashed library names #2034 (thanks @vhdirk)
 * Refactor internals to base on mods instead of files #2000
 * Support code in mod file #2000
@@ -459,7 +433,6 @@
 
 ## 2.0.0-dev.37
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support positional parameters (in addition to named parameters) #1988
 * Support overriding environment variable for build-web #1984
 * Hint users when a function is not public and is ignored #1985
@@ -468,7 +441,6 @@
 
 ## 2.0.0-dev.36
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Automatically generate getters and setters for public fields of opaque types #1975
 * Support Dart setters #1972
 * Support i128 and u128 #1964
@@ -479,7 +451,6 @@
 
 ## 2.0.0-dev.35
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support Result type when Rust calls Dart back #1945
 * Support type char #1957
 * Support renaming functions and methods #1958
@@ -491,7 +462,6 @@
 
 ## 2.0.0-dev.34
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Add preamble for dart generated files #1949 (thanks @Krysl)
 * Support same function name in different files #1944
 * Support dart_format_line_length on generated .freezed.dart #1939
@@ -502,12 +472,10 @@
 
 ## 2.0.0-dev.33
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Automatically wait when concurrent mutable access, while still preventing deadlocks #1920
 
 ## 2.0.0-dev.32
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support self in non-opaque case (&self already supported before) #1880
 * Support &SomeStructOrEnum in non-opaque case (SomeStructOrEnum already supported before) #1880
 * Support &str type (String already supported before) #1880
@@ -519,7 +487,6 @@
 
 ## 2.0.0-dev.31
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support methods in external crates #1861
 * Support inserting arbitrary Dart code #1860
 * Support disabling default Hash/Eq generation #1860
@@ -532,7 +499,6 @@
 
 ## 2.0.0-dev.30
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix class is not generated when having only static methods #1851
 * Fix passing non-existent variable to getter causing compilation error #1851
 * Fix missing code generation when using enum and methods #1851
@@ -540,17 +506,14 @@
 
 ## 2.0.0-dev.29
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * StreamSink recursive intodart_type #1843 (thanks @SilverMira)
 
 ## 2.0.0-dev.28
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix error when using build.rs instead of standard way to trigger code generation #1809
 
 ## 2.0.0-dev.27
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Improve procedure macros #1800 #1676 (thanks @Desdaemon)
 * Add support for ffigen upgrades #1799 #1757 (thanks @aran)
 * Improve hints when structs are in lib.rs #1802 #1579 (thanks @h3x4d3c1m4l)
@@ -560,13 +523,11 @@
 
 ## 2.0.0-dev.26
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Allow specifying pubspec.yaml location in build.rs #1797 (thanks @HalidOdat)
 * Hint how to only run build.rs if api directory changes #1794 (thanks @HalidOdat)
 
 ## 2.0.0-dev.25
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Generate decl of `store_dart_post_cobject` when full_dep enabled #1773 (thanks @Berrysoft)
 * Support type Self (originally needs to specify the concrete type, now can use this shortcut) #160
 * Provide hints when struct/enum is never used #1763
@@ -578,7 +539,6 @@
 
 ## 2.0.0-dev.24
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support ignoring all methods of a struct #1730
 * Allow Rust structs to become Dart callable objects #1728
 * Improve hints when using non-meaningful `&mut` #1739
@@ -588,13 +548,11 @@
 
 ## 2.0.0-dev.23
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * More friendly error message for Unit Struct #1718 (thanks @alanlzhang)
 
 ## 2.0.0-dev.22
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
-* Automatically upgrade flutter_rust_bridge Dart/Rust runtime versions when running generate #1704
+* Automatically upgrade calivene Dart/Rust runtime versions when running generate #1704
 * Fix failure of formatting Dart code when path is too long #1702
 * Add checks when build_runner needs to be a dependency #1695
 * Fix generated code is breaking cargo test because of its doc-test contains a moved import #1706
@@ -605,7 +563,6 @@
 
 ## 2.0.0-dev.21
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support more fine-grained rust-auto-opaque #1680
 * Add RustAutoOpaque as an extra alternative approach to fully automatic arbitrary types #1679
 * Fix when primitive enums + has custom discriminator values + using SSE codec #1677
@@ -616,7 +573,6 @@
 
 ## 2.0.0-dev.20
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix module parsing when two modules have the same name #1664 (thanks @alanlzhang)
 * Fix integrate command's default template has rust_lib hardcoded instead of custom names #1669
 * Support `Vec<Vec<u8>>` for CST/DCO codec (SSE codec already supports it) #1663
@@ -625,7 +581,6 @@
 
 ## 2.0.0-dev.19
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Use try-lock for rust auto opaque #1653
 * Improve hints when running create command #1652
 * Add MOI RustOpaqueCodec #1642
@@ -635,37 +590,31 @@
 
 ## 2.0.0-dev.18
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Update cargokit to fix flutter flavor messing up with build mode #1644 (thanks @pixelshot91)
 * Update dependency to allo-isolate for NaiveDate implementation #1631 (thanks @TrackerSB)
 
 ## 2.0.0-dev.17
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Add org option in create command #1635 (thanks @wxitcode)
 * Fix typo in frb_example_pure_dart_exapmle_external_lib #1645 (thanks @aran)
 
 ## 2.0.0-dev.16
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Improve performance by avoiding constructing vectors #1636
 * Fix some Dart imports are not auto generated when using rust-auto-opaque in some scenarios #1638
 * Add test that one struct has multiple impl blocks in multiple files #1639
 
 ## 2.0.0-dev.15
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Execute flutter pub get inside build_tool from cargokit on integrate and on create #1614 (thanks @MateusHBR)
 
 ## 2.0.0-dev.14
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix compilation error when using custom error type + rust auto opaque #1622
 * Fix wrong HTTP headers which causes Rust cannot run on Safari #1620
 
 ## 2.0.0-dev.13
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Let rust-auto-opaque support rust async #1617
 * Let setup_default_user_utils setup logging in web #1616
 * Fix compile error when the user crate does not have anyhow as direct dependency #1603
@@ -673,7 +622,6 @@
 
 ## 2.0.0-dev.12
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support property getters #1600
 * Automatically close streams when it is dropped #1601
 * Allow to accept more Dart types for `Vec<primitive>` #1597
@@ -682,7 +630,6 @@
 
 ## 2.0.0-dev.11
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support map and set #1565
 * Pass Rust stack traces to Dart side during a panic #1586
 * Fix the Dart naming of rust opaque types when using records #1593
@@ -690,13 +637,12 @@
 
 ## 2.0.0-dev.10
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Let integrate update .gitignore #1552
 * Fix linter errors when some extra linter rules are enabled #1560
 * Add prefix for generated C symbols #1558
 * Support isize (mimic existing usize) #1482
-* Let flutter_rust_bridge create/integrate support customizing rust crate name and directory #1567
-* Improve flutter_rust_bridge_codegen integrate #1566
+* Let calivene create/integrate support customizing rust crate name and directory #1567
+* Improve calivene_codegen integrate #1566
 * Add CI for release mode and generate final artifacts #1572
 * No need to let user write AssertUnwindSafe everywhere #1574
 * Allow users to quickly define Rust initialization functions (via `#[frb(init)]`) #1580
@@ -706,57 +652,47 @@
 
 ## 2.0.0-dev.9
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Support ignoring a function via `#[frb(ignore)]` #1544 (thanks @JustSimplyKyle)
 * Bump dependency to allow building if rust toolchain for esp32 is installed #1498 (thanks @mattiasgronlund)
 
 ## 2.0.0-dev.8
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Let codegen report error when provided configuration names are incorrect #1509 (thanks @patmuk)
 
 ## 2.0.0-dev.7
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Improve error message when a file ending is not provided in configuration #1540 (thanks @patmuk)
 
 ## 2.0.0-dev.6
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Remove double-allocation for enum CST decode #1500 (thanks @Desdaemon)
 
 ## 2.0.0-dev.5
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Set the msrv #1463 (thanks @patmuk)
 * Toggle off default `clap` feature for `cbindgen` #1503 (thanks @CosmicHorrorDev)
 
 ## 2.0.0-dev.4
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * Fix Generated Rust code of `Result<RustOpaque<...>>` is incorrect #1474 (thanks @trobanga)
 * (My (@fzyzcjy's) PRs are not listed here)
 
 ## 2.0.0-dev.3
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * This is still a separate version to see whether the readme image layout works for pub.dev and crates.io.
 
 ## 2.0.0-dev.2
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * This is again a separate version, because I need to trigger the `release` CI to fix the binary for `cargo binstall` (
   that CI did not checkout recursive submodule before).
 
 ## 2.0.0-dev.1
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * This is a separate version, because cargo publish seems not to understand frb_codegen's template Cargo.toml files, so
   need to publish version to test.
 
 ## 2.0.0-dev.0
 
-* Please refer to https://fzyzcjy.github.io/flutter_rust_bridge/guides/miscellaneous/whats-new for what's changed in V2.
 * The 2.0.0-dev.0 will contain bugs and missing features, because I have to have a real (pre-)release before I can start
   working on the last part of tests and functionalities. So it is a chicken-and-egg problem ;) But I expect
   2.0.0-dev.2 (or -dev.3) to be stable.
@@ -1150,7 +1086,7 @@
 
 ## 1.32.0
 
-* Allow `FlutterRustBridgeTimeoutMixin` to disable timeout
+* Allow `CaliveneTimeoutMixin` to disable timeout
 
 ## 1.31.0
 
@@ -1329,7 +1265,7 @@
 ## 1.6.0
 
 * Implement `Vec<String>` #193 (thanks @Desdaemon)
-* Add logging for FlutterRustBridgeSetupMixin for users to debug easily.
+* Add logging for CaliveneSetupMixin for users to debug easily.
 * Set names of threads for `ThreadPoolExecutor` to make debugging easier when looking at threads.
 
 ## 1.5.0
@@ -1369,7 +1305,7 @@
 
 * Enable `Option<T>` types to be transformed (thanks @Desdaemon)
 * Support `Stream`s: call function once, "return" multiple times with different data.
-* Add `FlutterRustBridgeSetupMixin` (an optional helper class), which allows custom setup hooks before ffi can be
+* Add `CaliveneSetupMixin` (an optional helper class), which allows custom setup hooks before ffi can be
   executed.
 * Add `hint` parameter in generated Dart code, allowing users to pass custom data to the Dart executor, thus increasing
   flexibility.
@@ -1377,7 +1313,7 @@
 * Refactored `Handler`, now it is much easier to customize your own handler functionality.
 * Remove one `Box::new(FnOnce)`, thus enables better inlining for ffi function calls.
 * Fix bug: Dart struct(class) is not generated if the struct only appears in the return type #98.
-* Add `FlutterRustBridgeTimeoutMixin`. If used, a timeout exception will be thrown for ffi calls that do not return
+* Add `CaliveneTimeoutMixin`. If used, a timeout exception will be thrown for ffi calls that do not return
   within time limit.
 
 ## 1.1.0

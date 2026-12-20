@@ -2,7 +2,7 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::sync::Mutex;
 
 static INIT_DART_CODE_MESSAGES: Mutex<Vec<String>> = Mutex::new(vec![]);

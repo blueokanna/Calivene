@@ -9,31 +9,29 @@ use crate::codegen::generator::wire::rust::spec_generator::extern_func::{
     ExternFunc, ExternFuncParam,
 };
 use crate::codegen::generator::wire::rust::spec_generator::output_code::WireRustOutputCode;
-use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegatePrimitiveEnum};
 use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegatePrimitiveEnum};
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 
 impl WireRustCodecCstGeneratorDecoderTrait for BoxedWireRustCodecCstGenerator<'_> {
     fn generate_impl_decode_body(&self) -> Acc<Option<String>> {
         let box_inner = self.mir.inner.as_ref();
         let exist_in_real_api = self.mir.exist_in_real_api;
-        Acc::new(|target| {
-            match (target, self.mir.inner.as_ref()) {
-                (Io, MirType::Primitive(_)) => Some(format!(
-                    "unsafe {{ {extra} flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }}",
-                    extra = if exist_in_real_api { "" } else { "*" }
-                )),
-                (Io | Web, mir) if mir.is_array() => Some(format!(
-                    "CstDecode::<{}>::cst_decode(self).into()",
-                    box_inner.rust_api_type()
-                )),
-                (Io, _) => Some(format!(
-                    "let wrap = unsafe {{ flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }};
+        Acc::new(|target| match (target, self.mir.inner.as_ref()) {
+            (Io, MirType::Primitive(_)) => Some(format!(
+                "unsafe {{ {extra} calivene::for_generated::box_from_leak_ptr(self) }}",
+                extra = if exist_in_real_api { "" } else { "*" }
+            )),
+            (Io | Web, mir) if mir.is_array() => Some(format!(
+                "CstDecode::<{}>::cst_decode(self).into()",
+                box_inner.rust_api_type()
+            )),
+            (Io, _) => Some(format!(
+                "let wrap = unsafe {{ calivene::for_generated::box_from_leak_ptr(self) }};
                 CstDecode::<{}>::cst_decode(*wrap).into()",
-                    box_inner.rust_api_type()
-                )),
-                _ => None,
-            }
+                box_inner.rust_api_type()
+            )),
+            _ => None,
         })
     }
 
@@ -48,7 +46,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for BoxedWireRustCodecCstGenerator<'_
             )
                 .into(),
             MirType::Delegate(MirTypeDelegate::Array(array)) => format!(
-                "let vec: Vec<{}> = self.cst_decode(); Box::new(flutter_rust_bridge::for_generated::from_vec_to_array(vec))",
+                "let vec: Vec<{}> = self.cst_decode(); Box::new(calivene::for_generated::from_vec_to_array(vec))",
                 array.inner().rust_api_type()
             )
                 .into(),
@@ -84,7 +82,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for BoxedWireRustCodecCstGenerator<'_
                         WireRustCodecCstGenerator::new(self.mir.inner.clone(), self.context)
                             .rust_wire_type(Target::Io)
                     )),
-                    body: "flutter_rust_bridge::for_generated::new_leak_box_ptr(value)".to_owned(),
+                    body: "calivene::for_generated::new_leak_box_ptr(value)".to_owned(),
                     target: Target::Io,
                     needs_ffigen: true,
                 }
@@ -101,17 +99,17 @@ impl WireRustCodecCstGeneratorDecoderTrait for BoxedWireRustCodecCstGenerator<'_
                             self.rust_wire_modifier(Target::Io),
                             self.rust_wire_type(Target::Io),
                         ]
-                            .concat(),
+                        .concat(),
                     ),
                     body: format!(
-                        "flutter_rust_bridge::for_generated::new_leak_box_ptr({}::new_with_null_ptr())",
+                        "calivene::for_generated::new_leak_box_ptr({}::new_with_null_ptr())",
                         WireRustCodecCstGenerator::new(self.mir.inner.clone(), self.context)
                             .rust_wire_type(Target::Io)
                     ),
                     target: Target::Io,
                     needs_ffigen: true,
                 }
-                    .into(),
+                .into(),
                 ..Default::default()
             }
         }
@@ -159,11 +157,11 @@ mod tests {
         for (exist_in_real_api, expected) in [
             (
                 true,
-                "unsafe {  flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }",
+                "unsafe {  calivene::for_generated::box_from_leak_ptr(self) }",
             ),
             (
                 false,
-                "unsafe { * flutter_rust_bridge::for_generated::box_from_leak_ptr(self) }",
+                "unsafe { * calivene::for_generated::box_from_leak_ptr(self) }",
             ),
         ] {
             let generator = BoxedWireRustCodecCstGenerator::new(

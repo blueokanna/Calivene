@@ -121,9 +121,9 @@ mod tests {
     use super::*;
     use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::ident::MirIdent;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::structure::MirStruct;
-    use crate::codegen::ir::mir::ty::MirType;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
     fn field(name: &str) -> MirField {
@@ -173,7 +173,10 @@ mod tests {
             generate_encode_body_variant(0, &value),
             "if (raw is EventEmpty) {\n            return [0 ].jsify()!;\n        }"
         );
-        assert_eq!(generate_encode_body_variant(1, &structured), "if (raw is EventValue) {\n            return [1 ,cst_encode_i_32(raw.itemValue)].jsify()!;\n        }");
+        assert_eq!(
+            generate_encode_body_variant(1, &structured),
+            "if (raw is EventValue) {\n            return [1 ,cst_encode_i_32(raw.itemValue)].jsify()!;\n        }"
+        );
     }
 
     /// Generates web encoding and IO field filling from a pool-backed enum fixture.
@@ -238,11 +241,15 @@ mod tests {
         let encoded = generator.generate_encode_func_body();
         assert_eq!(
             encoded.web.as_deref(),
-            Some("if (raw is EventEmpty) {\n            return [0 ].jsify()!;\n        }\nif (raw is EventValue) {\n            return [1 ,cst_encode_i_32(raw.itemValue)].jsify()!;\n        }\n\n                throw Exception('unreachable');")
+            Some(
+                "if (raw is EventEmpty) {\n            return [0 ].jsify()!;\n        }\nif (raw is EventValue) {\n            return [1 ,cst_encode_i_32(raw.itemValue)].jsify()!;\n        }\n\n                throw Exception('unreachable');"
+            )
         );
         assert_eq!(
             generator.generate_encode_api_fill_to_wire_body().as_deref(),
-            Some("if (apiObj is EventEmpty) {\n                wireObj.tag = 0;\n                return;\n            }\nif (apiObj is EventValue) {\n                var pre_item_value = cst_encode_i_32(apiObj.itemValue);wireObj.tag = 1;wireObj.kind.value.item_value = pre_item_value;\n                return;\n            }")
+            Some(
+                "if (apiObj is EventEmpty) {\n                wireObj.tag = 0;\n                return;\n            }\nif (apiObj is EventValue) {\n                var pre_item_value = cst_encode_i_32(apiObj.itemValue);wireObj.tag = 1;wireObj.kind.value.item_value = pre_item_value;\n                return;\n            }"
+            )
         );
     }
 }

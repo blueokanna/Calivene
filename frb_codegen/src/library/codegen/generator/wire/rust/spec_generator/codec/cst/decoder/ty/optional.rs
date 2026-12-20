@@ -42,10 +42,10 @@ mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::test_utils;
     use crate::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::misc::JS_VALUE;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::optional::MirTypeOptional;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::primitive_list::MirTypePrimitiveList;
-    use crate::codegen::ir::mir::ty::MirType;
 
     /// Preserves optional scalar wire types and maps non-JavaScript web objects.
     #[test]

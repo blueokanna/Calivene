@@ -6,7 +6,7 @@ Here, we provide cross-platform thread pools.
 For example, you can execute in a thread by:
 
 ```rust
-FLUTTER_RUST_BRIDGE_HANDLER.thread_pool().execute(transfer!(|| {
+CALIVENE_HANDLER.thread_pool().execute(transfer!(|| {
     // your code executed in another thread
 }));
 ```

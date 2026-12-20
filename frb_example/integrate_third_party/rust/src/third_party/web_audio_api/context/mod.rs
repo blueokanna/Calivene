@@ -1,4 +1,4 @@
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use web_audio_api::context::{AudioContext, AudioContextRenderSizeCategory};
 
 #[frb(external)]

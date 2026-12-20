@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge/src/utils/port_generator.dart';
+import 'package:calivene/src/utils/port_generator.dart';
 import 'package:test/test.dart';
 
 void main() {

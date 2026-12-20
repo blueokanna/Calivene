@@ -38,15 +38,15 @@ impl WireRustGeneratorMiscTrait for DartFnWireRustGenerator<'_> {
         Acc::new_common(
             format!(
                 "fn decode_{safe_ident}(
-                    dart_opaque: flutter_rust_bridge::DartOpaque,
-                ) -> impl Fn({parameter_types}) -> flutter_rust_bridge::DartFnFuture<{return_type_outer}> {{
-                    use flutter_rust_bridge::IntoDart;
+                    dart_opaque: calivene::DartOpaque,
+                ) -> impl Fn({parameter_types}) -> calivene::DartFnFuture<{return_type_outer}> {{
+                    use calivene::IntoDart;
 
-                    async fn body(dart_opaque: flutter_rust_bridge::DartOpaque, {parameter_names_and_types}) -> {return_type_outer} {{
+                    async fn body(dart_opaque: calivene::DartOpaque, {parameter_names_and_types}) -> {return_type_outer} {{
                         let args = vec![{into_dart_expressions}];
                         let message = {HANDLER_NAME}.dart_fn_invoke(dart_opaque, args).await;
 
-                        let mut deserializer = flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+                        let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
                         let action = deserializer.cursor.read_u8().unwrap();
                         let ans = match action {{
                             {action_normal} => std::result::Result::Ok(<{output_normal_type}>::sse_decode(&mut deserializer)),
@@ -58,7 +58,7 @@ impl WireRustGeneratorMiscTrait for DartFnWireRustGenerator<'_> {
                     }}
 
                     move |{parameter_names_and_types}| {{
-                        flutter_rust_bridge::for_generated::convert_into_dart_fn_future(body(
+                        calivene::for_generated::convert_into_dart_fn_future(body(
                             dart_opaque.clone(), {parameter_names}
                         ))
                     }}
@@ -88,9 +88,9 @@ pub(crate) enum DartFnOutputAction {
 mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::test_utils;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::dart_fn::{MirDartFnOutput, MirTypeDartFn};
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     fn generated_body(api_fallible: bool) -> String {
         let pack = test_utils::pack();
@@ -130,8 +130,10 @@ mod tests {
         let body = generated_body(true);
 
         assert!(body.contains("fn decode_DartFn_Inputs_i_32_Output_i_32_bool("));
-        assert!(body.contains("async fn body(dart_opaque: flutter_rust_bridge::DartOpaque, arg0: i32) -> std::result::Result<i32, bool>"));
-        assert!(body.contains("0 => std::result::Result::Ok(<i32>::sse_decode(&mut deserializer))"));
+        assert!(body.contains("async fn body(dart_opaque: calivene::DartOpaque, arg0: i32) -> std::result::Result<i32, bool>"));
+        assert!(
+            body.contains("0 => std::result::Result::Ok(<i32>::sse_decode(&mut deserializer))")
+        );
         assert!(
             body.contains("1 => std::result::Result::Err(<bool>::sse_decode(&mut deserializer))")
         );
@@ -144,9 +146,9 @@ mod tests {
     fn related_function_unwraps_only_infallible_results() {
         let body = generated_body(false);
 
-        assert!(body.contains(
-            "async fn body(dart_opaque: flutter_rust_bridge::DartOpaque, arg0: i32) -> i32"
-        ));
+        assert!(
+            body.contains("async fn body(dart_opaque: calivene::DartOpaque, arg0: i32) -> i32")
+        );
         assert!(body.contains("let ans = ans.expect(\"Dart throws exception but Rust side assume it is not failable\");"));
         assert!(body.contains("move |arg0: i32| {"));
         assert!(body.contains("convert_into_dart_fn_future(body("));

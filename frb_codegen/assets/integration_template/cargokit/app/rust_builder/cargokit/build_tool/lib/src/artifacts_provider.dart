@@ -235,6 +235,9 @@ List<String> getArtifactNames({
   AritifactType? aritifactType,
 }) {
   aritifactType ??= artifactTypeForTarget(target);
+  if (target.ohos != null) {
+    libraryName = libraryName.replaceAll('-', '_');
+  }
   if (target.darwinArch != null) {
     if (aritifactType == AritifactType.staticlib) {
       return ['lib$libraryName.a'];

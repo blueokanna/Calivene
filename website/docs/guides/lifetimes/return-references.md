@@ -15,4 +15,4 @@ pub struct BarReference<'a>(&'a Bar);
 fn f<'a>(foo: &'a Foo) -> BarReference<'a> { .. }
 ```
 
-Then, the scenario becomes what has been discussed in the last page, and flutter_rust_bridge can handle it.
+Then, the scenario becomes what has been discussed in the last page, and calivene can handle it.

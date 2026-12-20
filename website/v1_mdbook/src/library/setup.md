@@ -30,7 +30,7 @@ If you would like to build your binaries (for Flutter devices) locally in additi
 We will be using the following structure for our repository, assuming our library name is `library_name`:
 - `.github/` for CI/CD (with GitHub Actions) & dependabot
 - `packages/` where our Flutter/Dart packages will live
-  - `library_name/` the Dart-only (library) package using flutter_rust_bridge (FRB)
+  - `library_name/` the Dart-only (library) package using calivene (FRB)
     - `native/` the Rust library used by Dart
     - `test/` unit tests for our Dart-only library
     - `example/` an example project showing how to use `library_name` from Dart-only

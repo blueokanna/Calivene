@@ -36,7 +36,7 @@ macro_rules! frb_generated_io_content_hash {
     ($prefix:literal) => {
         #[unsafe(export_name = concat!($prefix, "frb_get_rust_content_hash"))]
         pub extern "C" fn frb_get_rust_content_hash() -> i32 {
-            FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH
+            CALIVENE_CODEGEN_CONTENT_HASH
         }
     };
 }

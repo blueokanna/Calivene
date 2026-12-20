@@ -61,7 +61,7 @@ pub(crate) fn pub_add_dependency_frb_hooks(
     fvm_install_mode: FvmInstallMode,
 ) -> Result<()> {
     pub_add_dependency(
-        "flutter_rust_bridge_hooks",
+        "calivene_hooks",
         "../../frb_hooks",
         enable_local_dependency,
         pwd,
@@ -75,7 +75,7 @@ pub(crate) fn pub_add_dependency_frb(
     fvm_install_mode: FvmInstallMode,
 ) -> Result<()> {
     pub_add_dependency(
-        "flutter_rust_bridge",
+        "calivene",
         "../../frb_dart",
         enable_local_dependency,
         pwd,

@@ -1,14 +1,21 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_apple_scaffold.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_apple_scaffold.dart';
 import 'package:path/path.dart' as path;
 import 'package:yaml/yaml.dart';
 
 // These shared apps are also built by the older OHOS Flutter fork. Other
 // examples follow the current Flutter template's standalone design packages.
 const _kLegacyOhosDesignPackages = {
+  'frb_example/flutter_package/example': ['lib/main.dart'],
+  'frb_example/flutter_package_native_assets/example': ['lib/main.dart'],
   // The create recipe removes Flutter's widget test; integrate keeps it.
   'frb_example/flutter_via_create': ['lib/main.dart'],
+  'frb_example/flutter_via_create_native_assets': ['lib/main.dart'],
+  'frb_example/flutter_via_integrate_native_assets': [
+    'lib/main.dart',
+    'test/widget_test.dart',
+  ],
   'frb_example/flutter_via_integrate': [
     'lib/main.dart',
     'test/widget_test.dart',
@@ -102,38 +109,22 @@ void preserveOhosCompatibleDesign({
   }
 }
 
-const _kPreservedOhosScaffoldPaths = <String, List<String>>{
-  'frb_example/flutter_via_create': [
-    'ohos',
-    'rust_builder/ohos',
-    'rust_builder/pubspec.yaml',
-  ],
-  'frb_example/flutter_via_create_native_assets': ['ohos'],
-  'frb_example/flutter_via_integrate': ['ohos'],
-};
-
 typedef _OhosScaffoldPath = ({String relativePath, FileSystemEntityType type});
 
-const _kGeneratedOhosScaffoldPaths = <String, List<_OhosScaffoldPath>>{
-  'frb_example/flutter_via_create': [
-    (relativePath: 'ohos', type: FileSystemEntityType.directory),
-    (relativePath: 'rust_builder/ohos', type: FileSystemEntityType.directory),
-    (
-      relativePath: 'rust_builder/pubspec.yaml',
-      type: FileSystemEntityType.file,
-    ),
-  ],
-  'frb_example/flutter_via_create_native_assets': [
-    (relativePath: 'ohos', type: FileSystemEntityType.directory),
-  ],
-  'frb_example/flutter_via_integrate': [
-    (relativePath: 'ohos', type: FileSystemEntityType.directory),
-    (relativePath: 'rust_builder/ohos', type: FileSystemEntityType.directory),
-    (
-      relativePath: 'rust_builder/pubspec.yaml',
-      type: FileSystemEntityType.file,
-    ),
-  ],
+const _kRootOhosPaths = <_OhosScaffoldPath>[
+  (relativePath: 'ohos', type: FileSystemEntityType.directory),
+];
+const _kCargoKitOhosPaths = <_OhosScaffoldPath>[
+  ..._kRootOhosPaths,
+  (relativePath: 'rust_builder/ohos', type: FileSystemEntityType.directory),
+  (relativePath: 'rust_builder/pubspec.yaml', type: FileSystemEntityType.file),
+];
+const _kGeneratedOhosScaffoldPaths = {
+  'frb_example/flutter_package': _kRootOhosPaths,
+  'frb_example/flutter_via_create': _kCargoKitOhosPaths,
+  'frb_example/flutter_via_integrate': _kCargoKitOhosPaths,
+  'frb_example/flutter_via_create_native_assets': _kRootOhosPaths,
+  'frb_example/flutter_via_integrate_native_assets': _kRootOhosPaths,
 };
 
 Future<void> preserveCheckedInOhosScaffold({
@@ -257,8 +248,9 @@ Future<void> restoreOriginalPackageAfterFailedOhosGeneration({
   deletePathIfExists(failedGeneratedPackageSnapshot);
 }
 
-List<String> preservedOhosScaffoldPaths(String package) =>
-    List.unmodifiable(_kPreservedOhosScaffoldPaths[package] ?? const []);
+List<String> preservedOhosScaffoldPaths(String package) => List.unmodifiable(
+  _generatedOhosScaffoldPaths(package).map((e) => e.relativePath),
+);
 
 List<_OhosScaffoldPath> _generatedOhosScaffoldPaths(String package) =>
     _kGeneratedOhosScaffoldPaths[package] ?? const [];

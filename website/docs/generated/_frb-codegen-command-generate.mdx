@@ -1,7 +1,7 @@
 ```
 Execute the main code generator
 
-Usage: flutter_rust_bridge_codegen generate [OPTIONS]
+Usage: calivene_codegen.exe generate [OPTIONS]
 
 Options:
       --watch
@@ -131,6 +131,11 @@ Options:
 
       --dump-all
           Dump all internal data. Same as `--dump` with all possible choices chosen
+
+      --dump-format <DUMP_FORMAT>
+          Encoding for structured dumps (default JSON). Source and generated text remain unchanged
+
+          [possible values: json, rustbinary]
 
       --rust-features <RUST_FEATURES>
           List of cargo feature flags to enable when generating

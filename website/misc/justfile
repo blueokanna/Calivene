@@ -1,10 +1,13 @@
 generate-advantages:
-    just _inkscape-export advantages 500 310
-    convert advantages.png -resize 400x248 advantages_small.png
+    inkscape advantages.svg --export-filename=advantages.png --export-width=500
+    inkscape advantages.svg --export-filename=advantages_small.png --export-width=400
 
-_inkscape-export stem w h:
-    /Applications/Inkscape.app/Contents/MacOS/inkscape --export-filename="{{stem}}.png" "{{stem}}.svg" -w {{w}} -h {{h}}
-
-# GitHub requires 1280×640px, thus 2:1 aspect ratio
 generate-logo-github-social:
-    convert logo.png -gravity center -background white -extent 2500x1250 -crop 2500x1250 logo_github_social.png
+    inkscape logo.svg --export-id=social --export-id-only --export-filename=logo_github_social.png --export-width=1280
+
+generate-logos: generate-logo-github-social
+    inkscape logo.svg --export-id=light --export-id-only --export-filename=logo.png --export-width=3000
+    inkscape logo.svg --export-id=dark --export-id-only --export-filename=logo_dark.png --export-width=3000
+    cp logo.png ../../book/logo.png
+    inkscape ../static/calivene-mark.svg --export-filename=../../book/flutter_favorite.png --export-width=1200
+    inkscape ../static/calivene-mark.svg --export-filename=../v1_mdbook/theme/favicon.png --export-width=64

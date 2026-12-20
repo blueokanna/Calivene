@@ -1,6 +1,6 @@
 # Handler
 
-By default, the `DefaultHandler` is used for handling function calls. You can implement your own `Handler` with other custom behaviors you want. In order to do this, create a module variable named `FLUTTER_RUST_BRIDGE_HANDLER` in `api.rs`(probably using `lazy_static`) of your project. You may not need to create a brand new struct implementing `Handler`, but instead, use the `SimpleHandler` and customize its generic arguments such as its `Executor`.
+By default, the `DefaultHandler` is used for handling function calls. You can implement your own `Handler` with other custom behaviors you want. In order to do this, create a module variable named `CALIVENE_HANDLER` in `api.rs`(probably using `lazy_static`) of your project. You may not need to create a brand new struct implementing `Handler`, but instead, use the `SimpleHandler` and customize its generic arguments such as its `Executor`.
 
 ## Examples
 
@@ -50,13 +50,13 @@ impl MyExecutor {
 ```rust,noplayground
 // api.rs
 
-use flutter_rust_bridge::handler::ReportDartErrorHandler;
-use flutter_rust_bridge::handler::SimpleHandler;
-use flutter_rust_bridge::handler::ThreadPoolExecutor;
+use calivene::handler::ReportDartErrorHandler;
+use calivene::handler::SimpleHandler;
+use calivene::handler::ThreadPoolExecutor;
 use lazy_static::lazy_static;
 
 lazy_static! {
-    static ref FLUTTER_RUST_BRIDGE_HANDLER:
+    static ref CALIVENE_HANDLER:
     SimpleHandler<ThreadPoolExecutor<ReportDartErrorHandler>, ReportDartErrorHandler> =
         SimpleHandler::new(
             ThreadPoolExecutor::new(ReportDartErrorHandler),

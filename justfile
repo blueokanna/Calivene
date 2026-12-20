@@ -5,7 +5,7 @@ default:
 # here are only some ad-hoc scripts, seldomly executed ones,
 # or lightweight scripts that is much easier to implement with justfile
 
-# Execute the in-tree version of `flutter_rust_bridge_codegen`
+# Execute the in-tree version of `calivene_codegen`
 codegen *args:
     cd {{invocation_directory()}} && \
         cargo run \
@@ -19,7 +19,7 @@ _rsync_ubuntu:
     function run_rsync() {
         rsync -rtDvPL --filter=':- .gitignore' --exclude='.git' \
             --no-p --no-g --chmod=ugo=rwX \
-            ./ ubuntu:~/flutter_rust_bridge
+            ./ ubuntu:~/calivene
     }
     run_rsync; fswatch -o ./ | while read f; do run_rsync; done
 

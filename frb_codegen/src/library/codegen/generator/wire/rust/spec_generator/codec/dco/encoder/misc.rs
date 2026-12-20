@@ -5,12 +5,12 @@ pub(crate) fn generate_impl_into_dart(name: &str, body: &str) -> String {
     let codec_comments = generate_codec_comments(CodecMode::Dco);
     format!(
         "{codec_comments}
-            impl flutter_rust_bridge::IntoDart for {name} {{
-                fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {{
+            impl calivene::IntoDart for {name} {{
+                fn into_dart(self) -> calivene::for_generated::DartAbi {{
                     {body}
                 }}
             }}
-            impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for {name} {{}}
+            impl calivene::for_generated::IntoDartExceptPrimitive for {name} {{}}
 "
     )
 }
@@ -25,7 +25,7 @@ pub(crate) fn generate_impl_into_into_dart(name: &str, wrapper_name: &Option<Str
     let wrapper_name = wrapper_name.clone().unwrap_or(name.to_owned());
 
     format!(
-        "impl flutter_rust_bridge::IntoIntoDart<{wrapper_name}> for {name} {{
+        "impl calivene::IntoIntoDart<{wrapper_name}> for {name} {{
             fn into_into_dart(self) -> {wrapper_name} {{
                 {body}
             }}
@@ -44,7 +44,7 @@ mod tests {
         let output = generate_impl_into_dart("ApiType", "convert(self)");
 
         assert!(output.contains("// Codec=Dco (DartCObject based)"));
-        assert!(output.contains("impl flutter_rust_bridge::IntoDart for ApiType"));
+        assert!(output.contains("impl calivene::IntoDart for ApiType"));
         assert!(output.contains("convert(self)"));
         assert!(output.contains("IntoDartExceptPrimitive for ApiType"));
     }

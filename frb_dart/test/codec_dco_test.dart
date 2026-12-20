@@ -1,6 +1,6 @@
-import 'package:flutter_rust_bridge/src/codec/base.dart';
-import 'package:flutter_rust_bridge/src/codec/dco.dart';
-import 'package:flutter_rust_bridge/src/exceptions.dart';
+import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/codec/dco.dart';
+import 'package:calivene/src/exceptions.dart';
 import 'package:test/test.dart';
 
 void main() {

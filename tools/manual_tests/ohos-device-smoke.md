@@ -9,7 +9,7 @@ the test application.
 
 ## Source
 
-- Context: [flutter_rust_bridge PR #3352](https://github.com/fzyzcjy/flutter_rust_bridge/pull/3352)
+- Context: upstream PR #3352
 - Related docs or skills: `website/docs/guides/miscellaneous/harmony-os.md`,
   `.claude/skills/frb-manual-test/SKILL.md`
 
@@ -21,7 +21,7 @@ entrypoint. Run before claiming real-device coverage in a PR or release.
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: dependencies resolved and the dedicated entrypoint
   present at
   `frb_example/flutter_via_create/ohos/ohos_device_smoke_main.dart`.

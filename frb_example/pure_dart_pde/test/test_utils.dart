@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:calivene/calivene.dart';
 import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
 import 'package:meta/meta.dart';
 import 'package:test/test.dart';
@@ -95,7 +95,7 @@ String? skipWebStreamFlake({
   final modes = kIsDartWasm ? wasmModes : jsModes;
   return modes.contains(twin.substring('Twin'.length))
       ? 'Known intermittent Web stream failure: '
-          'https://github.com/fzyzcjy/flutter_rust_bridge/pull/3458'
+          'upstream PR #3458'
       : null;
 }
 
@@ -129,7 +129,7 @@ Future<void> expectRustPanic(
 /// Temporary relax of the test due to limitation of Rust WASM.
 ///
 /// 1. Only check message content on non-web, because of a current (2023.11) limitation of Rust WASM:
-/// https://github.com/fzyzcjy/flutter_rust_bridge/blob/68b1a9415d5a47b9a793074974af8b2f8a8bcfc0/book/src/wasm_limitations.md
+/// https://github.com/blueokanna/Calivene#readme
 ///
 /// 2. When Web (WASM) + rust async mode + panic, expect the function call to hang,
 /// again due to limitation of WASM before abort-unwind is usable.

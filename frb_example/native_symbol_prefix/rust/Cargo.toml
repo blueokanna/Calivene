@@ -8,7 +8,7 @@ publish = false
 crate-type = ["rlib"]
 
 [dependencies]
-flutter_rust_bridge = { path = "../../../frb_rust" }
+calivene = { path = "../../../frb_rust" }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

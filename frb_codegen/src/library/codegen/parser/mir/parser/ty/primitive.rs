@@ -1,9 +1,9 @@
+use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::MirType::Primitive;
 use crate::codegen::ir::mir::ty::delegate::{
     MirTypeDelegate, MirTypeDelegateBigPrimitive, MirTypeDelegateCastedPrimitive,
 };
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-use crate::codegen::ir::mir::ty::MirType;
-use crate::codegen::ir::mir::ty::MirType::Primitive;
 use crate::codegen::parser::mir::parser::ty::unencodable::SplayedSegment;
 use crate::codegen::parser::mir::parser::ty::{TypeParserParsingContext, TypeParserWithContext};
 
@@ -64,7 +64,7 @@ fn transform_primitive(inner: MirTypePrimitive, context: &TypeParserParsingConte
             | MirTypePrimitive::Isize => {
                 return MirType::Delegate(MirTypeDelegate::CastedPrimitive(
                     MirTypeDelegateCastedPrimitive { inner },
-                ))
+                ));
             }
             _ => {}
         }
@@ -85,8 +85,8 @@ fn parse_big_primitive(s: &str) -> Option<MirType> {
 mod tests {
     use super::*;
     use crate::codegen::generator::codec::structs::CodecMode;
-    use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
     use crate::codegen::parser::mir::ParseMode;
+    use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
     use crate::utils::namespace::Namespace;
 
     fn context(type_64bit_int: bool) -> TypeParserParsingContext {

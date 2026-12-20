@@ -4,12 +4,12 @@
 
 use crate::auxiliary::sample_types::{EnumAlias, Id, MyStruct, StructAlias, UserIdAlias};
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_type_alias_id_twin_sync(input: Id) -> Id {
     input
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_type_nest_alias_id_twin_sync(input: UserIdAlias) -> Id {
     input
 }
@@ -21,7 +21,7 @@ pub struct TestModelTwinSync {
     pub alias_struct: MyStruct,
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_type_alias_model_twin_sync(input: Id) -> TestModelTwinSync {
     TestModelTwinSync {
         id: input,
@@ -40,37 +40,37 @@ pub enum GenericAliasErrorTwinSync {
 
 pub type AppResultTwinSync<T> = std::result::Result<T, GenericAliasErrorTwinSync>;
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_result_alias_ok_twin_sync() -> AppResultTwinSync<i32> {
     Ok(42)
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_result_alias_err_twin_sync() -> AppResultTwinSync<i32> {
     Err(GenericAliasErrorTwinSync::Deliberate)
 }
 
 pub type ChainedAppResultTwinSync<T> = AppResultTwinSync<T>;
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_result_alias_chained_ok_twin_sync() -> ChainedAppResultTwinSync<i32> {
     Ok(43)
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_result_alias_chained_err_twin_sync() -> ChainedAppResultTwinSync<i32> {
     Err(GenericAliasErrorTwinSync::Deliberate)
 }
 
 pub type FlexibleResultTwinSync<T, E> = std::result::Result<T, E>;
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_result_alias_two_params_ok_twin_sync(
 ) -> FlexibleResultTwinSync<i32, GenericAliasErrorTwinSync> {
     Ok(44)
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_result_alias_two_params_err_twin_sync(
 ) -> FlexibleResultTwinSync<i32, GenericAliasErrorTwinSync> {
     Err(GenericAliasErrorTwinSync::Deliberate)
@@ -78,7 +78,7 @@ pub fn generic_result_alias_two_params_err_twin_sync(
 
 pub type OptionalAliasTwinSync<T> = Option<T>;
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_option_alias_return_twin_sync(input: i32) -> OptionalAliasTwinSync<i32> {
     if input >= 0 {
         Some(input)
@@ -87,7 +87,7 @@ pub fn generic_option_alias_return_twin_sync(input: i32) -> OptionalAliasTwinSyn
     }
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn generic_option_alias_arg_twin_sync(input: OptionalAliasTwinSync<i32>) -> i32 {
     input.unwrap_or(-1)
 }

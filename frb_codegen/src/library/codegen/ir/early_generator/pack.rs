@@ -2,7 +2,7 @@ use crate::codegen::ir::early_generator::proxied_type::IrEarlyGeneratorProxiedTy
 use crate::codegen::ir::early_generator::trait_def_info::IrEarlyGeneratorTraitDefInfo;
 use crate::codegen::ir::hir::flat::pack::HirFlatPack;
 
-#[derive(Debug, Clone, Default, serde::Serialize)]
+#[derive(Debug, Clone, Default, nextjson::NsonSerialize)]
 pub(crate) struct IrEarlyGeneratorPack {
     pub hir_flat_pack: HirFlatPack,
     pub proxied_types: Vec<IrEarlyGeneratorProxiedType>,

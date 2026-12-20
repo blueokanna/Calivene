@@ -7,24 +7,23 @@ import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
 
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:flutter_rust_bridge_internal/src/frb_example_pure_dart_generator/generator.dart'
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_internal/src/frb_example_pure_dart_generator/generator.dart'
     as frb_example_pure_dart_generator;
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/build_cli.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/cargokit_sync.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/generate_from_scratch.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_apple_scaffold.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_diff_exclusions.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_ohos_scaffold.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_pubspec_locks.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/pubspec_normalizer.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/misc.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/release.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/codecov_transformer.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/execute_process.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene_internal/src/makefile_dart/build_cli.dart';
+import 'package:calivene_internal/src/makefile_dart/cargokit_sync.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/generate_from_scratch.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_apple_scaffold.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_diff_exclusions.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_ohos_scaffold.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_pubspec_locks.dart';
+import 'package:calivene_internal/src/makefile_dart/pubspec_normalizer.dart';
+import 'package:calivene_internal/src/makefile_dart/misc.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/utils/codecov_transformer.dart';
+import 'package:calivene_internal/src/utils/execute_process.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:path/path.dart' as path;
 import 'package:yaml/yaml.dart';
 
@@ -283,7 +282,6 @@ Future<void> generateInternalContributor(GenerateConfig config) async {
           'customMessage': item.values.single,
         },
     ];
-    print('customConverted=$customConverted');
 
     final fileAllContributorsrc = File('${exec.pwd}/.all-contributorsrc');
     final allContributorsrcOld = jsonDecode(
@@ -314,51 +312,13 @@ Future<void> generateInternalContributor(GenerateConfig config) async {
     fileAllContributorsrc.writeAsStringSync(
       const JsonEncoder.withIndent('  ').convert(allContributorsrcNew),
     );
-
-    final messageTextNew = [
-      for (final item in customConverted)
-        '* [${item["login"]}](https://github.com/${item["login"]}): ${item["customMessage"]}\n',
-    ].join('');
-
-    _replaceCustomMessageText('\n$messageTextNew');
-
-    final numContributors = allContributorsrcNew['contributors'].length;
-    simpleReplaceFile(
-      '${exec.pwd}README.md',
-      RegExp(r'https://img.shields.io/badge/all_contributors-(\d+)-orange.svg'),
-      'https://img.shields.io/badge/all_contributors-$numContributors-orange.svg',
-    );
-
-    await exec('npx $kAllContributorsCliPackage generate');
   });
-
-  await generateInternalReadme(config);
-}
-
-void _replaceCustomMessageText(String customMessageText) {
-  simpleActFile(
-    '${exec.pwd}README.md',
-    (raw) => simpleReplaceSection(
-      raw,
-      prelude: '<!-- CUSTOM-MESSAGE:START - Do not remove or modify this section -->',
-      postlude: '<!-- CUSTOM-MESSAGE:END -->',
-      inside: customMessageText,
-    ),
-  );
 }
 
 Future<void> generateInternalReadme(GenerateConfig config) async {
   await _wrapMaybeSetExitIfChanged(config, () async {
     final rootPath = exec.pwd;
     final readmeText = File('${rootPath}README.md').readAsStringSync();
-
-    _writeGeneratedDocumentationFile(
-      path: '${rootPath}frb_dart/README.md',
-      text: readmeText.replaceAllMapped(
-        RegExp(r'\]\((website/|tools/|README\.zh-CN\.md\)|LICENSE\))'),
-        (match) => '](../${match[1]}',
-      ),
-    );
 
     final changelogText = File('${rootPath}CHANGELOG.md').readAsStringSync();
     for (final package in kDartPublishedPackages) {
@@ -378,27 +338,22 @@ hide_title: true
 
 ''';
 
-      //       const kShowMeTheCode = '''
-      // import ShowMeTheCode from "@site/src/components/ShowMeTheCode";
-      //
-      // <ShowMeTheCode/>
-      // ''';
-
+      const repo = 'https://github.com/blueokanna/Calivene/blob/main';
       final text =
           kPrelude +
-          readmeText
-              .replaceAll('](website/static/', '](../static/')
-              .replaceAll('](website/docs/', '](')
-              .replaceAll('](tools/', '](../../tools/')
-              .replaceAll('](README.zh-CN.md)', '](../../README.zh-CN.md)')
-              .replaceAll('](LICENSE)', '](../../LICENSE)');
-      // simpleReplaceSection(
-      //   readmeText,
-      //   prelude: '<!-- SHOW-ME-THE-CODE:START -->',
-      //   postlude: '<!-- SHOW-ME-THE-CODE:END -->',
-      //   inside: kShowMeTheCode,
-      // );
-
+          readmeText.replaceAllMapped(RegExp(r'\]\(([^)]+)\)'), (match) {
+            final target = match[1]!;
+            if (target.startsWith('website/docs/')) {
+              return '](./${target.substring('website/docs/'.length)})';
+            }
+            if (target.startsWith('website/static/')) {
+              return '](../static/${target.substring('website/static/'.length)})';
+            }
+            if (Uri.parse(target).hasScheme || target.startsWith('#')) {
+              return match[0]!;
+            }
+            return ']($repo/$target)';
+          });
       File('${rootPath}website/docs/index.md').writeAsStringSync(text);
     }
   });
@@ -568,15 +523,18 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
             generatedPackageDir: dirPackage,
           );
         }
+        final isPlugin = recipe.recipe == IntegrateExampleRecipe.createPlugin;
+        final appDir = isPlugin ? path.join(dirPackage, 'example') : dirPackage;
         preserveOhosCompatibleDesign(
-          package: config.package,
-          generatedPackageDir: dirPackage,
+          package: isPlugin ? '${config.package}/example' : config.package,
+          generatedPackageDir: appDir,
         );
         preserveIntegratePubspecLocks(
           originalPackageDir: dirTempOriginal,
           generatedPackageDir: dirPackage,
         );
         normalizePubspecFiles(packageRoot: dirPackage);
+        if (isPlugin) normalizePubspecFiles(packageRoot: appDir);
         await runPubGet(config.package, kDartModeOfPackage[config.package]!);
         if (File(path.join(dirPackage, 'example', 'pubspec.yaml'))
             .existsSync()) {
@@ -655,7 +613,7 @@ Future<RunCommandOutput> executeFrbCodegen(
   if (postRelease) {
     assert(!coverage);
     return await exec(
-      'flutter_rust_bridge_codegen $cmd',
+      'calivene_codegen $cmd',
       relativePwd: relativePwd,
       extraEnv: extraEnv,
     );
@@ -818,7 +776,7 @@ Future<void> generateWebsiteBuild(GenerateWebsiteConfig config) async {
   );
   await exec(
     'flutter build web '
-    '--base-href /flutter_rust_bridge/demo/ '
+    '--base-href /Calivene/demo/ '
     // Pwa seems to have conflict with the enable-threads.js hack
     // enable-threads.js: https://github.com/orgs/community/discussions/13309
     '--pwa-strategy none',
@@ -828,7 +786,7 @@ Future<void> generateWebsiteBuild(GenerateWebsiteConfig config) async {
   await exec('mdbook build .', relativePwd: 'website/v1_mdbook');
 }
 
-const _kWebsiteDir = 'website/merged_target/flutter_rust_bridge';
+const _kWebsiteDir = 'website/merged_target/Calivene';
 
 Future<void> generateWebsiteMerge() async {
   await exec('rm -rf website/merged_target');
@@ -846,13 +804,6 @@ Future<void> generateWebsiteMerge() async {
     'cp ${exec.pwd}website/build/demo.html ${exec.pwd}$_kWebsiteDir/demo/index.html',
   );
   // _generateWebsiteMergeDemoIndexHtml();
-
-  await exec('mkdir -p $_kWebsiteDir/dev/bench');
-  for (final name in ['data.js', 'index.html']) {
-    await exec(
-      'curl https://raw.githubusercontent.com/fzyzcjy/flutter_rust_bridge/gh-pages/dev/bench/$name -o $_kWebsiteDir/dev/bench/$name',
-    );
-  }
 
   await exec('ls -al $_kWebsiteDir ; ls -al $_kWebsiteDir/demo');
 }

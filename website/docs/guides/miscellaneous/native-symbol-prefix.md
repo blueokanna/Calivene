@@ -1,7 +1,7 @@
 # Linking multiple FRB packages into one native binary
 
 When statically linking multiple packages with generated FRB bindings, assign a
-unique prefix to each package in its `flutter_rust_bridge.yaml`:
+unique prefix to each package in its `calivene.yaml`:
 
 ```yaml
 native_symbol_prefix: package_a_
@@ -25,7 +25,7 @@ exports, the native linker can omit them. In that case, `RustLib.init()` can fai
 with `Failed to lookup symbol 'package_a_frb_get_rust_content_hash'`.
 
 Keep the exports reachable from the final binary and visible to Dart. For
-example, the [`native_symbol_prefix` fixture](https://github.com/fzyzcjy/flutter_rust_bridge/blob/master/frb_example/native_symbol_prefix/rust/src/lib.rs)
+example, the [`native_symbol_prefix` fixture](https://github.com/blueokanna/Calivene/blob/main/frb_example/native_symbol_prefix/rust/src/lib.rs)
 provides a `link_bridge()` function that passes references to its four exports
 through `std::hint::black_box`. Call such a function from Rust code that is
 retained in the final binary. Alternatively, use your linker's retention options,
@@ -43,7 +43,7 @@ await package_b.RustLib.init(externalLibrary: library);
 
 ## Share one runtime
 
-The final binary must contain one resolved build each of `flutter_rust_bridge`
+The final binary must contain one resolved build each of `calivene`
 and `allo-isolate`. Use a single Cargo resolution with unified features so all
 packages link against the same builds. Multiple builds can cause duplicate-symbol
 errors at link time for the shared runtime exports, which the prefix does not rename.

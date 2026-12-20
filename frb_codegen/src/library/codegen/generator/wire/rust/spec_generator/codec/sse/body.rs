@@ -1,6 +1,6 @@
 use crate::codegen::generator::acc::Acc;
-use crate::codegen::generator::codec::sse::lang::rust::RustLang;
 use crate::codegen::generator::codec::sse::lang::Lang;
+use crate::codegen::generator::codec::sse::lang::rust::RustLang;
 use crate::codegen::generator::codec::sse::misc::with_sse_extra_types;
 use crate::codegen::generator::codec::sse::ty::{CodecSseTy, CodecSseTyContext};
 use crate::codegen::generator::codec::structs::{CodecMode, EncodeOrDecode};
@@ -46,7 +46,7 @@ fn generate_encode_or_decode_for_type(
                 "
                 impl SseEncode for {rust_api_type} {{
                     {codec_comments}
-                    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {{{body}}}
+                    fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {{{body}}}
                 }}
                 "
             ),
@@ -54,7 +54,7 @@ fn generate_encode_or_decode_for_type(
                 "
                 impl SseDecode for {rust_api_type} {{
                     {codec_comments}
-                    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {{{body}}}
+                    fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {{{body}}}
                 }}
                 "
             ),

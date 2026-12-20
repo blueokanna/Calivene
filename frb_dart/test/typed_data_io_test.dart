@@ -2,7 +2,7 @@
 import 'dart:typed_data' as $data;
 import 'dart:typed_data';
 
-import 'package:flutter_rust_bridge/flutter_rust_bridge.dart';
+import 'package:calivene/calivene.dart';
 import 'package:test/test.dart';
 
 void main() {

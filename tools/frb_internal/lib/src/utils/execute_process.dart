@@ -1,7 +1,7 @@
 import 'dart:io';
 
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
+import 'package:calivene/src/cli/run_command.dart';
 
 const kPinnedRustfmtNightly = 'nightly-2025-02-01';
 

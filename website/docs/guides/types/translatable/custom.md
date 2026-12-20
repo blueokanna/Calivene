@@ -6,7 +6,7 @@ We can customize how a type is encoded and decoded.
 
 Suppose we have a `FancyRustType` and corresponding type `FancyDartType`
 (they can be the same name, here we use different names just to make it clearer).
-If we want to encode it using a `String` (can use arbitrary complex types as long as flutter_rust_bridge supports),
+If we want to encode it using a `String` (can use arbitrary complex types as long as calivene supports),
 then we can write code like below:
 
 ```rust
@@ -34,5 +34,5 @@ And under the hood, the type will be encoded/decoded via the custom functions.
 
 ## Remarks
 
-* If the Dart types need some `import`s to work, the `dart_preamble` config key in `flutter_rust_bridge.yaml` can be utilized to import things.
+* If the Dart types need some `import`s to work, the `dart_preamble` config key in `calivene.yaml` can be utilized to import things.
 * If the encoding/decoding process returns a `Result`, currently you can `unwrap()` it to convert it to a panic.

@@ -1,2 +1,2 @@
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 Object? maybeDartify(Object? object) => object;

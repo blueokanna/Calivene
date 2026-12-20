@@ -1,86 +1,106 @@
 {
-  "dart_code_of_type": {},
-  "enum_pool": {},
+  "funcs_all": [
+    {
+      "namespace": "crate::api_one",
+      "name": {
+        "rust_style": "func_one",
+        "dart_style": null
+      },
+      "id": 1,
+      "inputs": [
+
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api_two",
+      "name": {
+        "rust_style": "func_two",
+        "dart_style": null
+      },
+      "id": 2,
+      "inputs": [
+
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    }
+  ],
+  "extra_types_all": [
+
+  ],
+  "struct_pool": {
+
+  },
+  "enum_pool": {
+
+  },
+  "dart_code_of_type": {
+
+  },
   "existing_handler": null,
+  "skips": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "extra_rust_output_code": "",
   "extra_dart_output_code": {
-    "body": "",
     "header": {
       "file_top": "",
       "import": "",
       "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
-  "extra_types_all": [],
-  "funcs_all": [
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 1,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_one"
-      },
-      "namespace": "crate::api_one",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
     },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 2,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_two"
-      },
-      "namespace": "crate::api_two",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    }
-  ],
-  "skips": [],
-  "struct_pool": {},
-  "trait_impls": []
+    "body": ""
+  }
 }

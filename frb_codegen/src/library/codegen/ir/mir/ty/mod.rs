@@ -19,11 +19,10 @@ use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::utils::namespace::Namespace;
 use enum_dispatch::enum_dispatch;
-use serde::ser::SerializeStruct;
-use serde::{Serialize, Serializer};
+use nextjson::{FormatEncoder, NsonSchema, NsonSerialize, TypeSchema};
 
 crate::mir! {
-#[no_serde]
+#[manual_nson]
 // Remark: "Ty" instead of "Type", since "type" is a reserved word in Rust.
 #[enum_dispatch(MirTypeTrait)]
 pub enum MirType {
@@ -118,45 +117,43 @@ impl From<Box<MirType>> for MirType {
     }
 }
 
-impl Serialize for MirType {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: Serializer,
-    {
-        let len = 3;
-        let mut state = serializer.serialize_struct("MirType", len)?;
+impl NsonSchema for MirType {
+    const SCHEMA: TypeSchema = TypeSchema::Opaque;
+}
 
-        fn ser<S: Serializer, T: Serialize + MirTypeTrait>(
-            state: &mut <S as Serializer>::SerializeStruct,
+impl NsonSerialize for MirType {
+    fn nextencode<E: FormatEncoder>(&self, encoder: &mut E) -> Result<(), E::Error> {
+        fn encode<E: FormatEncoder, T: NsonSerialize + MirTypeTrait>(
+            encoder: &mut E,
             ty: &str,
             data: &T,
-        ) -> Result<(), S::Error> {
-            state.serialize_field("type", ty)?;
-            state.serialize_field("safe_ident", &data.safe_ident())?;
-            state.serialize_field("data", data)?;
-            Ok(())
+        ) -> Result<(), E::Error> {
+            encoder.begin_object_len(3)?;
+            encoder.key("type")?;
+            encoder.write_str(ty)?;
+            encoder.key("safe_ident")?;
+            encoder.write_str(&data.safe_ident())?;
+            encoder.key("data")?;
+            data.nextencode(encoder)?;
+            encoder.end_object()
         }
         match self {
-            MirType::Boxed(inner) => ser::<S, _>(&mut state, "Boxed", inner),
-            MirType::DartFn(inner) => ser::<S, _>(&mut state, "DartFn", inner),
-            MirType::DartOpaque(inner) => ser::<S, _>(&mut state, "DartOpaque", inner),
-            MirType::Delegate(inner) => ser::<S, _>(&mut state, "Delegate", inner),
-            MirType::Dynamic(inner) => ser::<S, _>(&mut state, "Dynamic", inner),
-            MirType::EnumRef(inner) => ser::<S, _>(&mut state, "EnumRef", inner),
-            MirType::GeneralList(inner) => ser::<S, _>(&mut state, "GeneralList", inner),
-            MirType::Optional(inner) => ser::<S, _>(&mut state, "Optional", inner),
-            MirType::Primitive(inner) => ser::<S, _>(&mut state, "Primitive", inner),
-            MirType::PrimitiveList(inner) => ser::<S, _>(&mut state, "PrimitiveList", inner),
-            MirType::Record(inner) => ser::<S, _>(&mut state, "Record", inner),
-            MirType::RustAutoOpaqueImplicit(inner) => {
-                ser::<S, _>(&mut state, "RustAutoOpaque", inner)
-            }
-            MirType::RustOpaque(inner) => ser::<S, _>(&mut state, "RustOpaque", inner),
-            MirType::StructRef(inner) => ser::<S, _>(&mut state, "StructRef", inner),
-            MirType::TraitDef(inner) => ser::<S, _>(&mut state, "TraitDef", inner),
-        }?;
-
-        state.end()
+            MirType::Boxed(inner) => encode(encoder, "Boxed", inner),
+            MirType::DartFn(inner) => encode(encoder, "DartFn", inner),
+            MirType::DartOpaque(inner) => encode(encoder, "DartOpaque", inner),
+            MirType::Delegate(inner) => encode(encoder, "Delegate", inner),
+            MirType::Dynamic(inner) => encode(encoder, "Dynamic", inner),
+            MirType::EnumRef(inner) => encode(encoder, "EnumRef", inner),
+            MirType::GeneralList(inner) => encode(encoder, "GeneralList", inner),
+            MirType::Optional(inner) => encode(encoder, "Optional", inner),
+            MirType::Primitive(inner) => encode(encoder, "Primitive", inner),
+            MirType::PrimitiveList(inner) => encode(encoder, "PrimitiveList", inner),
+            MirType::Record(inner) => encode(encoder, "Record", inner),
+            MirType::RustAutoOpaqueImplicit(inner) => encode(encoder, "RustAutoOpaque", inner),
+            MirType::RustOpaque(inner) => encode(encoder, "RustOpaque", inner),
+            MirType::StructRef(inner) => encode(encoder, "StructRef", inner),
+            MirType::TraitDef(inner) => encode(encoder, "TraitDef", inner),
+        }
     }
 }
 
@@ -179,7 +176,7 @@ impl MirContext for MirPack {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::json;
+    use nextjson::json;
 
     struct EmptyMirContext {
         structs: MirStructPool,
@@ -271,15 +268,15 @@ mod tests {
         });
 
         assert_eq!(
-            serde_json::to_value(ty).unwrap(),
+            nextjson::to_value(&ty).unwrap(),
             json!({
                 "type": "Boxed",
-            "safe_ident": "box_u_64",
+                "safe_ident": "box_u_64",
                 "data": {
                     "exist_in_real_api": true,
                     "inner": {
                         "type": "Primitive",
-                    "safe_ident": "u_64",
+                        "safe_ident": "u_64",
                         "data": "U64"
                     }
                 }

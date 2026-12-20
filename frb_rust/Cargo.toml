@@ -1,5 +1,5 @@
 [package]
-name = "flutter_rust_bridge"
+name = "calivene"
 edition.workspace = true
 rust-version.workspace = true
 version.workspace = true
@@ -15,7 +15,7 @@ backtrace = { workspace = true, optional = true }
 byteorder = "1.5.0"
 calivene_core.workspace = true
 delegate-attr = "0.3.0"
-flutter_rust_bridge_macros = { workspace = true }
+calivene_macros = { workspace = true }
 futures = { version = "0.3.29", optional = true }
 lazy_static = { workspace = true }
 log = { version = "0.4", optional = true }
@@ -26,13 +26,16 @@ uuid = { workspace = true, optional = true }
 allo-isolate = { workspace = true, features = ["anyhow", "zero-copy"] }
 dart-sys = { version = "4.1.5", optional = true }
 threadpool = { version = "1.8.1", optional = true }
-tokio = { version = "1.38.2", optional = true, features = ["rt-multi-thread", "sync"] }
+tokio = { version = "1.54.2", optional = true, features = [
+    "rt-multi-thread",
+    "sync",
+] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
 bytemuck = "1.11.0"
 console_error_panic_hook = { version = "0.1.7", optional = true }
 js-sys = { version = "0.3.69" }
-tokio = { version = "1.38.2", optional = true, features = ["sync"] }
+tokio = { version = "1.54.2", optional = true, features = ["sync"] }
 wasm-bindgen = { version = "0.2.92" }
 wasm-bindgen-futures = { version = "0.4.42", optional = true }
 web-sys = { version = "0.3.58", features = [
@@ -53,15 +56,12 @@ android_logger = { version = "0.15", optional = true }
 [target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
 oslog = { version = "0.2.0", optional = true }
 
-[build-dependencies]
-build-target = "0.4.0"
-
 [dev-dependencies]
 wasm-bindgen-test = "0.3.32"
 cool_asserts = "2.0.3"
 
 [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
-tokio = { version = "1.38.2", features = ["rt-multi-thread", "sync", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "sync", "macros"] }
 
 [features]
 default = [

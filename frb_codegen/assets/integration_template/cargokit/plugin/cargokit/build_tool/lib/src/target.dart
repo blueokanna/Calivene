@@ -88,11 +88,6 @@ class Target {
       ohos: 'arm64-v8a',
     ),
     Target(
-      rust: 'armv7-unknown-linux-ohos',
-      flutter: 'ohos-arm',
-      ohos: 'armeabi-v7a',
-    ),
-    Target(
       rust: 'x86_64-unknown-linux-ohos',
       flutter: 'ohos-x64',
       ohos: 'x86_64',
@@ -130,13 +125,11 @@ class Target {
   static List<Target> buildableTargets() {
     if (Platform.operatingSystem == 'ohos') {
       final arch = (runCommand('arch', []).stdout as String).trim();
-      if (arch.trim() == 'aarch64') {
-        return [Target.forRustTriple('aarch64-unknown-linux-ohos')!];
-      }
-      if (arch == 'armv7') {
-        return [Target.forRustTriple('armv7-unknown-linux-ohos')!];
-      }
-      return [Target.forRustTriple('x86_64-unknown-linux-ohos')!];
+      return switch (arch) {
+        'aarch64' || 'arm64' => [Target.forFlutterName('ohos-arm64')!],
+        'x86_64' || 'x64' => [Target.forFlutterName('ohos-x64')!],
+        _ => throw UnsupportedError('Unsupported OHOS architecture: $arch'),
+      };
     }
     if (Platform.isLinux) {
       // Right now we don't support cross-compiling on Linux. So we just return

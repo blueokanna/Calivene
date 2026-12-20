@@ -64,7 +64,9 @@ mod tests {
 
         assert_eq!(
             message,
-            Some("Cannot borrow an object mutably, and at the same time borrow again in another argument")
+            Some(
+                "Cannot borrow an object mutably, and at the same time borrow again in another argument"
+            )
         );
     }
 }

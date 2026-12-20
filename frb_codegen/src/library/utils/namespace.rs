@@ -2,14 +2,19 @@ use crate::codegen::generator::codec::sse::lang::Lang;
 use crate::utils::crate_name::CrateName;
 use crate::utils::rust_project_utils::compute_mod_from_rust_crate_path;
 use itertools::Itertools;
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
+use nextjson::{
+    DecodeSlot, FormatDecoder, FormatEncoder, FormatError, NsonDeserialize, NsonSchema,
+    NsonSerialize, TypeSchema,
+};
 use std::borrow::ToOwned;
 use std::fmt::{Display, Formatter};
 use std::path::Path;
 
 /// The Rust files/modules/namespaces.
-#[derive(Debug, Clone, Hash, Eq, PartialEq, Serialize, Deserialize, Ord, PartialOrd, Default)]
-#[serde(transparent)]
+#[derive(
+    Debug, Clone, Hash, Eq, PartialEq, NsonSerialize, NsonDeserialize, Ord, PartialOrd, Default,
+)]
+#[njson(transparent)]
 pub struct Namespace {
     // Represent via this, instead of `Vec<String>`, to avoid extra memory overhead
     pub(crate) joined_path: String,
@@ -150,26 +155,33 @@ impl NamespacedName {
     }
 }
 
-impl Serialize for NamespacedName {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: Serializer,
-    {
-        format!("{}{}{}", self.namespace, Self::SEP, self.name).serialize(serializer)
+impl NsonSchema for NamespacedName {
+    const SCHEMA: TypeSchema = TypeSchema::Str;
+}
+
+impl NsonSerialize for NamespacedName {
+    fn nextencode<E: FormatEncoder>(&self, encoder: &mut E) -> Result<(), E::Error> {
+        encoder.write_str(&format!("{}{}{}", self.namespace, Self::SEP, self.name))
     }
 }
 
-impl<'de> Deserialize<'de> for NamespacedName {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: Deserializer<'de>,
-    {
-        let s = String::deserialize(deserializer)?;
-        let index = s.rfind(Self::SEP).unwrap();
-        Ok(Self::new(
-            Namespace::new_raw(s[..index].to_owned()),
-            s[index + Self::SEP.len()..].to_owned(),
-        ))
+impl<'de> NsonDeserialize<'de> for NamespacedName {
+    fn nextdecode_into<D: FormatDecoder<'de>>(
+        decoder: &mut D,
+        out: &mut DecodeSlot<Self>,
+    ) -> Result<(), D::Error> {
+        let value = String::nextdecode(decoder)?;
+        let (namespace, name) = value
+            .rsplit_once(Self::SEP)
+            .ok_or_else(|| D::Error::custom("expected a namespaced name containing '/'"))?;
+        if namespace.contains('\\') {
+            return Err(D::Error::custom("invalid backslash in namespace"));
+        }
+        out.write(Self::new(
+            Namespace::new_raw(namespace.to_owned()),
+            name.to_owned(),
+        ));
+        Ok(())
     }
 }
 
@@ -270,8 +282,9 @@ mod tests {
     /// Serializes namespaces transparently as their joined paths.
     fn serializes_a_namespace_transparently() -> anyhow::Result<()> {
         let original = Namespace::new_raw("crate::module".to_owned());
-        let serialized = serde_json::to_string(&original)?;
-        let restored: Namespace = serde_json::from_str(&serialized)?;
+        let serialized = nextjson::to_string(&original).map_err(crate::utils::nson::json_error)?;
+        let restored: Namespace =
+            nextjson::from_str(&serialized).map_err(crate::utils::nson::json_error)?;
 
         assert_eq!(serialized, r#""crate::module""#);
         assert_eq!(restored, original);
@@ -296,8 +309,9 @@ mod tests {
     /// Serializes namespaced names and splits them at their final separator.
     fn serializes_and_deserializes_namespaced_names() -> anyhow::Result<()> {
         let original = NamespacedName::new(Namespace::new_raw("a::b".into()), "c".into());
-        let serialized = serde_json::to_string(&original)?;
-        let recovered: NamespacedName = serde_json::from_str(&serialized)?;
+        let serialized = nextjson::to_string(&original).map_err(crate::utils::nson::json_error)?;
+        let recovered: NamespacedName =
+            nextjson::from_str(&serialized).map_err(crate::utils::nson::json_error)?;
 
         assert_eq!(serialized, r#""a::b/c""#);
         assert_eq!(original, recovered);

@@ -1,5 +1,5 @@
 @TestOn('browser')
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
+import 'package:calivene/calivene_for_generated_web.dart';
 import 'package:test/test.dart';
 
 @JS('BigInt64Array')

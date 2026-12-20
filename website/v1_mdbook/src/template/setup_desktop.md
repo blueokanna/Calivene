@@ -26,7 +26,7 @@ trail behind the master branch. This will relax the CMake requirement to v15, wh
 from most package maintainers and Flutter snaps.
 
 A workaround is to ignore `rust.cmake` and manually configure CMake to build and bundle the Rust library, as suggested by
-[this comment](https://github.com/fzyzcjy/flutter_rust_bridge/issues/318#issuecomment-1038751426)
+this comment (upstream issue #318)
 in the case of Flutter on ARM Linux.
 
 [Corrosion]: https://github.com/corrosion-rs/corrosion

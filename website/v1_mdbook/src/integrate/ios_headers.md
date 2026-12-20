@@ -1,6 +1,6 @@
 # Using dummy headers
 
-`flutter_rust_bridge_codegen` created a C header which lists all the
+`calivene_codegen` created a C header which lists all the
 exported symbols from our library, then uses it so that Xcode won't strip
 the symbols.
 
@@ -56,10 +56,10 @@ Finally, use `dummy_method_to_enforce_bundling` somewhere within
 
 # For multi-blocks
 
-If there are [multi-blocks](https://cjycode.com/flutter_rust_bridge/feature/multiple_files.html):
+If there are [multi-blocks](https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md):
 
 - For iOS, just add the 1st generated block-header files in `Runner-Bridging-Header.h`.
 - For MacOS, just add the 1st generated block-header files as **Objective-C Bridging Header**.
 
 For all cases, the `AppDelegate.swift` should be the same as that in the single-block case.
-[related issue](https://github.com/fzyzcjy/flutter_rust_bridge/issues/1014)
+related issue (upstream issue #1014)

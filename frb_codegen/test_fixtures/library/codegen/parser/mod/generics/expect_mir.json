@@ -1,702 +1,758 @@
 {
-  "dart_code_of_type": {},
-  "enum_pool": {
-    "crate::api/MyGenericEnum": {
-      "comments": [],
-      "ignore": true,
-      "mode": "Complex",
-      "name": "crate::api/MyGenericEnum",
-      "needs_json_serializable": false,
-      "variants": [
+  "funcs_all": [
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "func_enum_bool",
+        "dart_style": null
+      },
+      "id": 1,
+      "inputs": [
         {
-          "comments": [],
-          "kind": {
-            "Struct": {
-              "comments": [],
-              "dart_collection_deep_equality": false,
-              "dart_metadata_raw": [],
-              "fields": [
-                {
-                  "comments": [],
-                  "default": null,
-                  "is_final": true,
-                  "is_rust_public": false,
-                  "name": {
-                    "dart_style": null,
-                    "rust_style": "field0"
+          "ownership_mode": null,
+          "inner": {
+            "ty": {
+              "type": "RustAutoOpaque",
+              "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMyGenericEnumbool",
+              "data": {
+                "ownership_mode": "Owned",
+                "inner": {
+                  "namespace": "crate::api",
+                  "inner": {
+                    "raw": "calivene::for_generated::RustAutoOpaqueInner<MyGenericEnum < bool >>"
                   },
-                  "settings": {
-                    "is_in_mirrored_enum": false,
-                    "skip_auto_accessors": false
+                  "codec": "Nom",
+                  "dart_api_type": null,
+                  "brief_name": true
+                },
+                "raw": {
+                  "string": {
+                    "raw": "MyGenericEnum < bool >"
                   },
-                  "ty": {
-                    "data": {
-                      "ignore": false,
-                      "inner": {
-                        "brief_name": true,
-                        "codec": "Nom",
-                        "dart_api_type": null,
-                        "inner": {
-                          "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<A>"
-                        },
-                        "namespace": "crate::api"
-                      },
-                      "ownership_mode": "Owned",
-                      "raw": {
-                        "segments": [
-                          {
-                            "args": "",
-                            "ident": "A"
-                          }
-                        ],
-                        "string": {
-                          "raw": "A"
-                        }
-                      },
-                      "reason": null
-                    },
-                    "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerA",
-                    "type": "RustAutoOpaque"
+                  "segments": [
+                    {
+                      "ident": "MyGenericEnum",
+                      "args": "bool"
+                    }
+                  ]
+                },
+                "reason": null,
+                "ignore": false
+              }
+            },
+            "name": {
+              "rust_style": "arg",
+              "dart_style": null
+            },
+            "is_final": true,
+            "is_rust_public": null,
+            "comments": [
+
+            ],
+            "default": null,
+            "settings": {
+              "is_in_mirrored_enum": false,
+              "skip_auto_accessors": false
+            }
+          },
+          "needs_extend_lifetime": false
+        }
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "func_enum_string",
+        "dart_style": null
+      },
+      "id": 2,
+      "inputs": [
+        {
+          "ownership_mode": null,
+          "inner": {
+            "ty": {
+              "type": "RustAutoOpaque",
+              "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMyGenericEnumString",
+              "data": {
+                "ownership_mode": "Owned",
+                "inner": {
+                  "namespace": "crate::api",
+                  "inner": {
+                    "raw": "calivene::for_generated::RustAutoOpaqueInner<MyGenericEnum < String >>"
+                  },
+                  "codec": "Nom",
+                  "dart_api_type": null,
+                  "brief_name": true
+                },
+                "raw": {
+                  "string": {
+                    "raw": "MyGenericEnum < String >"
+                  },
+                  "segments": [
+                    {
+                      "ident": "MyGenericEnum",
+                      "args": "String"
+                    }
+                  ]
+                },
+                "reason": null,
+                "ignore": false
+              }
+            },
+            "name": {
+              "rust_style": "arg",
+              "dart_style": null
+            },
+            "is_final": true,
+            "is_rust_public": null,
+            "comments": [
+
+            ],
+            "default": null,
+            "settings": {
+              "is_in_mirrored_enum": false,
+              "skip_auto_accessors": false
+            }
+          },
+          "needs_extend_lifetime": false
+        }
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "func_struct_bool",
+        "dart_style": null
+      },
+      "id": 3,
+      "inputs": [
+        {
+          "ownership_mode": null,
+          "inner": {
+            "ty": {
+              "type": "RustAutoOpaque",
+              "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMyGenericStructbool",
+              "data": {
+                "ownership_mode": "Owned",
+                "inner": {
+                  "namespace": "crate::api",
+                  "inner": {
+                    "raw": "calivene::for_generated::RustAutoOpaqueInner<MyGenericStruct < bool >>"
+                  },
+                  "codec": "Nom",
+                  "dart_api_type": null,
+                  "brief_name": true
+                },
+                "raw": {
+                  "string": {
+                    "raw": "MyGenericStruct < bool >"
+                  },
+                  "segments": [
+                    {
+                      "ident": "MyGenericStruct",
+                      "args": "bool"
+                    }
+                  ]
+                },
+                "reason": null,
+                "ignore": false
+              }
+            },
+            "name": {
+              "rust_style": "arg",
+              "dart_style": null
+            },
+            "is_final": true,
+            "is_rust_public": null,
+            "comments": [
+
+            ],
+            "default": null,
+            "settings": {
+              "is_in_mirrored_enum": false,
+              "skip_auto_accessors": false
+            }
+          },
+          "needs_extend_lifetime": false
+        }
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "func_struct_string",
+        "dart_style": null
+      },
+      "id": 4,
+      "inputs": [
+        {
+          "ownership_mode": null,
+          "inner": {
+            "ty": {
+              "type": "RustAutoOpaque",
+              "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMyGenericStructString",
+              "data": {
+                "ownership_mode": "Owned",
+                "inner": {
+                  "namespace": "crate::api",
+                  "inner": {
+                    "raw": "calivene::for_generated::RustAutoOpaqueInner<MyGenericStruct < String >>"
+                  },
+                  "codec": "Nom",
+                  "dart_api_type": null,
+                  "brief_name": true
+                },
+                "raw": {
+                  "string": {
+                    "raw": "MyGenericStruct < String >"
+                  },
+                  "segments": [
+                    {
+                      "ident": "MyGenericStruct",
+                      "args": "String"
+                    }
+                  ]
+                },
+                "reason": null,
+                "ignore": false
+              }
+            },
+            "name": {
+              "rust_style": "arg",
+              "dart_style": null
+            },
+            "is_final": true,
+            "is_rust_public": null,
+            "comments": [
+
+            ],
+            "default": null,
+            "settings": {
+              "is_in_mirrored_enum": false,
+              "skip_auto_accessors": false
+            }
+          },
+          "needs_extend_lifetime": false
+        }
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    },
+    {
+      "namespace": "crate::api",
+      "name": {
+        "rust_style": "func_struct_string_repeated",
+        "dart_style": null
+      },
+      "id": 5,
+      "inputs": [
+        {
+          "ownership_mode": null,
+          "inner": {
+            "ty": {
+              "type": "RustAutoOpaque",
+              "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMyGenericStructString",
+              "data": {
+                "ownership_mode": "Owned",
+                "inner": {
+                  "namespace": "crate::api",
+                  "inner": {
+                    "raw": "calivene::for_generated::RustAutoOpaqueInner<MyGenericStruct < String >>"
+                  },
+                  "codec": "Nom",
+                  "dart_api_type": null,
+                  "brief_name": true
+                },
+                "raw": {
+                  "string": {
+                    "raw": "MyGenericStruct < String >"
+                  },
+                  "segments": [
+                    {
+                      "ident": "MyGenericStruct",
+                      "args": "String"
+                    }
+                  ]
+                },
+                "reason": null,
+                "ignore": false
+              }
+            },
+            "name": {
+              "rust_style": "arg",
+              "dart_style": null
+            },
+            "is_final": true,
+            "is_rust_public": null,
+            "comments": [
+
+            ],
+            "default": null,
+            "settings": {
+              "is_in_mirrored_enum": false,
+              "skip_auto_accessors": false
+            }
+          },
+          "needs_extend_lifetime": false
+        }
+      ],
+      "output": {
+        "normal": {
+          "type": "Primitive",
+          "safe_ident": "unit",
+          "data": "Unit"
+        },
+        "error": null
+      },
+      "owner": "Function",
+      "mode": "Normal",
+      "stream_dart_await": false,
+      "rust_async": false,
+      "initializer": false,
+      "init_dart_code": null,
+      "arg_mode": "Named",
+      "accessor": null,
+      "comments": [
+
+      ],
+      "codec_mode_pack": {
+        "dart2rust": "Cst",
+        "rust2dart": "Dco"
+      },
+      "rust_call_code": null,
+      "rust_aop_after": null,
+      "impl_mode": "Normal"
+    }
+  ],
+  "extra_types_all": [
+
+  ],
+  "struct_pool": {
+    "crate::api/MyGenericStruct": {
+      "name": "crate::api/MyGenericStruct",
+      "wrapper_name": null,
+      "fields": [
+        {
+          "ty": {
+            "type": "RustAutoOpaque",
+            "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerT",
+            "data": {
+              "ownership_mode": "Owned",
+              "inner": {
+                "namespace": "crate::api",
+                "inner": {
+                  "raw": "calivene::for_generated::RustAutoOpaqueInner<T>"
+                },
+                "codec": "Nom",
+                "dart_api_type": null,
+                "brief_name": true
+              },
+              "raw": {
+                "string": {
+                  "raw": "T"
+                },
+                "segments": [
+                  {
+                    "ident": "T",
+                    "args": ""
                   }
-                }
-              ],
-              "generate_eq": true,
-              "generate_hash": true,
-              "generate_to_string": true,
-              "ignore": false,
-              "is_fields_named": false,
-              "name": "crate::api::MyGenericEnum/One",
-              "needs_json_serializable": false,
-              "ui_state": false,
-              "wrapper_name": null
+                ]
+              },
+              "reason": null,
+              "ignore": false
             }
           },
           "name": {
-            "dart_style": null,
-            "rust_style": "One"
+            "rust_style": "generic_field",
+            "dart_style": null
           },
-          "wrapper_name": {
-            "dart_style": null,
-            "rust_style": "MyGenericEnum_One"
+          "is_final": true,
+          "is_rust_public": false,
+          "comments": [
+
+          ],
+          "default": null,
+          "settings": {
+            "is_in_mirrored_enum": false,
+            "skip_auto_accessors": false
           }
         },
         {
-          "comments": [],
-          "kind": {
-            "Struct": {
-              "comments": [],
-              "dart_collection_deep_equality": false,
-              "dart_metadata_raw": [],
-              "fields": [
-                {
-                  "comments": [],
-                  "default": null,
-                  "is_final": true,
-                  "is_rust_public": false,
-                  "name": {
-                    "dart_style": null,
-                    "rust_style": "field0"
-                  },
-                  "settings": {
-                    "is_in_mirrored_enum": false,
-                    "skip_auto_accessors": false
-                  },
-                  "ty": {
-                    "data": {
-                      "ignore": false,
-                      "inner": {
-                        "brief_name": true,
-                        "codec": "Nom",
-                        "dart_api_type": null,
-                        "inner": {
-                          "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<B>"
-                        },
-                        "namespace": "crate::api"
-                      },
-                      "ownership_mode": "Owned",
-                      "raw": {
-                        "segments": [
-                          {
-                            "args": "",
-                            "ident": "B"
-                          }
-                        ],
-                        "string": {
-                          "raw": "B"
-                        }
-                      },
-                      "reason": null
-                    },
-                    "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerB",
-                    "type": "RustAutoOpaque"
+          "ty": {
+            "type": "RustAutoOpaque",
+            "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBoxT",
+            "data": {
+              "ownership_mode": "Owned",
+              "inner": {
+                "namespace": "crate::api",
+                "inner": {
+                  "raw": "calivene::for_generated::RustAutoOpaqueInner<Box < T >>"
+                },
+                "codec": "Nom",
+                "dart_api_type": null,
+                "brief_name": true
+              },
+              "raw": {
+                "string": {
+                  "raw": "Box < T >"
+                },
+                "segments": [
+                  {
+                    "ident": "Box",
+                    "args": "T"
                   }
-                }
-              ],
-              "generate_eq": true,
-              "generate_hash": true,
-              "generate_to_string": true,
-              "ignore": false,
-              "is_fields_named": false,
-              "name": "crate::api::MyGenericEnum/Two",
-              "needs_json_serializable": false,
-              "ui_state": false,
-              "wrapper_name": null
+                ]
+              },
+              "reason": null,
+              "ignore": false
             }
           },
           "name": {
-            "dart_style": null,
-            "rust_style": "Two"
+            "rust_style": "generic_boxed_field",
+            "dart_style": null
           },
-          "wrapper_name": {
-            "dart_style": null,
-            "rust_style": "MyGenericEnum_Two"
+          "is_final": true,
+          "is_rust_public": false,
+          "comments": [
+
+          ],
+          "default": null,
+          "settings": {
+            "is_in_mirrored_enum": false,
+            "skip_auto_accessors": false
+          }
+        },
+        {
+          "ty": {
+            "type": "Primitive",
+            "safe_ident": "i_32",
+            "data": "I32"
+          },
+          "name": {
+            "rust_style": "normal_field",
+            "dart_style": null
+          },
+          "is_final": true,
+          "is_rust_public": false,
+          "comments": [
+
+          ],
+          "default": null,
+          "settings": {
+            "is_in_mirrored_enum": false,
+            "skip_auto_accessors": false
           }
         }
       ],
-      "wrapper_name": null
+      "is_fields_named": true,
+      "dart_metadata_raw": [
+
+      ],
+      "ignore": true,
+      "needs_json_serializable": false,
+      "generate_hash": true,
+      "generate_eq": true,
+      "generate_to_string": true,
+      "dart_collection_deep_equality": false,
+      "ui_state": false,
+      "comments": [
+
+      ]
     }
   },
+  "enum_pool": {
+    "crate::api/MyGenericEnum": {
+      "name": "crate::api/MyGenericEnum",
+      "wrapper_name": null,
+      "comments": [
+
+      ],
+      "variants": [
+        {
+          "name": {
+            "rust_style": "One",
+            "dart_style": null
+          },
+          "wrapper_name": {
+            "rust_style": "MyGenericEnum_One",
+            "dart_style": null
+          },
+          "comments": [
+
+          ],
+          "kind": {
+            "Struct": {
+              "name": "crate::api::MyGenericEnum/One",
+              "wrapper_name": null,
+              "fields": [
+                {
+                  "ty": {
+                    "type": "RustAutoOpaque",
+                    "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerA",
+                    "data": {
+                      "ownership_mode": "Owned",
+                      "inner": {
+                        "namespace": "crate::api",
+                        "inner": {
+                          "raw": "calivene::for_generated::RustAutoOpaqueInner<A>"
+                        },
+                        "codec": "Nom",
+                        "dart_api_type": null,
+                        "brief_name": true
+                      },
+                      "raw": {
+                        "string": {
+                          "raw": "A"
+                        },
+                        "segments": [
+                          {
+                            "ident": "A",
+                            "args": ""
+                          }
+                        ]
+                      },
+                      "reason": null,
+                      "ignore": false
+                    }
+                  },
+                  "name": {
+                    "rust_style": "field0",
+                    "dart_style": null
+                  },
+                  "is_final": true,
+                  "is_rust_public": false,
+                  "comments": [
+
+                  ],
+                  "default": null,
+                  "settings": {
+                    "is_in_mirrored_enum": false,
+                    "skip_auto_accessors": false
+                  }
+                }
+              ],
+              "is_fields_named": false,
+              "dart_metadata_raw": [
+
+              ],
+              "ignore": false,
+              "needs_json_serializable": false,
+              "generate_hash": true,
+              "generate_eq": true,
+              "generate_to_string": true,
+              "dart_collection_deep_equality": false,
+              "ui_state": false,
+              "comments": [
+
+              ]
+            }
+          }
+        },
+        {
+          "name": {
+            "rust_style": "Two",
+            "dart_style": null
+          },
+          "wrapper_name": {
+            "rust_style": "MyGenericEnum_Two",
+            "dart_style": null
+          },
+          "comments": [
+
+          ],
+          "kind": {
+            "Struct": {
+              "name": "crate::api::MyGenericEnum/Two",
+              "wrapper_name": null,
+              "fields": [
+                {
+                  "ty": {
+                    "type": "RustAutoOpaque",
+                    "safe_ident": "Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerB",
+                    "data": {
+                      "ownership_mode": "Owned",
+                      "inner": {
+                        "namespace": "crate::api",
+                        "inner": {
+                          "raw": "calivene::for_generated::RustAutoOpaqueInner<B>"
+                        },
+                        "codec": "Nom",
+                        "dart_api_type": null,
+                        "brief_name": true
+                      },
+                      "raw": {
+                        "string": {
+                          "raw": "B"
+                        },
+                        "segments": [
+                          {
+                            "ident": "B",
+                            "args": ""
+                          }
+                        ]
+                      },
+                      "reason": null,
+                      "ignore": false
+                    }
+                  },
+                  "name": {
+                    "rust_style": "field0",
+                    "dart_style": null
+                  },
+                  "is_final": true,
+                  "is_rust_public": false,
+                  "comments": [
+
+                  ],
+                  "default": null,
+                  "settings": {
+                    "is_in_mirrored_enum": false,
+                    "skip_auto_accessors": false
+                  }
+                }
+              ],
+              "is_fields_named": false,
+              "dart_metadata_raw": [
+
+              ],
+              "ignore": false,
+              "needs_json_serializable": false,
+              "generate_hash": true,
+              "generate_eq": true,
+              "generate_to_string": true,
+              "dart_collection_deep_equality": false,
+              "ui_state": false,
+              "comments": [
+
+              ]
+            }
+          }
+        }
+      ],
+      "mode": "Complex",
+      "ignore": true,
+      "needs_json_serializable": false
+    }
+  },
+  "dart_code_of_type": {
+
+  },
   "existing_handler": null,
+  "skips": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "extra_rust_output_code": "",
   "extra_dart_output_code": {
-    "body": "",
     "header": {
       "file_top": "",
       "import": "",
       "part": ""
-    }
-  },
-  "extra_rust_output_code": "",
-  "extra_types_all": [],
-  "funcs_all": [
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 1,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [
-        {
-          "inner": {
-            "comments": [],
-            "default": null,
-            "is_final": true,
-            "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "arg"
-            },
-            "settings": {
-              "is_in_mirrored_enum": false,
-              "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": {
-                "ignore": false,
-                "inner": {
-                  "brief_name": true,
-                  "codec": "Nom",
-                  "dart_api_type": null,
-                  "inner": {
-                    "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MyGenericEnum < bool >>"
-                  },
-                  "namespace": "crate::api"
-                },
-                "ownership_mode": "Owned",
-                "raw": {
-                  "segments": [
-                    {
-                      "args": "bool",
-                      "ident": "MyGenericEnum"
-                    }
-                  ],
-                  "string": {
-                    "raw": "MyGenericEnum < bool >"
-                  }
-                },
-                "reason": null
-              },
-              "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMyGenericEnumbool",
-              "type": "RustAutoOpaque"
-            }
-          },
-          "needs_extend_lifetime": false,
-          "ownership_mode": null
-        }
-      ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_enum_bool"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
     },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 2,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [
-        {
-          "inner": {
-            "comments": [],
-            "default": null,
-            "is_final": true,
-            "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "arg"
-            },
-            "settings": {
-              "is_in_mirrored_enum": false,
-              "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": {
-                "ignore": false,
-                "inner": {
-                  "brief_name": true,
-                  "codec": "Nom",
-                  "dart_api_type": null,
-                  "inner": {
-                    "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MyGenericEnum < String >>"
-                  },
-                  "namespace": "crate::api"
-                },
-                "ownership_mode": "Owned",
-                "raw": {
-                  "segments": [
-                    {
-                      "args": "String",
-                      "ident": "MyGenericEnum"
-                    }
-                  ],
-                  "string": {
-                    "raw": "MyGenericEnum < String >"
-                  }
-                },
-                "reason": null
-              },
-              "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMyGenericEnumString",
-              "type": "RustAutoOpaque"
-            }
-          },
-          "needs_extend_lifetime": false,
-          "ownership_mode": null
-        }
-      ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_enum_string"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 3,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [
-        {
-          "inner": {
-            "comments": [],
-            "default": null,
-            "is_final": true,
-            "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "arg"
-            },
-            "settings": {
-              "is_in_mirrored_enum": false,
-              "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": {
-                "ignore": false,
-                "inner": {
-                  "brief_name": true,
-                  "codec": "Nom",
-                  "dart_api_type": null,
-                  "inner": {
-                    "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MyGenericStruct < bool >>"
-                  },
-                  "namespace": "crate::api"
-                },
-                "ownership_mode": "Owned",
-                "raw": {
-                  "segments": [
-                    {
-                      "args": "bool",
-                      "ident": "MyGenericStruct"
-                    }
-                  ],
-                  "string": {
-                    "raw": "MyGenericStruct < bool >"
-                  }
-                },
-                "reason": null
-              },
-              "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMyGenericStructbool",
-              "type": "RustAutoOpaque"
-            }
-          },
-          "needs_extend_lifetime": false,
-          "ownership_mode": null
-        }
-      ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_struct_bool"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 4,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [
-        {
-          "inner": {
-            "comments": [],
-            "default": null,
-            "is_final": true,
-            "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "arg"
-            },
-            "settings": {
-              "is_in_mirrored_enum": false,
-              "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": {
-                "ignore": false,
-                "inner": {
-                  "brief_name": true,
-                  "codec": "Nom",
-                  "dart_api_type": null,
-                  "inner": {
-                    "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MyGenericStruct < String >>"
-                  },
-                  "namespace": "crate::api"
-                },
-                "ownership_mode": "Owned",
-                "raw": {
-                  "segments": [
-                    {
-                      "args": "String",
-                      "ident": "MyGenericStruct"
-                    }
-                  ],
-                  "string": {
-                    "raw": "MyGenericStruct < String >"
-                  }
-                },
-                "reason": null
-              },
-              "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMyGenericStructString",
-              "type": "RustAutoOpaque"
-            }
-          },
-          "needs_extend_lifetime": false,
-          "ownership_mode": null
-        }
-      ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_struct_string"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    },
-    {
-      "accessor": null,
-      "arg_mode": "Named",
-      "codec_mode_pack": {
-        "dart2rust": "Cst",
-        "rust2dart": "Dco"
-      },
-      "comments": [],
-      "id": 5,
-      "impl_mode": "Normal",
-      "init_dart_code": null,
-      "initializer": false,
-      "inputs": [
-        {
-          "inner": {
-            "comments": [],
-            "default": null,
-            "is_final": true,
-            "is_rust_public": null,
-            "name": {
-              "dart_style": null,
-              "rust_style": "arg"
-            },
-            "settings": {
-              "is_in_mirrored_enum": false,
-              "skip_auto_accessors": false
-            },
-            "ty": {
-              "data": {
-                "ignore": false,
-                "inner": {
-                  "brief_name": true,
-                  "codec": "Nom",
-                  "dart_api_type": null,
-                  "inner": {
-                    "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MyGenericStruct < String >>"
-                  },
-                  "namespace": "crate::api"
-                },
-                "ownership_mode": "Owned",
-                "raw": {
-                  "segments": [
-                    {
-                      "args": "String",
-                      "ident": "MyGenericStruct"
-                    }
-                  ],
-                  "string": {
-                    "raw": "MyGenericStruct < String >"
-                  }
-                },
-                "reason": null
-              },
-              "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMyGenericStructString",
-              "type": "RustAutoOpaque"
-            }
-          },
-          "needs_extend_lifetime": false,
-          "ownership_mode": null
-        }
-      ],
-      "mode": "Normal",
-      "name": {
-        "dart_style": null,
-        "rust_style": "func_struct_string_repeated"
-      },
-      "namespace": "crate::api",
-      "output": {
-        "error": null,
-        "normal": {
-          "data": "Unit",
-          "safe_ident": "unit",
-          "type": "Primitive"
-        }
-      },
-      "owner": "Function",
-      "rust_aop_after": null,
-      "rust_async": false,
-      "rust_call_code": null,
-      "stream_dart_await": false
-    }
-  ],
-  "skips": [],
-  "struct_pool": {
-    "crate::api/MyGenericStruct": {
-      "comments": [],
-      "dart_collection_deep_equality": false,
-      "dart_metadata_raw": [],
-      "fields": [
-        {
-          "comments": [],
-          "default": null,
-          "is_final": true,
-          "is_rust_public": false,
-          "name": {
-            "dart_style": null,
-            "rust_style": "generic_field"
-          },
-          "settings": {
-            "is_in_mirrored_enum": false,
-            "skip_auto_accessors": false
-          },
-          "ty": {
-            "data": {
-              "ignore": false,
-              "inner": {
-                "brief_name": true,
-                "codec": "Nom",
-                "dart_api_type": null,
-                "inner": {
-                  "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<T>"
-                },
-                "namespace": "crate::api"
-              },
-              "ownership_mode": "Owned",
-              "raw": {
-                "segments": [
-                  {
-                    "args": "",
-                    "ident": "T"
-                  }
-                ],
-                "string": {
-                  "raw": "T"
-                }
-              },
-              "reason": null
-            },
-            "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerT",
-            "type": "RustAutoOpaque"
-          }
-        },
-        {
-          "comments": [],
-          "default": null,
-          "is_final": true,
-          "is_rust_public": false,
-          "name": {
-            "dart_style": null,
-            "rust_style": "generic_boxed_field"
-          },
-          "settings": {
-            "is_in_mirrored_enum": false,
-            "skip_auto_accessors": false
-          },
-          "ty": {
-            "data": {
-              "ignore": false,
-              "inner": {
-                "brief_name": true,
-                "codec": "Nom",
-                "dart_api_type": null,
-                "inner": {
-                  "raw": "flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Box < T >>"
-                },
-                "namespace": "crate::api"
-              },
-              "ownership_mode": "Owned",
-              "raw": {
-                "segments": [
-                  {
-                    "args": "T",
-                    "ident": "Box"
-                  }
-                ],
-                "string": {
-                  "raw": "Box < T >"
-                }
-              },
-              "reason": null
-            },
-            "safe_ident": "Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerBoxT",
-            "type": "RustAutoOpaque"
-          }
-        },
-        {
-          "comments": [],
-          "default": null,
-          "is_final": true,
-          "is_rust_public": false,
-          "name": {
-            "dart_style": null,
-            "rust_style": "normal_field"
-          },
-          "settings": {
-            "is_in_mirrored_enum": false,
-            "skip_auto_accessors": false
-          },
-          "ty": {
-            "data": "I32",
-            "safe_ident": "i_32",
-            "type": "Primitive"
-          }
-        }
-      ],
-      "generate_eq": true,
-      "generate_hash": true,
-      "generate_to_string": true,
-      "ignore": true,
-      "is_fields_named": true,
-      "name": "crate::api/MyGenericStruct",
-      "needs_json_serializable": false,
-      "ui_state": false,
-      "wrapper_name": null
-    }
-  },
-  "trait_impls": []
+    "body": ""
+  }
 }

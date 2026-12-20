@@ -1,6 +1,6 @@
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/main_components/port_manager.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/main_components/port_manager.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

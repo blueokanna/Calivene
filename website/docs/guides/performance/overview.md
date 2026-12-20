@@ -1,15 +1,7 @@
-# Overview
+# Measuring bridge performance
 
-During the two years, I have not seen people saying flutter_rust_bridge is too slow when they use it.
-**If you find it too slow for your scenario, don't hesitate to open an issue!**
+Measure a release build on the target device. Record the Calivene revision, device, SDK versions, codec, payload size and concurrency. Separate library initialization and the first call from steady-state samples. Report the median, tail latency, allocation count and peak resident memory for the same workload.
 
-That said, I have done some benchmarking,
-and they are continuously evaluated for each commit via the CI.
-The dashboard page contains some tabular data,
-and the raw visualization page contains full plots for each benchmark.
+For byte buffers, benchmark synchronous and asynchronous calls separately. An asynchronous view may retain its backing buffer. Copying a small slice can reduce retained memory when a large message would otherwise stay live.
 
-The current benchmarks are quite coarse,
-and serves mainly as a rough reference instead of a multiple-digit super accurate report.
-
-I may work on improving performance later (after v2 is published),
-and write more detailed information in this page.
+The dashboard displays available benchmark data. An empty dataset provides no evidence of throughput or memory savings.

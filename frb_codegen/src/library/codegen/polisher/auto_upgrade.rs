@@ -4,11 +4,12 @@ use crate::integration::integrator::pub_add_dependency_frb;
 use crate::library::commands::cargo::cargo_add;
 use crate::misc::FvmInstallMode;
 use crate::utils::dart_repository::dart_repo::{DartDependencyMode, DartRepository};
-use anyhow::{anyhow, Result};
-use cargo_metadata::VersionReq;
-use cargo_toml::{Dependency, Manifest};
+use anyhow::{Result, anyhow};
+use semver::VersionReq;
+use std::fs;
 use std::path::Path;
 use std::str::FromStr;
+use toml_edit::{DocumentMut, Item};
 
 pub(super) fn execute(
     progress_bar_pack: &GeneratorProgressBarPack,
@@ -29,7 +30,9 @@ trait Upgrader {
             if config.enable_auto_upgrade {
                 self.upgrade(config.fvm_install_mode)?;
             } else {
-                log::warn!("Auto upgrader find wrong Dart/Rust flutter_rust_bridge dependency version, please enable `auto_upgrade_dependencies` flag or upgrade manually.");
+                log::warn!(
+                    "Auto upgrader find wrong Dart/Rust calivene dependency version, please enable `auto_upgrade_dependencies` flag or upgrade manually."
+                );
             }
         }
         Ok(())
@@ -59,7 +62,7 @@ impl Upgrader for DartUpgrader<'_> {
         Ok(self
             .repository
             .has_specified_and_installed(
-                "flutter_rust_bridge",
+                "calivene",
                 DartDependencyMode::Main,
                 &VersionReq::from_str(concat!("=", env!("CARGO_PKG_VERSION")))?,
             )
@@ -77,52 +80,67 @@ impl Upgrader for DartUpgrader<'_> {
 }
 
 struct RustUpgrader<'a> {
-    dependency: Dependency,
+    requirement: Option<String>,
     target_name: Option<String>,
     base_dir: &'a Path,
 }
 
 impl<'a> RustUpgrader<'a> {
     fn new(base_dir: &'a Path) -> Result<Self> {
-        let manifest = Manifest::from_path(base_dir.join("Cargo.toml"))?;
-        let (target_name, dependency) = Self::get_dependency(manifest, "flutter_rust_bridge")?;
+        let manifest: DocumentMut = fs::read_to_string(base_dir.join("Cargo.toml"))?.parse()?;
+        let (target_name, dependency) = Self::get_dependency(&manifest, "calivene")?;
+        let requirement = dependency
+            .as_str()
+            .or_else(|| dependency.get("version").and_then(Item::as_str))
+            .filter(|_| {
+                ["path", "git", "workspace"]
+                    .iter()
+                    .all(|key| dependency.get(key).is_none())
+            })
+            .map(str::to_owned);
 
         Ok(Self {
-            dependency,
-            target_name,
+            requirement,
+            target_name: target_name.map(str::to_owned),
             base_dir,
         })
     }
 
-    fn get_dependency(
-        manifest: Manifest,
+    fn get_dependency<'manifest>(
+        manifest: &'manifest DocumentMut,
         package_name: &str,
-    ) -> Result<(Option<String>, Dependency)> {
+    ) -> Result<(Option<&'manifest str>, &'manifest Item)> {
+        if let Some(dependency) = manifest
+            .get("dependencies")
+            .and_then(|table| table.get(package_name))
+        {
+            return Ok((None, dependency));
+        }
         manifest
-            .dependencies
-            .get(package_name)
-            .map(|dep| (None, dep.clone()))
-            .into_iter()
-            .chain(manifest.target.iter().filter_map(|(name, target)| {
-                target
-                    .dependencies
-                    .get(package_name)
-                    .map(|dep| (Some(name.to_owned()), dep.clone()))
-            }))
-            .next()
-            .ok_or_else(|| anyhow!("flutter_rust_bridge not found in Cargo.toml dependencies"))
+            .get("target")
+            .and_then(Item::as_table)
+            .and_then(|targets| {
+                targets.iter().find_map(|(name, target)| {
+                    let dependency = target.get("dependencies")?.get(package_name)?;
+                    Some((Some(name), dependency))
+                })
+            })
+            .ok_or_else(|| anyhow!("{package_name} not found in Cargo.toml dependencies"))
     }
 }
 
 impl Upgrader for RustUpgrader<'_> {
     fn check(&self) -> Result<bool> {
-        Ok(self.dependency.req() == concat!("=", env!("CARGO_PKG_VERSION")))
+        Ok(self
+            .requirement
+            .as_deref()
+            .is_none_or(|requirement| requirement == concat!("=", env!("CARGO_PKG_VERSION"))))
     }
 
     fn upgrade(&self, _fvm_install_mode: FvmInstallMode) -> Result<()> {
         log::info!("Auto upgrade Rust dependency");
 
-        let mut args = vec![concat!("flutter_rust_bridge@=", env!("CARGO_PKG_VERSION"))];
+        let mut args = vec![concat!("calivene@=", env!("CARGO_PKG_VERSION"))];
 
         let target = self
             .target_name
@@ -141,7 +159,6 @@ impl Upgrader for RustUpgrader<'_> {
 mod tests {
     use super::*;
     use crate::codegen::polisher::internal_config::PolisherInternalConfig;
-    use cargo_toml::Manifest;
     use std::cell::Cell;
     use tempfile::tempdir;
 
@@ -250,8 +267,8 @@ mod tests {
         assert!(upgrade_error.execute(&config(true)).is_err());
     }
 
-    fn parse_manifest(text: &str) -> Manifest {
-        toml::from_str(text).unwrap()
+    fn parse_manifest(text: &str) -> DocumentMut {
+        text.parse().unwrap()
     }
 
     #[test]
@@ -264,15 +281,15 @@ mod tests {
                 edition = "2021"
 
                 [target.x86_64-unknown-linux-gnu.dependencies]
-                flutter_rust_bridge = "=1.0.0"
+                calivene = "=1.0.0"
             "#,
         );
 
         let (target_name, dependency) =
-            RustUpgrader::get_dependency(manifest, "flutter_rust_bridge").unwrap();
+            RustUpgrader::get_dependency(&manifest, "calivene").unwrap();
 
-        assert_eq!(target_name.as_deref(), Some("x86_64-unknown-linux-gnu"));
-        assert_eq!(dependency.req(), "=1.0.0");
+        assert_eq!(target_name, Some("x86_64-unknown-linux-gnu"));
+        assert_eq!(dependency.as_str(), Some("=1.0.0"));
     }
 
     #[test]
@@ -285,21 +302,21 @@ mod tests {
                 edition = "2021"
 
                 [dependencies]
-                flutter_rust_bridge = "=2.0.0"
+                calivene = "=2.0.0"
 
                 [target.x86_64-unknown-linux-gnu.dependencies]
-                flutter_rust_bridge = "=1.0.0"
+                calivene = "=1.0.0"
             "#,
         );
 
         let (target_name, dependency) =
-            RustUpgrader::get_dependency(manifest, "flutter_rust_bridge").unwrap();
+            RustUpgrader::get_dependency(&manifest, "calivene").unwrap();
 
         assert_eq!(target_name, None);
-        assert_eq!(dependency.req(), "=2.0.0");
+        assert_eq!(dependency.as_str(), Some("=2.0.0"));
     }
 
-    /// Reports a manifest that does not declare flutter_rust_bridge.
+    /// Reports a manifest that does not declare calivene.
     #[test]
     fn test_get_dependency_reports_missing_dependency() {
         let manifest = parse_manifest(
@@ -311,7 +328,7 @@ mod tests {
             "#,
         );
 
-        assert!(RustUpgrader::get_dependency(manifest, "flutter_rust_bridge").is_err());
+        assert!(RustUpgrader::get_dependency(&manifest, "calivene").is_err());
     }
 
     /// Distinguishes current and old Rust dependency requirements.
@@ -325,14 +342,14 @@ mod tests {
         std::fs::write(
             current_dir.join("Cargo.toml"),
             format!(
-                "[package]\nname = \"current\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nflutter_rust_bridge = \"={}\"\n",
+                "[package]\nname = \"current\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\ncalivene = \"={}\"\n",
                 env!("CARGO_PKG_VERSION")
             ),
         )
         .unwrap();
         std::fs::write(
             old_dir.join("Cargo.toml"),
-            "[package]\nname = \"old\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\nflutter_rust_bridge = \"=0.0.1\"\n",
+            "[package]\nname = \"old\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[dependencies]\ncalivene = \"=0.0.1\"\n",
         )
         .unwrap();
 

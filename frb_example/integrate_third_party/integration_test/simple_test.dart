@@ -12,7 +12,7 @@ void main() {
 }
 
 // Only write this down but do not call it, since the Rust side deliberately
-// compiles without background library to speed up, and this flutter_rust_bridge
+// compiles without background library to speed up, and this calivene
 // test package does not aim to provide a ready-to-use-in-production binding,
 // but only to test code generator functionality.
 //

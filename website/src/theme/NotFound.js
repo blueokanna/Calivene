@@ -1,15 +1,10 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
+import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
 import {PageMetadata} from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
 
-// noinspection JSUnusedGlobalSymbols
 export default function NotFound() {
-  const [pathname, setPathname] = useState('');
-  useEffect(() => setPathname(window.location.pathname));
-
-  const v1Url = pathname.replace(/^\/flutter_rust_bridge/,"/flutter_rust_bridge/v1");
-
   return (
     <>
       <PageMetadata
@@ -30,8 +25,7 @@ export default function NotFound() {
                 </Translate>
               </h1>
               <p>
-                If you are using flutter_rust_bridge v1.x, try to visit:&nbsp;
-                <a href={v1Url}>{v1Url}</a>
+                <Link to="/">Return to the Calivene documentation</Link>
               </p>
             </div>
           </div>

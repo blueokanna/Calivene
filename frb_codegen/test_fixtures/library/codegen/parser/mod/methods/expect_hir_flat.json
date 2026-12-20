@@ -1,91 +1,101 @@
 {
-  "constants": [],
-  "enums": [
+  "functions": [
     {
-      "mirror": false,
-      "name": "crate::api/MyEnum",
+      "namespace": "crate::api",
+      "owner": {
+        "StructOrEnum": {
+          "impl_ty": "MyEnum",
+          "trait_def_name": null
+        }
+      },
       "sources": [
         "Normal"
       ],
-      "visibility": "Public"
+      "item_fn": "GeneralizedItemFn(name=example_instance_method, vis=Some(Visibility::Public(Pub)), attrs=[])"
+    },
+    {
+      "namespace": "crate::api",
+      "owner": {
+        "StructOrEnum": {
+          "impl_ty": "MyEnum",
+          "trait_def_name": null
+        }
+      },
+      "sources": [
+        "Normal"
+      ],
+      "item_fn": "GeneralizedItemFn(name=example_static_method, vis=Some(Visibility::Public(Pub)), attrs=[])"
+    },
+    {
+      "namespace": "crate::api",
+      "owner": {
+        "StructOrEnum": {
+          "impl_ty": "MyStruct",
+          "trait_def_name": null
+        }
+      },
+      "sources": [
+        "Normal"
+      ],
+      "item_fn": "GeneralizedItemFn(name=example_instance_method, vis=Some(Visibility::Public(Pub)), attrs=[])"
+    },
+    {
+      "namespace": "crate::api",
+      "owner": {
+        "StructOrEnum": {
+          "impl_ty": "MyStruct",
+          "trait_def_name": null
+        }
+      },
+      "sources": [
+        "Normal"
+      ],
+      "item_fn": "GeneralizedItemFn(name=example_static_method, vis=Some(Visibility::Public(Pub)), attrs=[])"
     }
   ],
+  "enums": [
+    {
+      "name": "crate::api/MyEnum",
+      "visibility": "Public",
+      "sources": [
+        "Normal"
+      ],
+      "mirror": false
+    }
+  ],
+  "structs": [
+    {
+      "name": "crate::api/MyStruct",
+      "visibility": "Public",
+      "sources": [
+        "Normal"
+      ],
+      "mirror": false
+    }
+  ],
+  "traits": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "constants": [
+
+  ],
+  "types": [
+
+  ],
   "existing_handler": null,
+  "extra_rust_output_code": "",
   "extra_dart_output_code": {
-    "body": "",
     "header": {
       "file_top": "",
       "import": "",
       "part": ""
-    }
+    },
+    "body": ""
   },
-  "extra_rust_output_code": "",
-  "functions": [
-    {
-      "item_fn": "GeneralizedItemFn(name=example_instance_method, vis=Some(Visibility::Public(Pub)), attrs=[])",
-      "namespace": "crate::api",
-      "owner": {
-        "StructOrEnum": {
-          "impl_ty": "MyEnum",
-          "trait_def_name": null
-        }
-      },
-      "sources": [
-        "Normal"
-      ]
-    },
-    {
-      "item_fn": "GeneralizedItemFn(name=example_static_method, vis=Some(Visibility::Public(Pub)), attrs=[])",
-      "namespace": "crate::api",
-      "owner": {
-        "StructOrEnum": {
-          "impl_ty": "MyEnum",
-          "trait_def_name": null
-        }
-      },
-      "sources": [
-        "Normal"
-      ]
-    },
-    {
-      "item_fn": "GeneralizedItemFn(name=example_instance_method, vis=Some(Visibility::Public(Pub)), attrs=[])",
-      "namespace": "crate::api",
-      "owner": {
-        "StructOrEnum": {
-          "impl_ty": "MyStruct",
-          "trait_def_name": null
-        }
-      },
-      "sources": [
-        "Normal"
-      ]
-    },
-    {
-      "item_fn": "GeneralizedItemFn(name=example_static_method, vis=Some(Visibility::Public(Pub)), attrs=[])",
-      "namespace": "crate::api",
-      "owner": {
-        "StructOrEnum": {
-          "impl_ty": "MyStruct",
-          "trait_def_name": null
-        }
-      },
-      "sources": [
-        "Normal"
-      ]
-    }
-  ],
-  "skips": [],
-  "structs": [
-    {
-      "mirror": false,
-      "name": "crate::api/MyStruct",
-      "sources": [
-        "Normal"
-      ],
-      "visibility": "Public"
-    }
-  ],
-  "trait_impls": [],
-  "traits": [],
-  "types": []
+  "skips": [
+
+  ]
 }

@@ -1,8 +1,9 @@
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct PreparerInternalConfig {
+    #[njson(with = "crate::utils::nson::path")]
     pub dart_root: PathBuf,
     pub deps_check: bool,
     pub needs_ffigen: bool,
@@ -15,16 +16,16 @@ mod tests {
 
     /// Round-trips the preparer declaration without invoking tool checks.
     #[test]
-    fn test_preparer_internal_config_is_a_serde_declaration_carrier() {
+    fn preparer_config_round_trips_through_nextjson() {
         let config = PreparerInternalConfig {
             dart_root: PathBuf::from("dart"),
             deps_check: true,
             needs_ffigen: true,
         };
 
-        let encoded = serde_json::to_string(&config).unwrap();
+        let encoded = nextjson::to_string(&config).unwrap();
         assert_eq!(
-            serde_json::from_str::<PreparerInternalConfig>(&encoded).unwrap(),
+            nextjson::from_str::<PreparerInternalConfig>(&encoded).unwrap(),
             config
         );
     }

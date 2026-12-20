@@ -1,10 +1,10 @@
+use crate::codegen::ConfigDumpContent;
+use crate::codegen::ConfigDumpContent::Hir;
 use crate::codegen::dumper::Dumper;
 use crate::codegen::ir::hir::flat::pack::HirFlatPack;
 use crate::codegen::ir::mir::pack::MirPack;
 use crate::codegen::misc::GeneratorProgressBarPack;
 use crate::codegen::parser::internal_config::ParserInternalConfig;
-use crate::codegen::ConfigDumpContent;
-use crate::codegen::ConfigDumpContent::Hir;
 use ConfigDumpContent::Mir;
 
 pub(crate) mod early_generator;
@@ -70,7 +70,7 @@ mod tests {
     use crate::codegen::parser::mir::internal_config::{
         ParserMirInternalConfig, RustInputNamespacePack,
     };
-    use crate::codegen::parser::{parse_inner, MirPack};
+    use crate::codegen::parser::{MirPack, parse_inner};
     use crate::utils::logs::configure_opinionated_test_logging;
     use crate::utils::namespace::Namespace;
     use crate::utils::test_utils::{
@@ -166,7 +166,7 @@ mod tests {
     ) -> anyhow::Result<()> {
         let (actual_ir, rust_crate_dir) = execute_parse(fixture_name, rust_input_namespace_pack)?;
         json_golden_test(
-            &serde_json::to_value(actual_ir)?,
+            &nextjson::to_value(&actual_ir).map_err(crate::utils::nson::json_error)?,
             &rust_crate_dir.join("expect_mir.json"),
             &[],
         )?;
@@ -218,7 +218,7 @@ mod tests {
             &GeneratorProgressBarPack::new(),
             |hir_flat| {
                 json_golden_test(
-                    &serde_json::to_value(hir_flat).unwrap(),
+                    &nextjson::to_value(&hir_flat).unwrap(),
                     &rust_crate_dir.join("expect_hir_flat.json"),
                     &create_path_sanitizers(&test_fixture_dir),
                 )

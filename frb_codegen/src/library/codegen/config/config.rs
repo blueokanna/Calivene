@@ -1,11 +1,11 @@
 use crate::codegen::{RustOpaqueCodecMode, dumper::internal_config::ConfigDumpContent};
+use nextjson::NsonSerialize;
 use nextjson::{FormatDecoder, NsonDeserialize};
-use serde::Serialize;
 use std::collections::{BTreeMap, HashMap};
 
 /// Configuration for code generation
 /// Refer to `GenerateCommandArgs` for documentations
-#[derive(Debug, Serialize, NsonDeserialize, Default)]
+#[derive(Debug, NsonSerialize, NsonDeserialize, Default)]
 #[njson(deny_unknown_fields)]
 pub struct Config {
     pub base_dir: Option<String>,
@@ -37,7 +37,10 @@ pub struct Config {
     pub local: Option<bool>,
     pub default_external_library_loader_web_prefix: Option<String>,
     pub wasm_bindgen_name: Option<String>,
-    #[njson(deserialize_with = "decode_dart_type_rename")]
+    #[njson(
+        serialize_with = "crate::utils::nson::map::serialize_optional",
+        deserialize_with = "decode_dart_type_rename"
+    )]
     pub dart_type_rename: Option<HashMap<String, String>>,
     pub enable_lifetime: Option<bool>,
     pub type_64bit_int: Option<bool>,
@@ -50,6 +53,8 @@ pub struct Config {
     pub stop_on_error: Option<bool>,
     pub dump: Option<Vec<ConfigDumpContent>>,
     pub dump_all: Option<bool>,
+    #[njson(skip_serializing_if = "Option::is_none")]
+    pub dump_format: Option<crate::codegen::DumpFormat>,
     pub rust_features: Option<Vec<String>>,
 }
 
@@ -60,7 +65,7 @@ fn decode_dart_type_rename<'de, D: FormatDecoder<'de>>(
         .map(|map| map.map(|entries| entries.into_iter().collect()))
 }
 
-#[derive(Debug, Serialize, NsonDeserialize, Default)]
+#[derive(Debug, NsonSerialize, NsonDeserialize, Default)]
 pub struct MetaConfig {
     pub watch: bool,
 }
@@ -123,6 +128,7 @@ generate_merge!(
     stop_on_error,
     dump,
     dump_all,
+    dump_format,
     rust_features,
 );
 

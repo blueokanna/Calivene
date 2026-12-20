@@ -52,7 +52,7 @@ If we want to borrow `foo` mutably,
 remember to `dispose` the `bar` object before that.
 
 If this makes your scenario much more complicated,
-feel free to [open an issue](https://github.com/fzyzcjy/flutter_rust_bridge/issues) to discuss your scenario,
+feel free to [open an issue](https://github.com/blueokanna/Calivene/issues) to discuss your scenario,
 and we can discuss how to improve it.
 For example, we may introduce something like a "scope" where references out of scope will be disposed.
 

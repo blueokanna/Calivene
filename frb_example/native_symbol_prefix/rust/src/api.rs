@@ -1,4 +1,4 @@
-use flutter_rust_bridge::{frb, DartFnFuture};
+use calivene::{frb, DartFnFuture};
 
 pub fn add(a: i32, b: i32) -> i32 {
     a + b

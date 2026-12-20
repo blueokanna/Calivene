@@ -24,10 +24,14 @@ impl WireDartCodecDcoGeneratorDecoderTrait for StructRefWireDartCodecDcoGenerato
 
         let inner = inner.join("\n");
         let cast = "final arr = dcoDecodeList(raw);".to_string();
-        let safe_check = format!("if (arr.length != {}) throw Exception('unexpected arr length: expect {} but see ${{arr.length}}');", s.fields.len(), s.fields.len());
+        let safe_check = format!(
+            "if (arr.length != {}) throw Exception('unexpected arr length: expect {} but see ${{arr.length}}');",
+            s.fields.len(),
+            s.fields.len()
+        );
         let ctor_postfix = dart_constructor_postfix(
             &s.name.name,
-            &self.context.mir_pack.funcs_with_impl(),
+            self.context.mir_pack.funcs_with_impl(),
             self.context.as_api_dart_context(),
         );
         format!(
@@ -45,9 +49,9 @@ mod tests {
     use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::ty::test_utils;
     use crate::codegen::ir::mir::field::{MirField, MirFieldSettings};
     use crate::codegen::ir::mir::ident::MirIdent;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::structure::{MirStruct, MirStructIdent, MirTypeStructRef};
-    use crate::codegen::ir::mir::ty::MirType;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
     fn field(name: &str, ty: MirType) -> MirField {

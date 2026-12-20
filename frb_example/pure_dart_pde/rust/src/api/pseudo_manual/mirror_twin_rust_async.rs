@@ -11,7 +11,7 @@
 // To use an external type with mirroring, it MUST be imported publicly (aka. re-export)
 use crate::auxiliary::sample_types::{MyEnum, MyStruct};
 use crate::frb_generated::StreamSink;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 pub use frb_example_pure_dart_example_external_lib::{
     ApplicationEnv, ApplicationEnvVar, ApplicationMessage, ApplicationMode, ApplicationSettings,
     HashMapValue, ListOfNestedRawStringMirrored, NestedRawStringMirrored, Numbers,

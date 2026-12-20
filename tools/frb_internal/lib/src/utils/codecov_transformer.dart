@@ -3,7 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/release.dart';
+import 'package:calivene_internal/src/makefile_dart/release.dart';
 import 'package:meta/meta.dart';
 
 void transformCodecovReport(String path) {

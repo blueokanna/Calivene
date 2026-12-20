@@ -2,12 +2,12 @@
 // and is auto-generated from `structure.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 
 pub struct StructWithZeroFieldTwinSyncSse {}
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_struct_with_zero_field_twin_sync_sse(
     arg: StructWithZeroFieldTwinSyncSse,
 ) -> StructWithZeroFieldTwinSyncSse {
@@ -18,8 +18,8 @@ pub struct StructWithOneFieldTwinSyncSse {
     pub a: i32,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_struct_with_one_field_twin_sync_sse(
     arg: StructWithOneFieldTwinSyncSse,
 ) -> StructWithOneFieldTwinSyncSse {
@@ -31,8 +31,8 @@ pub struct StructWithTwoFieldTwinSyncSse {
     pub b: i32,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_struct_with_two_field_twin_sync_sse(
     arg: StructWithTwoFieldTwinSyncSse,
 ) -> StructWithTwoFieldTwinSyncSse {
@@ -41,8 +41,8 @@ pub fn func_struct_with_two_field_twin_sync_sse(
 
 pub struct TupleStructWithOneFieldTwinSyncSse(pub i32);
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_tuple_struct_with_one_field_twin_sync_sse(
     arg: TupleStructWithOneFieldTwinSyncSse,
 ) -> TupleStructWithOneFieldTwinSyncSse {
@@ -51,8 +51,8 @@ pub fn func_tuple_struct_with_one_field_twin_sync_sse(
 
 pub struct TupleStructWithTwoFieldTwinSyncSse(pub i32, pub i32);
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_tuple_struct_with_two_field_twin_sync_sse(
     arg: TupleStructWithTwoFieldTwinSyncSse,
 ) -> TupleStructWithTwoFieldTwinSyncSse {
@@ -65,8 +65,8 @@ pub struct StructWithFieldRenameTwinSyncSse {
     pub class: i32,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_for_struct_with_field_rename_twin_sync_sse(
     arg: StructWithFieldRenameTwinSyncSse,
 ) -> StructWithFieldRenameTwinSyncSse {
@@ -78,8 +78,8 @@ pub struct StructWithDartKeywordFieldTwinSyncSse {
     pub interface: i64,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn func_for_struct_with_dart_keyword_field_twin_sync_sse(
     arg: StructWithDartKeywordFieldTwinSyncSse,
 ) -> StructWithDartKeywordFieldTwinSyncSse {

@@ -1,7 +1,9 @@
-use serde::Serialize;
+crate::utils::nson::string_enum!(HirVisibility {
+    Public => "Public", Restricted => "Restricted", Inherited => "Inherited",
+});
 
 /// Mirrors syn::Visibility, but can be created without a token
-#[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum HirVisibility {
     Public,
     Restricted,

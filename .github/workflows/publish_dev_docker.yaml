@@ -10,7 +10,7 @@ on:
         type: boolean
   push:
     branches:
-      - master
+      - main
     paths:
       - '.devcontainer/Dockerfile'
       - '.github/workflows/publish_dev_docker.yaml'
@@ -20,7 +20,7 @@ on:
       - '.github/workflows/publish_dev_docker.yaml'
 
 env:
-  IMAGE_NAME: fzyzcjy/flutter_rust_bridge_dev
+  IMAGE_NAME: blueokanna/calivene_dev
 
 jobs:
   metadata:
@@ -56,13 +56,13 @@ jobs:
           sha_tag="sha-${short_sha}"
 
           if [[ "${{ github.event_name }}" == "push" || ( "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.publish }}" == "true" ) ]]; then
-            if [[ "$GITHUB_REF" != "refs/heads/master" ]]; then
-              echo "Stable images can only be published from master." >&2
+            if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+              echo "Stable images can only be published from main." >&2
               exit 1
             fi
-            remote_master="$(git ls-remote origin refs/heads/master | cut -f1)"
-            if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_SHA" != "$remote_master" ]]; then
-              echo "Stable publication requires the current remote master head." >&2
+            remote_main="$(git ls-remote origin refs/heads/main | cut -f1)"
+            if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_SHA" != "$remote_main" ]]; then
+              echo "Stable publication requires the current remote main head." >&2
               exit 1
             fi
             should_publish="true"
@@ -168,7 +168,7 @@ jobs:
             ${{ env.IMAGE_NAME }}:${{ needs.metadata.outputs.version_tag }}-${{ matrix.arch }}
             ${{ env.IMAGE_NAME }}:latest-${{ matrix.arch }}
           labels: |
-            org.opencontainers.image.source=https://github.com/fzyzcjy/flutter_rust_bridge
+            org.opencontainers.image.source=https://github.com/blueokanna/Calivene
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ needs.metadata.outputs.version_code_tag }}
 

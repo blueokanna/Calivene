@@ -77,8 +77,10 @@ mod tests {
         let base = function(vec![HirGenerationSource::Normal]);
         let overrider = function(vec![HirGenerationSource::Normal]);
 
-        assert!(FunctionFrbOverrideMerger
-            .merge_functions(&base, &overrider)
-            .is_none());
+        assert!(
+            FunctionFrbOverrideMerger
+                .merge_functions(&base, &overrider)
+                .is_none()
+        );
     }
 }

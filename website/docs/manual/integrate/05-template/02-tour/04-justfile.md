@@ -8,7 +8,7 @@ This file defines the recipes for the [just] command runner, in a similar vein t
 conditionals, arguments, cross-platform compatibility and more.
 
 One non-trivial feature of [just] utilized by this template is the
-conditional LLVM flag for MacOS. On certain setups, a `brew install llvm` does not make the LLVM libraries visible to other executables, which causes problems for `ffigen`, a C-to-Dart codegen that `flutter_rust_bridge_codegen` uses under the hood.
+conditional LLVM flag for MacOS. On certain setups, a `brew install llvm` does not make the LLVM libraries visible to other executables, which causes problems for `ffigen`, a C-to-Dart codegen that `calivene_codegen` uses under the hood.
 
 Running `just` by default runs the `gen` and `lint` tasks.
 

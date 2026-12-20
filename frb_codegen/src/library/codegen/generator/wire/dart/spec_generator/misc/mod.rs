@@ -17,14 +17,14 @@ use crate::utils::namespace::Namespace;
 use crate::utils::path_utils::path_to_string;
 use anyhow::Context;
 use itertools::Itertools;
+use nextjson::NsonSerialize;
 use pathdiff::diff_paths;
-use serde::Serialize;
 use std::path::{Path, PathBuf};
 
 mod api_impl_body;
 pub(crate) mod ty;
 
-#[derive(Clone, Serialize)]
+#[derive(Clone, NsonSerialize)]
 pub(crate) struct WireDartOutputSpecMisc {
     pub(crate) wire_class: Acc<Vec<WireDartOutputCode>>,
     pub(crate) boilerplate: Acc<Vec<WireDartOutputCode>>,
@@ -56,7 +56,9 @@ pub(crate) fn generate(
             context,
             rust_content_hash,
         )?,
-        api_impl_normal_functions: (context.mir_pack.funcs_with_impl().iter())
+        api_impl_normal_functions: context
+            .mir_pack
+            .funcs_with_impl()
             .map(|f| api_impl_body::generate_api_impl_normal_function(f, context))
             .collect::<anyhow::Result<Vec<_>>>()?,
         // wire_delegate_functions: (rust_extern_funcs.iter())
@@ -89,7 +91,12 @@ fn generate_boilerplate(
 
     let dart_preamble = &context.api_dart_config.dart_preamble.as_str();
     let file_top = generate_code_header().to_string()
-        + if !dart_preamble.is_empty() {"\n\n"} else {""} + dart_preamble
+        + if !dart_preamble.is_empty() {
+            "\n\n"
+        } else {
+            ""
+        }
+        + dart_preamble
         + "\n\n// ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field\n";
 
     let mut universal_imports = generate_import_dart_api_layer(
@@ -107,7 +114,9 @@ fn generate_boilerplate(
     import 'dart:async';
     ";
 
-    let execute_rust_initializers = (context.mir_pack.funcs_with_impl().iter())
+    let execute_rust_initializers = context
+        .mir_pack
+        .funcs_with_impl()
         .filter(|f| f.initializer)
         .map(|f| {
             format!(
@@ -125,7 +134,6 @@ fn generate_boilerplate(
         context
             .mir_pack
             .funcs_with_impl()
-            .iter()
             .filter_map(|f| f.init_dart_code.as_deref()),
     );
 
@@ -138,7 +146,7 @@ fn generate_boilerplate(
                 import: format!(
                     "
                     {universal_imports}
-                    import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+                    import 'package:calivene/calivene_for_generated.dart';
                     import 'frb_generated.io.dart' if (dart.library.js_interop) 'frb_generated.web.dart';
                     "
                 ),
@@ -153,7 +161,7 @@ fn generate_boilerplate(
 
                   {entrypoint_class_name}._();
 
-                  /// Initialize flutter_rust_bridge
+                  /// Initialize calivene
                   static Future<void> init({{
                     {api_class_name}? api,
                     BaseHandler? handler,
@@ -168,7 +176,7 @@ fn generate_boilerplate(
                     );
                   }}
 
-                  /// Initialize flutter_rust_bridge in mock mode.
+                  /// Initialize calivene in mock mode.
                   /// No libraries for FFI are loaded.
                   static void initMock({{
                     required {api_class_name} api,
@@ -178,9 +186,9 @@ fn generate_boilerplate(
                     );
                   }}
 
-                  /// Dispose flutter_rust_bridge
+                  /// Dispose calivene
                   ///
-                  /// The call to this function is optional, since flutter_rust_bridge (and everything else)
+                  /// The call to this function is optional, since calivene (and everything else)
                   /// is automatically disposed when the app stops.
                   static void dispose() => instance.disposeImpl();
 
@@ -232,7 +240,7 @@ fn generate_boilerplate(
                 import: format!(
                     "
                     {universal_imports}
-                    import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
+                    import 'package:calivene/calivene_for_generated_io.dart';
                     import 'frb_generated.dart';
                     "
                 ),
@@ -246,7 +254,7 @@ fn generate_boilerplate(
                 import: format!(
                     "
                     {universal_imports}
-                    import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
+                    import 'package:calivene/calivene_for_generated_web.dart';
                     import 'frb_generated.dart';
                     "
                 ),

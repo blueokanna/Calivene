@@ -3,9 +3,9 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::frb_generated::StreamSink;
-use crate::frb_generated::FLUTTER_RUST_BRIDGE_HANDLER;
-use flutter_rust_bridge::for_generated::BaseThreadPool;
-use flutter_rust_bridge::{frb, transfer};
+use crate::frb_generated::CALIVENE_HANDLER;
+use calivene::for_generated::BaseThreadPool;
+use calivene::{frb, transfer};
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinRustAsyncSse {
@@ -18,36 +18,36 @@ pub struct ConcatenateWithTwinRustAsyncSse {
 }
 
 impl ConcatenateWithTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn new_twin_rust_async_sse(a: String) -> ConcatenateWithTwinRustAsyncSse {
         ConcatenateWithTwinRustAsyncSse { a }
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn concatenate_twin_rust_async_sse(&self, b: String) -> String {
         format!("{}{b}", self.a)
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn concatenate_static_twin_rust_async_sse(a: String, b: String) -> String {
         format!("{a}{b}")
     }
 
     #[frb(getter)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn simple_getter_twin_rust_async_sse(&self) -> String {
         self.a.clone()
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn handle_some_stream_sink_twin_rust_async_sse(
         &self,
         key: u32,
         max: u32,
-        sink: StreamSink<Log2TwinRustAsyncSse, flutter_rust_bridge::SseCodec>,
+        sink: StreamSink<Log2TwinRustAsyncSse, calivene::SseCodec>,
     ) {
         let a = self.a.clone();
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..max {
                 sink.add(Log2TwinRustAsyncSse {
                     key,
@@ -58,25 +58,25 @@ impl ConcatenateWithTwinRustAsyncSse {
         }));
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn handle_some_stream_sink_at_1_twin_rust_async_sse(
         &self,
-        sink: StreamSink<u32, flutter_rust_bridge::SseCodec>,
+        sink: StreamSink<u32, calivene::SseCodec>,
     ) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();
             }
         }));
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn handle_some_static_stream_sink_twin_rust_async_sse(
         key: u32,
         max: u32,
-        sink: StreamSink<Log2TwinRustAsyncSse, flutter_rust_bridge::SseCodec>,
+        sink: StreamSink<Log2TwinRustAsyncSse, calivene::SseCodec>,
     ) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..max {
                 sink.add(Log2TwinRustAsyncSse {
                     key,
@@ -87,11 +87,11 @@ impl ConcatenateWithTwinRustAsyncSse {
         }));
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn handle_some_static_stream_sink_single_arg_twin_rust_async_sse(
-        sink: StreamSink<u32, flutter_rust_bridge::SseCodec>,
+        sink: StreamSink<u32, calivene::SseCodec>,
     ) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();
             }
@@ -104,18 +104,18 @@ pub struct SumWithTwinRustAsyncSse {
 }
 
 impl SumWithTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn sum_twin_rust_async_sse(&self, y: u32, z: u32) -> u32 {
         self.x + y + z
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn get_sum_struct_twin_rust_async_sse() -> SumWithTwinRustAsyncSse {
     SumWithTwinRustAsyncSse { x: 21 }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn get_sum_array_twin_rust_async_sse(
     a: u32,
     b: u32,
@@ -133,7 +133,7 @@ pub struct MyCallableTwinRustAsyncSse {
 }
 
 impl MyCallableTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn call(&self, two: String) -> String {
         self.one.clone() + &two
     }
@@ -144,27 +144,27 @@ pub struct SimpleStructTwinRustAsyncSse {
 }
 
 impl SimpleStructTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn return_self_twin_rust_async_sse(one: String) -> Self {
         Self { one }
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn receiver_borrow_twin_rust_async_sse(&self) -> String {
         self.one.to_owned()
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn receiver_own_twin_rust_async_sse(self) -> String {
         self.one.to_owned()
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn arg_self_twin_rust_async_sse(a: Self, b: Self) -> String {
         a.one + &b.one
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn vec_self_twin_rust_async_sse(arg: Vec<Self>) -> Vec<String> {
         arg.into_iter().map(|x| x.one).collect()
     }
@@ -177,12 +177,12 @@ pub enum SimpleEnumTwinRustAsyncSse {
 }
 
 impl SimpleEnumTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn return_self_twin_rust_async_sse(one: String) -> Self {
         Self::Second(one)
     }
 
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn simple_method_twin_rust_async_sse(&self) -> String {
         match self {
             SimpleEnumTwinRustAsyncSse::First => "".to_owned(),
@@ -198,7 +198,7 @@ pub enum SimplePrimitiveEnumTwinRustAsyncSse {
 }
 
 impl SimplePrimitiveEnumTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn simple_method_twin_rust_async_sse(&self) -> i32 {
         match self {
             SimplePrimitiveEnumTwinRustAsyncSse::First => 100,
@@ -213,7 +213,7 @@ pub struct StaticOnlyTwinRustAsyncSse {
 }
 
 impl StaticOnlyTwinRustAsyncSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn static_method_twin_rust_async_sse(a: i32) -> i32 {
         a
     }
@@ -225,7 +225,7 @@ pub struct StaticGetterOnlyTwinRustAsyncSse {}
 
 impl StaticGetterOnlyTwinRustAsyncSse {
     #[frb(getter)]
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub async fn static_getter_twin_rust_async_sse() -> i32 {
         42
     }

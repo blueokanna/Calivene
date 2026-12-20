@@ -1,4 +1,4 @@
-//! Main documentation is in <https://github.com/fzyzcjy/flutter_rust_bridge>
+//! Main documentation is in <https://github.com/blueokanna/Calivene>
 //!
 //! A thin command line interface. Please avoid putting logic here
 //! (instead be in `lib.rs` and so on)
@@ -8,10 +8,10 @@ mod binary;
 use crate::binary::commands::{Cli, Commands, CreateOrIntegrateCommandCommonArgs};
 use crate::binary::commands_parser::{compute_codegen_config, compute_codegen_meta_config};
 use clap::Parser;
-use lib_flutter_rust_bridge_codegen::integration::{CreateConfig, IntegrateConfig};
-use lib_flutter_rust_bridge_codegen::misc::{FvmInstallMode, ToolInstallMode};
-use lib_flutter_rust_bridge_codegen::utils::logs::configure_opinionated_logging;
-use lib_flutter_rust_bridge_codegen::*;
+use lib_calivene_codegen::integration::{CreateConfig, IntegrateConfig};
+use lib_calivene_codegen::misc::{FvmInstallMode, ToolInstallMode};
+use lib_calivene_codegen::utils::logs::configure_opinionated_logging;
+use lib_calivene_codegen::*;
 use log::{debug, warn};
 use std::path::Path;
 
@@ -74,7 +74,9 @@ fn compute_rust_crate_dir(config: &CreateOrIntegrateCommandCommonArgs) -> String
     let rust_crate_dir = config.rust_crate_dir.clone().unwrap_or("rust".to_owned());
     let path = Path::new(&rust_crate_dir);
     if path.is_absolute() {
-        warn!("Argument given to --rust-crate-dir was an absolute Path. It will still be interpreted as relative to the new project root.")
+        warn!(
+            "Argument given to --rust-crate-dir was an absolute Path. It will still be interpreted as relative to the new project root."
+        )
     }
     rust_crate_dir
 }

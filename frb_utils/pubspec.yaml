@@ -1,9 +1,9 @@
-name: flutter_rust_bridge_utils
-description: Utility for flutter_rust_bridge, may publish later
+name: calivene_utils
+description: Build and test utilities for the Calivene workspace.
 version: 1.0.0
-repository: https://github.com/fzyzcjy/flutter_rust_bridge
+repository: https://github.com/blueokanna/Calivene
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ">=3.10.0 <4.0.0"
 publish_to: none
 
 dependencies:
@@ -16,10 +16,10 @@ dependencies:
   shelf_static: ^1.1.1
   shelf_web_socket: ^1.0.2
   web_socket_channel: ^2.2.0
-  flutter_rust_bridge:
+  calivene:
     path: ../frb_dart
-  hooks: ^1.0.2
-  code_assets: ^1.0.0
+  calivene_hooks:
+    path: ../frb_hooks
   js: ^0.6.4
   test_core: ^0.6.8
   path: ^1.8.1

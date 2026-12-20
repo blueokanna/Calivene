@@ -98,7 +98,7 @@ fn generate_code_lockable_impl(
     };
 
     let lockable_order_body = generate_match_raw(variants, |_variant| {
-        "flutter_rust_bridge::for_generated::rust_auto_opaque_lockable_order(inner)".to_string()
+        "calivene::for_generated::rust_auto_opaque_lockable_order(inner)".to_string()
     });
 
     format!(
@@ -125,7 +125,7 @@ fn generate_code_lockable_impl(
             type RwLockReadGuard<'a> = {enum_name}RwLockReadGuard<'a>;
             type RwLockWriteGuard<'a> = {enum_name}RwLockWriteGuard<'a>;
 
-            fn lockable_order(&self) -> flutter_rust_bridge::for_generated::LockableOrder {{
+            fn lockable_order(&self) -> calivene::for_generated::LockableOrder {{
                 {lockable_order_body}
             }}
 
@@ -177,7 +177,7 @@ fn generate_code_read_write_guard(
     let enum_name = format!("{enum_name}RwLock{rw_pascal}Guard");
     let enum_def = generate_enum_raw(variants, &format!("{enum_name}<'a>"), |variant| {
         format!(
-            "flutter_rust_bridge::for_generated::rust_async::RwLock{rw_pascal}Guard<'a, {}>",
+            "calivene::for_generated::rust_async::RwLock{rw_pascal}Guard<'a, {}>",
             variant.ty_name
         )
     });
@@ -262,7 +262,7 @@ fn generate_match_raw(variants: &[VariantInfo], branch: impl Fn(&VariantInfo) ->
 
 #[cfg(test)]
 mod tests {
-    use super::{generate, VariantInfo};
+    use super::{VariantInfo, generate};
 
     /// Generates immutable lockable code without mutable guard access.
     #[test]

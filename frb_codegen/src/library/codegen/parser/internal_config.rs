@@ -1,8 +1,8 @@
 use crate::codegen::parser::hir::internal_config::ParserHirInternalConfig;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use serde::{Deserialize, Serialize};
+use nextjson::{NsonDeserialize, NsonSerialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, NsonSerialize, NsonDeserialize, PartialEq, Eq)]
 pub(crate) struct ParserInternalConfig {
     pub hir: ParserHirInternalConfig,
     pub mir: ParserMirInternalConfig,

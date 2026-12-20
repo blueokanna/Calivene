@@ -10,7 +10,7 @@ pub mod frb_generated {
     }
 }
 
-flutter_rust_bridge::enable_frb_rust_to_dart_logging!(
+calivene::enable_frb_rust_to_dart_logging!(
     max_level = log::LevelFilter::Debug,
     setup_dart_logging_output = false
 );

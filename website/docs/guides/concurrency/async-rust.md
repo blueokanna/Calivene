@@ -1,7 +1,7 @@
 # Asynchronous Rust
 
 The async Rust functions, `async fn f() {}`, are supported as well.
-Just write normal Rust code, and flutter_rust_bridge code generator will recognize it is async
+Just write normal Rust code, and calivene code generator will recognize it is async
 and generate proper bindings.
 Under the hood, async runtime is utilized to run those functions.
 

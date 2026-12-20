@@ -8,12 +8,12 @@
 
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
 lazy_static! {
-    static ref EVENTS: Mutex<Option<StreamSink<EventTwinSse, flutter_rust_bridge::SseCodec>>> =
+    static ref EVENTS: Mutex<Option<StreamSink<EventTwinSse, calivene::SseCodec>>> =
         Default::default();
 }
 
@@ -25,16 +25,16 @@ pub struct EventTwinSse {
 }
 
 impl EventTwinSse {
-    #[flutter_rust_bridge::frb(serialize)]
+    #[calivene::frb(serialize)]
     pub fn as_string_twin_sse(&self) -> String {
         format!("{}: {}", self.address, self.payload)
     }
 }
 
 #[frb(stream_dart_await)]
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn register_event_listener_twin_sse(
-    listener: StreamSink<EventTwinSse, flutter_rust_bridge::SseCodec>,
+    listener: StreamSink<EventTwinSse, calivene::SseCodec>,
 ) -> Result<()> {
     match EVENTS.lock() {
         Ok(mut guard) => {
@@ -45,12 +45,12 @@ pub fn register_event_listener_twin_sse(
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn close_event_listener_twin_sse() {
     let _ = EVENTS.lock().map(|mut guard| guard.take());
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn create_event_twin_sse(address: String, payload: String) {
     if let Ok(mut guard) = EVENTS.lock() {
         if let Some(sink) = guard.as_mut() {
@@ -61,7 +61,7 @@ pub fn create_event_twin_sse(address: String, payload: String) {
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn try_create_event_twin_sse(address: String, payload: String) -> Result<bool> {
     let mut guard = EVENTS
         .lock()

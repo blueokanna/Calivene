@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:glob/glob.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/codecov_transformer.dart';
+import 'package:calivene_internal/src/utils/codecov_transformer.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
 import 'package:yaml/yaml.dart';

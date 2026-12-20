@@ -4,13 +4,13 @@ repository:
   # See https://docs.github.com/en/rest/reference/repos#update-a-repository for all available settings.
 
   # The name of the repository. Changing this will rename the repository
-  name: flutter_rust_bridge
+  name: Calivene
 
   # A short description of the repository that will show up on GitHub
-  description: Flutter/Dart <-> Rust binding generator, feature-rich, but seamless and simple.
+  description: Calivene generates Dart and Flutter bindings for Rust APIs.
 
   # A URL with more information about the repository
-  homepage: https://fzyzcjy.github.io/flutter_rust_bridge/
+  homepage: https://github.com/blueokanna/Calivene#readme
 
   # A comma-separated list of topics to set on the repository
   topics: dart, rust, ffi, flutter, bindgen
@@ -32,7 +32,7 @@ repository:
   has_downloads: true
 
   # Updates the default branch for this repository.
-  default_branch: master
+  default_branch: main
 
   # Either `true` to allow squash-merging pull requests, or `false` to prevent
   # squash-merging.
@@ -107,4 +107,4 @@ collaborators:
 teams: []
 
 branches:
-  - name: master
+  - name: main

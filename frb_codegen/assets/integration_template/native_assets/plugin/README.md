@@ -1,18 +1,34 @@
 # REPLACE_ME_DART_PACKAGE_NAME
 
-A Flutter package using `flutter_rust_bridge` with native assets.
+[简体中文](README.zh-CN.md)
 
-## Project Structure
+This Flutter package exposes Rust functions through Calivene. Import `package:REPLACE_ME_DART_PACKAGE_NAME/REPLACE_ME_DART_PACKAGE_NAME.dart` from a Flutter app that depends on the package. Call `await RustLib.init()` once before using `greet(name: 'Tom')`. The synchronous call returns `Hello, Tom!`.
 
-* `rust`: Contains the Rust crate.
-* `hook`: Contains the native assets build hook.
-* `lib`: Contains the Dart API and generated bridge code.
-* `example`: Contains a Flutter app that depends on this package.
+## Run the example
 
-## Building Native Code
+Use a Flutter SDK that supports Native Assets and satisfies the package and example SDK constraints. Install rustup and the native build tools for your target. `REPLACE_ME_RUST_CRATE_DIR/rust-toolchain.toml` pins Rust 1.93.1. Start in the package root, replace `windows` with a native device ID and quit the app before running the test.
 
-Flutter invokes `hook/build.dart` during builds. The hook uses `flutter_rust_bridge_hooks` to build and bundle the Rust crate as native assets.
+```sh
+flutter pub get
+cd example
+flutter pub get
+flutter devices
+flutter run -d windows
+flutter test integration_test/simple_test.dart -d windows
+```
 
-## Regenerating Bridge Code
+The example depends on the parent package by path. Its integration test loads the library and checks the return value directly. If integration tests were omitted when scaffolding the package, verify the greeting on screen instead.
 
-After changing Rust APIs, run `flutter_rust_bridge_codegen generate` from the package root.
+## Build the Rust library
+
+Flutter runs `hook/build.dart` as part of the build. The hook calls `CaliveneNativeAssetsBuilder` from `calivene_hooks` with `cratePath: 'REPLACE_ME_RUST_CRATE_DIR'`. It compiles `REPLACE_ME_RUST_CRATE_NAME` in release mode by default and bundles the library as a code asset. Its default asset name, `src/rust/frb_generated.io.dart`, is relative to `lib/`.
+
+## Change the API
+
+Edit `REPLACE_ME_RUST_CRATE_DIR/src/api/simple.rs`. For signature changes, return to the package root containing `calivene.yaml` and run the matching Calivene generator with `cargo-expand` installed.
+
+```sh
+calivene_codegen generate
+```
+
+The configuration selects `crate::api` and writes bindings under `lib/src/rust/` and in `REPLACE_ME_RUST_CRATE_DIR/src/frb_generated.rs`. Export any new public modules from `lib/REPLACE_ME_DART_PACKAGE_NAME.dart`. Rebuild the example to pick up native changes.

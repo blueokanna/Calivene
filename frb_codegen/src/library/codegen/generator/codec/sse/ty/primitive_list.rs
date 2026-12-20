@@ -1,5 +1,5 @@
 use crate::codegen::generator::codec::sse::ty::general_list::{
-    general_list_generate_decode, general_list_generate_encode, list_len_method, LEN_TYPE,
+    LEN_TYPE, general_list_generate_decode, general_list_generate_encode, list_len_method,
 };
 use crate::codegen::generator::codec::sse::ty::primitive::get_serializer_dart_postfix;
 use crate::codegen::generator::codec::sse::ty::*;
@@ -121,10 +121,12 @@ mod tests {
                 context(&pack, &config),
             );
             assert!(generator.generate_encode(&lang).unwrap().contains(expected));
-            assert!(generator
-                .generate_decode(&lang)
-                .unwrap()
-                .contains("getInt32List(len_)"));
+            assert!(
+                generator
+                    .generate_decode(&lang)
+                    .unwrap()
+                    .contains("getInt32List(len_)")
+            );
         }
     }
 

@@ -32,6 +32,7 @@ mod tests {
     use super::{MirCustomSerDes, MirCustomSerDesHalf};
     use crate::codegen::ir::mir::func::OwnershipMode;
     use crate::codegen::ir::mir::llfetime_aware_type::MirLifetimeAwareType;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::codegen::ir::mir::ty::rust_auto_opaque_implicit::{
         MirRustAutoOpaqueRaw, MirTypeRustAutoOpaqueImplicit,
@@ -39,7 +40,6 @@ mod tests {
     use crate::codegen::ir::mir::ty::rust_opaque::{
         MirRustOpaqueInner, MirTypeRustOpaque, RustOpaqueCodecMode,
     };
-    use crate::codegen::ir::mir::ty::MirType;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
     fn custom_ser_des(rust_api_type: MirType) -> MirCustomSerDes {

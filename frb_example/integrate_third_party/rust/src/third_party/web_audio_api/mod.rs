@@ -4,7 +4,7 @@ pub mod node;
 pub mod worklet;
 
 use crate::{handle_audio_node_trait_impls_marker, handle_getter_audio_param};
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use web_audio_api::{AudioBuffer, AudioListener, AudioParam, AudioRenderCapacity};
 
 #[frb(external)]

@@ -15,7 +15,7 @@ Run this after changing the Tart helper, Tart base VM, Apple scaffold, Flutter/X
 
 ## Preconditions
 
-- Repository: `fzyzcjy/flutter_rust_bridge`
+- Repository: `blueokanna/Calivene`
 - Required checkout state: clean checkout with submodules initialized. Intentional local changes are allowed only if the execution record lists them.
 - Required credentials or account state: Tart must be installed and the immutable base VM `frb-tart-base` must exist, unless the run intentionally sets `FRB_TART_BASE_VM` to another prepared base VM.
 - Required device or simulator state: an available iOS Simulator runtime inside the Tart VM. The executor must choose one available simulator UDID from `xcrun simctl list devices available`.

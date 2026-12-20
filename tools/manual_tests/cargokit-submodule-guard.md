@@ -6,7 +6,7 @@ Verify that building the code generator from a Git checkout fails with an action
 
 ## Source
 
-- Context: [PR #3531](https://github.com/fzyzcjy/flutter_rust_bridge/pull/3531).
+- Context: upstream PR #3531.
 
 ## When To Run
 
@@ -41,7 +41,7 @@ Use the two Cargokit gitlinks from the cloned revision. Both status lines must s
 1. Check the crate before initializing the submodules. Capture the output and exit code.
 
    ```bash
-   cargo check --locked -p flutter_rust_bridge_codegen > "$test_dir/missing.log" 2>&1
+   cargo check --locked -p calivene_codegen > "$test_dir/missing.log" 2>&1
    echo "exit=$?"
    cat "$test_dir/missing.log"
    ```
@@ -51,7 +51,7 @@ Use the two Cargokit gitlinks from the cloned revision. Both status lines must s
    ```bash
    git submodule update --init --recursive
    git submodule status --recursive
-   cargo check --locked -p flutter_rust_bridge_codegen > "$test_dir/populated.log" 2>&1
+   cargo check --locked -p calivene_codegen > "$test_dir/populated.log" 2>&1
    echo "exit=$?"
    cat "$test_dir/populated.log"
    ```

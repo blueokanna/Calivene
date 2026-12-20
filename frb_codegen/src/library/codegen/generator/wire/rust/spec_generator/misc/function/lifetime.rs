@@ -1,6 +1,6 @@
 use crate::codegen::ir::mir::func::{MirFunc, MirFuncInput};
-use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use itertools::Itertools;
 
 pub(super) fn generate_code_inner_decode(func: &MirFunc, inner: &str) -> String {
@@ -37,7 +37,7 @@ pub(super) fn generate_code_inner_decode(func: &MirFunc, inner: &str) -> String 
 pub(super) fn generate_illegal_static_reference(var_name: &str) -> String {
     format!(
         "let {var_name}_illegal_static_ref = unsafe {{
-            flutter_rust_bridge::for_generated::ouroboros_change_lifetime(&{var_name})
+            calivene::for_generated::ouroboros_change_lifetime(&{var_name})
         }};"
     )
 }
@@ -71,7 +71,7 @@ pub(super) fn generate_code_postprocess_inner_output(func: &MirFunc) -> String {
         .map(get_variable_name)
         .map(|field_name| {
             format!(
-                "flutter_rust_bridge::for_generated::LifetimeableDependency::new_guard_lockable(
+                "calivene::for_generated::LifetimeableDependency::new_guard_lockable(
                     Box::new(api_{field_name}_guard.clone()),
                     Box::new(api_{field_name}.clone()),
                 )"
@@ -176,7 +176,7 @@ mod tests {
     fn illegal_static_reference_uses_ouroboros_binding_for_requested_variable() {
         assert_eq!(
             generate_illegal_static_reference("api_handle"),
-            "let api_handle_illegal_static_ref = unsafe {\n            flutter_rust_bridge::for_generated::ouroboros_change_lifetime(&api_handle)\n        };"
+            "let api_handle_illegal_static_ref = unsafe {\n            calivene::for_generated::ouroboros_change_lifetime(&api_handle)\n        };"
         );
     }
 
@@ -184,8 +184,10 @@ mod tests {
     #[test]
     fn lifetime_decode_and_argument_paths_follow_needs_extend_lifetime() {
         let extended = func(true);
-        assert!(generate_code_inner_decode(&extended, "decode();")
-            .contains("api_handle_illegal_static_ref"));
+        assert!(
+            generate_code_inner_decode(&extended, "decode();")
+                .contains("api_handle_illegal_static_ref")
+        );
         assert_eq!(
             generate_inner_func_arg("api_handle", &extended.inputs[0]),
             "api_handle_illegal_static_ref"
@@ -207,7 +209,10 @@ mod tests {
         let mut extended = func(true);
         extended.output.normal = lifetimeable_output();
         let output = generate_code_postprocess_inner_output(&extended);
-        assert_eq!(output, "let output_ok = RustAutoOpaque::new(Lifetimeable::new(output_ok, vec![flutter_rust_bridge::for_generated::LifetimeableDependency::new_guard_lockable(\n                    Box::new(api_handle_guard.clone()),\n                    Box::new(api_handle.clone()),\n                )]));");
+        assert_eq!(
+            output,
+            "let output_ok = RustAutoOpaque::new(Lifetimeable::new(output_ok, vec![calivene::for_generated::LifetimeableDependency::new_guard_lockable(\n                    Box::new(api_handle_guard.clone()),\n                    Box::new(api_handle.clone()),\n                )]));"
+        );
         assert_eq!(generate_code_postprocess_inner_output(&func(false)), "");
     }
 }

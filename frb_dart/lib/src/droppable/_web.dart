@@ -1,17 +1,17 @@
-import 'package:flutter_rust_bridge/src/platform_types/_web.dart';
+import 'package:calivene/src/platform_types/_web.dart';
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 class DroppableBase {}
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 typedef CrossPlatformFinalizer = Finalizer<PlatformPointer>;
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 typedef CrossPlatformFinalizerArg = void Function(PlatformPointer);
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 extension ExtFinalizer on Finalizer<PlatformPointer> {
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   void attachCrossPlatform(
     Object value,
     PlatformPointer finalizationToken, {

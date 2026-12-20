@@ -1,6 +1,6 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
@@ -15,7 +15,7 @@ pub fn init_app() {
     frb_example_native_symbol_prefix::link_bridge();
     // Keep stacktraces, but do not install a default logger, since that would
     // prevent users from enabling the FRB Rust-to-Dart logging bridge.
-    flutter_rust_bridge::setup_backtrace();
+    calivene::setup_backtrace();
 }
 
 #[frb(init)]

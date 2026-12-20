@@ -1,6 +1,6 @@
 use crate::utils::basic_code::dart_header_code::DartHeaderCode;
 use crate::utils::namespace::Namespace;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
 pub(crate) mod field;
 pub(crate) mod method;
@@ -8,7 +8,7 @@ pub(super) mod misc;
 pub(crate) mod proxy_variant;
 pub(crate) mod ty;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, NsonSerialize)]
 pub(crate) struct ApiDartGeneratedClass {
     pub(crate) header: DartHeaderCode,
     pub(crate) namespace: Namespace,

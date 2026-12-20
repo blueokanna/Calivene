@@ -1,22 +1,22 @@
-import 'package:flutter_rust_bridge/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
-import 'package:flutter_rust_bridge/src/loader/_common.dart';
-import 'package:flutter_rust_bridge/src/loader/loader.dart';
-import 'package:flutter_rust_bridge/src/logging/frb_logging.dart';
-import 'package:flutter_rust_bridge/src/main_components/api.dart';
-import 'package:flutter_rust_bridge/src/main_components/api_impl.dart';
-import 'package:flutter_rust_bridge/src/main_components/handler.dart';
-import 'package:flutter_rust_bridge/src/main_components/port_manager.dart';
-import 'package:flutter_rust_bridge/src/main_components/wire.dart';
-import 'package:flutter_rust_bridge/src/misc/version.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/loader/_common.dart';
+import 'package:calivene/src/loader/loader.dart';
+import 'package:calivene/src/logging/frb_logging.dart';
+import 'package:calivene/src/main_components/api.dart';
+import 'package:calivene/src/main_components/api_impl.dart';
+import 'package:calivene/src/main_components/handler.dart';
+import 'package:calivene/src/main_components/port_manager.dart';
+import 'package:calivene/src/main_components/wire.dart';
+import 'package:calivene/src/misc/version.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 import 'package:meta/meta.dart';
 
 /// This is the main entrypoint.
 /// For example, users call `init` on it, and auto-generated code call `api` on it.
 ///
-/// This class is like "service locator" (e.g. the get_it package) for all services related to flutter_rust_bridge.
+/// This class is like "service locator" (e.g. the get_it package) for all services related to calivene.
 ///
-/// This should be a singleton per flutter_rust_bridge usage (enforced via generated subclass code).
+/// This should be a singleton per calivene usage (enforced via generated subclass code).
 abstract class BaseEntrypoint<
   A extends BaseApi,
   AI extends BaseApiImpl,
@@ -28,20 +28,20 @@ abstract class BaseEntrypoint<
   /// Whether the system has been initialized.
   bool get initialized => __state != null;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @internal
   A get api => _state.api;
 
   _EntrypointState<A> get _state =>
       __state ??
       (throw StateError(
-        'flutter_rust_bridge has not been initialized. '
+        'calivene has not been initialized. '
         'Did you forget to call `await RustLib.init();`? '
         '(If you have configured a different lib name, change `RustLib` to your name.)',
       ));
   _EntrypointState<A>? __state;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   Future<void> initImpl({
     A? api,
@@ -50,7 +50,7 @@ abstract class BaseEntrypoint<
     bool forceSameCodegenVersion = true,
   }) async {
     if (__state != null) {
-      throw StateError('Should not initialize flutter_rust_bridge twice');
+      throw StateError('Should not initialize calivene twice');
     }
 
     _sanityCheckCodegenVersion(forceSameCodegenVersion);
@@ -79,17 +79,17 @@ abstract class BaseEntrypoint<
     await executeRustInitializers();
   }
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   void initMockImpl({required A api}) {
     if (__state != null) {
-      throw StateError('Should not initialize flutter_rust_bridge twice');
+      throw StateError('Should not initialize calivene twice');
     }
 
     __state = _FakeEntrypointState(api: api);
   }
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   void disposeImpl() {
     kFrbDartLogging.dispose();
@@ -98,7 +98,7 @@ abstract class BaseEntrypoint<
     state?.dispose();
   }
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @internal
   @visibleForTesting
   void resetState() {
@@ -109,7 +109,7 @@ abstract class BaseEntrypoint<
     __state = null;
   }
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @internal
   @visibleForTesting
   static void initializeRustBinding(
@@ -123,22 +123,22 @@ abstract class BaseEntrypoint<
   }
 
   void _sanityCheckCodegenVersion(bool forceSameCodegenVersion) {
-    if (codegenVersion == kFlutterRustBridgeRuntimeVersion) {
+    if (codegenVersion == kCaliveneRuntimeVersion) {
       return;
     }
     final stem = defaultExternalLibraryLoaderConfig.stem;
     if (forceSameCodegenVersion) {
       throw StateError(
         "$stem's codegen version ($codegenVersion) should be "
-        "the same as runtime version ($kFlutterRustBridgeRuntimeVersion). "
-        "See https://cjycode.com/flutter_rust_bridge/guides/miscellaneous/upgrade/regular for details.",
+        "the same as runtime version ($kCaliveneRuntimeVersion). "
+        "See https://github.com/blueokanna/Calivene/blob/main/website/docs/guides/miscellaneous/upgrade/regular.md for details.",
       );
     } else {
       assert(() {
         // ignore: avoid_print
         print(
           "Bypassing mismatched $stem's codegen version: "
-          "$codegenVersion vs $kFlutterRustBridgeRuntimeVersion",
+          "$codegenVersion vs $kCaliveneRuntimeVersion",
         );
         return true;
       }());
@@ -159,27 +159,27 @@ abstract class BaseEntrypoint<
     }
   }
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   ApiImplConstructor<AI, W> get apiImplConstructor;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   WireConstructor<W> get wireConstructor;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   ExternalLibraryLoaderConfig get defaultExternalLibraryLoaderConfig;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   String get codegenVersion;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   int get rustContentHash;
 
-  /// {@macro flutter_rust_bridge.only_for_generated_code}
+  /// {@macro calivene.only_for_generated_code}
   @protected
   Future<void> executeRustInitializers();
 

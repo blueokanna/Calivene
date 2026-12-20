@@ -4,18 +4,19 @@ use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::Wir
 use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::library::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::collections::HashMap;
 use strum::IntoEnumIterator;
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct WireDartDumpInfo {
     types: Vec<WireDartDumpInfoType>,
 }
 
-#[derive(Serialize)]
+#[derive(NsonSerialize)]
 pub(crate) struct WireDartDumpInfoType {
     safe_ident: String,
+    #[njson(serialize_with = "crate::utils::nson::map::serialize")]
     dart_wire_type: HashMap<Target, String>,
 }
 
@@ -55,7 +56,7 @@ mod tests {
     use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
     use crate::utils::namespace::Namespace;
-    use serde_json::json;
+    use nextjson::json;
 
     fn func() -> MirFunc {
         MirFunc {
@@ -102,7 +103,7 @@ mod tests {
         };
 
         assert_eq!(
-            serde_json::to_value(generate_dump_info(
+            nextjson::to_value(&generate_dump_info(
                 &MirPackComputedCache::compute(&pack),
                 context
             ))
@@ -118,7 +119,7 @@ mod tests {
             api_dart_config: &api_dart_config,
         };
         assert_eq!(
-            serde_json::to_value(generate_dump_info(
+            nextjson::to_value(&generate_dump_info(
                 &MirPackComputedCache::compute(&pack),
                 context
             ))

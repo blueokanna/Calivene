@@ -2,7 +2,7 @@
 #[macro_export]
 macro_rules! enum_map {
     ($struct_name:ident, $enum_name:ident; $($enum_variants_pascal:ident),*; $($enum_variants_snake:ident),*;) => {
-        #[derive(Debug, Default, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+        #[derive(Debug, Default, Clone, PartialEq, Eq, nextjson::NsonSerialize, nextjson::NsonDeserialize)]
         pub struct $struct_name<T> {
             $(
                 pub $enum_variants_snake: T,

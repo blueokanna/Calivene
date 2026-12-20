@@ -1,7 +1,7 @@
 use crate::frb_generated::StreamSink;
-use crate::frb_generated::FLUTTER_RUST_BRIDGE_HANDLER;
-use flutter_rust_bridge::for_generated::BaseThreadPool;
-use flutter_rust_bridge::{frb, transfer};
+use crate::frb_generated::CALIVENE_HANDLER;
+use calivene::for_generated::BaseThreadPool;
+use calivene::{frb, transfer};
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinNormal {
@@ -38,7 +38,7 @@ impl ConcatenateWithTwinNormal {
         sink: StreamSink<Log2TwinNormal>,
     ) {
         let a = self.a.clone();
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..max {
                 sink.add(Log2TwinNormal {
                     key,
@@ -50,7 +50,7 @@ impl ConcatenateWithTwinNormal {
     }
 
     pub fn handle_some_stream_sink_at_1_twin_normal(&self, sink: StreamSink<u32>) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();
             }
@@ -62,7 +62,7 @@ impl ConcatenateWithTwinNormal {
         max: u32,
         sink: StreamSink<Log2TwinNormal>,
     ) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..max {
                 sink.add(Log2TwinNormal {
                     key,
@@ -74,7 +74,7 @@ impl ConcatenateWithTwinNormal {
     }
 
     pub fn handle_some_static_stream_sink_single_arg_twin_normal(sink: StreamSink<u32>) {
-        (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+        (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();
             }

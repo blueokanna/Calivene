@@ -1,38 +1,50 @@
 {
-  "constants": [],
+  "functions": [
+
+  ],
   "enums": [
     {
-      "mirror": false,
       "name": "crate::api/UnusedEnum",
+      "visibility": "Public",
       "sources": [
         "Normal"
       ],
-      "visibility": "Public"
+      "mirror": false
     }
   ],
+  "structs": [
+    {
+      "name": "crate::api/UnusedStruct",
+      "visibility": "Public",
+      "sources": [
+        "Normal"
+      ],
+      "mirror": false
+    }
+  ],
+  "traits": [
+
+  ],
+  "trait_impls": [
+
+  ],
+  "constants": [
+
+  ],
+  "types": [
+
+  ],
   "existing_handler": null,
+  "extra_rust_output_code": "",
   "extra_dart_output_code": {
-    "body": "",
     "header": {
       "file_top": "",
       "import": "",
       "part": ""
-    }
+    },
+    "body": ""
   },
-  "extra_rust_output_code": "",
-  "functions": [],
-  "skips": [],
-  "structs": [
-    {
-      "mirror": false,
-      "name": "crate::api/UnusedStruct",
-      "sources": [
-        "Normal"
-      ],
-      "visibility": "Public"
-    }
-  ],
-  "trait_impls": [],
-  "traits": [],
-  "types": []
+  "skips": [
+
+  ]
 }

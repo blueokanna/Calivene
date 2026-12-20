@@ -9,7 +9,7 @@ use crate::codegen::ir::misc::skip::IrSkip;
 use crate::utils::basic_code::general_code::GeneralDartCode;
 use crate::utils::namespace::NamespacedName;
 
-#[derive(Debug, Clone, Default, serde::Serialize)]
+#[derive(Debug, Clone, Default, nextjson::NsonSerialize)]
 pub(crate) struct HirFlatPack {
     pub functions: Vec<HirFlatFunction>,
     pub enums: Vec<HirFlatEnum>,
@@ -43,8 +43,8 @@ pub(crate) trait HirFlatPackComponentVisitor {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     struct CountingVisitor(Arc<AtomicUsize>);
 

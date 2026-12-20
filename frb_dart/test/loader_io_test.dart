@@ -1,7 +1,7 @@
 @TestOn('vm')
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/loader/_io.dart';
+import 'package:calivene/src/loader/_io.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -32,6 +32,13 @@ void main() {
   });
 
   tearDown(() => dir.deleteSync(recursive: true));
+
+  test('OHOS resolves Cargo cdylibs by their packaged soname', () {
+    expect(bundledLibraryName('ohos', 'rust-lib_demo'), 'librust_lib_demo.so');
+    expect(bundledLibraryName('ohos', 'demo'), 'libdemo.so');
+    expect(bundledLibraryName('android', 'my-lib'), 'libmy-lib.so');
+    expect(bundledLibraryName('linux', 'demo'), isNull);
+  });
 
   test('packaged library wins over an existing non-packaged one', () {
     final result = openPreferringPackaged(

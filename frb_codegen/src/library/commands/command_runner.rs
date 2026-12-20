@@ -141,18 +141,18 @@ pub(crate) fn call_shell_info(cmd: &[PathBuf]) -> CommandInfo {
 ///   ': Used to create a literal string, meaning the content within the quotes is interpreted exactly as written, without variable expansion or command substitution.
 ///   <space>: Token separator; divides command, parameters, and arguments. Required between cmdlets, parameters, and values.
 ///
-/// In the context of the flutter rust bridge Rust Powershell 5.1 caller use cases, only the \, " and <space> metacharacters
+/// In the context of the Calivene Rust Powershell 5.1 caller use cases, only the \, " and <space> metacharacters
 /// from the above list have been identified (so far) as critically requiring escaping to allow strings such as:
 ///     --wasm-pack-rustflags=--cfg getrandom_backend=\"wasm_js\" -C target-feature=+atomics,+bulk-memory,+mutable-globals -C link-args=--shared-memory
 /// to be escaped and converted to a single argument token as follows:
 ///     --wasm-pack-rustflags=--cfg` getrandom_backend=`\`"wasm_js`\`"` -C` target-feature=+atomics,+bulk-memory,+mutable-globals` -C` link-args=--shared-memory
 /// This minimal set of escapes permits the execution of this command in the Windows Powershell 7 CLI terminal:
-///     PS> flutter_rust_bridge_codegen build-web "--wasm-pack-rustflags=--cfg getrandom_backend=`\`"wasm_js`\`" -C target-feature=+atomics,+bulk-memory,+mutable-globals -C link-args=--shared-memory"
+///     PS> calivene_codegen build-web "--wasm-pack-rustflags=--cfg getrandom_backend=`\`"wasm_js`\`" -C target-feature=+atomics,+bulk-memory,+mutable-globals -C link-args=--shared-memory"
 /// This minimal set of escapes may need to be augmented in the future as windows users find other CLI use cases
-/// that require additional escaping. If the windows users of the flutter rust bridge cannot agree on a single
-/// minimal set of escapes, then the alternative is to supply an new argument option to the `flutter_rust_bridge_codegen`
+/// that require additional escaping. If the windows users of the Calivene cannot agree on a single
+/// minimal set of escapes, then the alternative is to supply an new argument option to the `calivene_codegen`
 /// CLI command that specifies the characters to be escaped for the argument tokens of the internal PowerShell 5.1 call, e.g.:
-///     PS> flutter_rust_bridge_codegen build-web --ps51-escapes '"\ ' ...
+///     PS> calivene_codegen build-web --ps51-escapes '"\ ' ...
 #[cfg(any(windows, test))]
 pub fn windows_escape_for_powershell(section_in: &str) -> String {
     let mut token_out = String::new();
@@ -335,14 +335,14 @@ mod tests {
             "fvm",
             "dart",
             "run",
-            "flutter_rust_bridge",
+            "calivene",
             "build-web",
             "--dart-root",
             "D:\\coding\\project",
             "--wasm-pack-rustflags=--cfg getrandom_backend=\\\"wasm_js\\\" -C target-feature=+atomics,+bulk-memory,+mutable-globals -C link-args=--shared-memory",
         ];
         let actual = call_shell_info(&params.into_iter().map(PathBuf::from).collect::<Vec<_>>());
-        let cmd = "fvm dart run flutter_rust_bridge build-web --dart-root D:`\\coding`\\project --wasm-pack-rustflags=--cfg` getrandom_backend=`\\`\"wasm_js`\\`\"` -C` target-feature=+atomics,+bulk-memory,+mutable-globals` -C` link-args=--shared-memory";
+        let cmd = "fvm dart run calivene build-web --dart-root D:`\\coding`\\project --wasm-pack-rustflags=--cfg` getrandom_backend=`\\`\"wasm_js`\\`\"` -C` target-feature=+atomics,+bulk-memory,+mutable-globals` -C` link-args=--shared-memory";
         let expect = CommandInfo {
             program: "powershell".to_owned(),
             args: vec![

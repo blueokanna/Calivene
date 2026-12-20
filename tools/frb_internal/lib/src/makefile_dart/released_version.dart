@@ -6,8 +6,8 @@ import 'dart:io';
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:toml/toml.dart';
 import 'package:yaml/yaml.dart';
 
@@ -82,9 +82,9 @@ Future<List<ReleasePackageStatus>> fetchReleasePackageStatuses({
 
   return [
     for (final package in [
-      'flutter_rust_bridge_codegen',
-      'flutter_rust_bridge_macros',
-      'flutter_rust_bridge',
+      'calivene_codegen',
+      'calivene_macros',
+      'calivene',
     ])
       ReleasePackageStatus(
         registry: 'crates.io',

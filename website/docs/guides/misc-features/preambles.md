@@ -15,7 +15,7 @@ This can be useful, for example:
 
 ## Example
 
-Suppose we have this in `flutter_rust_bridge.yaml`:
+Suppose we have this in `calivene.yaml`:
 
 ```yaml
 dart_preamble: |

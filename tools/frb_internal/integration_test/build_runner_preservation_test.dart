@@ -44,7 +44,7 @@ class _Fixture {
       _binary = File('${_temp.path}/test/other.bin'),
       _plain = File('${_temp.path}/test/other.dart'),
       _freezed = File('${_temp.path}/lib/src/rust/api.freezed.dart'),
-      _config = File('${_temp.path}/flutter_rust_bridge.yaml');
+      _config = File('${_temp.path}/calivene.yaml');
 
   /// Copies the fixture into a temporary package and generates once.
   static Future<_Fixture> prepare() async {
@@ -101,9 +101,9 @@ class _Fixture {
     '--manifest-path',
     '$_repoRoot/frb_codegen/Cargo.toml',
     '--package',
-    'flutter_rust_bridge_codegen',
+    'calivene_codegen',
     '--bin',
-    'flutter_rust_bridge_codegen',
+    'calivene_codegen',
   ], workingDirectory: _repoRoot);
 
   Future<void> _pubGet() async {
@@ -149,7 +149,7 @@ class _Fixture {
   }
 
   Future<String> _generate() =>
-      _run('flutter_rust_bridge_codegen', ['generate']);
+      _run('calivene_codegen', ['generate']);
 
   Future<String> _run(
     String executable,

@@ -1,7 +1,7 @@
-import 'package:flutter_rust_bridge/src/droppable/_io.dart'
+import 'package:calivene/src/droppable/_io.dart'
     if (dart.library.js_interop) '_web.dart';
-import 'package:flutter_rust_bridge/src/exceptions.dart';
-import 'package:flutter_rust_bridge/src/platform_types/platform_types.dart';
+import 'package:calivene/src/exceptions.dart';
+import 'package:calivene/src/platform_types/platform_types.dart';
 import 'package:meta/meta.dart';
 
 /// Encapsulates the [internalResource] release logic.
@@ -26,11 +26,11 @@ abstract class Droppable implements DroppableBase {
   /// null := already disposed
   PlatformPointer? _ptr;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   @protected
   final int externalSizeOnNative;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   Droppable({required PlatformPointer ptr, required this.externalSizeOnNative})
     : assert(!PlatformPointerUtil.isNullPtr(ptr)),
       _ptr = ptr {
@@ -95,12 +95,12 @@ class DroppableStaticData {
        _releaseFnPtr = releaseFnPtr;
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 class DroppableDisposedException implements FrbException {
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   final String name;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   const DroppableDisposedException(this.name);
 
   @override

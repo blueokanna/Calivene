@@ -5,9 +5,9 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
 use crate::frb_generated::StreamSink;
-use crate::frb_generated::FLUTTER_RUST_BRIDGE_HANDLER;
-use flutter_rust_bridge::for_generated::BaseThreadPool;
-use flutter_rust_bridge::{frb, transfer};
+use crate::frb_generated::CALIVENE_HANDLER;
+use calivene::for_generated::BaseThreadPool;
+use calivene::{frb, transfer};
 use log::info;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::Arc;
@@ -15,9 +15,9 @@ use std::thread::sleep;
 use std::time::Duration;
 
 // Do not test this on web+async, since atomic is not allowed there
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub fn func_stream_realistic_twin_sse(
-    sink: StreamSink<String, flutter_rust_bridge::SseCodec>,
+    sink: StreamSink<String, calivene::SseCodec>,
     arg: String,
 ) {
     info!("handle_stream_realistic arg={}", arg);
@@ -27,7 +27,7 @@ pub fn func_stream_realistic_twin_sse(
     // just to show that, you can send data to sink even in other threads
     let cnt2 = cnt.clone();
     let sink2 = sink.clone();
-    (FLUTTER_RUST_BRIDGE_HANDLER.thread_pool()).execute(transfer!(|| {
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
         for i in 0..5 {
             let old_cnt = cnt2.fetch_add(1, Ordering::SeqCst);
             let msg = format!("(thread=child, i={i}, old_cnt={old_cnt})");
@@ -47,7 +47,7 @@ pub fn func_stream_realistic_twin_sse(
 }
 
 #[frb(stream_dart_await)]
-#[flutter_rust_bridge::frb(serialize)]
-pub fn stream_sink_dart_async_twin_sse(sink: StreamSink<i32, flutter_rust_bridge::SseCodec>) {
+#[calivene::frb(serialize)]
+pub fn stream_sink_dart_async_twin_sse(sink: StreamSink<i32, calivene::SseCodec>) {
     sink.add(100).unwrap()
 }

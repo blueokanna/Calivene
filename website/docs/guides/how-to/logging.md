@@ -2,7 +2,7 @@
 
 ## Overview
 
-flutter_rust_bridge provides three kinds of logging support:
+calivene provides three kinds of logging support:
 
 - Builtin Rust console logging via `setup_default_user_utils()`.
 - Builtin Rust-to-Dart logging via `enable_frb_rust_to_dart_logging!()`.
@@ -12,8 +12,8 @@ flutter_rust_bridge provides three kinds of logging support:
 
 ### Approach 1: Use the default one
 
-If using the template by `flutter_rust_bridge_codegen create/integrate`, the "print logs to console" is configured by default,
-via the auto-generated call to `flutter_rust_bridge::setup_default_user_utils()`.
+If using the template by `calivene_codegen create/integrate`, the "print logs to console" is configured by default,
+via the auto-generated call to `calivene::setup_default_user_utils()`.
 
 Thus, you do not need to do anything :)
 
@@ -35,10 +35,10 @@ log = "0.4"
 Then enable the bridge with one macro call in a Rust file covered by `rust_input`:
 
 ```rust
-flutter_rust_bridge::enable_frb_rust_to_dart_logging!();
+calivene::enable_frb_rust_to_dart_logging!();
 ```
 
-In your Rust initializer, replace `flutter_rust_bridge::setup_default_user_utils()` with `flutter_rust_bridge::setup_backtrace()`. The default utilities register a platform logger on Android, Apple platforms, and Web. Rust's `log` crate accepts only one global logger, so that logger would prevent the Rust-to-Dart bridge from receiving records.
+In your Rust initializer, replace `calivene::setup_default_user_utils()` with `calivene::setup_backtrace()`. The default utilities register a platform logger on Android, Apple platforms, and Web. Rust's `log` crate accepts only one global logger, so that logger would prevent the Rust-to-Dart bridge from receiving records.
 
 After code generation, `RustLib.init()` automatically initializes the generated log stream and connects it to Dart logging. By default, FRB also installs a simple Dart-side output listener, so items logged via the standard Rust calls like `log::info!` are visible in `flutter run`.
 
@@ -47,7 +47,7 @@ After code generation, `RustLib.init()` automatically initializes the generated 
 The default output is meant for quick start. For an app-specific logging setup, disable it:
 
 ```rust
-flutter_rust_bridge::enable_frb_rust_to_dart_logging!(
+calivene::enable_frb_rust_to_dart_logging!(
     setup_dart_logging_output = false
 );
 ```
@@ -77,7 +77,7 @@ Rust `log::info!`, `log::warn!`, and similar calls will enter this Dart listener
 The bridge defaults to `log::LevelFilter::Info`. You can choose another Rust max level:
 
 ```rust
-flutter_rust_bridge::enable_frb_rust_to_dart_logging!(
+calivene::enable_frb_rust_to_dart_logging!(
     max_level = log::LevelFilter::Debug
 );
 ```
@@ -103,7 +103,7 @@ In other words, use the corresponding platform logger
 
 In my own app in production, I use the following strategy for Rust logging: Use normal Rust logging methods, such as `info!` and `debug!` macros. The logs are consumed in two places: They are printed via platform-specific methods (like android Logcat and iOS NSLog), and also use a Stream to send them to the Dart side such that my Dart code and further process are using the same pipeline as normal Dart logs (e.g. save to a file, send to server, etc).
 
-The *full* code related to logging in my app can be seen here: [#486](https://github.com/fzyzcjy/flutter_rust_bridge/issues/486).
+The *full* code related to logging in my app can be seen here: upstream issue #486.
 
 ### Example 4: Send Rust logs to Dart
 
@@ -113,7 +113,7 @@ Please refer to https://github.com/mnlphlp/flutter_logger for details.
 
 ### Example 5: A step-by-step guide to send Rust logs to Dart
 
-Let us implement a simple logging system (adapted from the logging system I use with `flutter_rust_bridge` in my app in production), where Rust code can send logs to Dart code.
+Let us implement a simple logging system (adapted from the logging system I use with `calivene` in my app in production), where Rust code can send logs to Dart code.
 
 The Rust `api.rs`:
 
@@ -127,7 +127,7 @@ pub struct LogEntry {
 
 // Simplified just for demonstration.
 // To compile, you need a OnceCell, or Mutex, or RwLock
-// Also see https://github.com/fzyzcjy/flutter_rust_bridge/issues/398
+// Also see upstream issue #398
 lazy_static! { static ref log_stream_sink: StreamSink<LogEntry>; }
 
 pub fn create_log_stream(s: StreamSink<LogEntry>) {
@@ -135,8 +135,8 @@ pub fn create_log_stream(s: StreamSink<LogEntry>) {
 }
 ```
 
-Now Rust will probably complain at you because `IntoDart` is not implemented for `LogEntry`. This is expected, because `flutter_rust_bridge` will generate this trait implementation for you.
-To fix this error you should just rerun `flutter_rust_bridge_codegen`.
+Now Rust will probably complain at you because `IntoDart` is not implemented for `LogEntry`. This is expected, because `calivene` will generate this trait implementation for you.
+To fix this error you should just rerun `calivene_codegen`.
 
 
 Generated Dart code:

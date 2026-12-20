@@ -15,7 +15,7 @@ pub struct B { ... }
 ```
 
 If you want to use the same object of type `A` multiple times,
-then it is suggested (and flutter_rust_bridge will automatically hint you about that)
+then it is suggested (and calivene will automatically hint you about that)
 to add an `RustAutoOpaque<...>` wrapper on it:
 
 ```diff

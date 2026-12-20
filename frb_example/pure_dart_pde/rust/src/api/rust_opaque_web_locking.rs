@@ -3,7 +3,7 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
 use crate::frb_generated::RustAutoOpaque;
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use std::future::poll_fn;
 use std::task::Poll;
 use std::time::Duration;

@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/precommit_autofix.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_internal/src/makefile_dart/precommit_autofix.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 

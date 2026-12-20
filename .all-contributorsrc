@@ -1,7 +1,5 @@
 {
-  "files": [
-    "README.md"
-  ],
+  "files": [],
   "imageSize": 100,
   "commit": false,
   "contributors": [
@@ -1291,8 +1289,8 @@
     }
   ],
   "contributorsPerLine": 7,
-  "projectName": "flutter_rust_bridge",
-  "projectOwner": "fzyzcjy",
+  "projectName": "Calivene",
+  "projectOwner": "blueokanna",
   "repoType": "github",
   "repoHost": "https://github.com",
   "skipCi": true,

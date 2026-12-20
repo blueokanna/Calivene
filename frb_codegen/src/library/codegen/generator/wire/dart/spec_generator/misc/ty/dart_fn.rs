@@ -91,9 +91,9 @@ impl WireDartGeneratorMiscTrait for DartFnWireDartGenerator<'_> {
 mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::test_utils;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::dart_fn::{MirDartFnOutput, MirTypeDartFn};
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     /// Emits callback decoding, both result encodings, and delivery for Dart functions.
     #[test]

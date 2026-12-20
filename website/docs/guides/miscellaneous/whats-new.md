@@ -7,7 +7,7 @@ To upgrade, please refer to [the upgrade guide](upgrade/v2).
 ## Changelog
 
 :::tip
-For a more vivid illustration, I suggest glancing through [the homepage](https://github.com/fzyzcjy/flutter_rust_bridge),
+For a more vivid illustration, I suggest glancing through [the homepage](https://github.com/blueokanna/Calivene),
 where there are lists of features (advantages) and a quick show-me-the-code.
 :::
 
@@ -37,7 +37,7 @@ where there are lists of features (advantages) and a quick show-me-the-code.
     * Making it clear / modualized / elegant, enabling quick development of future features
     * Unsafe code are further mimimalized and encapsulated
     * Details are omitted here, since it does not affect end users reading this CHANGELOG.md
-* Reduce the dependency of the `flutter_rust_bridge` package to the bare minimum.
+* Reduce the dependency of the `calivene` package to the bare minimum.
 * Refactor the APIs, making it more developer friendly.
 * Refactor the documentation.
 * Refactor the tests.

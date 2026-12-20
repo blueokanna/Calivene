@@ -1,6 +1,6 @@
 # Overall design
 
-> This doc is still WIP. Tracking issue: https://github.com/fzyzcjy/flutter_rust_bridge/issues/593
+> This doc is still WIP. Tracking issue: upstream issue #593
 
 ## Folder structure
 
@@ -58,7 +58,7 @@ Suppose a user calls a (generated) Dart function `func({required String str})`. 
 1. The generated Dart function, `func({required String str})`, convert "_Dart api data_" (i.e. the data that user really provides) into "_Dart wire data_" (i.e. the data that will really pass between Dart and Rust). More specifically, it calls `_api2wire_String(str)` and get a `ffi.Pointer<wire_uint_8_list>` (because `String`s use `pub struct wire_uint_8_list { ptr: *mut u8, len: i32 }` under the hood).
 2. Now we call the Dart version of `wire_func`, with low-level data like `wire_uint_8_list`. We have used our codegen to create a Rust `wire_func` function, and use `cbindgen` to generate the corresponding C function, and use `ffigen` to get the corresponding Dart function. Here, we call the Dart version of `wire_func`. Since Dart FFI and Rust FFI is C-compatible, it seamlessly calls the Rust version of `wire_func`. Notice that, since we are utilizing C-compatible functions (and it is the only feasible way), we can only pass around low-level things like pointers, instead of high-level and safe things.
 3. Surely, the Rust `wire_func` is called. The function uses `.wire2api()` to convert "_Rust wire data_" (`wire_uint_8_list` here) into "_Rust api data_" (`String` here, i.e. data that users really use).
-4. The `FLUTTER_RUST_BRIDGE_HANDLER` is called with "_Rust api data_". That handler is user-customizable, so users may provide their own implementation other than the default thread-pool, etc. By default, we use a thread pool, and we call the user-written `func` Rust function in `api.rs`.
+4. The `CALIVENE_HANDLER` is called with "_Rust api data_". That handler is user-customizable, so users may provide their own implementation other than the default thread-pool, etc. By default, we use a thread pool, and we call the user-written `func` Rust function in `api.rs`.
 5. The user-written `fn func(str: String) -> String { ... }` is called, and we get a return value.
 6. The return value, a `String`, is posted to the Dart side. It is done by the Dart-provided API, [`Dart_PostCObject`](https://github.com/dart-lang/sdk/blob/fd0d3b254690007d0ebc84175f30fa7d7491ec3e/runtime/include/dart_native_api.h#L124), which let us provide C structs and it will automatically become Dart data on the other side. We use the Rust-safe wrapper `allo-isolate` for it. We deliberately choose this, because this enables Dart code to be _async_ instead of sync.
 7. On the Dart side, we now see some Dart objects (indeed "_Dart wire data_"). We use functions like `_wire2api_SomeType` to convert it to the final "_Dart api data_". Notice this "wire2api" is on _Dart_ side, so it means "_Dart_ wire data to _Dart_ api data", and is different from the one above which is for Rust. For example, since `Dart_PostCObject` does not provide a way to construct arbitrary structs(classes), we have to pass Rust structs as lists, and use the `wire2api` to convert them to corresponding Dart classes.
@@ -189,7 +189,7 @@ Per the implementation, most IRs are also accompanied by a List type (GeneralLis
 each of which handles lists in different ways. When Optional was first implemented, it relied on GeneralList since the
 underlying assumption that Optional already boxed stack values should allow for seamless interaction. Howver, this became an issue
 later because other IRs would have to accommodate for Optionals instead of being perfectly encapsulated, leading to
-ugly hacks. [#1388](https://github.com/fzyzcjy/flutter_rust_bridge/pull/1388) introduced OptionalList to bring
+ugly hacks. upstream PR #1388 introduced OptionalList to bring
 Optional in line with other IRs, and is implemented as a list of maybe-null pointers. It does highlight several drawbacks
 to this approach to IRs where specializations shine compared to GeneralList.
 
@@ -217,8 +217,8 @@ What do you want to know? Feel free to create an issue in GitHub, and I will tel
 [`bigint`]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
 [`bigint64array`]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt64Array
 [`biguint64array`]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigUint64Array
-[`dartabi`]: https://docs.rs/flutter_rust_bridge/latest/flutter_rust_bridge/ffi/type.DartAbi.html
-[`dartcobject`]: https://docs.rs/flutter_rust_bridge/latest/flutter_rust_bridge/ffi/io/ffi/struct.DartCObject.html
+[`dartabi`]: https://docs.rs/calivene/latest/calivene/ffi/type.DartAbi.html
+[`dartcobject`]: https://docs.rs/calivene/latest/calivene/ffi/io/ffi/struct.DartCObject.html
 [`jsvalue`]: https://rustwasm.github.io/wasm-bindgen/reference/types/jsvalue.html
 
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>

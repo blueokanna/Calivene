@@ -1,5 +1,5 @@
 /// This is copied from Cargokit (which is the official way to use it currently)
-/// Details: https://fzyzcjy.github.io/flutter_rust_bridge/manual/integrate/builtin
+/// Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md
 
 import 'dart:io';
 
@@ -99,9 +99,8 @@ class Rustup {
 
     final res = runCommand("rustup", ['toolchain', 'list']);
 
-    // To list all non-custom toolchains, we need to filter out lines that
-    // don't start with "stable", "beta", or "nightly".
-    final nonCustom = RegExp(r'^(stable|beta|nightly)');
+    final nonCustom =
+        RegExp(r'^(?:stable|beta|nightly|\d+\.\d+\.\d+)(?:-|\s|$)');
     final lines = res.stdout
         .toString()
         .split('\n')

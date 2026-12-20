@@ -12,8 +12,8 @@ use crate::codegen::generator::wire::rust::spec_generator::extern_func::{
 };
 use crate::codegen::generator::wire::rust::spec_generator::output_code::WireRustOutputCode;
 use crate::codegen::ir::mir::func::{MirFunc, MirFuncMode, MirFuncOwnerInfo};
-use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use crate::misc::consts::HANDLER_NAME;
 use convert_case::{Case, Casing};
@@ -92,7 +92,7 @@ fn generate_inner_func_args(func: &MirFunc) -> Vec<String> {
 
 fn generate_wrap_info_obj(func: &MirFunc) -> String {
     format!(
-        "flutter_rust_bridge::for_generated::TaskInfo{{ debug_name: \"{name}\", port: {port}, mode: flutter_rust_bridge::for_generated::FfiCallMode::{mode} }}",
+        "calivene::for_generated::TaskInfo{{ debug_name: \"{name}\", port: {port}, mode: calivene::for_generated::FfiCallMode::{mode} }}",
         name = func.name,
         port = if has_port_argument(func.mode) {
             "Some(port_)"
@@ -162,7 +162,7 @@ fn generate_code_postprocess_inner_output(func: &MirFunc) -> String {
 
 fn generate_handler_func_name(func: &MirFunc) -> String {
     let codec = format!(
-        "flutter_rust_bridge::for_generated::{}Codec",
+        "calivene::for_generated::{}Codec",
         func.codec_mode_pack.rust2dart.delegate_or_self()
     );
 
@@ -189,7 +189,7 @@ fn generate_handler_func_name(func: &MirFunc) -> String {
 fn generate_return_type(func: &MirFunc) -> Option<String> {
     match func.mode {
         MirFuncMode::Sync => Some(format!(
-            "flutter_rust_bridge::for_generated::WireSyncRust2Dart{}",
+            "calivene::for_generated::WireSyncRust2Dart{}",
             func.codec_mode_pack.rust2dart.delegate_or_self(),
         )),
         MirFuncMode::Normal => None,

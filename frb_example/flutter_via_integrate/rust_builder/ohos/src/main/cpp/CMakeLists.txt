@@ -1,0 +1,20 @@
+# the minimum version of CMake.
+cmake_minimum_required(VERSION 3.10)
+
+# Project-level configuration.
+set(PROJECT_NAME "rust_lib_flutter_via_integrate")
+set(TARGET_LIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../libs/${OHOS_ARCH}")
+project(${PROJECT_NAME} LANGUAGES CXX)
+if (OHOS_ARCH STREQUAL "arm64-v8a")
+    set(OHOS_FLUTTER_TARGET "ohos-arm64")
+elseif (OHOS_ARCH STREQUAL "x86_64")
+    set(OHOS_FLUTTER_TARGET "ohos-x64")
+else()
+    message(FATAL_ERROR "Unsupported OHOS_ARCH: ${OHOS_ARCH}. Use arm64-v8a or x86_64.")
+endif()
+if (FLUTTER_TARGET_PLATFORM AND NOT FLUTTER_TARGET_PLATFORM STREQUAL OHOS_FLUTTER_TARGET)
+    message(FATAL_ERROR "${FLUTTER_TARGET_PLATFORM} does not match OHOS_ARCH=${OHOS_ARCH}")
+endif()
+set(FLUTTER_TARGET_PLATFORM "${OHOS_FLUTTER_TARGET}")
+include("../../../../cargokit/cmake/cargokit.cmake")
+apply_cargokit(${PROJECT_NAME} "../../../../../rust" ${PROJECT_NAME} "")

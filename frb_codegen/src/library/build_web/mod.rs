@@ -6,7 +6,7 @@ use crate::library::commands::fvm::command_arg_maybe_fvm;
 use crate::misc::FvmInstallMode;
 use crate::utils::dart_repository::dart_repo::DartRepository;
 use crate::utils::path_utils::{find_dart_package_dir, path_to_string};
-use anyhow::{bail, Context};
+use anyhow::{Context, bail};
 use itertools::Itertools;
 use log::debug;
 use std::path::{Path, PathBuf};
@@ -15,7 +15,7 @@ use std::{env, fs};
 
 // We make the core build-web logic in Dart, and Rust is just a wrapper.
 // This is because, in the future, the build-web logic may be packaged with user libraries
-// and invoked in machines without flutter_rust_bridge_codegen binary.
+// and invoked in machines without calivene_codegen binary.
 pub fn build(
     dart_root: Option<PathBuf>,
     dart_coverage: bool,
@@ -46,7 +46,7 @@ fn execute_dart_command(
 
     let dart_run_args = {
         let mut ans = vec![
-            "flutter_rust_bridge".to_owned(),
+            "calivene".to_owned(),
             "build-web".to_owned(),
             "--dart-root".to_owned(),
             path_to_string(dart_root)?,

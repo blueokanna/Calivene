@@ -42,9 +42,9 @@ struct MyStruct {
 ## Returning `dynamic`s
 
 Aside from [`DartOpaque`], you may also return a `dynamic` type to Dart by specifing the return type as [`DartAbi`].
-[`DartAbi`] is the umbrella type for all [C-representable](https://docs.rs/flutter_rust_bridge/latest/flutter_rust_bridge/ffi/io/ffi/enum.DartCObjectType.html)
+[`DartAbi`] is the umbrella type for all [C-representable](https://docs.rs/calivene/latest/calivene/ffi/io/ffi/enum.DartCObjectType.html)
 Dart values, which can be obtained from Rust types that implement
-[`IntoDart`](https://docs.rs/flutter_rust_bridge/latest/flutter_rust_bridge/ffi/trait.IntoDart.html).
+[`IntoDart`](https://docs.rs/calivene/latest/calivene/ffi/trait.IntoDart.html).
 
 ```rust,noplayground
 pub fn return_dynamic() -> DartAbi {
@@ -70,4 +70,4 @@ If you only care about accepting or returning an opaque Dart object without inte
 This type is meant to be used only as an esacpe hatch, if your data cannot be expressed as either a fixed [struct](./lang_struct.md) or [enum](./lang_enum.md).
 
 [`DartOpaque`]: ./lang_dart_opaque.md
-[`DartAbi`]: https://docs.rs/flutter_rust_bridge/latest/flutter_rust_bridge/ffi/type.DartAbi.html
+[`DartAbi`]: https://docs.rs/calivene/latest/calivene/ffi/type.DartAbi.html

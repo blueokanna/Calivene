@@ -210,13 +210,13 @@ macro_rules! frb_generated_default_handler {
     () => {
         #[cfg(not(target_family = "wasm"))]
         $crate::for_generated::lazy_static! {
-            pub static ref FLUTTER_RUST_BRIDGE_HANDLER:$crate::DefaultHandler<$crate::for_generated::SimpleThreadPool> = {
+            pub static ref CALIVENE_HANDLER:$crate::DefaultHandler<$crate::for_generated::SimpleThreadPool> = {
                 assert_eq!(
-                    FLUTTER_RUST_BRIDGE_CODEGEN_VERSION,
-                    flutter_rust_bridge::for_generated::FLUTTER_RUST_BRIDGE_RUNTIME_VERSION,
-                    "Please ensure flutter_rust_bridge's codegen ({}) and runtime ({}) versions are the same",
-                    FLUTTER_RUST_BRIDGE_CODEGEN_VERSION,
-                    flutter_rust_bridge::for_generated::FLUTTER_RUST_BRIDGE_RUNTIME_VERSION,
+                    CALIVENE_CODEGEN_VERSION,
+                    calivene::for_generated::CALIVENE_RUNTIME_VERSION,
+                    "Please ensure calivene's codegen ({}) and runtime ({}) versions are the same",
+                    CALIVENE_CODEGEN_VERSION,
+                    calivene::for_generated::CALIVENE_RUNTIME_VERSION,
                 );
 
                 $crate::DefaultHandler::new_simple(Default::default())
@@ -230,7 +230,7 @@ macro_rules! frb_generated_default_handler {
 
         #[cfg(target_family = "wasm")]
         $crate::for_generated::lazy_static! {
-            pub static ref FLUTTER_RUST_BRIDGE_HANDLER: $crate::DefaultHandler<&'static std::thread::LocalKey<$crate::for_generated::SimpleThreadPool>>
+            pub static ref CALIVENE_HANDLER: $crate::DefaultHandler<&'static std::thread::LocalKey<$crate::for_generated::SimpleThreadPool>>
                 = $crate::DefaultHandler::new_simple(&THREAD_POOL);
         }
     }

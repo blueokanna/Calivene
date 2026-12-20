@@ -1,5 +1,5 @@
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
-import 'package:flutter_rust_bridge/src/codec/base.dart';
+import 'package:calivene/calivene_for_generated.dart';
+import 'package:calivene/src/codec/base.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 

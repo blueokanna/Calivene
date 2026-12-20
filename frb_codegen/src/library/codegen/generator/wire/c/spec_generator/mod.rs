@@ -1,12 +1,12 @@
 use crate::codegen::generator::misc::path_texts::PathTexts;
 use crate::codegen::generator::wire::c::internal_config::GeneratorWireCInternalConfig;
 use crate::codegen::misc::GeneratorProgressBarPack;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 
 pub(super) mod cbindgen_executor;
 pub(super) mod dummy_function;
 
-#[derive(Clone, Serialize, Default)]
+#[derive(Clone, NsonSerialize, Default)]
 pub(super) struct WireCOutputSpec {
     pub code_cbindgen: String,
     pub code_dummy: String,

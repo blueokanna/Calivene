@@ -8,20 +8,20 @@ pub struct FeatureUuidTwinSyncSse {
     // pub many: Vec<uuid::Uuid>,
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn handle_uuid_twin_sync_sse(id: uuid::Uuid) -> anyhow::Result<uuid::Uuid> {
     Ok(id)
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn handle_uuids_twin_sync_sse(ids: Vec<uuid::Uuid>) -> anyhow::Result<Vec<uuid::Uuid>> {
     Ok(ids)
 }
 
-#[flutter_rust_bridge::frb(serialize)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(serialize)]
+#[calivene::frb(sync)]
 pub fn handle_nested_uuids_twin_sync_sse(
     ids: FeatureUuidTwinSyncSse,
 ) -> anyhow::Result<FeatureUuidTwinSyncSse> {

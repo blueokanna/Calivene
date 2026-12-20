@@ -59,7 +59,7 @@ mod tests {
     #[test]
     fn parses_simple_mirror_identifiers() -> anyhow::Result<()> {
         let attrs = vec![syn::parse_quote!(
-            #[flutter_rust_bridge::frb(mirror(First, Second))]
+            #[calivene::frb(mirror(First, Second))]
         )];
         let output = parse_mirror_ident(&format_ident!("Original"), &attrs)?;
 

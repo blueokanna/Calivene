@@ -61,9 +61,11 @@ mod tests {
         )
         .unwrap_err();
 
-        assert!(error
-            .to_string()
-            .contains("When compute_mod_from_rust_path"));
+        assert!(
+            error
+                .to_string()
+                .contains("When compute_mod_from_rust_path")
+        );
         Ok(())
     }
 

@@ -2,7 +2,7 @@
 // and is auto-generated from `attribute.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use flutter_rust_bridge::frb;
+use calivene::frb;
 use log::info;
 
 #[frb]
@@ -14,18 +14,18 @@ pub struct CustomizedTwinSync {
 }
 
 #[frb(ignore)]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn func_should_not_exist_in_dart_twin_sync() {}
 
 pub struct StructWithOnlyIgnoredMethodTwinSync {}
 
 impl StructWithOnlyIgnoredMethodTwinSync {
     #[frb(ignore)]
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn method_should_not_exist_in_dart_twin_sync(&self) {}
 }
 
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn handle_customized_struct_twin_sync(val: CustomizedTwinSync) {
     info!("{:#?}", val);
 }
@@ -38,7 +38,7 @@ pub struct UserIdTwinSync {
 }
 
 #[frb]
-#[flutter_rust_bridge::frb(sync)]
+#[calivene::frb(sync)]
 pub fn next_user_id_twin_sync(
     #[frb(default = "const UserIdTwinSync()")] user_id: UserIdTwinSync,
 ) -> UserIdTwinSync {
@@ -56,6 +56,6 @@ pub struct IgnoredStructTwinSync {
 }
 
 impl IgnoredStructTwinSync {
-    #[flutter_rust_bridge::frb(sync)]
+    #[calivene::frb(sync)]
     pub fn method_should_not_exist_in_dart_twin_sync(&self) {}
 }

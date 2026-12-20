@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 // ignore: implementation_imports
-import 'package:flutter_rust_bridge/src/cli/run_command.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/integrate_diff_exclusions.dart';
+import 'package:calivene/src/cli/run_command.dart';
+import 'package:calivene_internal/src/makefile_dart/integrate_diff_exclusions.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
 

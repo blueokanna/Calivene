@@ -1,9 +1,9 @@
 use crate::impl_add_by_add_assign;
 use itertools::Itertools;
-use serde::Serialize;
+use nextjson::NsonSerialize;
 use std::ops::AddAssign;
 
-#[derive(Default, Clone, Debug, Serialize)]
+#[derive(Default, Clone, Debug, NsonSerialize)]
 pub(crate) struct DartHeaderCode {
     pub file_top: String,
     pub import: String,

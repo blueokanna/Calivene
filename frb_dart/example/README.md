@@ -1,9 +1,5 @@
-## Examples
+# Calivene examples
 
-Please see https://fzyzcjy.github.io/flutter_rust_bridge/ - a *whole* mini-book
-demonstrating the package, with plenty of examples.
+[简体中文](README.zh-CN.md)
 
-Or, you may be interested in:
-
-* A quick tutorial: http://fzyzcjy.github.io/flutter_rust_bridge/tutorial_with_flutter.html
-* The feature list: http://fzyzcjy.github.io/flutter_rust_bridge/feature.html
+[Minimal Dart application](../../frb_example/dart_minimal/README.md) covers code generation and native library loading. [Flutter application](../../frb_example/flutter_via_create/README.md) uses CargoKit. For HarmonyOS, follow the [SDK and ABI setup](../../website/docs/guides/miscellaneous/harmony-os.md).

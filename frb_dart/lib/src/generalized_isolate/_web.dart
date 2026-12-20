@@ -3,12 +3,12 @@ library html_isolate;
 
 import 'dart:async';
 
-import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
+import 'package:calivene/calivene_for_generated_web.dart';
 import 'package:web/web.dart' as web;
 
 dynamic _extractData(web.MessageEvent event) => event.data.dartify();
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 String serializeNativePort(NativePortType port) {
   if (port.isA<web.BroadcastChannel>()) {
     return (port as web.BroadcastChannel).name;
@@ -18,18 +18,18 @@ String serializeNativePort(NativePortType port) {
   );
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 ReceivePort broadcastPort(String channelName) => ReceivePort._raw(
   RawReceivePort._raw(_WebChannel.broadcastChannel(channelName)),
 );
 
-/// {@template flutter_rust_bridge.same_as_native}
+/// {@template calivene.same_as_native}
 /// Web implementation of the one with same name in native.
 /// {@endtemplate}
 class ReceivePort extends Stream<dynamic> {
   final RawReceivePort _rawReceivePort;
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   factory ReceivePort() => ReceivePort._raw();
 
   ReceivePort._raw([RawReceivePort? rawReceivePort])
@@ -54,41 +54,41 @@ class ReceivePort extends Stream<dynamic> {
     return subscription;
   }
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   SendPort get sendPort => _rawReceivePort.sendPort;
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   void close() => _rawReceivePort.close();
 }
 
-/// {@macro flutter_rust_bridge.same_as_native}
+/// {@macro calivene.same_as_native}
 class RawReceivePort {
   final _WebChannel _webChannel;
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   factory RawReceivePort() => RawReceivePort._raw();
 
   RawReceivePort._raw([_WebChannel? channel])
     : _webChannel = channel ?? _WebChannel.messageChannel();
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   set handler(Function(dynamic) handler) {
     _webReceivePort._onMessage.listen((event) => handler(_extractData(event)));
     _webReceivePort._start();
   }
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   void close() => _webReceivePort._close();
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   SendPort get sendPort => _webChannel._sendPort;
 
   _WebPortLike get _webReceivePort => _webChannel._receivePort;
 }
 
-/// {@macro flutter_rust_bridge.same_as_native}
+/// {@macro calivene.same_as_native}
 class SendPort {
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   final web.EventTarget nativePort;
 
   const SendPort._(this.nativePort);
@@ -134,7 +134,7 @@ class _WebBroadcastChannel implements _WebChannel {
       _WebPortLike._broadcastChannel(_receiveChannel);
 }
 
-/// {@macro flutter_rust_bridge.same_as_native}
+/// {@macro calivene.same_as_native}
 abstract class _WebPortLike {
   const _WebPortLike._();
 
@@ -147,7 +147,7 @@ abstract class _WebPortLike {
 
   void _close();
 
-  /// {@macro flutter_rust_bridge.same_as_native}
+  /// {@macro calivene.same_as_native}
   web.EventTarget get _nativePort;
 
   Stream<web.MessageEvent> get _onMessage =>

@@ -6,7 +6,7 @@ In addition, the methods inside this `impl` block will also be converted automat
 ## Unignore a function
 
 Some trait implementations are ignored by default to avoid generating meaningless things to Dart side such as `clone` and `deref`.
-However, if a function is ignored while you want it, you can put arbitrary attributes on it to tell flutter_rust_bridge you want it.
+However, if a function is ignored while you want it, you can put arbitrary attributes on it to tell calivene you want it.
 For example, `#[frb] fn f() { .. }` suffices. Attributes with real contents like `#[frb(sync)] fn f() { .. }` also works.
 
 ## Example

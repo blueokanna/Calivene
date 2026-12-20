@@ -11,9 +11,9 @@ impl WireDartCodecDcoGeneratorDecoderTrait for DartFnWireDartCodecDcoGenerator<'
 mod tests {
     use super::*;
     use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::ty::test_utils;
+    use crate::codegen::ir::mir::ty::MirType;
     use crate::codegen::ir::mir::ty::dart_fn::{MirDartFnOutput, MirTypeDartFn};
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use crate::codegen::ir::mir::ty::MirType;
 
     /// Rejects DCO decoding for Dart callbacks.
     #[test]

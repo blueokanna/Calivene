@@ -1,7 +1,7 @@
 # NOTE: Please keep in sync with `ci.yaml`
 #
 # Ensure doc's steps can work correctly, where users use the released versions
-# instead of the code in master branch
+# instead of the code on main
 name: Post-Release
 
 on:
@@ -25,7 +25,7 @@ jobs:
       matrix:
         image:
           - windows-2022
-          # need macos-"13" because https://github.com/fzyzcjy/flutter_rust_bridge/issues/1225
+          # need macos-"13" because upstream issue #1225
           - macos-15-intel
           - ubuntu-latest
         codegen_install_mode:
@@ -72,4 +72,5 @@ jobs:
         uses: pyvista/setup-headless-display-action@v4
 
       # execute
+      - run: cargo install cbindgen --version 0.28.0 --locked
       - run: ./frb_internal post-release-mimic-quickstart --codegen-install-mode ${{ matrix.codegen_install_mode }} --release-channel ${{ matrix.release_channel }} --integration-backend ${{ matrix.integration_backend }}

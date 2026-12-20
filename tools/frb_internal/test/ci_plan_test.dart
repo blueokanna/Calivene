@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/ci_plan.dart';
+import 'package:calivene_internal/src/makefile_dart/ci_plan.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -216,7 +216,7 @@ void main() {
 
     test('nested info dimensions can be filtered by image and version', () {
       final plan = buildCiPlan(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.85.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.88.0]',
         automaticCiDisabled: false,
       );
 
@@ -227,7 +227,7 @@ void main() {
             'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
           },
           {
-            'info': {'image': 'ubuntu-latest', 'version': '1.85.0'},
+            'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
           },
         ],
       });
@@ -332,7 +332,7 @@ void main() {
 
     test('repeated matrix job filters are unioned', () {
       final plan = buildCiPlan(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.85.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.88.0]',
         automaticCiDisabled: false,
       );
 
@@ -343,7 +343,7 @@ void main() {
             'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
           },
           {
-            'info': {'image': 'ubuntu-latest', 'version': '1.85.0'},
+            'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
           },
         ],
       });
@@ -489,7 +489,7 @@ void main() {
         },
       ),
       const _CiFilterExample(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.85.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.88.0]',
         enabledJobs: {'test_rust'},
         matrixByJob: {
           'test_rust': {
@@ -498,14 +498,14 @@ void main() {
                 'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
               },
               {
-                'info': {'image': 'ubuntu-latest', 'version': '1.85.0'},
+                'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
               },
             ],
           },
         },
       ),
       const _CiFilterExample(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.85.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.88.0]',
         enabledJobs: {'test_rust'},
         matrixByJob: {
           'test_rust': {
@@ -514,7 +514,7 @@ void main() {
                 'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
               },
               {
-                'info': {'image': 'ubuntu-latest', 'version': '1.85.0'},
+                'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
               },
             ],
           },
@@ -733,7 +733,7 @@ String _prettyJson(Object value) =>
 
 String _readSnapshot(String name) {
   final snapshotPath = 'test/ci_plan_test_snapshot_$name.json';
-  return File(snapshotPath).readAsStringSync().trim();
+  return File(snapshotPath).readAsStringSync().replaceAll('\r\n', '\n').trim();
 }
 
 void _expectCiFilterExample(_CiFilterExample example) {

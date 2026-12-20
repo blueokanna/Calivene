@@ -2,18 +2,18 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 class RunCommandOutput {
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   final String stdout;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   final String stderr;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   final int exitCode;
 
-  /// {@macro flutter_rust_bridge.internal}
+  /// {@macro calivene.internal}
   const RunCommandOutput({
     required this.stdout,
     required this.stderr,
@@ -21,7 +21,7 @@ class RunCommandOutput {
   });
 }
 
-/// {@macro flutter_rust_bridge.internal}
+/// {@macro calivene.internal}
 Future<RunCommandOutput> runCommand(
   String command,
   List<String> arguments, {

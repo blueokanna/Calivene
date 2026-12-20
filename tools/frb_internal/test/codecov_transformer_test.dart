@@ -1,4 +1,4 @@
-import 'package:flutter_rust_bridge_internal/src/utils/codecov_transformer.dart';
+import 'package:calivene_internal/src/utils/codecov_transformer.dart';
 import 'package:test/test.dart';
 
 class _CoverageFixture {

@@ -3,9 +3,9 @@
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/consts.dart';
-import 'package:flutter_rust_bridge_internal/src/makefile_dart/test.dart';
-import 'package:flutter_rust_bridge_internal/src/utils/makefile_dart_infra.dart';
+import 'package:calivene_internal/src/makefile_dart/consts.dart';
+import 'package:calivene_internal/src/makefile_dart/test.dart';
+import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:pub_semver/pub_semver.dart';
 
 part 'post_release.g.dart';
@@ -79,7 +79,7 @@ typedef CratesIoMetadataFetcher = Future<Map<String, dynamic>> Function(
   String package,
 );
 
-const _codegenPackageName = 'flutter_rust_bridge_codegen';
+const _codegenPackageName = 'calivene_codegen';
 
 Future<String?> resolveCodegenVersionRequirement(
   ReleaseChannel channel, {
@@ -155,18 +155,18 @@ Future<void> quickstartStepInstall(
   switch (mode) {
     case CodegenInstallMode.cargoInstall:
       await exec(
-        "cargo install 'flutter_rust_bridge_codegen@$versionConstraint'",
+        "cargo install 'calivene_codegen@$versionConstraint'",
       );
     case CodegenInstallMode.cargoBinstall:
       await exec(
-        "cargo binstall -y 'flutter_rust_bridge_codegen@$versionConstraint'",
+        "cargo binstall -y 'calivene_codegen@$versionConstraint'",
       );
     case CodegenInstallMode.scoop:
       await exec(
         'scoop bucket add frb https://github.com/Desdaemon/scoop-repo',
       );
-      await exec('scoop install flutter_rust_bridge_codegen');
+      await exec('scoop install calivene_codegen');
     case CodegenInstallMode.homebrew:
-      await exec('brew install desdaemon/repo/flutter_rust_bridge_codegen');
+      await exec('brew install desdaemon/repo/calivene_codegen');
   }
 }

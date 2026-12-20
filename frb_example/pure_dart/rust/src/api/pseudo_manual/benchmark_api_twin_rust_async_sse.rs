@@ -10,15 +10,15 @@ use protobuf::Message;
 use std::collections::HashMap;
 use std::hint::black_box;
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_void_twin_rust_async_sse() {}
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_input_bytes_twin_rust_async_sse(bytes: Vec<u8>) -> i32 {
     bytes.into_iter().map(|x| x as i32).sum()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_output_bytes_twin_rust_async_sse(size: i32) -> Vec<u8> {
     vec![0; size as usize]
 }
@@ -82,27 +82,27 @@ lazy_static! {
         create_binary_tree_map(create_binary_tree_protobuf);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_binary_tree_input_twin_rust_async_sse(
     tree: BenchmarkBinaryTreeTwinRustAsyncSse,
 ) {
     black_box(tree);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_binary_tree_output_twin_rust_async_sse(
     depth: i32,
 ) -> BenchmarkBinaryTreeTwinRustAsyncSse {
     BINARY_TREES.get(&depth).unwrap().to_owned()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_binary_tree_input_protobuf_twin_rust_async_sse(raw: Vec<u8>) {
     let data = BinaryTreeProtobuf::parse_from_bytes(&raw).unwrap();
     black_box(data);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_binary_tree_output_protobuf_twin_rust_async_sse(depth: i32) -> Vec<u8> {
     BINARY_TREES_PROTOBUF
         .get(&depth)
@@ -111,13 +111,13 @@ pub async fn benchmark_binary_tree_output_protobuf_twin_rust_async_sse(depth: i3
         .unwrap()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_binary_tree_input_json_twin_rust_async_sse(raw: String) {
     let obj: BenchmarkBinaryTreeTwinRustAsyncSse = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_binary_tree_output_json_twin_rust_async_sse(depth: i32) -> String {
     nextjson::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
 }
@@ -138,23 +138,23 @@ fn create_blob(size: i32) -> BenchmarkBlobTwinRustAsyncSse {
     }
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_blob_input_twin_rust_async_sse(blob: BenchmarkBlobTwinRustAsyncSse) {
     black_box(blob);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_blob_output_twin_rust_async_sse(size: i32) -> BenchmarkBlobTwinRustAsyncSse {
     create_blob(size)
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_blob_input_protobuf_twin_rust_async_sse(raw: Vec<u8>) {
     let data = BlobProtobuf::parse_from_bytes(&raw).unwrap();
     black_box(data);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_blob_output_protobuf_twin_rust_async_sse(size: i32) -> Vec<u8> {
     let data = vec![0; size as _];
     let output = BlobProtobuf {
@@ -166,13 +166,13 @@ pub async fn benchmark_blob_output_protobuf_twin_rust_async_sse(size: i32) -> Ve
     output.write_to_bytes().unwrap()
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_blob_input_json_twin_rust_async_sse(raw: String) {
     let obj: BenchmarkBlobTwinRustAsyncSse = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
-#[flutter_rust_bridge::frb(serialize)]
+#[calivene::frb(serialize)]
 pub async fn benchmark_blob_output_json_twin_rust_async_sse(size: i32) -> String {
     nextjson::to_string(&create_blob(size)).unwrap()
 }

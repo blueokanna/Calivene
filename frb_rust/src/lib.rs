@@ -1,4 +1,4 @@
-//! Main documentation is in <https://github.com/fzyzcjy/flutter_rust_bridge>
+//! Main documentation is in <https://github.com/blueokanna/Calivene>
 
 mod generalized_isolate;
 pub mod handler;
@@ -60,4 +60,4 @@ pub use crate::rust2dart::sender::Rust2DartSendError;
 #[cfg(feature = "thread-pool")]
 pub use crate::thread_pool::{BaseThreadPool, SimpleThreadPool};
 pub use calivene_core::{nextjson, tzcraft, wire};
-pub use flutter_rust_bridge_macros::frb;
+pub use calivene_macros::frb;

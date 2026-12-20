@@ -1,4 +1,4 @@
-# flutter_rust_bridge Development Rules
+# calivene Development Rules
 
 ## Rules
 
