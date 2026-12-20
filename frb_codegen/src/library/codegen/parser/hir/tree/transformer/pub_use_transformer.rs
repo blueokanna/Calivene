@@ -39,25 +39,25 @@ fn parse_pub_use_from_items(items: &[syn::Item]) -> Vec<PubUseInfo> {
 // frb-coverage:ignore-start
 fn parse_pub_use_from_item(item: &syn::Item) -> Vec<PubUseInfo> {
     // frb-coverage:ignore-end
-    if let syn::Item::Use(item_use) = item {
-        if matches!(item_use.vis, syn::Visibility::Public(_)) {
-            return parse_pub_use_from_use_tree(&item_use.tree);
-            // let tree_string = quote::quote!(#tree).to_string().replace(' ', "");
-            // let tree_parts = tree_string.split(Namespace::SEP).collect_vec();
-            // let name_filters = match *tree_parts.last().unwrap() {
-            //     "*" => None,
-            //     x => Some(vec![x.to_string()]),
-            // };
-            //
-            // return Some(PubUseInfo {
-            //     namespace: Namespace::new(
-            //         (tree_parts[..tree_parts.len() - 1].iter())
-            //             .map(ToString::to_string)
-            //             .collect_vec(),
-            //     ),
-            //     name_filters,
-            // });
-        }
+    if let syn::Item::Use(item_use) = item
+        && matches!(item_use.vis, syn::Visibility::Public(_))
+    {
+        return parse_pub_use_from_use_tree(&item_use.tree);
+        // let tree_string = quote::quote!(#tree).to_string().replace(' ', "");
+        // let tree_parts = tree_string.split(Namespace::SEP).collect_vec();
+        // let name_filters = match *tree_parts.last().unwrap() {
+        //     "*" => None,
+        //     x => Some(vec![x.to_string()]),
+        // };
+        //
+        // return Some(PubUseInfo {
+        //     namespace: Namespace::new(
+        //         (tree_parts[..tree_parts.len() - 1].iter())
+        //             .map(ToString::to_string)
+        //             .collect_vec(),
+        //     ),
+        //     name_filters,
+        // });
     }
     vec![]
 }

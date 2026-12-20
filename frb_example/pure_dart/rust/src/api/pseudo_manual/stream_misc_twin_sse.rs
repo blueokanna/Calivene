@@ -16,10 +16,7 @@ use std::time::Duration;
 
 // Do not test this on web+async, since atomic is not allowed there
 #[calivene::frb(serialize)]
-pub fn func_stream_realistic_twin_sse(
-    sink: StreamSink<String, calivene::SseCodec>,
-    arg: String,
-) {
+pub fn func_stream_realistic_twin_sse(sink: StreamSink<String, calivene::SseCodec>, arg: String) {
     info!("handle_stream_realistic arg={}", arg);
 
     let cnt = Arc::new(AtomicI32::new(0));

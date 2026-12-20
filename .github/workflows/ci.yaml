@@ -58,9 +58,11 @@ jobs:
           sdk: ${{ env.FRB_MAIN_DART_VERSION }}
           architecture: x64
       - id: plan
+        env:
+          CI_FILTER: ${{ inputs.ci_filter || 'full' }}
         run: |-
           ./frb_internal plan-ci \
-            --filter '${{ inputs.ci_filter || 'full' }}' \
+            --filter "$CI_FILTER" \
             --automatic-ci-disabled=${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ci-manual-dispatch') }} \
             --github-output "$GITHUB_OUTPUT"
       - name: Comment on matching pull request
@@ -153,17 +155,12 @@ jobs:
 
   # ref https://docusaurus.io/docs/deployment#triggering-deployment-with-github-actions
   deploy_website:
-    needs: plan_ci
-    if: ${{ fromJSON(needs.plan_ci.outputs.plan).deploy_website.enable == true }}
-    name: 'Deploy :: Website'
+    needs: [plan_ci, bench_upload]
+    if: ${{ !cancelled() && needs.plan_ci.result == 'success' && fromJSON(needs.plan_ci.outputs.plan).deploy_website.enable == true }}
+    name: 'Build :: Website'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
       # setup
@@ -193,15 +190,39 @@ jobs:
 
       # execute
       - run: ./frb_internal generate-website
+      - name: Include benchmark results
+        if: needs.bench_upload.outputs.artifact_id != ''
+        uses: actions/download-artifact@v5
+        with:
+          artifact-ids: ${{ needs.bench_upload.outputs.artifact_id }}
+          path: ./website/merged_target/Calivene/dev/bench
 
-      # deploy
       - name: Upload Pages artifact
         if: ${{ github.ref == 'refs/heads/main' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./website/merged_target/Calivene
+
+  publish_website:
+    needs: deploy_website
+    if: github.ref == 'refs/heads/main'
+    name: 'Deploy :: Website'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Check GitHub Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+        continue-on-error: true
       - name: Deploy
-        if: ${{ github.ref == 'refs/heads/main' }}
+        if: steps.pages.outcome == 'success'
         id: deploy
         uses: actions/deploy-pages@v4
 
@@ -525,13 +546,12 @@ jobs:
     name: 'Bench :: Upload'
     runs-on: ubuntu-latest
     # NOTE Even if some previous jobs failed, we still want partial info
-    if: ${{ always() && !cancelled() && fromJSON(needs.plan_ci.outputs.plan).bench_upload.enable == true }}
+    if: ${{ !cancelled() && needs.plan_ci.result == 'success' && needs.bench_dart_native.result != 'skipped' && fromJSON(needs.plan_ci.outputs.plan).bench_upload.enable == true }}
     needs:
       - plan_ci
-      # NOTE We do this to ensure bench upload *after* deploy website.
-      # Otherwise, if they are run concurrently, they can push to git at the same time, causing failure for one of them
-      - deploy_website
       - bench_dart_native
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
 
     steps:
       - uses: actions/checkout@v5
@@ -542,23 +562,29 @@ jobs:
         with:
           path: downloaded-artifacts/
           pattern: '*-benchmark'
-      - run: tree downloaded-artifacts
+      - name: Check for benchmark results
+        id: results
+        run: |
+          if [[ -d downloaded-artifacts ]] && [[ -n "$(find downloaded-artifacts -name benchmark_result.json -print -quit)" ]]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: dart-lang/setup-dart@v1
+        if: steps.results.outputs.available == 'true'
         with:
           sdk: ${{ env.FRB_MAIN_DART_VERSION }}
           architecture: x64
 
       - run: ./frb_internal bench-merge
+        if: steps.results.outputs.available == 'true'
 
-      - uses: benchmark-action/github-action-benchmark@v1
-        # Warn: https://github.com/benchmark-action/github-action-benchmark?tab=readme-ov-file#run-only-on-your-branches
-        if: github.event_name != 'pull_request'
+      - name: Upload merged benchmarks
+        if: steps.results.outputs.available == 'true'
+        id: upload
+        uses: actions/upload-artifact@v4
         with:
-          name: Calivene Benchmark
-          tool: customSmallerIsBetter
-          output-file-path: merged_benchmark.json
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          auto-push: true
+          name: calivene-benchmarks
+          path: merged_benchmark.json
+          if-no-files-found: error
 
   # ----------------------------------- build -----------------------------------
 
@@ -628,7 +654,7 @@ jobs:
       # report
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ github.job }}--${{ matrix.info.package }}--${{ matrix.info.target }}--output
+          name: ${{ github.job }}--${{ matrix.info.package }}--${{ matrix.info.target }}--${{ matrix.info.image }}--output
           path: target/build_flutter_output
 
   # ----------------------------------- test -----------------------------------
@@ -1298,7 +1324,7 @@ jobs:
     name: 'Misc :: Codecov'
     runs-on: ubuntu-latest
     # NOTE Even if some previous jobs failed, we still want partial info
-    if: ${{ always() && !cancelled() && fromJSON(needs.plan_ci.outputs.plan).misc_codecov.enable == true }}
+    if: ${{ !cancelled() && needs.plan_ci.result == 'success' && fromJSON(needs.plan_ci.outputs.plan).misc_codecov.enable == true }}
     # NOTE need to depend on *all* jobs that may generate codecov artifacts
     needs:
       - plan_ci

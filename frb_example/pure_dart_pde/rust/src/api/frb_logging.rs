@@ -12,7 +12,5 @@ pub fn emit_log_message(message: String) {
 }
 
 pub fn print_to_console_smoke_test() {
-    calivene::for_generated::print_to_console(
-        "hello from calivene print_to_console",
-    );
+    calivene::for_generated::print_to_console("hello from calivene print_to_console");
 }

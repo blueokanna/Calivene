@@ -64,28 +64,23 @@ impl TypeParserWithContext<'_, '_, '_> {
     // frb-coverage:ignore-start
     fn parse_dart_fn_output(&mut self, return_type: &ReturnType) -> anyhow::Result<ResultTypeInfo> {
         // frb-coverage:ignore-end
-        if let ReturnType::Type(_, ret_ty) = return_type {
-            if let Type::Path(TypePath { ref path, .. }) = **ret_ty {
-                if let Some(PathSegment {
-                    ident,
-                    arguments:
-                        PathArguments::AngleBracketed(AngleBracketedGenericArguments { args, .. }),
-                }) = path.segments.first()
-                {
-                    if &ident.to_string() == "DartFnFuture" {
-                        if let GenericArgument::Type(inner_ty) = (args.iter())
-                            .find(|arg| matches!(arg, GenericArgument::Type(_)))
-                            .unwrap()
-                        {
-                            let mir = self.parse_type(inner_ty)?;
-                            return parse_type_maybe_result(&mir, self.inner, self.context);
+        if let ReturnType::Type(_, ret_ty) = return_type
+            && let Type::Path(TypePath { ref path, .. }) = **ret_ty
+            && let Some(PathSegment {
+                ident,
+                arguments:
+                    PathArguments::AngleBracketed(AngleBracketedGenericArguments { args, .. }),
+            }) = path.segments.first()
+            && &ident.to_string() == "DartFnFuture"
+            && let GenericArgument::Type(inner_ty) = (args.iter())
+                .find(|arg| matches!(arg, GenericArgument::Type(_)))
+                .unwrap()
+        {
+            let mir = self.parse_type(inner_ty)?;
+            return parse_type_maybe_result(&mir, self.inner, self.context);
 
-                            // This will stop the whole generator and tell the users, so we do not care about testing it
-                            // frb-coverage:ignore-start
-                        }
-                    }
-                }
-            }
+            // This will stop the whole generator and tell the users, so we do not care about testing it
+            // frb-coverage:ignore-start
         }
 
         bail!("DartFn does not support return types except `DartFnFuture<T>` yet")

@@ -60,8 +60,7 @@ pub fn handle_stream_sink_at_1_twin_sse(
     max: u32,
     sink: StreamSink<LogTwinSse, calivene::SseCodec>,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 #[calivene::frb(serialize)]
@@ -70,8 +69,7 @@ pub fn handle_stream_sink_at_2_twin_sse(
     sink: StreamSink<LogTwinSse, calivene::SseCodec>,
     max: u32,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 #[calivene::frb(serialize)]
@@ -80,15 +78,10 @@ pub fn handle_stream_sink_at_3_twin_sse(
     key: u32,
     max: u32,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
-fn handle_stream_inner(
-    key: u32,
-    max: u32,
-    sink: StreamSink<LogTwinSse, calivene::SseCodec>,
-) {
+fn handle_stream_inner(key: u32, max: u32, sink: StreamSink<LogTwinSse, calivene::SseCodec>) {
     for i in 0..max {
         sink.add(LogTwinSse { key, value: i }).unwrap();
     }
@@ -121,9 +114,7 @@ pub fn stream_sink_inside_struct_twin_sse(arg: MyStructContainingStreamSinkTwinS
 }
 
 #[calivene::frb(serialize)]
-pub fn func_stream_add_value_and_error_twin_sse(
-    sink: StreamSink<i32, calivene::SseCodec>,
-) {
+pub fn func_stream_add_value_and_error_twin_sse(sink: StreamSink<i32, calivene::SseCodec>) {
     (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
         sink.add(100).unwrap();
         sink.add(200).unwrap();

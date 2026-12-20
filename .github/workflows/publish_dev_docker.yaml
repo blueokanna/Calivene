@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: 'Publish the image to Docker Hub'
+        description: 'Publish the verified image to Docker Hub'
         required: true
-        default: true
+        default: false
         type: boolean
   push:
     branches:
@@ -44,6 +44,9 @@ jobs:
       - name: Compute tags from Dockerfile
         id: metadata
         shell: bash
+        env:
+          PUBLISH_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+          HAS_DOCKERHUB_CREDENTIALS: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
         run: |
           set -euo pipefail
 
@@ -55,19 +58,22 @@ jobs:
           version_code_tag="${version_tag}-code-${short_sha}"
           sha_tag="sha-${short_sha}"
 
-          if [[ "${{ github.event_name }}" == "push" || ( "${{ github.event_name }}" == "workflow_dispatch" && "${{ inputs.publish }}" == "true" ) ]]; then
+          should_publish=false
+          if [[ "$PUBLISH_REQUESTED" == "true" ]]; then
             if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
               echo "Stable images can only be published from main." >&2
               exit 1
             fi
+            if [[ "$HAS_DOCKERHUB_CREDENTIALS" != "true" ]]; then
+              echo "::error::Publishing requires DOCKERHUB_USERNAME and DOCKERHUB_TOKEN. Set both secrets or run with publish disabled."
+              exit 1
+            fi
             remote_main="$(git ls-remote origin refs/heads/main | cut -f1)"
-            if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$GITHUB_SHA" != "$remote_main" ]]; then
+            if [[ "$GITHUB_SHA" != "$remote_main" ]]; then
               echo "Stable publication requires the current remote main head." >&2
               exit 1
             fi
-            should_publish="true"
-          else
-            should_publish="false"
+            should_publish=true
           fi
 
           {
@@ -112,14 +118,6 @@ jobs:
         with:
           platforms: amd64
 
-      - name: Log in to Docker Hub
-        if: needs.metadata.outputs.should_publish == 'true'
-        uses: docker/login-action@v3
-        with:
-          registry: docker.io
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
       - name: Build local image for smoke test
         uses: docker/build-push-action@v6
         with:
@@ -153,6 +151,14 @@ jobs:
             rustup show | grep "nightly-${{ needs.metadata.outputs.rust_nightly_version }}"
             ./frb_internal --help
           '
+
+      - name: Log in to Docker Hub
+        if: needs.metadata.outputs.should_publish == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Push platform image to Docker Hub
         if: needs.metadata.outputs.should_publish == 'true'

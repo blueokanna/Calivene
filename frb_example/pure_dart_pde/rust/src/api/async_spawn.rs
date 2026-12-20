@@ -12,10 +12,8 @@ pub async fn simple_use_async_spawn(arg: String) -> String {
 
 pub async fn simple_use_async_spawn_blocking(arg: String) -> String {
     // ref demo in https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html
-    let handle = calivene::spawn_blocking_with(
-        move || arg.repeat(2),
-        CALIVENE_HANDLER.thread_pool(),
-    );
+    let handle =
+        calivene::spawn_blocking_with(move || arg.repeat(2), CALIVENE_HANDLER.thread_pool());
     handle.await.unwrap()
 }
 

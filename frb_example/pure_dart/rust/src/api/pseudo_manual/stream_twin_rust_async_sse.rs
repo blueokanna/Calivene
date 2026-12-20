@@ -60,8 +60,7 @@ pub async fn handle_stream_sink_at_1_twin_rust_async_sse(
     max: u32,
     sink: StreamSink<LogTwinRustAsyncSse, calivene::SseCodec>,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 #[calivene::frb(serialize)]
@@ -70,8 +69,7 @@ pub async fn handle_stream_sink_at_2_twin_rust_async_sse(
     sink: StreamSink<LogTwinRustAsyncSse, calivene::SseCodec>,
     max: u32,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 #[calivene::frb(serialize)]
@@ -80,8 +78,7 @@ pub async fn handle_stream_sink_at_3_twin_rust_async_sse(
     key: u32,
     max: u32,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 fn handle_stream_inner(

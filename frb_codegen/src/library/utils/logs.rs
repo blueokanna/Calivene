@@ -72,10 +72,10 @@ fn daily_file_output(directory: PathBuf) -> fern::Output {
             let mut active = active
                 .lock()
                 .map_err(|_| io::Error::other("log lock poisoned"))?;
-            if let Some((open_date, file)) = active.as_mut() {
-                if *open_date == date {
-                    return writeln!(file, "{}", record.args());
-                }
+            if let Some((open_date, file)) = active.as_mut()
+                && *open_date == date
+            {
+                return writeln!(file, "{}", record.args());
             }
             let mut file = OpenOptions::new()
                 .append(true)

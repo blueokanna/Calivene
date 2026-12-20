@@ -45,7 +45,9 @@ void preserveOhosCompatibleDesign({
   if (legacyApp) {
     final pubspec = File(path.join(generatedPackageDir, 'pubspec.yaml'));
     final text = pubspec.readAsStringSync();
-    final dependencies = decodeYaml(text, path: pubspec.path)['dependencies'] as Map<String, dynamic>;
+    final dependencies =
+        decodeYaml(text, path: pubspec.path)['dependencies']
+            as Map<String, dynamic>;
     final designPackages = [
       'material_ui',
       'cupertino_ui',
@@ -73,7 +75,8 @@ void preserveOhosCompatibleDesign({
     }
     final updated = text.replaceAll(dependencyPattern, '');
     final updatedDependencies =
-        decodeYaml(updated, path: pubspec.path)['dependencies'] as Map<String, dynamic>;
+        decodeYaml(updated, path: pubspec.path)['dependencies']
+            as Map<String, dynamic>;
     if (['material_ui', 'cupertino_ui'].any(updatedDependencies.containsKey)) {
       throw StateError('Design dependencies remain in ${pubspec.path}');
     }

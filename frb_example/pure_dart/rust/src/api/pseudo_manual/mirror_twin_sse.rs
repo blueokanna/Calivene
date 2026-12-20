@@ -72,9 +72,7 @@ pub fn is_app_embedded_twin_sse(app_settings: ApplicationSettings) -> bool {
 
 // use a stream of a mirrored type
 #[calivene::frb(serialize)]
-pub fn app_settings_stream_twin_sse(
-    sink: StreamSink<ApplicationSettings, calivene::SseCodec>,
-) {
+pub fn app_settings_stream_twin_sse(sink: StreamSink<ApplicationSettings, calivene::SseCodec>) {
     let app_settings = frb_example_pure_dart_example_external_lib::get_app_settings();
     sink.add(app_settings).unwrap();
 }
@@ -100,9 +98,7 @@ pub struct MirrorStructTwinSse {
 
 // use a Struct consisting of mirror types as argument to a Stream
 #[calivene::frb(serialize)]
-pub fn mirror_struct_stream_twin_sse(
-    sink: StreamSink<MirrorStructTwinSse, calivene::SseCodec>,
-) {
+pub fn mirror_struct_stream_twin_sse(sink: StreamSink<MirrorStructTwinSse, calivene::SseCodec>) {
     let val = MirrorStructTwinSse {
         a: frb_example_pure_dart_example_external_lib::get_app_settings(),
         b: MyStruct { content: true },
@@ -302,9 +298,7 @@ pub fn test_hashmap_with_mirrored_value_twin_sse() -> StructWithHashMap {
 }
 
 #[calivene::frb(serialize)]
-pub fn mirror_enum_stream_twin_sse(
-    sink: StreamSink<ApplicationMode, calivene::SseCodec>,
-) {
+pub fn mirror_enum_stream_twin_sse(sink: StreamSink<ApplicationMode, calivene::SseCodec>) {
     sink.add(ApplicationMode::Embedded).unwrap();
     sink.add(ApplicationMode::Standalone).unwrap();
 }
@@ -319,9 +313,7 @@ pub fn mirror_option_enum_stream_twin_sse(
 }
 
 #[calivene::frb(serialize)]
-pub fn mirror_vec_enum_stream_twin_sse(
-    sink: StreamSink<Vec<ApplicationMode>, calivene::SseCodec>,
-) {
+pub fn mirror_vec_enum_stream_twin_sse(sink: StreamSink<Vec<ApplicationMode>, calivene::SseCodec>) {
     sink.add(vec![ApplicationMode::Embedded]).unwrap();
     sink.add(vec![ApplicationMode::Standalone]).unwrap();
 }

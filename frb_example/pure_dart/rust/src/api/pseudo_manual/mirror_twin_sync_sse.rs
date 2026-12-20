@@ -324,9 +324,7 @@ pub fn test_hashmap_with_mirrored_value_twin_sync_sse() -> StructWithHashMap {
 
 #[calivene::frb(serialize)]
 #[calivene::frb(sync)]
-pub fn mirror_enum_stream_twin_sync_sse(
-    sink: StreamSink<ApplicationMode, calivene::SseCodec>,
-) {
+pub fn mirror_enum_stream_twin_sync_sse(sink: StreamSink<ApplicationMode, calivene::SseCodec>) {
     sink.add(ApplicationMode::Embedded).unwrap();
     sink.add(ApplicationMode::Standalone).unwrap();
 }

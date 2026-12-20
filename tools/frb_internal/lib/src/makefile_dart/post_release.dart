@@ -154,13 +154,9 @@ Future<void> quickstartStepInstall(
 }) async {
   switch (mode) {
     case CodegenInstallMode.cargoInstall:
-      await exec(
-        "cargo install 'calivene_codegen@$versionConstraint'",
-      );
+      await exec("cargo install 'calivene_codegen@$versionConstraint'");
     case CodegenInstallMode.cargoBinstall:
-      await exec(
-        "cargo binstall -y 'calivene_codegen@$versionConstraint'",
-      );
+      await exec("cargo binstall -y 'calivene_codegen@$versionConstraint'");
     case CodegenInstallMode.scoop:
       await exec(
         'scoop bucket add frb https://github.com/Desdaemon/scoop-repo',

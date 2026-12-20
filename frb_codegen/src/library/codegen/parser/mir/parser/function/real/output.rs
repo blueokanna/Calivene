@@ -68,19 +68,18 @@ fn remove_reference_type(
         ownership_mode,
         ..
     })) = &info.ok_output
+        && *ownership_mode != OwnershipMode::Owned
     {
-        if *ownership_mode != OwnershipMode::Owned {
-            if debug_parse_mode != ParseMode::Early {
-                log::info!(
-                    "Output type of `{debug_function_name}` is a reference, thus currently set to unit type. \
+        if debug_parse_mode != ParseMode::Early {
+            log::info!(
+                "Output type of `{debug_function_name}` is a reference, thus currently set to unit type. \
                     The \"lifetimes\" section in doc may be interesting."
-                );
-            }
-            return FunctionPartialInfo {
-                ok_output: None,
-                ..info
-            };
+            );
         }
+        return FunctionPartialInfo {
+            ok_output: None,
+            ..info
+        };
     }
     info
 }
@@ -101,20 +100,20 @@ fn parse_maybe_proxy_return_type(
 // frb-coverage:ignore-start
 fn parse_proxy_return_type(mir: MirType, owner: &MirFuncOwnerInfo) -> anyhow::Result<MirType> {
     // frb-coverage:ignore-end
-    if let MirType::RustAutoOpaqueImplicit(mir_inner) = &mir {
-        if mir_inner.ownership_mode == OwnershipMode::Ref
-            || mir_inner.ownership_mode == OwnershipMode::RefMut
-        {
-            if let MirFuncOwnerInfo::Method(method) = owner {
-                return Ok(MirType::Delegate(MirTypeDelegate::ProxyVariant(
-                    MirTypeDelegateProxyVariant {
-                        inner: Box::new(mir),
-                        upstream: Box::new(method.owner_ty.clone()),
-                        upstream_method_name: method.actual_method_name.clone(),
-                    },
-                )));
-            }
-        }
+    if let MirType::RustAutoOpaqueImplicit(mir_inner) = &mir
+        && matches!(
+            mir_inner.ownership_mode,
+            OwnershipMode::Ref | OwnershipMode::RefMut
+        )
+        && let MirFuncOwnerInfo::Method(method) = owner
+    {
+        return Ok(MirType::Delegate(MirTypeDelegate::ProxyVariant(
+            MirTypeDelegateProxyVariant {
+                inner: Box::new(mir),
+                upstream: Box::new(method.owner_ty.clone()),
+                upstream_method_name: method.actual_method_name.clone(),
+            },
+        )));
     }
     // This will stop the whole generator and tell the users, so we do not care about testing it
     // frb-coverage:ignore-start

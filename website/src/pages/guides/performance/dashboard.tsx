@@ -5,41 +5,34 @@ import Layout from '@theme/Layout';
 const platforms = ['Windows', 'Macos', 'Linux'];
 type Row = [string, Map<string, number>];
 
-function readResults(raw: string): Row[] {
-    // The benchmark action publishes a JavaScript assignment. Only parse its JSON payload.
-    const json = raw.replace(/^\s*window\.BENCHMARK_DATA\s*=\s*/, '').replace(/;\s*$/, '');
-    const runs = JSON.parse(json)?.entries?.['Calivene Benchmark'];
-    if (!Array.isArray(runs)) return [];
+function readResults(benches: unknown): Row[] {
+    if (!Array.isArray(benches)) return [];
 
     const results = new Map<string, Map<string, number>>();
-    for (const run of runs) {
-        if (!Array.isArray(run?.benches)) continue;
-        for (const bench of run.benches) {
-            if (typeof bench?.name !== 'string' || !Number.isFinite(bench.value)) continue;
-            try {
-                const {platform, ...test} = JSON.parse(bench.name);
-                if (!platforms.includes(platform)) continue;
-                const key = JSON.stringify(test);
-                const values = results.get(key) ?? new Map<string, number>();
-                values.set(platform, bench.value);
-                results.set(key, values);
-            } catch {
-                // Ignore malformed names without dropping the other measurements.
-                continue;
-            }
+    for (const bench of benches) {
+        if (typeof bench?.name !== 'string' || !Number.isFinite(bench.value)) continue;
+        try {
+            const {platform, ...test} = JSON.parse(bench.name);
+            if (!platforms.includes(platform)) continue;
+            const key = JSON.stringify(test);
+            const values = results.get(key) ?? new Map<string, number>();
+            values.set(platform, bench.value);
+            results.set(key, values);
+        } catch {
+            // Keep valid measurements when an entry has a malformed name.
         }
     }
     return Array.from(results).sort(([a], [b]) => a.localeCompare(b));
 }
 
 export default function Dashboard() {
-    const dataUrl = useBaseUrl('dev/bench/data.js');
+    const dataUrl = useBaseUrl('dev/bench/merged_benchmark.json');
     const [rows, setRows] = useState<Row[] | null>(null);
 
     useEffect(() => {
         const controller = new AbortController();
         fetch(dataUrl, {mode: 'same-origin', redirect: 'error', signal: controller.signal})
-            .then(async response => response.ok ? readResults(await response.text()) : [])
+            .then(async response => response.ok ? readResults(await response.json()) : [])
             .catch(() => [])
             .then(results => {
                 if (!controller.signal.aborted) setRows(results);

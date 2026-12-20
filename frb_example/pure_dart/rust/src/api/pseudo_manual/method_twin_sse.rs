@@ -59,10 +59,7 @@ impl ConcatenateWithTwinSse {
     }
 
     #[calivene::frb(serialize)]
-    pub fn handle_some_stream_sink_at_1_twin_sse(
-        &self,
-        sink: StreamSink<u32, calivene::SseCodec>,
-    ) {
+    pub fn handle_some_stream_sink_at_1_twin_sse(&self, sink: StreamSink<u32, calivene::SseCodec>) {
         (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
                 sink.add(i).unwrap();

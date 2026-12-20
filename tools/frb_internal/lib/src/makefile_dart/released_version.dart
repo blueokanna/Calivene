@@ -80,11 +80,7 @@ Future<List<ReleasePackageStatus>> fetchReleasePackageStatuses({
   ];
 
   return [
-    for (final package in [
-      'calivene_codegen',
-      'calivene_macros',
-      'calivene',
-    ])
+    for (final package in ['calivene_codegen', 'calivene_macros', 'calivene'])
       ReleasePackageStatus(
         registry: 'crates.io',
         name: package,
@@ -174,5 +170,4 @@ String getWorkspaceRustVersion() =>
     parseWorkspaceRustVersion(File('${exec.pwd}Cargo.toml').readAsStringSync());
 
 String parseWorkspaceRustVersion(String raw) =>
-    decodeToml(raw)['workspace']['package']['version']
-        as String;
+    decodeToml(raw)['workspace']['package']['version'] as String;

@@ -83,8 +83,10 @@ void main() {
     secondReport.writeAsStringSync(
       jsonEncode({
         'coverage': {
-          r'D:\a\calivene\calivene\frb_codegen\src\binary\commands.rs':
-              {'12': 3, '14': 0},
+          r'D:\a\calivene\calivene\frb_codegen\src\binary\commands.rs': {
+            '12': 3,
+            '14': 0,
+          },
         },
       }),
     );

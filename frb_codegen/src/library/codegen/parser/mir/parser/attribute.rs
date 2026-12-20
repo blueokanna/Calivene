@@ -261,10 +261,10 @@ impl FrbAttributes {
 }
 
 fn transform_doc_comment(attr: &Attribute) -> anyhow::Result<Attribute> {
-    if let Some(doc_comment) = extract_doc_comment(attr) {
-        if let Some(inner) = doc_comment.trim().strip_prefix("calivene:") {
-            return parse_syn_attribute(&format!("#[frb({inner})]"));
-        }
+    if let Some(doc_comment) = extract_doc_comment(attr)
+        && let Some(inner) = doc_comment.trim().strip_prefix("calivene:")
+    {
+        return parse_syn_attribute(&format!("#[frb({inner})]"));
     }
     Ok(attr.to_owned())
 }
@@ -278,10 +278,10 @@ fn extract_doc_comment(attr: &Attribute) -> Option<String> {
         }),
         ..
     }) = &attr.meta
+        && segments.len() == 1
+        && segments.first().unwrap().ident == "doc"
     {
-        if segments.len() == 1 && segments.first().unwrap().ident == "doc" {
-            return Some(lit_str.value());
-        }
+        return Some(lit_str.value());
     }
     None
 }

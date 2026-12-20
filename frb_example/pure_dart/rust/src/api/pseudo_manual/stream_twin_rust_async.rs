@@ -50,8 +50,7 @@ pub async fn handle_stream_sink_at_1_twin_rust_async(
     max: u32,
     sink: StreamSink<LogTwinRustAsync>,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 pub async fn handle_stream_sink_at_2_twin_rust_async(
@@ -59,8 +58,7 @@ pub async fn handle_stream_sink_at_2_twin_rust_async(
     sink: StreamSink<LogTwinRustAsync>,
     max: u32,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 pub async fn handle_stream_sink_at_3_twin_rust_async(
@@ -68,8 +66,7 @@ pub async fn handle_stream_sink_at_3_twin_rust_async(
     key: u32,
     max: u32,
 ) {
-    (CALIVENE_HANDLER.thread_pool())
-        .execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
+    (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
 fn handle_stream_inner(key: u32, max: u32, sink: StreamSink<LogTwinRustAsync>) {

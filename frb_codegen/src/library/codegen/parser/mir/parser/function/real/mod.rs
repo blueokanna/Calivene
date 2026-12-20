@@ -283,11 +283,11 @@ fn compute_dart_async(
 }
 
 fn should_forbid_type_self_for_inputs(owner: &MirFuncOwnerInfo) -> bool {
-    if let MirFuncOwnerInfo::Method(method) = owner {
-        if matches!(method.owner_ty, MirType::TraitDef(_)) {
-            // #2089
-            return true;
-        }
+    if let MirFuncOwnerInfo::Method(method) = owner
+        && matches!(method.owner_ty, MirType::TraitDef(_))
+    {
+        // #2089
+        return true;
     }
     false
 }
@@ -409,12 +409,12 @@ fn compute_impl_mode(
         return MirFuncImplMode::NoImpl;
     }
 
-    if attributes.proxy() {
-        if let MirType::Delegate(MirTypeDelegate::ProxyVariant(inner)) = &output.normal {
-            return MirFuncImplMode::DartOnly(MirFuncImplModeDartOnly::CreateProxyVariant(
-                inner.clone(),
-            ));
-        }
+    if attributes.proxy()
+        && let MirType::Delegate(MirTypeDelegate::ProxyVariant(inner)) = &output.normal
+    {
+        return MirFuncImplMode::DartOnly(MirFuncImplModeDartOnly::CreateProxyVariant(
+            inner.clone(),
+        ));
     }
 
     MirFuncImplMode::Normal

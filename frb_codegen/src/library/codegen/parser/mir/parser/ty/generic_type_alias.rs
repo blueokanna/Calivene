@@ -37,18 +37,16 @@ pub(crate) fn extract_generic_type_args(ty: &Type) -> Option<Vec<Type>> {
     if let Type::Path(TypePath {
         qself: None, path, ..
     }) = ty
+        && let Some(segment) = path.segments.last()
+        && let PathArguments::AngleBracketed(angle_bracketed) = &segment.arguments
     {
-        if let Some(segment) = path.segments.last() {
-            if let PathArguments::AngleBracketed(angle_bracketed) = &segment.arguments {
-                let types = (angle_bracketed.args.iter())
-                    .filter_map(|arg| match arg {
-                        GenericArgument::Type(t) => Some(t.clone()),
-                        _ => None,
-                    })
-                    .collect();
-                return Some(types);
-            }
-        }
+        let types = (angle_bracketed.args.iter())
+            .filter_map(|arg| match arg {
+                GenericArgument::Type(t) => Some(t.clone()),
+                _ => None,
+            })
+            .collect();
+        return Some(types);
     }
     None
 }
@@ -65,16 +63,15 @@ impl VisitMut for ParamSubstitutor {
         if let Type::Path(TypePath {
             qself: None, path, ..
         }) = node
+            && path.segments.len() == 1
         {
-            if path.segments.len() == 1 {
-                let segment = &path.segments[0];
-                if matches!(segment.arguments, PathArguments::None) {
-                    if let Some(replacement) = self.mapping.get(&segment.ident.to_string()) {
-                        *node = replacement.clone();
-                        // Do not recurse into the freshly substituted type.
-                        return;
-                    }
-                }
+            let segment = &path.segments[0];
+            if matches!(segment.arguments, PathArguments::None)
+                && let Some(replacement) = self.mapping.get(&segment.ident.to_string())
+            {
+                *node = replacement.clone();
+                // Do not recurse into the freshly substituted type.
+                return;
             }
         }
 

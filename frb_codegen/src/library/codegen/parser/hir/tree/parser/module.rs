@@ -38,15 +38,15 @@ fn parse_syn_item_mod(
     namespace: &Namespace,
     parent_vis: &[HirVisibility],
 ) -> anyhow::Result<Option<HirTreeModule>> {
-    if let Some((_, items)) = item_mod.content {
-        if !FrbAttributes::parse(&item_mod.attrs)?.ignore() {
-            let info = HirTreeModuleMeta {
-                parent_vis: parent_vis.to_owned(),
-                vis: (&item_mod.vis).into(),
-                namespace: namespace.join(&item_mod.ident.to_string()),
-            };
-            return Ok(Some(parse_module(items, info, config)?));
-        }
+    if let Some((_, items)) = item_mod.content
+        && !FrbAttributes::parse(&item_mod.attrs)?.ignore()
+    {
+        let info = HirTreeModuleMeta {
+            parent_vis: parent_vis.to_owned(),
+            vis: (&item_mod.vis).into(),
+            namespace: namespace.join(&item_mod.ident.to_string()),
+        };
+        return Ok(Some(parse_module(items, info, config)?));
     }
     Ok(None)
 }

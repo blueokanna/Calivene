@@ -117,7 +117,10 @@ CodecovIgnoreMatcher loadCodecovIgnoreMatcher(String? configPath) {
     return const CodecovIgnoreMatcher(patterns: []);
   }
 
-  final raw = decodeYaml(File(effectiveConfigPath).readAsStringSync(), path: effectiveConfigPath);
+  final raw = decodeYaml(
+    File(effectiveConfigPath).readAsStringSync(),
+    path: effectiveConfigPath,
+  );
   final patterns = (raw['ignore'] as List? ?? const [])
       .map((item) => item.toString())
       .toList();
@@ -188,7 +191,10 @@ dynamic mergeCodecovValues({
 
   if (_isCoveredHitCount(existingHitCount) ||
       _isCoveredHitCount(incomingHitCount)) {
-    return [?existingHitCount, ?incomingHitCount].reduce((a, b) => a > b ? a : b);
+    return [
+      ?existingHitCount,
+      ?incomingHitCount,
+    ].reduce((a, b) => a > b ? a : b);
   }
 
   if (_isMissedHitCount(existingHitCount) ||

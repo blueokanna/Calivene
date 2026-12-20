@@ -68,8 +68,7 @@ fn wire__crate__api__minimal__emit_log_message_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             let api_message = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
@@ -102,8 +101,7 @@ fn wire__crate__api__minimal__frb_internal_dispose_logger_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>({
@@ -134,8 +132,7 @@ fn wire__crate__api__minimal__frb_internal_init_logger_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             let api_sink = <StreamSink<
                 crate::api::minimal::FrbLogRecord,
                 calivene::for_generated::SseCodec,
@@ -172,8 +169,7 @@ fn wire__crate__api__minimal__frb_internal_logging_max_level_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::api::minimal::frb_internal_logging_max_level())?;
@@ -201,8 +197,7 @@ fn wire__crate__api__minimal__frb_internal_logging_setup_dart_logging_output_imp
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(
@@ -233,8 +228,7 @@ fn wire__crate__api__minimal__init_app_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -267,8 +261,7 @@ fn wire__crate__api__minimal__minimal_adder_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             let api_a = <i32>::sse_decode(&mut deserializer);
             let api_b = <i32>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -460,10 +453,7 @@ impl calivene::IntoDart for crate::api::minimal::FrbLogRecord {
         .into_dart()
     }
 }
-impl calivene::for_generated::IntoDartExceptPrimitive
-    for crate::api::minimal::FrbLogRecord
-{
-}
+impl calivene::for_generated::IntoDartExceptPrimitive for crate::api::minimal::FrbLogRecord {}
 impl calivene::IntoIntoDart<crate::api::minimal::FrbLogRecord>
     for crate::api::minimal::FrbLogRecord
 {
@@ -578,9 +568,7 @@ mod io {
     // Section: imports
 
     use super::*;
-    use calivene::for_generated::byteorder::{
-        NativeEndian, ReadBytesExt, WriteBytesExt,
-    };
+    use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
     use calivene::{Handler, IntoIntoDart};
 
@@ -600,9 +588,7 @@ mod web {
     // Section: imports
 
     use super::*;
-    use calivene::for_generated::byteorder::{
-        NativeEndian, ReadBytesExt, WriteBytesExt,
-    };
+    use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use calivene::for_generated::wasm_bindgen;
     use calivene::for_generated::wasm_bindgen::prelude::*;
     use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};

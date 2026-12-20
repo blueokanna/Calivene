@@ -67,8 +67,7 @@ fn wire__crate__api__simple__make_data_race_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -101,8 +100,7 @@ fn wire__crate__api__simple__make_heap_use_after_free_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -135,8 +133,7 @@ fn wire__crate__api__simple__make_memory_leak_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -169,8 +166,7 @@ fn wire__crate__api__simple__make_stack_buffer_overflow_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -203,8 +199,7 @@ fn wire__crate__api__simple__make_use_of_uninitialized_value_impl(
                     data_len_,
                 )
             };
-            let mut deserializer =
-                calivene::for_generated::SseDeserializer::new(message);
+            let mut deserializer = calivene::for_generated::SseDeserializer::new(message);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
@@ -313,9 +308,7 @@ mod io {
     // Section: imports
 
     use super::*;
-    use calivene::for_generated::byteorder::{
-        NativeEndian, ReadBytesExt, WriteBytesExt,
-    };
+    use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
     use calivene::{Handler, IntoIntoDart};
 
@@ -335,9 +328,7 @@ mod web {
     // Section: imports
 
     use super::*;
-    use calivene::for_generated::byteorder::{
-        NativeEndian, ReadBytesExt, WriteBytesExt,
-    };
+    use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use calivene::for_generated::wasm_bindgen;
     use calivene::for_generated::wasm_bindgen::prelude::*;
     use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};

@@ -2,10 +2,10 @@ use crate::codegen::ir::mir::comment::MirComment;
 use syn::*;
 
 pub(crate) fn convert_ident_str(ty: &Type) -> Option<String> {
-    if let Type::Path(TypePath { path, .. }) = ty {
-        if let Some(PathSegment { ident, .. }) = path.segments.first() {
-            return Some(ident.to_string());
-        }
+    if let Type::Path(TypePath { path, .. }) = ty
+        && let Some(PathSegment { ident, .. }) = path.segments.first()
+    {
+        return Some(ident.to_string());
     }
 
     // Unhandled case, return None

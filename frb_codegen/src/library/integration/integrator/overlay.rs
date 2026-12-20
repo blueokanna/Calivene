@@ -187,14 +187,13 @@ fn modify_file(
         if let (Some(file_name), Some(files)) = (
             target_path.file_name().and_then(|e| e.to_str()),
             comment_out_files,
-        ) {
-            if files.contains(&file_name.to_owned()) {
-                return comment_out_existing_file_and_write_template(
-                    existing_content,
-                    target_path,
-                    &replace_file_content(reference_content, replacements),
-                );
-            }
+        ) && files.contains(&file_name.to_owned())
+        {
+            return comment_out_existing_file_and_write_template(
+                existing_content,
+                target_path,
+                &replace_file_content(reference_content, replacements),
+            );
         }
         // We do not care about this warning
         // frb-coverage:ignore-start
@@ -211,10 +210,10 @@ fn modify_file(
         return Some((target_path, reference_content.to_vec()));
     }
     let src = replace_file_content(reference_content, replacements);
-    if target_path.iter().contains(&OsStr::new("cargokit")) {
-        if let Some(comments) = compute_cargokit_comments(&target_path) {
-            return Some((target_path, [comments.as_bytes(), &src].concat()));
-        }
+    if target_path.iter().contains(&OsStr::new("cargokit"))
+        && let Some(comments) = compute_cargokit_comments(&target_path)
+    {
+        return Some((target_path, [comments.as_bytes(), &src].concat()));
     }
 
     if target_path.iter().contains(&OsStr::new("calivene.yaml")) {

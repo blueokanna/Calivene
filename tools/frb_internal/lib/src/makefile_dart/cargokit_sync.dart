@@ -137,7 +137,8 @@ Directory _findRepoRoot() {
 
 List<int> _computeCargokitPrelude(String targetPath) {
   final basename = path.basename(targetPath);
-  if (basename == '.gitignore' || path.split(targetPath).contains('calivene_config')) {
+  if (basename == '.gitignore' ||
+      path.split(targetPath).contains('calivene_config')) {
     return const [];
   }
 

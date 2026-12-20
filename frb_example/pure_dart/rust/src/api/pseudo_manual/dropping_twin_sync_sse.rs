@@ -38,10 +38,7 @@ impl DroppableTwinSyncSse {
     // #1723
     #[calivene::frb(serialize)]
     #[calivene::frb(sync)]
-    pub fn create_stream_twin_sync_sse(
-        &mut self,
-        sink: StreamSink<i32, calivene::SseCodec>,
-    ) {
+    pub fn create_stream_twin_sync_sse(&mut self, sink: StreamSink<i32, calivene::SseCodec>) {
         self.sink = Some(sink);
     }
 

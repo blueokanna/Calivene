@@ -29,7 +29,10 @@ Future<void> withBuildCliEnabled({
     for (final entry in originalContents.entries) {
       entry.key.writeAsStringSync(
         entry.value!
-            .replaceFirst(_kDisabledBuildCliDependency, '  $_kBuildCliDependency')
+            .replaceFirst(
+              _kDisabledBuildCliDependency,
+              '  $_kBuildCliDependency',
+            )
             // Only ffigen 23 shares build_cli's cli_util dependency. Keep
             // ffigen 20 for normal development with the Dart 3.9 runtime.
             .replaceFirst('  ffigen: ^20.1.1', '  ffigen: ^23.0.0'),
