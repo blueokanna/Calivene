@@ -14,7 +14,7 @@ flutter devices
 flutter test integration_test/simple_test.dart -d windows
 ```
 
-The [CargoKit plugin](rust_builder/README.md) builds the Rust library. The [test file](integration_test/simple_test.dart) initializes `RustLib` in `setUpAll` and registers an empty test. The two unused functions illustrate audio graph construction and media controls. They are compiled but never called. A pass confirms initialization only. No audio file or playback device is needed for the test.
+The [CargoKit plugin](rust_builder/README.md) builds the Rust library. The [tests](integration_test/simple_test.dart) construct `web-audio-api` 1.8 recorders with default and explicit WAV options on an empty media stream. An unsupported MIME type must return `AnyhowException` and leave the stream usable. The tests do not record or play audio and require no audio device.
 
 ## Inspect or change the interface
 

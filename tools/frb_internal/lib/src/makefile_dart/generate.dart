@@ -1,6 +1,5 @@
 // ignore_for_file: avoid_print
 
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
@@ -25,7 +24,6 @@ import 'package:calivene_internal/src/utils/codecov_transformer.dart';
 import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:path/path.dart' as path;
-import 'package:yaml/yaml.dart';
 
 part 'generate.g.dart';
 
@@ -78,12 +76,6 @@ List<Command<void>> createCommands() {
     SimpleConfigCommand(
       'generate-internal-book-help',
       generateInternalBookHelp,
-      _$populateGenerateConfigParser,
-      _$parseGenerateConfigResult,
-    ),
-    SimpleConfigCommand(
-      'generate-internal-contributor',
-      generateInternalContributor,
       _$populateGenerateConfigParser,
       _$parseGenerateConfigResult,
     ),
@@ -182,18 +174,12 @@ abstract interface class _GenerateCommonConfig {
   bool get coverage;
 }
 
-Future<void> generateInternal(
-  GenerateConfig config, {
-  bool canSkipAllContributor = false,
-}) async {
+Future<void> generateInternal(GenerateConfig config) async {
   await generateInternalFrbExamplePureDart(config);
   await generateInternalRust(config);
   await generateInternalBookHelp(config);
   await generateInternalDartSource(config);
   await generateInternalBuildRunner(config);
-  await _maybeAllowFailureAndSkip(canSkip: canSkipAllContributor, () async {
-    await generateInternalContributor(config);
-  });
   await generateInternalReadme(config);
   await generateInternalCargokitCopies(config);
 }
@@ -271,50 +257,6 @@ String normalizeBookHelpForTesting(String text) {
   return lines.map((line) => line.trimRight()).join('\n');
 }
 
-Future<void> generateInternalContributor(GenerateConfig config) async {
-  await _wrapMaybeSetExitIfChanged(config, () async {
-    final customPath = '${exec.pwd}/.all-contributors-custom.yaml';
-    final customRaw = loadYaml(File(customPath).readAsStringSync());
-    final customConverted = [
-      for (final item in customRaw)
-        {
-          'login': (item as Map<dynamic, dynamic>).keys.single,
-          'customMessage': item.values.single,
-        },
-    ];
-
-    final fileAllContributorsrc = File('${exec.pwd}/.all-contributorsrc');
-    final allContributorsrcOld = jsonDecode(
-      fileAllContributorsrc.readAsStringSync(),
-    );
-
-    final contributorNamesNew = [
-      'fzyzcjy',
-      for (final item in customConverted) item['login'],
-    ];
-    final allContributorsrcNew = {
-      ...allContributorsrcOld,
-      'contributors': [
-        for (final login in contributorNamesNew)
-          allContributorsrcOld['contributors']
-              .where((x) => x['login'] == login)
-              .single,
-      ],
-    };
-
-    if (allContributorsrcNew['contributors'].length !=
-        allContributorsrcOld['contributors'].length) {
-      throw Exception(
-        'num contributors does not agree, maybe you forget to put contributors in $customPath?',
-      );
-    }
-
-    fileAllContributorsrc.writeAsStringSync(
-      const JsonEncoder.withIndent('  ').convert(allContributorsrcNew),
-    );
-  });
-}
-
 Future<void> generateInternalReadme(GenerateConfig config) async {
   await _wrapMaybeSetExitIfChanged(config, () async {
     final rootPath = exec.pwd;
@@ -339,9 +281,16 @@ hide_title: true
 ''';
 
       const repo = 'https://github.com/blueokanna/Calivene/blob/main';
+      final websiteReadme = readmeText.replaceAllMapped(
+        RegExp(r'\b(srcset|src)="website/misc/([^"\r\n]+)"'),
+        (match) {
+          final attribute = match[1] == 'srcset' ? 'srcSet' : 'src';
+          return '$attribute={require("@site/misc/${match[2]}").default}';
+        },
+      );
       final text =
           kPrelude +
-          readmeText.replaceAllMapped(RegExp(r'\]\(([^)]+)\)'), (match) {
+          websiteReadme.replaceAllMapped(RegExp(r'\]\(([^)]+)\)'), (match) {
             final target = match[1]!;
             if (target.startsWith('website/docs/')) {
               return '](./${target.substring('website/docs/'.length)})';
@@ -378,10 +327,7 @@ Future<void> generateInternalBuildRunner(GenerateConfig config) async {
       action: () async {
         for (final package in kDartBuildRunnerPackages) {
           await runPubGetIfNotRunYet(package);
-          await exec(
-            'dart run build_runner build --delete-conflicting-outputs',
-            relativePwd: package,
-          );
+          await exec('dart run build_runner build', relativePwd: package);
           await exec('dart format .', relativePwd: package);
         }
       },
@@ -844,19 +790,4 @@ Future<void> generateWebsiteServe() async {
     'python -m http.server 8765',
     relativePwd: 'website/merged_target',
   );
-}
-
-Future<void> _maybeAllowFailureAndSkip(
-  Future<void> Function() run, {
-  required bool canSkip,
-}) async {
-  try {
-    await run();
-  } catch (e, s) {
-    if (canSkip) {
-      print('See error but ignore it: $e $s');
-    } else {
-      rethrow;
-    }
-  }
 }

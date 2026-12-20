@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:calivene_internal/src/makefile_dart/ohos_hap.dart';
 import 'package:path/path.dart' as path;
-import 'package:toml/toml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 Future<void> buildOhos(String package) async {
   final target = resolveOhosTargetForTesting(
@@ -360,7 +360,7 @@ String ohosRustCargoTomlPathForTesting({
 }
 
 String ohosRustLibraryNameForTesting(String cargoToml) {
-  final manifest = TomlDocument.parse(cargoToml).toMap();
+  final manifest = decodeToml(cargoToml);
   final library = manifest['lib'];
   final explicitLibraryName = library is Map ? library['name'] : null;
   if (explicitLibraryName is String && explicitLibraryName.isNotEmpty) {

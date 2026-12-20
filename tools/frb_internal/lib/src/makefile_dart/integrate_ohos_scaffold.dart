@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:calivene_internal/src/makefile_dart/integrate_apple_scaffold.dart';
 import 'package:path/path.dart' as path;
-import 'package:yaml/yaml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 // These shared apps are also built by the older OHOS Flutter fork. Other
 // examples follow the current Flutter template's standalone design packages.
@@ -45,7 +45,7 @@ void preserveOhosCompatibleDesign({
   if (legacyApp) {
     final pubspec = File(path.join(generatedPackageDir, 'pubspec.yaml'));
     final text = pubspec.readAsStringSync();
-    final dependencies = (loadYaml(text) as YamlMap)['dependencies'] as YamlMap;
+    final dependencies = decodeYaml(text, path: pubspec.path)['dependencies'] as Map<String, dynamic>;
     final designPackages = [
       'material_ui',
       'cupertino_ui',
@@ -73,7 +73,7 @@ void preserveOhosCompatibleDesign({
     }
     final updated = text.replaceAll(dependencyPattern, '');
     final updatedDependencies =
-        (loadYaml(updated) as YamlMap)['dependencies'] as YamlMap;
+        decodeYaml(updated, path: pubspec.path)['dependencies'] as Map<String, dynamic>;
     if (['material_ui', 'cupertino_ui'].any(updatedDependencies.containsKey)) {
       throw StateError('Design dependencies remain in ${pubspec.path}');
     }

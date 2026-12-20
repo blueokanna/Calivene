@@ -55,7 +55,7 @@ pub fn configure_opinionated_logging(path: &str, verbose: bool) -> Result<(), fe
 
     let prev = std::panic::take_hook();
     std::panic::set_hook(Box::new(move |info| {
-        log::error!("{}", info);
+        log::error!("{info}");
         prev(info);
     }));
 

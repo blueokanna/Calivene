@@ -38,7 +38,7 @@ impl TypeParserWithContext<'_, '_, '_> {
 
         if let PathArguments::Parenthesized(arguments) = &segment.arguments {
             let inputs = (arguments.inputs.iter())
-                .map(|x| self.parse_type(x))
+                .map(|arg| self.parse_type(&arg.ty))
                 .collect::<anyhow::Result<Vec<_>>>()?;
 
             let output = self.parse_dart_fn_output(&arguments.output)?;

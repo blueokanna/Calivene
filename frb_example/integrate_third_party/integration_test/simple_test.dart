@@ -1,14 +1,40 @@
+import 'package:calivene/calivene.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frb_example_integrate_third_party/src/rust/api/media_element.dart';
 import 'package:frb_example_integrate_third_party/src/rust/frb_generated.dart';
 import 'package:frb_example_integrate_third_party/src/rust/third_party/web_audio_api/context.dart';
+import 'package:frb_example_integrate_third_party/src/rust/third_party/web_audio_api/media_recorder.dart';
+import 'package:frb_example_integrate_third_party/src/rust/third_party/web_audio_api/media_streams.dart';
 import 'package:integration_test/integration_test.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async => await RustLib.init());
 
-  test('empty test', () {});
+  test('constructs a recorder with default and explicit WAV options', () async {
+    final stream = await MediaStream.fromTracks(tracks: []);
+    addTearDown(stream.dispose);
+    final recorder = await MediaRecorder.newInstance(stream: stream);
+    addTearDown(recorder.dispose);
+    final options = await MediaRecorderOptions.default_();
+    options.mimeType = 'audio/wav';
+    expect(await MediaRecorder.isTypeSupported(mimeType: options.mimeType), isTrue);
+    final wav = await MediaRecorder.newWithOptions(stream: stream, options: options);
+    addTearDown(wav.dispose);
+    expect(await stream.getTracks(), isEmpty);
+  });
+
+  test('unsupported recording formats return a Dart error', () async {
+    final stream = await MediaStream.fromTracks(tracks: []);
+    addTearDown(stream.dispose);
+    final options = await MediaRecorderOptions.default_();
+    options.mimeType = 'application/octet-stream';
+    await expectLater(
+      MediaRecorder.newWithOptions(stream: stream, options: options),
+      throwsA(isA<AnyhowException>().having((error) => error.message, 'message', contains('application/octet-stream'))),
+    );
+    expect(await stream.getTracks(), isEmpty);
+  });
 }
 
 // Only write this down but do not call it, since the Rust side deliberately

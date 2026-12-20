@@ -13,9 +13,9 @@ import 'package:calivene/calivene_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'context.freezed.dart';
 
-// These functions are ignored because they have generic arguments: `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data_sync`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`
+// These functions are ignored because they have generic arguments: `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data`, `decode_audio_data`, `decode_audio_data`, `decode_audio_data`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `AudioNodeId`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `clone`, `clone`, `drop`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `hash`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `drop`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `hash`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `base`
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<AudioContext>>
@@ -108,9 +108,9 @@ abstract class AudioContext
   /// # Arguments
   ///
   /// * `feedforward` - An array of the feedforward (numerator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   /// * `feedback` - An array of the feedback (denominator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   Future<IirFilterNode> createIirFilter(
       {required List<double> feedforward, required List<double> feedback});
 
@@ -175,6 +175,10 @@ abstract class AudioContext
 
   Future<AudioBuffer> decodeAudioDataSync({required String inputPath});
 
+  static Future<AudioContext> tryNew({required AudioContextOptions options}) =>
+      RustLib.instance.api
+          .webAudioApiContextAudioContextFrbOverrideTryNew(options: options);
+
   /// Returns the `AudioListener` which is used for 3D spatialization
   Future<AudioListener> listener();
 
@@ -201,8 +205,9 @@ abstract class AudioContext
   /// # Panics
   ///
   /// The `AudioContext` constructor will panic when an invalid `sinkId` is provided in the
-  /// `AudioContextOptions`. In a future version, a `try_new` constructor will be introduced that
-  /// never panics.
+  /// `AudioContextOptions`, when the sample rate is outside the valid range [3000.0, 768000.0],
+  /// or when the selected audio backend cannot create or start the output stream. Use
+  /// [`Self::try_new`] to handle these errors without panicking.
   factory AudioContext({required AudioContextOptions options}) =>
       RustLib.instance.api.webAudioApiContextAudioContextNew(options: options);
 
@@ -212,8 +217,13 @@ abstract class AudioContext
   /// by the audio output device.
   Future<double> outputLatency();
 
+  /// Returns an [`AudioPlaybackStats`] instance associated with this `AudioContext`.
+  Future<AudioPlaybackStats> playbackStats();
+
   /// Returns an [`AudioRenderCapacity`] instance associated with an AudioContext.
-  Future<void> renderCapacity();
+  Future<AudioRenderCapacity> renderCapacity();
+
+  Future<int> renderQuantumSize();
 
   /// Resumes the progression of time in an audio context that has previously been
   /// suspended/paused.
@@ -340,9 +350,9 @@ abstract class ConcreteBaseAudioContext
   /// # Arguments
   ///
   /// * `feedforward` - An array of the feedforward (numerator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   /// * `feedback` - An array of the feedback (denominator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   Future<IirFilterNode> createIirFilter(
       {required List<double> feedforward, required List<double> feedback});
 
@@ -391,6 +401,8 @@ abstract class ConcreteBaseAudioContext
 
   /// Inform render thread that this node can act as a cycle breaker
   Future<void> markCycleBreaker({required AudioContextRegistration reg});
+
+  Future<int> renderQuantumSize();
 
   /// The sample rate (in sample-frames per second) at which the `AudioContext` handles audio.
   Future<double> sampleRate();
@@ -461,9 +473,9 @@ abstract class OfflineAudioContext
   /// # Arguments
   ///
   /// * `feedforward` - An array of the feedforward (numerator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   /// * `feedback` - An array of the feedback (denominator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   Future<IirFilterNode> createIirFilter(
       {required List<double> feedforward, required List<double> feedback});
 
@@ -529,6 +541,8 @@ abstract class OfflineAudioContext
           numberOfChannels: numberOfChannels,
           length: length,
           sampleRate: sampleRate);
+
+  Future<int> renderQuantumSize();
 
   /// Resumes the progression of the OfflineAudioContext's currentTime when it has been suspended
   ///
@@ -673,9 +687,9 @@ abstract class BaseAudioContext {
   /// # Arguments
   ///
   /// * `feedforward` - An array of the feedforward (numerator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   /// * `feedback` - An array of the feedback (denominator) coefficients for the transfer function of the IIR filter.
-  /// The maximum length of this array is 20
+  ///   The maximum length of this array is 20
   Future<IirFilterNode> createIirFilter(
       {required List<double> feedforward, required List<double> feedback});
 
@@ -721,6 +735,8 @@ abstract class BaseAudioContext {
 
   /// Returns the `AudioListener` which is used for 3D spatialization
   Future<AudioListener> listener();
+
+  Future<int> renderQuantumSize();
 
   /// The sample rate (in sample-frames per second) at which the `AudioContext` handles audio.
   Future<double> sampleRate();

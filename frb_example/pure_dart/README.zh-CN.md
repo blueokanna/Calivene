@@ -47,6 +47,10 @@ cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
 
 ## 基准测试和浏览器测试
 
+运行 `dart test test/protobuf_benchmark_test.dart`，验证递归消息和字节字段在 Rust 与 Dart 之间往返后是否保持一致。
+
+修改[基准测试协议](benchmark/protobuf/protobuf_for_benchmark.proto)后，在 [benchmark/protobuf](benchmark/protobuf/justfile) 目录运行 `just generate`。请确保 `PATH` 中包含 `protoc`、`protoc-gen-rs` 和 `protoc-gen-dart`。使用 `cargo install protobuf-codegen --version 3.7.2 --locked` 安装与 [Rust 运行时](rust/Cargo.toml) 版本一致的插件。Dart 插件由 `protoc_plugin` 提供。生成命令会更新 Dart 消息和两个 Rust 包的消息代码，并保留各包原有的[模块声明](rust/src/auxiliary/mod.rs)。
+
 在当前目录执行 `dart run bin/simple_benchmark.dart benchmark results.json PrimeNumber`，可测量名称匹配的基准用例。[基准测试程序](benchmark/src/simple_benchmark_main.dart) 依次接收模式、输出路径和可选的正则表达式，并会覆盖指定的 JSON 文件。
 
 在仓库根目录通过 Bash 执行 `bash ./frb_internal test-dart-web --package frb_example/pure_dart`，即可运行[浏览器测试入口](test/dart_web_test_entrypoint.dart)。加上 `--wasm` 可将 Dart 编译为 Wasm。[Web 测试工具](../../frb_utils/lib/src/dart_web_test_utils/run_test.dart) 使用 `wasm-pack` 和安装了 `rust-src`、`wasm32-unknown-unknown` 目标的 Rust nightly 编译原生代码。可通过 `CALIVENE_WASM_TOOLCHAIN` 选择编译器。[CI](../../.github/workflows/ci.yaml) 根据 [Rust 锁文件](rust/Cargo.lock) 中的 `wasm-bindgen` 版本安装匹配的 `wasm-bindgen-cli`。

@@ -43,6 +43,18 @@ mod tests {
     use crate::codegen::ir::mir::ty::structure::MirStructIdent;
     use crate::utils::namespace::{Namespace, NamespacedName};
 
+    #[test]
+    fn synthetic_record_markers_do_not_change_wire_names() {
+        let reference = MirTypeStructRef {
+            ident: MirStructIdent(NamespacedName::new(
+                Namespace::new_raw("crate".to_owned()),
+                "__record__String_String".to_owned(),
+            )),
+            is_exception: false,
+        };
+        assert_eq!(reference.safe_ident(), "record_string_string");
+    }
+
     /// Renders a one-element record as a Rust tuple with a trailing comma.
     #[test]
     fn record_rust_api_type_has_tuple_trailing_comma() {

@@ -11,6 +11,22 @@ fn accepts_the_populated_checkout() {
 }
 
 #[test]
+fn stages_the_codec_without_embedding_dart_build_caches() {
+    let dir = tempfile::tempdir().unwrap();
+    let source = dir.path().join("source");
+    let output = dir.path().join("output");
+    fs::create_dir_all(source.join("build_tool/.dart_tool")).unwrap();
+    fs::write(source.join("build_tool/.dart_tool/test.snapshot"), b"cache").unwrap();
+    fs::write(source.join("build_tool/config.wasm"), b"\0asm\xff").unwrap();
+    stage_cargokit(&source, &output).unwrap();
+    assert!(!output.join("build_tool/.dart_tool").exists());
+    assert_eq!(
+        fs::read(output.join("build_tool/config.wasm")).unwrap(),
+        b"\0asm\xff"
+    );
+}
+
+#[test]
 fn reports_each_missing_submodule_and_how_to_restore_it() {
     for missing in [&[APP_DIR][..], &[PLUGIN_DIR], &[APP_DIR, PLUGIN_DIR]] {
         let manifest_dir = tempfile::tempdir().unwrap();

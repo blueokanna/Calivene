@@ -1,4 +1,6 @@
 @TestOn('browser')
+library;
+
 import 'package:calivene/calivene_for_generated_web.dart';
 import 'package:test/test.dart';
 
@@ -19,6 +21,21 @@ void main() {
 
   test('DCO string decoder rejects JavaScript integer character codes', () {
     expect(() => dcoDecodeString(65.toJS), throwsException);
+  });
+
+  test('DCO decodes JavaScript arrays and preserves Dart lists', () {
+    final values = [1, 2, 3];
+    expect(dcoDecodeList(values.jsify()), values);
+    expect(dcoDecodeList(values), same(values));
+  });
+
+  test('SSE converts JavaScript bytes and preserves Dart buffers', () {
+    final bytes = Uint8List.fromList([0, 255]);
+    expect(maybeDartify(bytes.toJS), isA<Uint8List>().having(
+      (value) => value.toList(), 'bytes', [0, 255],
+    ));
+    expect(maybeDartify(bytes), same(bytes));
+    expect(maybeDartify(null), isNull);
   });
 
   test('CST int64 list encoder emits BigInt64Array', () {

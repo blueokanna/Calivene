@@ -44,10 +44,9 @@ impl TransferClosure<JsValue> {
         data.unshift(&JsValue::from(payload as i32));
         worker
             .post_message_with_transfer(&data, &transfer)
-            .map_err(|err| {
+            .inspect_err(|_| {
                 // post message failed, ownership remains with us.
                 drop(unsafe { Box::from_raw(payload) });
-                err
             })
     }
 }

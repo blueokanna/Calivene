@@ -60,6 +60,51 @@ sdks:
     });
   }
 
+  test('normalizes Flutter app and FFI plugin template constraints once', () {
+    const template = '''
+environment:
+  sdk: ^3.14.0
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8 # app
+  plugin_platform_interface: ^2.0.2
+dev_dependencies:
+  ffi: ^2.1.3
+  ffigen: ^20.1.1
+  other_ffi: ^2.1.3
+''';
+    const expected = '''
+environment:
+  sdk: ^3.11.0
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.9 # app
+  plugin_platform_interface: ^2.1.8
+dev_dependencies:
+  ffi: ^2.2.0
+  ffigen: ^21.0.0
+  other_ffi: ^2.1.3
+''';
+    expect(normalizePubspecYamlText(template), expected);
+    expect(normalizePubspecYamlText(expected), expected);
+    expect(
+      normalizePubspecYamlText(template.replaceFirst('^1.0.8', '^2.0.0')),
+      expected,
+    );
+  });
+
+  test('keeps the standalone runtime on its Dart 3.9-compatible ffigen', () {
+    const runtime = '''
+environment:
+  sdk: ">=3.9.2 <4.0.0"
+dev_dependencies:
+  ffigen: ^20.1.1
+''';
+    expect(normalizePubspecYamlText(runtime), runtime);
+  });
+
   test('preserves prerelease SDK bounds when replacing a mirror URL', () {
     for (final sdk in ['3.10.0-0', '3.11.0-0']) {
       final lock =

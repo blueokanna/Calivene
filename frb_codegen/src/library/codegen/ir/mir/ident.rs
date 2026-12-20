@@ -52,24 +52,23 @@ impl std::fmt::Display for MirIdent {
 }
 
 fn convert_rust_to_c_style(raw: &str) -> String {
-    let mut ans = strip_prefix_rhash(raw).to_owned();
-
-    // match behavior of ffigen
-    if &ans == "async" {
-        "async1".clone_into(&mut ans);
-    }
-    if &ans == "interface" {
-        "interface1".clone_into(&mut ans);
+    let name = strip_prefix_rhash(raw);
+    for (source, target) in cbindgen_keywords::FFIGEN_FIELD_RENAMES {
+        if name == source {
+            return target.to_owned();
+        }
     }
 
-    // match behavior of cbindgen
+    let mut ans = name.to_owned();
     cbindgen_keywords::escape(&mut ans);
 
     ans
 }
 
 fn convert_rust_to_dart_style(raw: &str) -> String {
-    let ans = strip_prefix_rhash(raw).to_case(Case::Camel);
+    let ans = strip_prefix_rhash(raw)
+        .trim_start_matches('_')
+        .to_case(Case::Camel);
 
     dart_keywords::escape(ans)
 }
@@ -92,6 +91,12 @@ mod tests {
         assert_eq!(ident.dart_style(), "customName");
         assert_eq!(ident.style(&Lang::DartLang(DartLang), false), "customName");
         assert_eq!(ident.to_string(), "r#async_name(dart_style=customName)");
+    }
+
+    #[test]
+    fn unused_rust_parameters_keep_their_dart_names() {
+        assert_eq!(MirIdent::new("_arg".into(), None).dart_style(), "arg");
+        assert_eq!(MirIdent::new("__async".into(), None).dart_style(), "async_");
     }
 
     /// Derives Dart and C names safe for reserved keywords.

@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'package:calivene/src/consts.dart';
 import 'package:test/test.dart';
 

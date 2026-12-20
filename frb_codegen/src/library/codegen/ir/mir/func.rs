@@ -156,7 +156,9 @@ impl MirFunc {
         let MirFuncOwnerInfo::Method(method_info) = &self.owner else {
             return None;
         };
-        if method_info.actual_method_name == "new" {
+        if method_info.actual_method_name == "new"
+            || method_info.actual_method_dart_name.as_deref() == Some("new")
+        {
             if method_info.mode == MirFuncOwnerInfoMethodMode::Static
                 && self.mode == MirFuncMode::Sync
             {

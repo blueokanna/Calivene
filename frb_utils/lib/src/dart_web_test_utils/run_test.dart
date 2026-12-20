@@ -77,7 +77,7 @@ Future<void> executeTestWeb(TestWebConfig config) async {
 Handler _createWebSocketHandler({
   required Future<void> Function() closeBrowser,
 }) {
-  return webSocketHandler((channel) async {
+  return webSocketHandler((channel, _) async {
     await for (final mes in channel.stream) {
       try {
         final data = jsonDecode(mes);

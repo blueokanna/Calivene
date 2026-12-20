@@ -12,14 +12,14 @@ categories.workspace = true
 [dependencies]
 anyhow = { workspace = true, optional = true }
 backtrace = { workspace = true, optional = true }
-byteorder = "1.5.0"
+byteorder = "1.5.1"
 calivene_core.workspace = true
-delegate-attr = "0.3.0"
+delegate-attr = "0.3.1"
 calivene_macros = { workspace = true }
-futures = { version = "0.3.29", optional = true }
+futures = { version = "0.3.34", optional = true }
 lazy_static = { workspace = true }
-log = { version = "0.4", optional = true }
-portable-atomic = { version = "1.8.0", optional = true }
+log = { workspace = true, optional = true }
+portable-atomic = { version = "1.15.0", optional = true }
 uuid = { workspace = true, optional = true }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
@@ -32,13 +32,13 @@ tokio = { version = "1.54.2", optional = true, features = [
 ] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
-bytemuck = "1.11.0"
+bytemuck = "1.25.2"
 console_error_panic_hook = { version = "0.1.7", optional = true }
-js-sys = { version = "0.3.69" }
+js-sys = "0.3.107"
 tokio = { version = "1.54.2", optional = true, features = ["sync"] }
-wasm-bindgen = { version = "0.2.92" }
-wasm-bindgen-futures = { version = "0.4.42", optional = true }
-web-sys = { version = "0.3.58", features = [
+wasm-bindgen = "0.2.130"
+wasm-bindgen-futures = { version = "0.4.80", optional = true }
+web-sys = { version = "0.3.107", features = [
     "DedicatedWorkerGlobalScope",
     "MessageEvent",
     "MessagePort",
@@ -51,14 +51,13 @@ web-sys = { version = "0.3.58", features = [
 ] }
 
 [target.'cfg(target_os = "android")'.dependencies]
-android_logger = { version = "0.15", optional = true }
+android_logger = { version = "0.15.1", optional = true }
 
 [target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
 oslog = { version = "0.2.0", optional = true }
 
 [dev-dependencies]
-wasm-bindgen-test = "0.3.32"
-cool_asserts = "2.0.3"
+cool_asserts = "2.0.4"
 
 [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 tokio = { version = "1.54.2", features = ["rt-multi-thread", "sync", "macros"] }

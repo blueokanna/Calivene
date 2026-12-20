@@ -47,6 +47,10 @@ Rerun the tests. Regenerate the [PDE bindings](../pure_dart_pde/README.md) separ
 
 ## Benchmarks and browser tests
 
+Run `dart test test/protobuf_benchmark_test.dart` to verify that recursive messages and byte fields survive a round trip between Rust and Dart.
+
+After editing the [benchmark schema](benchmark/protobuf/protobuf_for_benchmark.proto), run `just generate` in [benchmark/protobuf](benchmark/protobuf/justfile) with `protoc`, `protoc-gen-rs` and `protoc-gen-dart` on `PATH`. Install the Rust plugin with `cargo install protobuf-codegen --version 3.7.2 --locked` to match the [Rust runtime](rust/Cargo.toml). The Dart plugin comes from `protoc_plugin`. The recipe regenerates the Dart messages and both Rust modules, preserving each package’s existing [module declarations](rust/src/auxiliary/mod.rs).
+
 Run `dart run bin/simple_benchmark.dart benchmark results.json PrimeNumber` here to time the matching benchmarks. The [benchmark driver](benchmark/src/simple_benchmark_main.dart) takes a mode, an output path and an optional regular expression. It overwrites the specified JSON file.
 
 From the repository root in Bash, `bash ./frb_internal test-dart-web --package frb_example/pure_dart` runs the [browser entry point](test/dart_web_test_entrypoint.dart). Add `--wasm` to compile Dart to Wasm. The [web runner](../../frb_utils/lib/src/dart_web_test_utils/run_test.dart) builds Rust with `wasm-pack` and a nightly toolchain with `rust-src` and the `wasm32-unknown-unknown` target. Set `CALIVENE_WASM_TOOLCHAIN` to select the compiler. [CI](../../.github/workflows/ci.yaml) matches `wasm-bindgen-cli` to the version in the [Rust lockfile](rust/Cargo.lock).

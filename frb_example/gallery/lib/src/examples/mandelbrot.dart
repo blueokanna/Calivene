@@ -27,11 +27,12 @@ class _MandelbrotPageBodyState extends State<MandelbrotPageBody> {
 
   void start() {
     stop();
-    runner = SimpleRunner(
+    late final SimpleRunner current;
+    current = SimpleRunner(
       minDuration: const Duration(milliseconds: 33),
       () async {
         final watch = Stopwatch()..start();
-        final effectiveSize = (size.round() ~/ numThreads) * numThreads;
+        final effectiveSize = size.round();
         final receivedImage = await drawMandelbrot(
           imageSize: Size(width: effectiveSize, height: effectiveSize),
           zoomPoint: examplePoint,
@@ -40,7 +41,7 @@ class _MandelbrotPageBodyState extends State<MandelbrotPageBody> {
         );
         watch.stop();
 
-        if (mounted) {
+        if (mounted && identical(runner, current)) {
           setState(() {
             image = receivedImage;
             computeTime = watch.elapsed;
@@ -48,6 +49,7 @@ class _MandelbrotPageBodyState extends State<MandelbrotPageBody> {
         }
       },
     );
+    runner = current;
   }
 
   void stop() {

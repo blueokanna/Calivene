@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'dart:async';
 
 import 'package:calivene/src/utils/single_complete_port.dart';

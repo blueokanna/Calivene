@@ -99,7 +99,7 @@ and we demonstrate how to use this trait and implementation in our `calivene` ba
 
 #### External crate
 
-*<external_crate>/calc.rs* : 
+`<external_crate>/calc.rs`
 
 ```rust
 pub trait Calc {

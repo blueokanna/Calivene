@@ -8,7 +8,7 @@ import 'media_streams.dart';
 import 'package:calivene/calivene_for_generated.dart';
 
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `DeviceId`, `MediaDeviceInfoKind`, `MediaDeviceInfo`, `MediaTrackConstraints`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `hash`, `hash`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `hash`, `hash`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `enumerate_devices_sync`
 // These functions are ignored (category: IgnoreBecauseOwnerTyShouldIgnore): `default`, `device_id`, `group_id`, `kind`, `label`
 
@@ -23,6 +23,16 @@ import 'package:calivene/calivene_for_generated.dart';
 ///
 /// This function operates synchronously, which may be undesirable on the control thread. An async
 /// version is currently not implemented.
+///
+/// # Panics
+///
+/// This function will panic when the selected audio backend cannot create or start the input
+/// stream. A public `try_get_user_media_sync` could be added in the future to handle these errors
+/// without panicking, similar to [`AudioContext::try_new`](crate::context::AudioContext::new).
+///
+/// Input streams with more than [`MAX_CHANNELS`](crate::MAX_CHANNELS) are not
+/// supported. A panic will occur when the hardware is unable to serve a stream
+/// with lower channel count.
 ///
 /// # Example
 ///

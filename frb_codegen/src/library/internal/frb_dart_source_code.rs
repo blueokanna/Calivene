@@ -2,7 +2,7 @@ use crate::codegen::generator::wire::rust::spec_generator::codec::pde::entrypoin
     FfiDispatcherMode, generate_ffi_dispatcher_raw,
 };
 use crate::library::commands::cargo_metadata::execute_cargo_metadata;
-use crate::library::commands::cbindgen::{default_config, generate_header_to_file};
+use crate::library::commands::cbindgen::{CbindgenConfig, generate_header_to_file};
 use crate::library::commands::ffigen::{
     FfigenCommandConfig, FfigenCommandConfigHeaders, ffigen_raw,
 };
@@ -13,7 +13,6 @@ use log::{debug, info};
 use std::fs;
 use std::path::Path;
 use strum::IntoEnumIterator;
-use toml_edit::{Array, DocumentMut, value};
 
 pub(crate) fn generate_frb_dart_source_code(repo_base_dir: &Path) -> anyhow::Result<()> {
     generate_frb_rust_cbindgen(repo_base_dir)?;
@@ -35,13 +34,16 @@ fn generate_frb_rust_cbindgen(repo_base_dir: &Path) -> anyhow::Result<()> {
     let contents = fs::read_to_string(&path)? + &extra_code;
     let temp_change_handle = temp_change_file(path, &contents)?;
 
-    let mut config = default_config(concat!(
+    let mut config = CbindgenConfig::new(concat!(
         "typedef struct _Dart_Handle* Dart_Handle;\n",
         "#include \"dart_api.h\"\n",
         "#include \"dart_native_api.h\"",
     ));
-    config["parse"]["expand"]["crates"] = value(["calivene"].into_iter().collect::<Array>());
-    config["export"]["rename"]["DartCObject"] = value("Dart_CObject");
+    config.expand_crate("calivene");
+    config
+        .export
+        .rename
+        .insert("DartCObject".into(), "Dart_CObject");
     cbindgen(&config, repo_base_dir, &dir_frb_rust, "frb_rust")?;
 
     temp_change_handle.restore()?;
@@ -76,17 +78,17 @@ fn generate_allo_isolate_cbindgen(repo_base_dir: &Path) -> anyhow::Result<()> {
         .unwrap();
     let rust_crate_dir = Path::new(&package.manifest_path).parent().unwrap();
 
-    let mut config = default_config(concat!(
+    let mut config = CbindgenConfig::new(concat!(
         "typedef struct _Dart_Handle* Dart_Handle;\n",
         "struct DartCObject;\ntypedef struct DartCObject DartCObject;\n",
         "#include \"dart_api.h\"",
     ));
-    config["export"]["exclude"] = value(["DartCObject"].into_iter().collect::<Array>());
+    config.export.exclude.push("DartCObject");
     cbindgen(&config, repo_base_dir, rust_crate_dir, "allo_isolate")
 }
 
 fn cbindgen(
-    config: &DocumentMut,
+    config: &CbindgenConfig,
     repo_base_dir: &Path,
     rust_crate_dir: &Path,
     name: &str,

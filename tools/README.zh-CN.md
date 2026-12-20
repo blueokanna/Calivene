@@ -33,6 +33,17 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 
 [测试指南](frb_internal/test/README.zh-CN.md)介绍了测试发现规则、测试数据和单独运行的集成测试。运行代码生成、自动修复或发布命令前，请先查看[命令实现](frb_internal/lib/src/makefile_dart/)。这些命令可能改写工作区文件、提交或推送代码，甚至发布软件包。
 
+## 配置编解码
+
+生成器与 [Dart 构建工具](calivene_config/lib/calivene_config.dart) 均使用 NextJson 0.1.6。[Wasm 模块](calivene_config/rust/src/lib.rs) 与生成器共用 [YAML 布局处理逻辑](../frb_codegen/src/library/utils/project_yaml.rs)。Dart 接口要求文档根节点为映射，UTF-8 输入上限为 4 MiB，Wasm 线性内存上限为 64 MiB。YAML 文件应只包含一份文档，多行文本请使用显式块标量。该模块只在构建机上运行。
+
+在仓库根目录执行 `dart tools/calivene_config/rebuild.dart --check`，可逐字节比对分发文件与本地配置包。修改 Rust 适配层、共享 YAML 逻辑或依赖后，使用 Rust 1.88.0 和 `wasm32-unknown-unknown` 目标重新构建并同步模块。
+
+```sh
+dart tools/calivene_config/rebuild.dart
+dart tools/calivene_config/rebuild.dart --check
+```
+
 ## 按平台选择检查项
 
 在对应的主机上，从仓库根目录分别运行下列示例。

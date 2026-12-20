@@ -97,7 +97,7 @@ pub(crate) fn ffigen_raw(config: &FfigenCommandConfig, dart_root: &Path) -> anyh
         &String::from_utf8_lossy(&res.stdout),
         &String::from_utf8_lossy(&res.stderr),
     )? {
-        warn!("{}", warning);
+        warn!("{warning}");
     }
 
     Ok(())
@@ -169,6 +169,12 @@ fn parse_config(args: &FfigenToFileArgs) -> FfigenCommandConfig {
         preamble: "// ignore_for_file: camel_case_types, non_constant_identifier_names, avoid_positional_boolean_parameters, annotate_overrides, constant_identifier_names".to_owned(),
         llvm_path: args.llvm_path.to_owned(),
         compiler_opts: llvm_compiler_opts_list,
+        structs: Some(FfigenStructs {
+            member_rename: BTreeMap::from([(
+                "wire_cst_.*",
+                BTreeMap::from(crate::utils::cbindgen_keywords::FFIGEN_FIELD_RENAMES),
+            )]),
+        }),
         functions: FfigenCommandConfigFunctions {
              rename: args.function_rename.map(|entries| {
                  entries.iter().map(|(key, value)| (key.clone(), value.clone())).collect()
@@ -195,8 +201,16 @@ pub(crate) struct FfigenCommandConfig {
     #[njson(serialize_with = "encode_paths")]
     pub llvm_path: Vec<PathBuf>,
     pub compiler_opts: Vec<String>,
+    #[njson(skip_serializing_if = "Option::is_none")]
+    pub structs: Option<FfigenStructs>,
     pub functions: FfigenCommandConfigFunctions,
     pub ignore_source_errors: bool,
+}
+
+#[derive(Clone, NsonSerialize)]
+#[njson(rename_all = "kebab-case")]
+pub(crate) struct FfigenStructs {
+    member_rename: BTreeMap<&'static str, BTreeMap<&'static str, &'static str>>,
 }
 
 #[derive(Default, Clone, NsonSerialize)]
@@ -346,6 +360,11 @@ Another line"#,
         );
         assert_eq!(value["llvm-path"][1].as_str(), Some("/llvm/two"));
         assert_eq!(value["comments"].as_bool(), Some(false));
+        let renames = &value["structs"]["member-rename"]["wire_cst_.*"];
+        for name in ["async", "interface"] {
+            let field = crate::codegen::ir::mir::ident::MirIdent::new(format!("r#{name}"), None);
+            assert_eq!(renames[name].as_str(), Some(field.c_style().as_str()));
+        }
         assert_eq!(
             value["preamble"].as_str(),
             Some(

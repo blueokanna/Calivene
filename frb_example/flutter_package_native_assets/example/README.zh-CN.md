@@ -6,7 +6,7 @@
 
 ## 运行与测试
 
-使用完整仓库，并按[锁文件](pubspec.lock)选择包含 Dart 3.11 或更高 3.x 版本的 Flutter SDK。[包的构建钩子](../hook/build.dart) 使用 `calivene_hooks` 将 Rust 库作为原生资源打包。请安装 rustup 以使用[指定的 Rust 1.93.1 工具链](../rust/rust-toolchain.toml)。配置目标平台的原生工具链。在当前 `example/` 目录执行以下命令，将 `windows` 换成设备 ID。退出应用后再运行测试。
+使用完整仓库，并按[锁文件](pubspec.lock)选择包含 Dart 3.11 或更高 3.x 版本的 Flutter SDK。[包的构建钩子](../hook/build.dart) 使用 `calivene_hooks` 将 Rust 库作为原生资源打包。请安装 rustup 以使用[指定的 Rust 1.88.0 工具链](../rust/rust-toolchain.toml)。配置目标平台的原生工具链。在当前 `example/` 目录执行以下命令，将 `windows` 换成设备 ID。退出应用后再运行测试。
 
 ```sh
 flutter pub get

@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
 import 'package:calivene/src/platform_types/platform_types.dart';
 import 'package:test/test.dart';

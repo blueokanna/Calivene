@@ -22,11 +22,8 @@ int dcoDecodePrimitiveInt(Object? raw) {
 /// {@macro calivene.only_for_generated_code}
 String dcoDecodeString(Object? raw) {
   if (raw is String) return raw;
-  if (raw is JSAny) {
-    if (raw.typeofEquals('string')) return (raw as JSString).toDart;
-    final dartified = raw.dartify();
-    if (dartified is String) return dartified;
-  }
+  final value = raw.jsify();
+  if (value.isA<JSString>()) return (value as JSString).toDart;
   throw Exception(
     'dcoDecodeString see unexpected type=${raw.runtimeType} value=$raw',
   );
@@ -35,10 +32,8 @@ String dcoDecodeString(Object? raw) {
 /// {@macro calivene.only_for_generated_code}
 List<dynamic> dcoDecodeList(Object? raw) {
   if (raw is List<dynamic>) return raw;
-  if (raw is JSAny) {
-    final dartified = raw.dartify();
-    if (dartified is List<dynamic>) return dartified;
-  }
+  final dartified = maybeDartify(raw);
+  if (dartified is List<dynamic>) return dartified;
   throw Exception(
     'dcoDecodeList see unexpected type=${raw.runtimeType} value=$raw',
   );

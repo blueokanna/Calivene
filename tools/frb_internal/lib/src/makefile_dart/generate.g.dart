@@ -33,8 +33,8 @@ GeneratePackageConfig _$parseGeneratePackageConfigResult(ArgResults result) =>
 
 ArgParser _$populateGeneratePackageConfigParser(ArgParser parser) => parser
   ..addFlag('set-exit-if-changed')
-  ..addFlag('coverage')
-  ..addOption('package');
+  ..addOption('package')
+  ..addFlag('coverage');
 
 final _$parserForGeneratePackageConfig = _$populateGeneratePackageConfigParser(
   ArgParser(),
@@ -58,8 +58,8 @@ GenerateIntegratePackageConfig _$parseGenerateIntegratePackageConfigResult(
 ArgParser _$populateGenerateIntegratePackageConfigParser(ArgParser parser) =>
     parser
       ..addFlag('set-exit-if-changed')
-      ..addFlag('coverage')
       ..addOption('package')
+      ..addFlag('coverage')
       ..addFlag('include-ohos')
       ..addFlag('skip-checked-in-apple-scaffold');
 

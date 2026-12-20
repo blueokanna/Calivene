@@ -1,6 +1,9 @@
 # Calivene
 
-![Calivene](website/static/calivene-mark.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="website/misc/logo_dark.png" />
+  <img src="website/misc/logo.png" alt="Calivene" width="560" />
+</picture>
 
 [简体中文](README.zh-CN.md)
 
@@ -9,6 +12,8 @@ Calivene 1.0.0 generates Dart bindings for Rust libraries. It provides synchrono
 ## Build from source
 
 The Edition 2024 workspace requires Rust 1.88 or later. The Dart runtime requires Dart 3.9.2 or later. Install `cargo-expand` for binding generation. Projects using `full_dep: true` also require the `cbindgen` executable and a Clang installation usable by Dart's `ffigen`.
+
+CargoKit requires Dart 3.11 or later on the build host. The Native Assets hook requires Dart 3.10 or later. The generator uses NextJson for JSON, YAML and TOML. CargoKit bundles [NextJson as WebAssembly](tools/README.md#configuration-codec) to read configuration and select precompiled libraries without installing Rust or Node.js. Building native libraries from source requires Rust.
 
 ```sh
 cargo +1.88.0 check --workspace --locked
@@ -34,6 +39,8 @@ For x86-64, use `ohos-x64`. Build each architecture in a clean output directory 
 
 CargoKit and Native Assets both produced unsigned ARM64 and x86-64 release HAPs with Flutter `3.41.9+ohos-1.0.4`. For each HAP, the selected ABI's packaged Rust machine code matched the Rust 1.88.0 build. Running on a device requires signing and a target visible to `hdc`. [HarmonyOS setup](website/docs/guides/miscellaneous/harmony-os.md) · [Device smoke test](tools/manual_tests/ohos-device-smoke.md)
 
+The tested Native Assets configuration resolves `code_assets` 1.2.1, `hooks` 2.0.2, and `native_toolchain_rust` 1.0.4+0 with the OHOS Flutter SDK's `meta` 1.17.0 pin. Each Native Assets HAP contains the Rust library for its selected ABI. Both CargoKit HAPs also contain the other ABI's Rust library.
+
 The [Rust UI counter](frb_example/rust_ui_counter/README.md) also has a verified unsigned ARM64 release build. Its integration test checks state updates and disposal. Packaging checks alone cannot establish device behavior.
 
 ## WebAssembly
@@ -55,7 +62,9 @@ Use `calivene::tzcraft::{Ticks, Date, CivilDateTime, Duration}` for time and `ca
 
 Calivene's Cargo workspace has no Chrono or Serde dependencies. The optional C header workflow invokes cbindgen as a separate tool.
 
-`calivene::wire::BinaryCodec` writes into caller-owned storage and supports borrowed decoding. Its limits cover bytes, collection length, nesting, value count, and decode work. `JsonCodec` bounds JSON input size and decode depth. In Dart, asynchronous SSE byte lists and aligned typed lists can share the message buffer. Synchronous results copy list data before Rust frees the FFI buffer. Unaligned typed lists use a copy where required by Dart's typed data API.
+`calivene::wire::BinaryCodec` writes into caller-owned storage and supports borrowed decoding. Its limits cover bytes, collection length, nesting, value count, and decode work. `JsonCodec` bounds JSON input size and decode depth. In Dart, asynchronous SSE byte lists and aligned typed lists can share the message buffer. Synchronous results copy list data before Rust frees the FFI buffer. Unaligned typed lists use a copy where required by Dart's typed data API. SSE writes byte-backed 64-bit lists into the outgoing buffer in one bulk copy.
+
+A synchronous SSE benchmark on Windows with Dart 3.14.2 AOT and Rust 1.88.0 sent 128 signed and 128 unsigned lists of 1 MiB each through the bridge and back. Median time fell from 4.12 s to 0.90 s, and median peak process RSS fell from 54.0 MiB to 50.5 MiB. The comparison used three processes per implementation and seven timed samples per process.
 
 ## Structured diagnostics
 
@@ -66,7 +75,7 @@ The portable crate uses `core` and `alloc`. The generator requires a host filesy
 ## Verification
 
 ```sh
-cargo +1.88.0 install cbindgen --version 0.28.0 --locked
+cargo +1.88.0 install cbindgen --version 0.29.4 --locked
 cargo +1.88.0 test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
 cargo +1.88.0 check --locked -p calivene_core --target thumbv6m-none-eabi
@@ -75,4 +84,4 @@ dart pub get
 dart test
 ```
 
-Calivene is distributed under the MIT license. The repository preserves upstream copyright and contributor attribution. [License](LICENSE) · [Contributor records](.all-contributorsrc) · [Individual credits](.all-contributors-custom.yaml)
+Calivene is distributed under Apache-2.0. The repository includes the license notices for inherited code. [Apache-2.0 license](LICENSE) 

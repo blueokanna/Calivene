@@ -10,7 +10,7 @@ import 'package:calivene_internal/src/makefile_dart/release.dart';
 import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:calivene_internal/src/utils/misc_utils.dart';
-import 'package:yaml/yaml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 part 'lint.g.dart';
 
@@ -151,7 +151,7 @@ Future<void> lintDartVersion() async {
   final path = FrbDartCodeVersionInfo.kPath;
   final actualText = File(path).readAsStringSync();
   final version =
-      loadYaml(
+      decodeYaml(
             File('${exec.pwd}frb_dart/pubspec.yaml').readAsStringSync(),
           )['version']!
           as String;

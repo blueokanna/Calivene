@@ -53,17 +53,23 @@ fn run_with_frb_aware(
     .into_owned())
 }
 
-/// Decode `#[doc = "frb_encoded(...)"]`, usually produced as a side-effect of cargo-expand.
+/// Restore item and parameter attributes after `cargo expand`.
 fn decode_macro_frb_encoded_comments(code: &str) -> Cow<'_, str> {
     lazy_static! {
-        static ref PATTERN: Regex =
-            Regex::new(r##"#\[doc =[\s\n]*"frb_encoded\(([\s\S]*?)\)"\]"##).unwrap();
+        static ref PATTERN: Regex = Regex::new(concat!(
+            r#"#\[(?:doc\s*=\s*"frb_encoded\(([^"]*)\)""#,
+            r#"|allow\(\s*reason\s*=\s*"frb_encoded\(([^"]*)\)"\s*,?\s*\))\]"#,
+        ))
+        .unwrap();
     }
 
     PATTERN.replace_all(code, |captures: &Captures| {
-        let hex_str = captures.get(1).unwrap().as_str();
-        let decoded_str = String::from_utf8(hex::decode(hex_str).unwrap()).unwrap();
-        decoded_str.to_string()
+        let hex_str = captures
+            .get(1)
+            .or_else(|| captures.get(2))
+            .unwrap()
+            .as_str();
+        String::from_utf8(hex::decode(hex_str).unwrap()).unwrap()
     })
 }
 
@@ -265,6 +271,19 @@ mod tests {
         let code = "#[doc =\n \"frb_encoded(666f6f)\"]";
 
         assert_eq!(decode_macro_frb_encoded_comments(code), "foo");
+    }
+
+    #[test]
+    fn decodes_parameter_metadata_without_rewriting_lint_reasons() {
+        let attr = "#[frb(default = 42)]";
+        let code = format!(
+            "#[allow(unused, reason = \"keep\")] fn f(#[allow(reason =\n \"frb_encoded({})\")] x: i32) {{}}",
+            hex::encode(attr)
+        );
+        assert_eq!(
+            decode_macro_frb_encoded_comments(&code),
+            "#[allow(unused, reason = \"keep\")] fn f(#[frb(default = 42)] x: i32) {}"
+        );
     }
 
     /// Borrows the original code when no encoded macro comment is present.

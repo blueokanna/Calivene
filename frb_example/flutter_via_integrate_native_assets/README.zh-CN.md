@@ -6,7 +6,7 @@
 
 ## 运行与验证
 
-[应用清单](pubspec.yaml) 允许 Dart `^3.11.0`。[锁文件](pubspec.lock)已使用 Flutter OHOS 3.41.9 所带的 Dart 3.11.5 解析。安装 rustup 和目标平台的原生工具链。[Rust 工具链文件](rust/rust-toolchain.toml) 指定了 Rust 1.93.1。请在完整仓库的当前目录执行以下命令。将 `windows` 换成 `flutter devices` 列出的原生设备 ID，退出应用后再运行测试。
+[应用清单](pubspec.yaml) 允许 Dart `^3.11.0`。[锁文件](pubspec.lock)已使用 Flutter OHOS 3.41.9 所带的 Dart 3.11.5 解析。安装 rustup 和目标平台的原生工具链。[Rust 工具链文件](rust/rust-toolchain.toml) 指定了 Rust 1.88.0。请在完整仓库的当前目录执行以下命令。将 `windows` 换成 `flutter devices` 列出的原生设备 ID，退出应用后再运行测试。
 
 ```sh
 flutter pub get

@@ -2,15 +2,9 @@ import 'dart:io';
 
 import 'package:path/path.dart' as path;
 
-// build_cli 2.3 requires Dart >=3.12, while frb_dart still allows 3.9.2, so
-// pub stays on 2.2.13. That release clashes with source_helper 1.4's
-// toStringNonNullable extension.
-const _kBuildCliDependency =
-    '  build_cli: ^2.2.5\n'
-    '  source_helper: ">=1.3.10 <1.4.0"';
-const _kDisabledBuildCliDependency =
-    '  # Temporarily remove before https://github.com/kevmoo/build_cli/issues/168 is fixed\n'
-    '  # build_cli: ^2.2.5';
+// Only internal generation runs on a recent enough SDK for build_cli 2.3.
+const _kBuildCliDependency = 'build_cli: ^2.3.2';
+const _kDisabledBuildCliDependency = '  # $_kBuildCliDependency';
 const _kBuildCliPackages = ['frb_dart', 'frb_utils'];
 
 Future<void> withBuildCliEnabled({
@@ -34,10 +28,11 @@ Future<void> withBuildCliEnabled({
   try {
     for (final entry in originalContents.entries) {
       entry.key.writeAsStringSync(
-        entry.value!.replaceFirst(
-          _kDisabledBuildCliDependency,
-          _kBuildCliDependency,
-        ),
+        entry.value!
+            .replaceFirst(_kDisabledBuildCliDependency, '  $_kBuildCliDependency')
+            // Only ffigen 23 shares build_cli's cli_util dependency. Keep
+            // ffigen 20 for normal development with the Dart 3.9 runtime.
+            .replaceFirst('  ffigen: ^20.1.1', '  ffigen: ^23.0.0'),
       );
     }
     await action();

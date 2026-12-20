@@ -4,7 +4,6 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
-
 import 'package:calivene/calivene_for_generated.dart';
 
 Future<int> minimalAdder({required int a, required int b}) =>

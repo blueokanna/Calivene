@@ -5,7 +5,7 @@ import 'package:glob/glob.dart';
 import 'package:calivene_internal/src/utils/codecov_transformer.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
-import 'package:yaml/yaml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 class CodecovCoverageSummary {
   final int coveredLines;
@@ -117,8 +117,8 @@ CodecovIgnoreMatcher loadCodecovIgnoreMatcher(String? configPath) {
     return const CodecovIgnoreMatcher(patterns: []);
   }
 
-  final raw = loadYaml(File(effectiveConfigPath).readAsStringSync()) as YamlMap;
-  final patterns = (raw['ignore'] as YamlList? ?? const [])
+  final raw = decodeYaml(File(effectiveConfigPath).readAsStringSync(), path: effectiveConfigPath);
+  final patterns = (raw['ignore'] as List? ?? const [])
       .map((item) => item.toString())
       .toList();
   return CodecovIgnoreMatcher(patterns: patterns);
@@ -188,10 +188,7 @@ dynamic mergeCodecovValues({
 
   if (_isCoveredHitCount(existingHitCount) ||
       _isCoveredHitCount(incomingHitCount)) {
-    return [
-      if (existingHitCount != null) existingHitCount,
-      if (incomingHitCount != null) incomingHitCount,
-    ].reduce((a, b) => a > b ? a : b);
+    return [?existingHitCount, ?incomingHitCount].reduce((a, b) => a > b ? a : b);
   }
 
   if (_isMissedHitCount(existingHitCount) ||

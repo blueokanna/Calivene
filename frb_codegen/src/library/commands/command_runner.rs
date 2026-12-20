@@ -194,8 +194,7 @@ pub(crate) fn execute_command<'a>(
     }
 
     debug!(
-        "execute command: bin={} args={:?} current_dir={:?} cmd={:?}",
-        bin, args_display, current_dir, cmd
+        "execute command: bin={bin} args={args_display:?} current_dir={current_dir:?} cmd={cmd:?}"
     );
 
     let stream_output = should_stream_command_output(options.stream_output, log::max_level());
@@ -218,8 +217,7 @@ pub(crate) fn execute_command<'a>(
             // We do not care about details of this message
             // frb-coverage:ignore-start
             warn!(
-                "See keywords such as `error` in command output. Maybe there is a problem? command={:?} stdout={:?}",
-                cmd, stdout
+                "See keywords such as `error` in command output. Maybe there is a problem? command={cmd:?} stdout={stdout:?}"
             );
             // frb-coverage:ignore-end
         }

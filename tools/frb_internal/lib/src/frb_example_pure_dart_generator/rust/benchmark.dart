@@ -64,21 +64,15 @@ fn create_binary_tree(depth: i32, name: &str) -> BenchmarkBinaryTreeTwinNormal {
 }
 
 fn create_binary_tree_protobuf(depth: i32, name: &str) -> BinaryTreeProtobuf {
-    if depth == 0 {
-        BinaryTreeProtobuf {
-            name: name.to_owned(),
-            left: protobuf::SingularPtrField::none(),
-            right: protobuf::SingularPtrField::none(),
-            ..Default::default()
-        }
-    } else {
-        BinaryTreeProtobuf {
-            name: name.to_owned(),
-            left: protobuf::SingularPtrField::some(create_binary_tree_protobuf(depth - 1, name)),
-            right: protobuf::SingularPtrField::some(create_binary_tree_protobuf(depth - 1, name)),
-            ..Default::default()
-        }
+    let mut node = BinaryTreeProtobuf {
+        name: name.to_owned(),
+        ..Default::default()
+    };
+    if depth > 0 {
+        node.left = protobuf::MessageField::some(create_binary_tree_protobuf(depth - 1, name));
+        node.right = protobuf::MessageField::some(create_binary_tree_protobuf(depth - 1, name));
     }
+    node
 }
 
 fn create_binary_tree_map<T>(creator: impl Fn(i32, &str) -> T) -> HashMap<i32, T> {

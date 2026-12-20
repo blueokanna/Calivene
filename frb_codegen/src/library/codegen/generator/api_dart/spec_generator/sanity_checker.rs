@@ -21,7 +21,7 @@ pub(crate) fn sanity_check_class_name_duplicates(
         );
 
         if std::env::var(SKIP_ENV_VAR).is_ok() {
-            warn!("{}", message);
+            warn!("{message}");
         } else {
             bail!("{message} Temporarily set `{SKIP_ENV_VAR}=1` to inspect the generated code.");
         }

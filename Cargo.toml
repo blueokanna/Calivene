@@ -24,7 +24,7 @@ resolver = "3"
 version = "1.0.0"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "Apache-2.0"
 description = "Calivene generates Dart and Flutter bindings for Rust APIs"
 repository = "https://github.com/blueokanna/Calivene"
 keywords = ["flutter", "dart", "ffi", "code-generation", "bindings"]
@@ -32,9 +32,12 @@ categories = ["development-tools::ffi"]
 
 [workspace.dependencies]
 allo-isolate = { version = "0.1.27", features = ["anyhow"] }
-#allo-isolate = { git = "https://github.com/shekohex/allo-isolate", features = ["anyhow"] }
-anyhow = "1.0.103"
-lazy_static = "1.4.0"
+anyhow = "1.0.105"
+lazy_static = "1.5.1"
+log = "0.4.35"
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.10", features = ["full", "extra-traits"] }
 uuid = "1.26.1"
 backtrace = "0.3.77"
 calivene_core = { path = "calivene_core", version = "=1.0.0" }

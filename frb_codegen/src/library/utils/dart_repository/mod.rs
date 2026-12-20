@@ -4,86 +4,27 @@
 //! and beware that Cargo and Dart interpret semantic versioning differently:
 //! see this upstream PR #605 for more information.
 
-use anyhow::{Context, anyhow, bail};
-use nextjson::formats::{Yaml, decode_with};
-use nextjson::{Map, NsonDeserialize, Number, Value};
+pub(crate) use crate::utils::project_yaml::decode_project_yaml;
+use anyhow::Context;
+use nextjson::NsonDeserialize;
 use std::fs;
 use std::path::Path;
-use yaml_rust2::{Yaml as YamlNode, YamlLoader};
 
 pub(crate) mod dart_repo;
 pub(crate) mod dart_toolchain;
 pub(crate) mod pubspec;
 pub(crate) mod version_converter;
 
-pub(crate) fn decode_project_yaml<T: for<'de> NsonDeserialize<'de>>(
-    source: &[u8],
-) -> anyhow::Result<T> {
-    // NextJson 0.1.6 rejects some valid YAML layout, including a final key
-    // with an implicit null value. Keep the YAML front end compatible with
-    // existing Dart projects while decoding the application schema in NextJson.
-    match decode_with::<T, _>(source, Yaml) {
-        Ok(value) => Ok(value),
-        Err(nextjson_error) => {
-            let source = std::str::from_utf8(source)?;
-            let documents =
-                YamlLoader::load_from_str(source).map_err(|_| anyhow!("{nextjson_error}"))?;
-            let value = match documents.as_slice() {
-                [] => Value::Null,
-                [document] => yaml_to_value(document)?,
-                _ => bail!("expected one YAML document"),
-            };
-            nextjson::from_value(value).map_err(|error| anyhow!("{error}"))
-        }
-    }
-}
-
-fn yaml_to_value(node: &YamlNode) -> anyhow::Result<Value> {
-    Ok(match node {
-        YamlNode::Null => Value::Null,
-        YamlNode::Boolean(value) => Value::Bool(*value),
-        YamlNode::Integer(value) => Value::Number((*value).into()),
-        YamlNode::Real(_) => node
-            .as_f64()
-            .and_then(Number::from_f64)
-            .map_or(Value::Null, Value::Number),
-        YamlNode::String(value) => Value::String(value.clone()),
-        YamlNode::Array(values) => Value::Array(
-            values
-                .iter()
-                .map(yaml_to_value)
-                .collect::<anyhow::Result<_>>()?,
-        ),
-        YamlNode::Hash(mapping) => {
-            let mut object = Map::with_capacity(mapping.len());
-            for (key, value) in mapping {
-                let key = match key {
-                    YamlNode::String(key) => key.clone(),
-                    YamlNode::Boolean(key) => key.to_string(),
-                    YamlNode::Integer(key) => key.to_string(),
-                    YamlNode::Real(key) => key.clone(),
-                    _ => bail!("YAML mapping keys must be strings or scalar values"),
-                };
-                if object.insert(key, yaml_to_value(value)?).is_some() {
-                    bail!("duplicate YAML mapping key after conversion to a string");
-                }
-            }
-            Value::Object(object)
-        }
-        YamlNode::Alias(_) | YamlNode::BadValue => bail!("invalid YAML value"),
-    })
-}
-
 pub(crate) fn get_dart_package_name(dart_root: &Path) -> anyhow::Result<String> {
-    let pubspec_path = dart_root.join("pubspec.yaml");
-    let pubspec_yaml: Value = decode_project_yaml(&fs::read(&pubspec_path)?)
-        .with_context(|| format!("Cannot parse {}", pubspec_path.display()))?;
-    Ok(pubspec_yaml
-        .get("name")
-        .context("no name field")?
-        .as_str()
-        .context("cannot be str")?
-        .to_owned())
+    #[derive(NsonDeserialize)]
+    struct Package {
+        name: String,
+    }
+    let path = dart_root.join("pubspec.yaml");
+    let package: Package = decode_project_yaml(&fs::read(&path)?)
+        .map_err(crate::utils::nson::json_error)
+        .with_context(|| format!("Cannot parse {}", path.display()))?;
+    Ok(package.name)
 }
 
 #[cfg(test)]

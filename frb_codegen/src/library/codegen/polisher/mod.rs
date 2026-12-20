@@ -77,8 +77,11 @@ fn ensure_dependencies(
     needs_freezed: bool,
     needs_json_serializable: bool,
 ) -> anyhow::Result<()> {
+    if !needs_freezed && !needs_json_serializable {
+        return Ok(());
+    }
+    let repo = DartRepository::from_path(&config.dart_root)?;
     if needs_freezed {
-        let repo = DartRepository::from_path(&config.dart_root)?;
         repo.has_specified_and_installed("freezed", DartDependencyMode::Dev, &ANY_REQUIREMENT)?;
         repo.has_specified_and_installed(
             "freezed_annotation",
@@ -93,7 +96,6 @@ fn ensure_dependencies(
     }
 
     if needs_json_serializable {
-        let repo = DartRepository::from_path(&config.dart_root)?;
         repo.has_specified_and_installed(
             "json_annotation",
             DartDependencyMode::Main,

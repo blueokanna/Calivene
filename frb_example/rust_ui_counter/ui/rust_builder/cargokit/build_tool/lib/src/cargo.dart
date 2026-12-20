@@ -1,10 +1,10 @@
-/// This is copied from Cargokit (which is the official way to use it currently)
-/// Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md
+// This is copied from Cargokit (which is the official way to use it currently)
+// Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md
 
 import 'dart:io';
 
+import 'package:calivene_config/calivene_config.dart';
 import 'package:path/path.dart' as path;
-import 'package:toml/toml.dart';
 
 class ManifestException {
   ManifestException(this.message, {required this.fileName});
@@ -28,13 +28,12 @@ class CrateInfo {
   final String packageName;
 
   static CrateInfo parseManifest(String manifest, {final String? fileName}) {
-    final toml = TomlDocument.parse(manifest);
-    final package = toml.toMap()['package'];
-    if (package == null) {
+    final package = decodeToml(manifest, path: fileName)['package'];
+    if (package is! Map) {
       throw ManifestException('Missing package section', fileName: fileName);
     }
     final name = package['name'];
-    if (name == null) {
+    if (name is! String || name.isEmpty) {
       throw ManifestException('Missing package name', fileName: fileName);
     }
     return CrateInfo(packageName: name);

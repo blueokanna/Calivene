@@ -58,9 +58,9 @@ pub(crate) fn compute_effective_path(path: &Path, replacements: &HashMap<&str, &
 }
 
 pub(crate) fn replace_file_content(content: &[u8], replacements: &HashMap<&str, &str>) -> Vec<u8> {
-    match String::from_utf8(content.to_owned()) {
-        Ok(string_content) => replace_string_content(&string_content, replacements).into_bytes(),
-        Err(e) => e.into_bytes(),
+    match std::str::from_utf8(content) {
+        Ok(text) => replace_string_content(text, replacements).into_bytes(),
+        Err(_) => content.to_vec(),
     }
 }
 
@@ -68,7 +68,9 @@ pub(crate) fn replace_string_content(content: &str, replacements: &HashMap<&str,
     let mut result = content.to_string();
 
     for (key, value) in replacements {
-        result = result.replace(key, value);
+        if result.contains(key) {
+            result = result.replace(key, value);
+        }
     }
 
     result
@@ -82,8 +84,7 @@ mod tests {
     use std::fs;
     use std::path::{Path, PathBuf};
 
-    const TEMPLATE_DIR: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/cargokit/app");
+    const TEMPLATE_DIR: Dir<'static> = include_dir!("$OUT_DIR/cargokit/app");
 
     /// Replaces placeholders in a path without changing its path structure.
     #[test]

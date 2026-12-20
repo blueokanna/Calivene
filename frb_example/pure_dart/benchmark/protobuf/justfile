@@ -1,9 +1,8 @@
-generate:
-    just generate-rust
-    just generate-dart
+generate: generate-rust generate-dart
 
 generate-rust:
-    protoc --rust_out=../../rust/src/auxiliary protobuf_for_benchmark.proto
+    protoc --rs_out=gen_mod_rs=false:../../rust/src/auxiliary protobuf_for_benchmark.proto
+    protoc --rs_out=gen_mod_rs=false:../../../pure_dart_pde/rust/src/auxiliary protobuf_for_benchmark.proto
 
 generate-dart:
     protoc --dart_out=../src/protobuf_for_benchmark protobuf_for_benchmark.proto

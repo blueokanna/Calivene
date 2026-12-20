@@ -71,7 +71,7 @@ impl MirTypeTrait for MirTypeEnumRef {
     }
 
     fn safe_ident(&self) -> String {
-        self.ident.0.name.to_case(Case::Snake)
+        self.ident.0.name.remove_empty().to_case(Case::Snake)
     }
 
     fn rust_api_type(&self) -> String {

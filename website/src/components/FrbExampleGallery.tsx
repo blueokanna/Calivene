@@ -1,6 +1,16 @@
 import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
+declare const _flutter: {
+    loader: {
+        loadEntrypoint(options: {
+            onEntrypointLoaded(initializer: {
+                initializeEngine(options: {hostElement: Element}): Promise<{runApp(): Promise<void>}>;
+            }): Promise<void>;
+        }): void;
+    };
+};
+
 export default function ExampleGallery() {
     const scripts = [useBaseUrl('demo/enable-threads.js'), useBaseUrl('demo/flutter.js')];
     return (
@@ -27,10 +37,9 @@ class FlutterInitializer extends React.Component<{scripts: string[]}> {
         window.addEventListener("load", function () {
             _flutter.loader.loadEntrypoint({
                 onEntrypointLoaded: async function (engineInitializer) {
-                    let appRunner = await engineInitializer.initializeEngine({
-                        // Pass a reference to "div#flutter_host" into the Flutter engine.
-                        hostElement: document.querySelector("#flutter_host")
-                    });
+                    const hostElement = document.querySelector('#flutter_host');
+                    if (!hostElement) return;
+                    const appRunner = await engineInitializer.initializeEngine({hostElement});
                     await appRunner.runApp();
                     that.setState({loading: false})
                 }

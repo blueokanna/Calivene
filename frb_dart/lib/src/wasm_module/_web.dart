@@ -21,7 +21,8 @@ Future<void> initializeWasmModule({
 
   final jsObject = web.window.getProperty(wasmBindgenName.toJS) as JSObject;
   final wasmBindgen = _JSWasmBindgen(jsObject);
-  await wasmBindgen('${root}_bg.wasm'.toJS).toDart;
+  final options = JSObject()..setProperty('module_or_path'.toJS, '${root}_bg.wasm'.toJS);
+  await wasmBindgen(options).toDart;
 }
 
 void _ensureCrossOriginIsolated() {

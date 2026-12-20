@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'package:calivene/src/cli/build_web/entrypoint.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';

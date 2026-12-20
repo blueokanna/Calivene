@@ -28,6 +28,9 @@ class Int64List extends TypedList<BigInt, int> {
   Int64List.fromHostBytes($data.Uint8List bytes)
     : this.raw($data.Int64List.sublistView(bytes));
 
+  /// {@macro calivene.internal}
+  $data.Uint8List? get hostBytes => $data.Uint8List.sublistView(inner);
+
   @override
   int outer2inner(Object? value) {
     if (value is BigInt) return value.toInt();
@@ -78,6 +81,9 @@ class Uint64List extends TypedList<BigInt, int> {
   /// Views aligned bytes containing unsigned integers in host byte order.
   Uint64List.fromHostBytes($data.Uint8List bytes)
     : this.raw($data.Uint64List.sublistView(bytes));
+
+  /// {@macro calivene.internal}
+  $data.Uint8List? get hostBytes => $data.Uint8List.sublistView(inner);
 
   static final _maxI64b = BigInt.from(0x7FFFFFFFFFFFFFFF);
   static const _minI64 = 0x8000000000000000;

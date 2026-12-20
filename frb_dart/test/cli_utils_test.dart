@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'dart:io';
 
 import 'package:calivene/src/cli/cli_utils.dart';
@@ -29,6 +31,10 @@ void main() {
     } finally {
       await temporaryDirectory.delete(recursive: true);
     }
+  });
+
+  test('resolves a relative test entry point from the package root', () async {
+    expect(await findDartPackageDirectory('test'), Directory.current.path);
   });
 
   test('findDartPackageDirectory reports a missing package root', () async {

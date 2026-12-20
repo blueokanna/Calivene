@@ -1,10 +1,14 @@
-use crate::components::encoder::create_frb_encoded_comment;
+use crate::components::encoder::{create_frb_encoded_comment, create_frb_encoded_parameter};
 use proc_macro2::*;
 
 // This is surely executed - otherwise how can one use any `#[frb]` macro
 // but coverage tool does not think so, possibly because it is done in build time
 // frb-coverage:ignore-start
 pub(crate) fn convert_frb_attr_to_encoded_form(item: TokenStream) -> TokenStream {
+    convert_group(item, Delimiter::None)
+}
+
+fn convert_group(item: TokenStream, delimiter: Delimiter) -> TokenStream {
     item.into_iter()
         .scan(None, |pound, tok| {
             use TokenTree as TT;
@@ -15,17 +19,19 @@ pub(crate) fn convert_frb_attr_to_encoded_form(item: TokenStream) -> TokenStream
                 }
                 (Some(_), TT::Group(group)) if is_frb_bracket(group) => {
                     _ = pound.take();
-                    Some(create_frb_encoded_comment(&format!(
-                        "#[{}]",
-                        group.stream()
-                    )))
+                    let attribute = format!("#[{}]", group.stream());
+                    Some(if delimiter == Delimiter::Parenthesis {
+                        create_frb_encoded_parameter(&attribute)
+                    } else {
+                        create_frb_encoded_comment(&attribute)
+                    })
                 }
                 (_, TT::Group(group)) => Some(
                     [
                         pound.take(),
                         Some(TT::Group(Group::new(
                             group.delimiter(),
-                            convert_frb_attr_to_encoded_form(group.stream()),
+                            convert_group(group.stream(), group.delimiter()),
                         ))),
                     ]
                     .into_iter()

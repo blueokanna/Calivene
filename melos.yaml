@@ -4,12 +4,13 @@ repository: https://github.com/blueokanna/Calivene
 packages:
   - frb_dart
   - frb_hooks
-  - frb_example/**
+  - frb_example/*
+  - frb_example/*/example
+  - frb_example/*/rust_builder
+  - frb_example/*/ui
+  - frb_example/*/ui/rust_builder
   - frb_utils
   - tools/frb_internal
-
-ignore:
-  - '**/cargokit/build_tool'
 
 ide:
   intellij:

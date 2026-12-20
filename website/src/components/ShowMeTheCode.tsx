@@ -107,7 +107,9 @@ export default function ShowMeTheCode() {
         ;
 }
 
-const SectionTitle = ({children, color}) => {
+type ColoredProps = React.PropsWithChildren<{color: string}>;
+
+const SectionTitle = ({children}: ColoredProps) => {
     return <h2>{children}</h2>
     // return <div style={{
     //     // position: 'absolute',
@@ -127,7 +129,7 @@ const SectionTitle = ({children, color}) => {
     // </div>
 }
 
-const Comment = ({children, color}) => {
+const Comment = ({children, color}: ColoredProps) => {
     return (
         <span style={{
             // color: color,
@@ -167,10 +169,7 @@ const Comment = ({children, color}) => {
 //     )
 // }
 
-const MyMark = ({
-                    children, color,
-                    ...rest
-                }) => {
+const MyMark = ({children, color}: ColoredProps) => {
     return (
         <>
             <span style={{background: color}}>{children}</span>

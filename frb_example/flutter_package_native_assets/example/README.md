@@ -6,7 +6,7 @@ This Flutter app consumes [`flutter_package_native_assets`](../lib/flutter_packa
 
 ## Run and test
 
-Use the full checkout and a Flutter SDK with Dart 3.11 or later in the 3.x series to match the [lockfile](pubspec.lock). The [package hook](../hook/build.dart) uses `calivene_hooks` to bundle the Rust library as a Native Asset. Install rustup for the [pinned Rust 1.93.1 toolchain](../rust/rust-toolchain.toml). Configure the native tools for your target. From this `example/` directory, replace `windows` with the device ID and quit the app before running the test.
+Use the full checkout and a Flutter SDK with Dart 3.11 or later in the 3.x series to match the [lockfile](pubspec.lock). The [package hook](../hook/build.dart) uses `calivene_hooks` to bundle the Rust library as a Native Asset. Install rustup for the [pinned Rust 1.88.0 toolchain](../rust/rust-toolchain.toml). Configure the native tools for your target. From this `example/` directory, replace `windows` with the device ID and quit the app before running the test.
 
 ```sh
 flutter pub get

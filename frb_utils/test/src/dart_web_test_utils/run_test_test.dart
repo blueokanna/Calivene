@@ -80,7 +80,7 @@ void main() {
     test('reports failure when the wasm module loader is missing', () async {
       final result = Completer<bool>();
       final handler = Cascade().add(
-        webSocketHandler((channel) {
+        webSocketHandler((channel, _) {
           channel.stream.listen((message) {
             final decoded = jsonDecode(message as String);
             if (decoded is Map && decoded.containsKey(kTestResultKey)) {

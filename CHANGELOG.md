@@ -724,7 +724,7 @@ The entries below predate Calivene. Version numbers, issue numbers and credits r
 
 ## 1.82.0
 
-* Support for Result<T, E> with exception throwing on Dart (thanks @lattice0, @SiongSng, @JustSimplyKyle)
+* Support for `Result<T, E>` with exception throwing on Dart (thanks @lattice0, @SiongSng, @JustSimplyKyle)
 * Fix invalid sdk spec syntax #1331 (thanks @aran)
 * Document some common android fixes #1335 (thanks @powpingdone)
 * Add support of `Vec<bool>` (thanks @NightFeather0615)

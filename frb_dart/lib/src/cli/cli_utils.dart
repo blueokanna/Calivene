@@ -19,7 +19,7 @@ Never bail([String? message]) {
 
 /// {@macro calivene.internal}
 Future<String> findDartPackageDirectory(String startingDir) async {
-  var tentativeDir = Directory(startingDir);
+  var tentativeDir = Directory(startingDir).absolute;
   while (!_isRootDir(tentativeDir)) {
     if (await File(
       tentativeDir.uri.resolve('pubspec.yaml').toFilePath(),

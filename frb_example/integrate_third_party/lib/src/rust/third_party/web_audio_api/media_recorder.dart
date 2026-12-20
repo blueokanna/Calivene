@@ -3,33 +3,50 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
+import '../../api/override_web_audio_api.dart';
 import '../../frb_generated.dart';
 import '../web_audio_api.dart';
 import 'media_streams.dart';
-import 'node.dart';
 import 'package:calivene/calivene_for_generated.dart';
 
 // These functions are ignored because they have generic arguments: `set_ondataavailable`, `set_onerror`, `set_onstop`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `MediaRecorderInner`, `RecordedData`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`, `fmt`, `fmt`, `fmt`
+
+// Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<Blob>>
+abstract class Blob implements RustOpaqueInterface, BlobExt {
+  Uint8List get data;
+
+  set data(Uint8List data);
+
+  Future<String> type();
+
+  /// Returns the size of the byte sequence in number of bytes
+  Future<int> size();
+}
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<BlobEvent>>
-abstract class BlobEvent implements RustOpaqueInterface {
+abstract class BlobEvent implements RustOpaqueInterface, BlobEventExt {
   Uint8List get blob;
 
   Event get event;
 
-  double get timecode;
+  String get mimeType;
 
-  set blob(Uint8List blob);
+  set blob(List<int> blob);
 
   set event(Event event);
 
   set timecode(double timecode);
+
+  /// Move the recording bytes out of this event without cloning the payload.
+  Future<Uint8List> takeBlob();
+
+  double get timecode;
 }
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<MediaRecorder>>
-abstract class MediaRecorder implements RustOpaqueInterface {
+abstract class MediaRecorder implements RustOpaqueInterface, MediaRecorderExt {
   Future<void> clearOndataavailable();
 
   Future<void> clearOnerror();
@@ -37,12 +54,24 @@ abstract class MediaRecorder implements RustOpaqueInterface {
   Future<void> clearOnstop();
 
   // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
-  /// Creates a new `MediaRecorder` object, given a [`MediaStream`] to record.
-  ///
-  /// Only supports WAV file format currently.
   static Future<MediaRecorder> newInstance({required MediaStream stream}) =>
       RustLib.instance.api
-          .webAudioApiMediaRecorderMediaRecorderNew(stream: stream);
+          .webAudioApiMediaRecorderMediaRecorderFrbOverrideNew(stream: stream);
+
+  /// A static method which returns a true or false value indicating if the given MIME media type
+  /// is supported.
+  static Future<bool> isTypeSupported({required String mimeType}) => RustLib
+      .instance.api
+      .webAudioApiMediaRecorderMediaRecorderIsTypeSupported(mimeType: mimeType);
+
+  static Future<MediaRecorder> newWithOptions(
+          {required MediaStream stream,
+          required MediaRecorderOptions options}) =>
+      RustLib.instance.api.webAudioApiMediaRecorderMediaRecorderNewWithOptions(
+          stream: stream, options: options);
+
+  Future<void> setOnDataAvailable(
+      {required FutureOr<void> Function(BlobEvent) callback});
 
   /// Begin recording media
   ///
@@ -52,4 +81,14 @@ abstract class MediaRecorder implements RustOpaqueInterface {
   Future<void> start();
 
   Future<void> stop();
+}
+
+// Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<MediaRecorderOptions>>
+abstract class MediaRecorderOptions implements RustOpaqueInterface {
+  String get mimeType;
+
+  set mimeType(String mimeType);
+
+  static Future<MediaRecorderOptions> default_() => RustLib.instance.api
+      .webAudioApiMediaRecorderMediaRecorderOptionsDefault();
 }

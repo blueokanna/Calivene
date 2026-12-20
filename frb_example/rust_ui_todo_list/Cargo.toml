@@ -2,6 +2,8 @@
 name = "rust_lib_frb_example_rust_ui_todo_list"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
+resolver = "3"
 
 [lib]
 crate-type = ["cdylib", "staticlib"]

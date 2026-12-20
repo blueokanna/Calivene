@@ -26,16 +26,21 @@ $DuplicatorModeCopyWith<DuplicatorMode> get copyWith => _$DuplicatorModeCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DuplicatorMode&&const DeepCollectionEquality().equals(other.components, components));
+  final _this = this as DuplicatorMode;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DuplicatorMode&&const DeepCollectionEquality().equals(other.components, _this.components));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(components));
+int get hashCode {
+  final _this = this as DuplicatorMode;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.components));
+}
 
 @override
 String toString() {
-  return 'DuplicatorMode(components: $components)';
+  final _this = this as DuplicatorMode;
+  return 'DuplicatorMode(components: ${_this.components})';
 }
 
 
@@ -222,16 +227,18 @@ _$DuplicatorModeCopyWith<_DuplicatorMode> get copyWith => __$DuplicatorModeCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DuplicatorMode&&const DeepCollectionEquality().equals(other._components, _components));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DuplicatorMode&&const DeepCollectionEquality().equals(other.components, _components));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_components));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_components));
+}
 
 @override
 String toString() {
-  return 'DuplicatorMode(components: $components)';
+    return 'DuplicatorMode(components: $components)';
 }
 
 

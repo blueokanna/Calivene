@@ -11,7 +11,6 @@ use crate::utils::basic_code::general_code::GeneralDartCode;
 use crate::utils::namespace::NamespacedName;
 use itertools::Itertools;
 use std::collections::HashMap;
-use strum::IntoEnumIterator;
 
 pub type MirStructPool = HashMap<MirStructIdent, MirStruct>;
 pub type MirEnumPool = HashMap<MirEnumIdent, MirEnum>;
@@ -76,32 +75,17 @@ impl MirPack {
 /// Some information derivable from `MirPack`, but may be expensive to compute,
 /// so we compute once and cache them.
 pub(crate) struct MirPackComputedCache {
-    // pub(crate) distinct_input_types: Vec<MirType>,
-    // pub(crate) distinct_output_types: Vec<MirType>,
     pub(crate) distinct_types: Vec<MirType>,
-    pub(crate) distinct_types_for_codec: HashMap<CodecMode, Vec<MirType>>,
+    pub(crate) cst_types: Vec<MirType>,
 }
 
 impl MirPackComputedCache {
     pub fn compute(mir_pack: &MirPack) -> Self {
-        // let distinct_input_types = mir_pack.distinct_types(true, false);
-        // let distinct_output_types = mir_pack.distinct_types(false, true);
-        let distinct_types = mir_pack.distinct_types(None);
-        let distinct_types_for_codec = CodecMode::iter()
-            .map(|codec| {
-                (
-                    codec,
-                    mir_pack.distinct_types(Some(Box::new(move |codec_mode_pack| {
-                        codec_mode_pack.all().contains(&codec)
-                    }))),
-                )
-            })
-            .collect();
         Self {
-            // distinct_input_types,
-            // distinct_output_types,
-            distinct_types,
-            distinct_types_for_codec,
+            distinct_types: mir_pack.distinct_types(None),
+            cst_types: mir_pack.distinct_types(Some(Box::new(|modes| {
+                modes.all().contains(&CodecMode::Cst)
+            }))),
         }
     }
 }
@@ -240,28 +224,16 @@ mod tests {
         assert_eq!(functions[0].name.rust_style(false), "implemented");
     }
 
-    /// Collects sorted unique types and applies codec-mode filters to functions and extras.
     #[test]
-    fn collects_distinct_types_for_each_codec_mode() {
-        let cache = MirPackComputedCache::compute(&pack());
-
+    fn collects_distinct_types_for_functions_and_extras_in_either_direction() {
+        let mut pack = pack();
+        let cache = MirPackComputedCache::compute(&pack);
         assert_eq!(idents(cache.distinct_types), ["i_32", "u_8", "unit"]);
-        assert_eq!(
-            idents(cache.distinct_types_for_codec[&CodecMode::Cst].clone()),
-            ["i_32", "unit"]
-        );
-        assert_eq!(
-            idents(cache.distinct_types_for_codec[&CodecMode::Dco].clone()),
-            ["i_32", "unit"]
-        );
-        assert_eq!(
-            idents(cache.distinct_types_for_codec[&CodecMode::Sse].clone()),
-            ["i_32", "u_8", "unit"]
-        );
-        assert_eq!(
-            idents(cache.distinct_types_for_codec[&CodecMode::Pde].clone()),
-            ["i_32", "u_8", "unit"]
-        );
+        assert_eq!(idents(cache.cst_types), ["i_32", "unit"]);
+
+        pack.extra_types_all[0].codec_mode_pack.rust2dart = CodecMode::Cst;
+        let cache = MirPackComputedCache::compute(&pack);
+        assert_eq!(idents(cache.cst_types), ["i_32", "u_8", "unit"]);
     }
 
     fn struct_ref(is_exception: bool) -> MirType {

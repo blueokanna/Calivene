@@ -45,8 +45,7 @@ BigInt jsBigIntToDartBigInt(Object? raw) {
 
 /// {@macro calivene.internal}
 Object? maybeDartify(Object? object) {
-  if (object is JSAny) {
-    return object.dartify();
-  }
-  return object;
+  // Dart lists and typed data have already crossed the interop boundary.
+  if (object is List) return object;
+  return object.jsify().dartify();
 }

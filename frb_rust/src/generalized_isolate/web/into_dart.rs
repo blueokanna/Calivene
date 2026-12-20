@@ -55,7 +55,7 @@ impl IntoDart for Vec<uuid::Uuid> {
 #[cfg(feature = "backtrace")]
 impl IntoDart for backtrace::Backtrace {
     fn into_dart(self) -> DartAbi {
-        format!("{:?}", self).into_dart()
+        format!("{self:?}").into_dart()
     }
 }
 

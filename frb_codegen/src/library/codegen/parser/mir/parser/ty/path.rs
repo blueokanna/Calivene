@@ -9,7 +9,9 @@ use syn::{Path, QSelf, TypePath};
 impl TypeParserWithContext<'_, '_, '_> {
     pub(crate) fn parse_type_path(&mut self, type_path: &TypePath) -> anyhow::Result<MirType> {
         match &type_path {
-            TypePath { qself: None, path } => self.parse_type_path_core(type_path, path),
+            TypePath {
+                qself: None, path, ..
+            } => self.parse_type_path_core(type_path, path),
             // This branch simply halts the generator with an error message, so we do not test it
             // frb-coverage:ignore-start
             TypePath {

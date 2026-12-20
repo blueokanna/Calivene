@@ -9,7 +9,7 @@ import 'package:calivene_internal/src/makefile_dart/misc.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
-import 'package:yaml/yaml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 List<Command<void>> createCommands() {
   return [
@@ -259,7 +259,7 @@ List<String> _uninitializedSubmodulePaths(String status) => status
     .map((line) => line.trim().split(RegExp(r'\s+'))[1])
     .toList();
 
-String getFrbDartVersion() => loadYaml(
+String getFrbDartVersion() => decodeYaml(
   File('${exec.pwd}frb_dart/pubspec.yaml').readAsStringSync(),
 )['version'];
 

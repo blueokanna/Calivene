@@ -6,10 +6,10 @@ use log::{debug, warn};
 use nextjson::NsonDeserialize;
 use semver::{Comparator, Op};
 use semver::{Version, VersionReq};
-use std::collections::BTreeMap;
 use std::convert::TryFrom;
 use std::fmt::Display;
 use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
 
 /// represents a dart / flutter repository
 pub(crate) struct DartRepository {
@@ -17,6 +17,8 @@ pub(crate) struct DartRepository {
     pub(crate) toolchain: DartToolchain,
     pub(crate) workspace_root: PathBuf,
     pub(crate) is_workspace: bool,
+    manifest: PubspecYaml,
+    lock: OnceLock<anyhow::Result<PubspecLock>>,
 }
 
 impl DartRepository {
@@ -24,13 +26,13 @@ impl DartRepository {
         debug!("Guessing toolchain the runner is run into");
 
         let filename = DartToolchain::manifest_filename();
-        let manifest_path = path.join(filename).to_owned();
+        let manifest_path = path.join(filename);
         let manifest_file: PubspecYaml = read_file_and_parse_yaml(path, filename)?;
-
-        let toolchain = if option_map_contains(
-            &manifest_file.dependencies,
-            &DartToolchain::Flutter.to_string(),
-        ) {
+        let toolchain = if manifest_file
+            .dependencies
+            .as_ref()
+            .is_some_and(|deps| deps.contains_key("flutter"))
+        {
             DartToolchain::Flutter
         } else {
             DartToolchain::Dart
@@ -56,6 +58,8 @@ impl DartRepository {
             toolchain,
             workspace_root,
             is_workspace,
+            manifest: manifest_file,
+            lock: OnceLock::new(),
         })
     }
 
@@ -87,13 +91,11 @@ impl DartRepository {
     ) -> anyhow::Result<()> {
         let at = &self.at;
         debug!("Checking presence of {package} in {manager} at {at:?}");
-        let manifest_file: PubspecYaml =
-            read_file_and_parse_yaml(at, DartToolchain::manifest_filename())?;
         let deps = match manager {
-            DartDependencyMode::Main => manifest_file.dependencies.unwrap_or_default(),
-            DartDependencyMode::Dev => manifest_file.dev_dependencies.unwrap_or_default(),
+            DartDependencyMode::Main => &self.manifest.dependencies,
+            DartDependencyMode::Dev => &self.manifest.dev_dependencies,
         };
-        if !deps.contains_key(package) {
+        if !deps.as_ref().is_some_and(|deps| deps.contains_key(package)) {
             Err(error_missing_dep(package, manager, requirement))?;
         }
         Ok(())
@@ -135,7 +137,11 @@ impl DartRepository {
             return Ok(());
         }
 
-        let lock_file: PubspecLock = read_file_and_parse_yaml(at, filename)?;
+        let lock_file = self
+            .lock
+            .get_or_init(|| read_file_and_parse_yaml(at, filename))
+            .as_ref()
+            .map_err(|error| anyhow!("{error:#}"))?;
         let dependency = lock_file.packages.get(package);
         let version = match dependency {
             Some(dependency) => {
@@ -307,24 +313,13 @@ fn prerelease_is_after_stable_lower_bound(version: &Version, comparator: &Compar
     ) && version_components > comparator_components
 }
 
-fn read_file(at: &Path, filename: &str) -> anyhow::Result<String> {
-    let file = at.join(filename);
-    if !file.exists() {
-        bail!("missing {filename} in {at:?}");
-    }
-    let content = std::fs::read_to_string(file)
-        .with_context(|| format!("unable to read {filename} in {at:?}"))?;
-    Ok(content)
-}
-
 fn read_file_and_parse_yaml<T: for<'de> NsonDeserialize<'de>>(
     at: &Path,
     filename: &str,
 ) -> anyhow::Result<T> {
-    let file = read_file(at, filename)?;
-    let file: T = decode_project_yaml(file.as_bytes())
-        .map_err(|e| anyhow!("Unable to parse {filename} in {at:?}: {e:#}"))?;
-    Ok(file)
+    let file = std::fs::read(at.join(filename))
+        .with_context(|| format!("unable to read {filename} in {at:?}"))?;
+    decode_project_yaml(&file).map_err(|e| anyhow!("Unable to parse {filename} in {at:?}: {e}"))
 }
 
 fn determine_workspace_root(manifest_file: &PubspecYaml, manifest_path: &Path) -> Option<PathBuf> {
@@ -367,14 +362,6 @@ fn search_for_pubspec_starting_at(in_dir: &Path) -> Option<(PubspecYaml, PathBuf
         }
     } else {
         in_dir.parent().and_then(search_for_pubspec_starting_at)
-    }
-}
-
-fn option_map_contains<K: Ord, V>(map: &Option<BTreeMap<K, V>>, key: &K) -> bool {
-    if let Some(map) = map.as_ref() {
-        map.contains_key(key)
-    } else {
-        false
     }
 }
 

@@ -1,5 +1,4 @@
 use crate::codegen::config::internal_config::ControllerInternalConfig;
-use crate::utils::path_utils::path_to_string;
 use itertools::Itertools;
 use log::{debug, warn};
 use notify::{RecommendedWatcher, RecursiveMode};
@@ -32,7 +31,7 @@ fn run_watch(
 ) -> anyhow::Result<()> {
     let (_watcher, fs_change_rx) = create_fs_watcher(watching_paths, exclude_paths.to_owned())?;
 
-    for _i in 0..max_count {
+    for pass in 0..max_count {
         if let Err(e) = run_inner() {
             // We do not care about the warning message
             // frb-coverage:ignore-start
@@ -40,17 +39,17 @@ fn run_watch(
             // frb-coverage:ignore-end
         }
 
+        if pass + 1 == max_count {
+            break;
+        }
         println!(
             "Watching file changes on {}...",
-            (watching_paths.iter())
-                .map(|p| path_to_string(p).unwrap_or_default())
-                .join(", ")
+            watching_paths
+                .iter()
+                .map(|path| path.display())
+                .format(", ")
         );
-
-        // If `recv` call ends, then we see at least one change
         fs_change_rx.recv()?;
-        // Drain all other file changes
-        while fs_change_rx.try_recv().is_ok() {}
     }
 
     Ok(())
@@ -62,7 +61,8 @@ fn create_fs_watcher(
 ) -> anyhow::Result<(Debouncer<RecommendedWatcher>, Receiver<()>)> {
     // ref: https://github.com/notify-rs/notify/blob/main/examples/monitor_raw.rs
 
-    let (tx, rx) = std::sync::mpsc::channel();
+    // One pending notification is enough to request a fresh generation pass.
+    let (tx, rx) = std::sync::mpsc::sync_channel(1);
 
     let mut debouncer = new_debouncer(
         // Should not be too large, otherwise an event is only sent at the end of the interval
@@ -70,14 +70,10 @@ fn create_fs_watcher(
         move |event: DebounceEventResult| {
             if is_event_interesting(&event, &exclude_paths) {
                 debug!("See interesting file change: {event:?}");
-                tx.send(()).unwrap()
-                // This bracket is weirdly not covered
-                // frb-coverage:ignore-start
+                let _ = tx.try_send(());
             }
-            // frb-coverage:ignore-end
         },
-    )
-    .unwrap();
+    )?;
 
     for path in watching_paths {
         debouncer.watcher().watch(path, RecursiveMode::Recursive)?;
@@ -87,13 +83,16 @@ fn create_fs_watcher(
 }
 
 fn is_event_interesting(event: &DebounceEventResult, exclude_paths: &[PathBuf]) -> bool {
-    if let Ok(event) = event {
-        (event.iter())
-            .map(|e| e.path.clone())
-            .all(|p| !exclude_paths.contains(&p.canonicalize().unwrap_or(p.clone())))
-    } else {
-        false
-    }
+    event.as_ref().is_ok_and(|events| {
+        events.iter().any(|event| {
+            !exclude_paths.contains(&event.path)
+                && (exclude_paths.is_empty()
+                    || !event
+                        .path
+                        .canonicalize()
+                        .is_ok_and(|path| exclude_paths.contains(&path)))
+        })
+    })
 }
 
 #[cfg(test)]
@@ -124,10 +123,12 @@ mod tests {
             &|| {
                 let mut run_inner_count = run_inner_count.lock().unwrap();
                 *run_inner_count += 1;
-                fs::write(
-                    (temp_dir.path().join("my_folder")).join(format!("{run_inner_count}.txt")),
-                    "content",
-                )?;
+                if *run_inner_count == 1 {
+                    fs::write(
+                        temp_dir.path().join("my_folder").join("input.rs"),
+                        "content",
+                    )?;
+                }
                 Ok(())
             },
         )?;
@@ -171,6 +172,13 @@ mod tests {
             }])
         };
 
+        let mut mixed = event(excluded_path.clone()).unwrap();
+        mixed.extend(event(included_path.clone()).unwrap());
+        assert!(is_event_interesting(
+            &Ok(mixed),
+            std::slice::from_ref(&excluded_path)
+        ));
+        assert!(!is_event_interesting(&Ok(vec![]), &[]));
         assert!(is_event_interesting(
             &event(included_path),
             std::slice::from_ref(&excluded_path)

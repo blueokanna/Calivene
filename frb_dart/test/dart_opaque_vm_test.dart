@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'dart:ffi';
 
 import 'package:calivene/src/dart_opaque/dart_opaque.dart';

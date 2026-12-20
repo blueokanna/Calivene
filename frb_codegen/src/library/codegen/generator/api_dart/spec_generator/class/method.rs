@@ -258,11 +258,17 @@ fn generate_method_name(
     if default_constructor_mode.is_some() {
         "newInstance".to_owned()
     } else {
-        (method_info.actual_method_dart_name.as_ref())
-            .map(|x| x.to_case(Case::Camel))
-            .unwrap_or(dart_keywords::escape(
-                method_info.actual_method_name.to_case(Case::Camel),
-            ))
+        method_info.actual_method_dart_name.as_ref().map_or_else(
+            || {
+                dart_keywords::escape(
+                    method_info
+                        .actual_method_name
+                        .trim_start_matches('_')
+                        .to_case(Case::Camel),
+                )
+            },
+            |name| name.trim_start_matches('_').to_case(Case::Camel),
+        )
     }
 }
 
@@ -433,6 +439,22 @@ mod tests {
                 None
             )),
             vec!["that"]
+        );
+    }
+
+    #[test]
+    fn overridden_async_constructor_avoids_dart_new_keyword() {
+        let mut func = constructor_func();
+        func.mode = crate::codegen::ir::mir::func::MirFuncMode::Normal;
+        let info = method_info(
+            MirFuncOwnerInfoMethodMode::Static,
+            "frb_override_new",
+            Some("new"),
+        );
+        func.owner = MirFuncOwnerInfo::Method(info.clone());
+        assert_eq!(
+            generate_method_name(&info, func.default_constructor_mode()),
+            "newInstance"
         );
     }
 

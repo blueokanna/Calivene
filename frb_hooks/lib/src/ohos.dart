@@ -81,8 +81,7 @@ extension on CaliveneNativeAssetsBuilder {
       args,
       workingDirectory: crate.path,
       environment: {
-        if (env['NIX_FRB_RUSTUP_TOOLCHAIN'] case final toolchain?)
-          'RUSTUP_TOOLCHAIN': toolchain,
+        'RUSTUP_TOOLCHAIN': ?env['NIX_FRB_RUSTUP_TOOLCHAIN'],
         ...extraCargoEnvironmentVariables,
         ...environment,
       },

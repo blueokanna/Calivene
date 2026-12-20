@@ -111,9 +111,9 @@ RUN cargo install wasm-pack --version 0.15.1 --locked
 # Install extra CLI tools used by internal generation and coverage workflows
 # Pin cargo-expand to keep its Rust requirement compatible with this image.
 RUN cargo install cargo-expand --version 1.0.127 --locked && \
-    cargo install cbindgen --version 0.28.0 --locked && \
+    cargo install cbindgen --version 0.29.4 --locked && \
     cargo install cargo-llvm-cov --version 0.6.24 --locked && \
-    npm install -g all-contributors-cli "yarn@${YARN_VERSION}"
+    npm install -g "yarn@${YARN_VERSION}"
 
 # Install Chromium for web tests (headless testing). Google Chrome does not
 # provide Linux arm64 builds yet, and Ubuntu's chromium-browser package is snap.
@@ -155,7 +155,6 @@ RUN flutter --version && \
     cargo llvm-cov --version && \
     gh --version && \
     wasm-pack --version && \
-    all-contributors --version && \
     "${CHROME_BIN}" --version && \
     (chromedriver --version || { \
         [ "$(dpkg --print-architecture)" = "arm64" ] \

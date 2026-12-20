@@ -54,8 +54,15 @@ impl Config {
             return Ok(None);
         };
         debug!("Found config file {location}");
-        let raw: Config =
-            decode_project_yaml(&bytes).with_context(|| format!("Could not parse {location}"))?;
+        let raw: Config = if path.extension().is_some_and(|ext| ext == "json")
+            && bytes.trim_ascii_start().starts_with(b"{")
+        {
+            nextjson::from_slice(&bytes)
+        } else {
+            decode_project_yaml(&bytes)
+        }
+        .map_err(crate::utils::nson::json_error)
+        .with_context(|| format!("Could not parse {location}"))?;
         let base_dir = path_to_string(path.parent().context("no parent")?)?;
         Ok(Some(raw.with_base_dir(base_dir)))
     }
@@ -74,6 +81,7 @@ impl Config {
             return Ok(None);
         };
         let needle: Needle = decode_project_yaml(&bytes)
+            .map_err(crate::utils::nson::json_error)
             .with_context(|| format!("Could not parse the 'calivene' entry in {location}"))?;
         Ok(needle.data)
     }

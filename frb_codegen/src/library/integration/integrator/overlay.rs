@@ -29,6 +29,7 @@ pub(super) fn material_import_for_project(
     };
     let pubspec_path = app_root.join("pubspec.yaml");
     let pubspec: nextjson::Value = decode_project_yaml(&std::fs::read(&pubspec_path)?)
+        .map_err(crate::utils::nson::json_error)
         .with_context(|| format!("Cannot parse {}", pubspec_path.display()))?;
     if pubspec["dependencies"].get("material_ui").is_some() {
         return Ok("import 'package:material_ui/material_ui.dart';");
@@ -182,8 +183,6 @@ fn modify_file(
     integration_backend: IntegrationBackend,
     comment_out_files: Option<&[String]>,
 ) -> Option<(PathBuf, Vec<u8>)> {
-    let src = replace_file_content(reference_content, replacements);
-
     if let Some(existing_content) = existing_content {
         if let (Some(file_name), Some(files)) = (
             target_path.file_name().and_then(|e| e.to_str()),
@@ -193,7 +192,7 @@ fn modify_file(
                 return comment_out_existing_file_and_write_template(
                     existing_content,
                     target_path,
-                    &src,
+                    &replace_file_content(reference_content, replacements),
                 );
             }
         }
@@ -205,6 +204,13 @@ fn modify_file(
         // frb-coverage:ignore-end
     }
 
+    if target_path
+        .ancestors()
+        .any(|p| p.ends_with("cargokit/build_tool/calivene_config"))
+    {
+        return Some((target_path, reference_content.to_vec()));
+    }
+    let src = replace_file_content(reference_content, replacements);
     if target_path.iter().contains(&OsStr::new("cargokit")) {
         if let Some(comments) = compute_cargokit_comments(&target_path) {
             return Some((target_path, [comments.as_bytes(), &src].concat()));
@@ -310,17 +316,18 @@ fn filter_file(
 }
 
 fn compute_cargokit_comments(path: &Path) -> Option<String> {
-    if [".gitignore"].contains(&file_name(path)) {
+    if file_name(path) == ".gitignore" {
         return None;
     }
 
     let comment_leading = match file_extension(path) {
-        "dart" | "gradle" | "" => "///",
+        "dart" => "//",
+        "gradle" | "" => "///",
         "md" => return None,
         "yaml" | "toml" => "#",
         // Do not add prelude for `sh`, since it can contain things like `#!/bin/bash`
         // which must be at first line
-        "lock" | "cmake" | "sh" | "ps1" | "cmd" => return None,
+        "lock" | "cmake" | "sh" | "ps1" | "cmd" | "wasm" => return None,
         // frb-coverage:ignore-start
         ext => unreachable!("unexpected file extension for path={:?} ext={}", path, ext),
         // frb-coverage:ignore-end
@@ -356,10 +363,8 @@ impl TemplateDirs {
         include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/shared/app");
     const SHARED_PLUGIN: Dir<'static> =
         include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/shared/plugin");
-    const CARGOKIT_APP: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/cargokit/app");
-    const CARGOKIT_PLUGIN: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/cargokit/plugin");
+    const CARGOKIT_APP: Dir<'static> = include_dir!("$OUT_DIR/cargokit/app");
+    const CARGOKIT_PLUGIN: Dir<'static> = include_dir!("$OUT_DIR/cargokit/plugin");
     const NATIVE_ASSETS_SHARED: Dir<'static> =
         include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/native_assets/shared");
     const NATIVE_ASSETS_PLUGIN: Dir<'static> =
@@ -521,7 +526,7 @@ mod tests {
         assert!(
             String::from_utf8(dart.1)
                 .unwrap()
-                .starts_with("/// This is copied from Cargokit")
+                .starts_with("// This is copied from Cargokit")
         );
 
         let shell = modify_file(
@@ -612,6 +617,34 @@ mod tests {
             assert!(main.contains("import 'package:material_ui/material_ui.dart';"));
             assert!(!main.contains("import 'package:flutter/material.dart';"));
 
+            if integration_backend == IntegrationBackend::Cargokit {
+                let tool = temp_dir.path().join(present_paths[0]);
+                let build_tool = tool.parent().unwrap();
+                assert!(
+                    build_tool
+                        .parent()
+                        .unwrap()
+                        .join("run_build_tool.dart")
+                        .is_file()
+                );
+                let package = build_tool.join("calivene_config");
+                let embedded = backend_template_dir(integration_backend, template).unwrap();
+                for file in [
+                    "lib/calivene_config.wasm",
+                    "lib/calivene_config.dart",
+                    "pubspec.yaml",
+                ] {
+                    let path = package.join(file);
+                    let bytes = std::fs::read(&path).unwrap();
+                    let original = embedded
+                        .get_file(path.strip_prefix(temp_dir.path()).unwrap())
+                        .unwrap();
+                    assert!(bytes == original.contents(), "altered {file}");
+                    if file.ends_with(".wasm") {
+                        assert!(bytes.starts_with(b"\0asm\x01\0\0\0"));
+                    }
+                }
+            }
             for path in present_paths {
                 assert!(temp_dir.path().join(path).is_file(), "missing {path}");
             }

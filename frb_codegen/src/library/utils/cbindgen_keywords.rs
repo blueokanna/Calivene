@@ -1,3 +1,7 @@
+// FFigen 23 stopped escaping these contextual keywords. Keep the same field names on older SDKs.
+pub(crate) const FFIGEN_FIELD_RENAMES: [(&str, &str); 2] =
+    [("async", "async1"), ("interface", "interface1")];
+
 // copied from https://github.com/mozilla/cbindgen/blob/ca78140c01518a655355f84da1f3872939123b66/src/bindgen/reserved.rs
 pub(crate) fn escape(rust_identifier: &mut String) {
     if RESERVED_KEYWORDS

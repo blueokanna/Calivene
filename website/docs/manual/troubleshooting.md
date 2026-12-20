@@ -183,8 +183,8 @@ calivene is compatible with both old and new Flutter. If you see error like `Flu
 
 ## Cargokit compatibility with Flutter
 
-* To match Flutter <3.32.0: use Cargokit by copy-pasting into `rust_builder/carogkit` before the https://github.com/irondash/cargokit/commit/9b878b73cdcc8e8e00b3094257eefa4143af24f1 commit
-* To match Flutter >=3.32.0: use Cargokit after that commit or just use it
+* To match Flutter `<3.32.0`: use Cargokit by copy-pasting into `rust_builder/cargokit` before the https://github.com/irondash/cargokit/commit/9b878b73cdcc8e8e00b3094257eefa4143af24f1 commit
+* To match Flutter `>=3.32.0`: use Cargokit after that commit or just use it
 * Or change by yourself like https://github.com/irondash/cargokit/pull/118
 
 Related issue: upstream issue #2802

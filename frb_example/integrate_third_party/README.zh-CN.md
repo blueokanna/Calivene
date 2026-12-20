@@ -14,7 +14,7 @@ flutter devices
 flutter test integration_test/simple_test.dart -d windows
 ```
 
-[CargoKit 构建插件](rust_builder/README.zh-CN.md) 负责编译 Rust 库。[测试文件](integration_test/simple_test.dart) 在 `setUpAll` 中初始化 `RustLib`，注册的测试体为空。文件中的两个示例函数演示了音频节点连接和媒体控制，编译时会检查其类型，测试时不会调用。测试通过只说明初始化成功，运行时无需音频文件或播放设备。
+[CargoKit 构建插件](rust_builder/README.zh-CN.md) 负责编译 Rust 库。[集成测试](integration_test/simple_test.dart) 使用空媒体流，分别以默认选项和显式 WAV 选项创建 `web-audio-api` 1.8 录制器。传入不支持的 MIME 类型时，Dart 应收到 `AnyhowException`，原媒体流仍应可用。测试不录制或播放音频，无需音频设备。
 
 ## 查看与修改接口
 

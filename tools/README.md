@@ -33,6 +33,17 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 
 See the [test guide](frb_internal/test/README.md) for discovery, fixtures and the separate integration test. Browse the [command implementations](frb_internal/lib/src/makefile_dart/) before running generation, autofix or release commands. They can rewrite the checkout, commit, push or publish packages.
 
+## Configuration codec
+
+The generator and [Dart build tools](calivene_config/lib/calivene_config.dart) use NextJson 0.1.6. The [Wasm module](calivene_config/rust/src/lib.rs) shares the generator's [YAML layout handling](../frb_codegen/src/library/utils/project_yaml.rs). The Dart API accepts a mapping at the document root, limits UTF-8 input to 4 MiB and caps Wasm linear memory at 64 MiB. Use a single YAML document and explicit block scalars for multiline text. The module runs on the build host only.
+
+Run `dart tools/calivene_config/rebuild.dart --check` from the repository root to compare the bundled files with the local package. After changing the Rust adapter, shared YAML code or dependencies, rebuild and distribute the module with Rust 1.88.0 and the `wasm32-unknown-unknown` target.
+
+```sh
+dart tools/calivene_config/rebuild.dart
+dart tools/calivene_config/rebuild.dart --check
+```
+
 ## Choose a platform check
 
 Run each example from the repository root on the indicated host.

@@ -1,4 +1,6 @@
 @TestOn('browser')
+library;
+
 import 'package:calivene/src/wasm_module/_web.dart';
 import 'package:test/test.dart';
 

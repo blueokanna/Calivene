@@ -2,6 +2,8 @@
 name = "frb_example_deliberate_bad"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
+resolver = "3"
 
 [lib]
 crate-type = ["cdylib"]
@@ -11,9 +13,9 @@ name = "frb_example_deliberate_bad_bin"
 path = "src/main.rs"
 
 [dependencies]
-anyhow = { version = "1.0.103", features = ["backtrace"] }
+anyhow = { version = "1.0.105", features = ["backtrace"] }
 calivene = { path = "../../../frb_rust" }
-log = "0.4.19"
+log = "0.4.35"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

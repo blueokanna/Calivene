@@ -33,8 +33,8 @@ pub(crate) struct CodecModePack {
 }
 
 impl CodecModePack {
-    pub(crate) fn all(&self) -> Vec<CodecMode> {
-        vec![self.dart2rust, self.rust2dart]
+    pub(crate) fn all(&self) -> [CodecMode; 2] {
+        [self.dart2rust, self.rust2dart]
     }
 }
 
@@ -85,7 +85,7 @@ macro_rules! codegen_codec_structs {
                 ) -> [<Wire $partial_name CodecOutputSpec>] {
                     CodecMode::iter()
                         .flat_map(|codec| [<Wire $partial_name CodecEntrypoint>]::from(codec)
-                            .generate(context, &get_interest_types_for_codec(cache, codec), mode))
+                            .generate(context, get_interest_types_for_codec(cache, codec), mode))
                         .collect()
                 }
             }
@@ -109,15 +109,12 @@ macro_rules! codegen_codec_structs {
 pub(crate) fn get_interest_types_for_codec(
     cache: &MirPackComputedCache,
     codec: CodecMode,
-) -> Vec<MirType> {
+) -> &[MirType] {
     match codec {
-        CodecMode::Cst => cache.distinct_types_for_codec[&codec].clone(),
-        // Consider all types in Rust, since users may want IntoDart and IntoIntoDart for DartDynamic etc
-        // And all types in Dart, since DartFn needs DCO
-        CodecMode::Dco => cache.distinct_types.clone(),
-        // For simplicity, consider all types, since (1) PDE needs SSE (2) non-SSE DartFn still requires SSE
-        CodecMode::Sse => cache.distinct_types.clone(),
-        CodecMode::Pde => vec![],
+        CodecMode::Cst => &cache.cst_types,
+        // Dart callbacks can require DCO and SSE even when the enclosing function uses another codec.
+        CodecMode::Dco | CodecMode::Sse => &cache.distinct_types,
+        CodecMode::Pde => &[],
     }
 }
 
@@ -135,7 +132,6 @@ pub(crate) enum EncodeOrDecode {
 mod tests {
     use super::*;
     use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-    use std::collections::HashMap;
 
     /// Delegates only PDE to SSE while retaining every other codec mode.
     #[test]
@@ -154,7 +150,7 @@ mod tests {
             rust2dart: CodecMode::Dco,
         };
 
-        assert_eq!(pack.all(), vec![CodecMode::Cst, CodecMode::Dco]);
+        assert_eq!(pack.all(), [CodecMode::Cst, CodecMode::Dco]);
     }
 
     /// Selects cached or global interest types for all codec modes.
@@ -167,21 +163,7 @@ mod tests {
         ];
         let cache = MirPackComputedCache {
             distinct_types: global_types.clone(),
-            distinct_types_for_codec: HashMap::from([
-                (CodecMode::Cst, cst_types.clone()),
-                (
-                    CodecMode::Dco,
-                    vec![MirType::Primitive(MirTypePrimitive::I8)],
-                ),
-                (
-                    CodecMode::Sse,
-                    vec![MirType::Primitive(MirTypePrimitive::U16)],
-                ),
-                (
-                    CodecMode::Pde,
-                    vec![MirType::Primitive(MirTypePrimitive::U32)],
-                ),
-            ]),
+            cst_types: cst_types.clone(),
         };
 
         let cases = [

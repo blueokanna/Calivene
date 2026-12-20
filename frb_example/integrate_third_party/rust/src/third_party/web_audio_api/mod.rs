@@ -1,5 +1,6 @@
 pub mod context;
 pub mod media_devices;
+pub mod media_recorder;
 pub mod node;
 pub mod worklet;
 

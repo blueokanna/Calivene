@@ -5,6 +5,7 @@
 
 import '../frb_generated.dart';
 import '../third_party/web_audio_api.dart';
+import '../third_party/web_audio_api/media_recorder.dart';
 import '../third_party/web_audio_api/media_streams.dart';
 import '../third_party/web_audio_api/node.dart';
 import '../third_party/web_audio_api/worklet.dart';
@@ -70,6 +71,29 @@ abstract class BiquadFilterNodeExt {
 
   Future<void> setOnProcessorError(
       {required FutureOr<void> Function(String) callback});
+}
+
+abstract class BlobEventExt {
+  Uint8List get blob;
+
+  Event get event;
+
+  String get mimeType;
+
+  set blob(List<int> blob);
+
+  set event(Event event);
+
+  set timecode(double timecode);
+
+  /// Move the recording bytes out of this event without cloning the payload.
+  Future<Uint8List> takeBlob();
+
+  double get timecode;
+}
+
+abstract class BlobExt {
+  Future<String> type();
 }
 
 abstract class ChannelMergerNodeExt {
@@ -143,11 +167,20 @@ abstract class MediaElementAudioSourceNodeExt {
       {required FutureOr<void> Function(String) callback});
 }
 
+abstract class MediaRecorderExt {
+  Future<void> setOnDataAvailable(
+      {required FutureOr<void> Function(BlobEvent) callback});
+}
+
 abstract class MediaStreamAudioDestinationNodeExt {
   Future<void> connect({required AudioNode dest});
 
   Future<void> setOnProcessorError(
       {required FutureOr<void> Function(String) callback});
+}
+
+abstract class MediaStreamAudioDestinationNodeMiscExt {
+  Future<MediaStream> stream();
 }
 
 abstract class MediaStreamAudioSourceNodeExt {

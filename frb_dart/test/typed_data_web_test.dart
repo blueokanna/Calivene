@@ -1,4 +1,6 @@
 @TestOn('browser')
+library;
+
 import 'package:calivene/src/exceptions.dart';
 import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
 import 'package:test/test.dart';

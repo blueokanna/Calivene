@@ -6,7 +6,7 @@ This Flutter package exposes Rust functions through Calivene. Import `package:RE
 
 ## Run the example
 
-Use a Flutter SDK that supports Native Assets and satisfies the package and example SDK constraints. Install rustup and the native build tools for your target. `REPLACE_ME_RUST_CRATE_DIR/rust-toolchain.toml` pins Rust 1.93.1. Start in the package root, replace `windows` with a native device ID and quit the app before running the test.
+Use a Flutter SDK that supports Native Assets and satisfies the package and example SDK constraints. Install rustup and the native build tools for your target. `REPLACE_ME_RUST_CRATE_DIR/rust-toolchain.toml` pins Rust 1.88.0. Start in the package root, replace `windows` with a native device ID and quit the app before running the test.
 
 ```sh
 flutter pub get

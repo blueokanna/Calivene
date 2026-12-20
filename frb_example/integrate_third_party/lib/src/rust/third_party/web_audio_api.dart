@@ -63,7 +63,7 @@ abstract class AudioBuffer implements RustOpaqueInterface {
   /// This function will panic if:
   /// - the given sample rate is zero
   /// - the given number of channels is outside the [1, 32] range,
-  /// 32 being defined by the MAX_CHANNELS constant.
+  ///   32 being defined by the MAX_CHANNELS constant.
   static Future<AudioBuffer> newInstance(
           {required AudioBufferOptions options}) =>
       RustLib.instance.api.webAudioApiAudioBufferNew(options: options);
@@ -236,6 +236,33 @@ abstract class AudioParam
   double get value;
 }
 
+// Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<AudioPlaybackStats>>
+abstract class AudioPlaybackStats implements RustOpaqueInterface {
+  /// Average output latency in seconds since the last latency reset.
+  Future<double> averageLatency();
+
+  /// Maximum output latency in seconds since the last latency reset.
+  Future<double> maximumLatency();
+
+  /// Minimum output latency in seconds since the last latency reset.
+  Future<double> minimumLatency();
+
+  /// Reset the tracked latency interval.
+  Future<void> resetLatency();
+
+  /// Return the currently exposed values as a plain Rust snapshot.
+  Future<AudioPlaybackStatsSnapshot> toJson();
+
+  /// Total playback duration in seconds.
+  Future<double> totalDuration();
+
+  /// Total duration of underrun frames in seconds.
+  Future<double> underrunDuration();
+
+  /// Number of underrun events.
+  Future<int> underrunEvents();
+}
+
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<AudioProcessingEvent>>
 abstract class AudioProcessingEvent implements RustOpaqueInterface {
   AudioBuffer get inputBuffer;
@@ -381,6 +408,64 @@ class AudioParamDescriptor {
           defaultValue == other.defaultValue &&
           minValue == other.minValue &&
           maxValue == other.maxValue;
+}
+
+/// Snapshot of [`AudioPlaybackStats`] values.
+class AudioPlaybackStatsSnapshot {
+  /// Total duration of underrun frames in seconds.
+  final double underrunDuration;
+
+  /// Number of underrun events.
+  final int underrunEvents;
+
+  /// Total playback duration in seconds.
+  final double totalDuration;
+
+  /// Average output latency in seconds since the last latency reset.
+  final double averageLatency;
+
+  /// Minimum output latency in seconds since the last latency reset.
+  final double minimumLatency;
+
+  /// Maximum output latency in seconds since the last latency reset.
+  final double maximumLatency;
+
+  const AudioPlaybackStatsSnapshot({
+    required this.underrunDuration,
+    required this.underrunEvents,
+    required this.totalDuration,
+    required this.averageLatency,
+    required this.minimumLatency,
+    required this.maximumLatency,
+  });
+
+  static Future<AudioPlaybackStatsSnapshot> default_() =>
+      RustLib.instance.api.webAudioApiAudioPlaybackStatsSnapshotDefault();
+
+  @override
+  String toString() =>
+      'AudioPlaybackStatsSnapshot(underrunDuration: $underrunDuration, underrunEvents: $underrunEvents, totalDuration: $totalDuration, averageLatency: $averageLatency, minimumLatency: $minimumLatency, maximumLatency: $maximumLatency)';
+
+  @override
+  int get hashCode =>
+      underrunDuration.hashCode ^
+      underrunEvents.hashCode ^
+      totalDuration.hashCode ^
+      averageLatency.hashCode ^
+      minimumLatency.hashCode ^
+      maximumLatency.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AudioPlaybackStatsSnapshot &&
+          runtimeType == other.runtimeType &&
+          underrunDuration == other.underrunDuration &&
+          underrunEvents == other.underrunEvents &&
+          totalDuration == other.totalDuration &&
+          averageLatency == other.averageLatency &&
+          minimumLatency == other.minimumLatency &&
+          maximumLatency == other.maximumLatency;
 }
 
 /// Options for constructing an `AudioRenderCapacity`

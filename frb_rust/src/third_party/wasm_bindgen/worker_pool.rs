@@ -104,7 +104,7 @@ impl WorkerPool {
             const FRB_ACTION_PANIC = 3;
             onmessage = event => {{
                 const [module, memory] = event.data;
-                let init = {wasm_bindgen_name}(module, memory).catch(err => {{
+                const init = {wasm_bindgen_name}({{ module_or_path: module, memory }}).catch(err => {{
                     setTimeout(() => {{ throw err }})
                     throw err
                 }})
@@ -125,19 +125,27 @@ impl WorkerPool {
                 }}
             }}",
         );
+        let options = BlobPropertyBag::new();
+        options.set_type("text/javascript");
         let blob = Blob::new_with_blob_sequence_and_options(
-            &Array::from_iter([JsValue::from(script)]).into(),
-            BlobPropertyBag::new().type_("text/javascript"),
+            &Array::from_iter([JsValue::from(script)]),
+            &options,
         )?;
         let url = Url::create_object_url_with_blob(&blob)?;
-        let worker: Worker = Worker::new(&url)?;
+        let worker = Worker::new(&url);
+        // The constructor has consumed the URL, including when worker creation fails.
+        let _ = Url::revoke_object_url(&url);
+        let worker = worker?;
 
         // With a worker spun up send it the module/memory so it can start
         // instantiating the wasm module. Later it might receive further
         // messages about code to run on the wasm module.
         let module = wasm_bindgen::module();
         let memory = wasm_bindgen::memory();
-        worker.post_message(&Array::of2(&module, &memory))?;
+        if let Err(error) = worker.post_message(&Array::of2(&module, &memory)) {
+            worker.terminate();
+            return Err(error);
+        }
 
         Ok(worker)
     }
@@ -174,7 +182,11 @@ impl WorkerPool {
     // NOTE: It is originally named `execute`, but rename to align with crate `threadpool`
     fn execute_raw(&self, closure: TransferClosure<JsValue>) -> Result<Worker, JsValue> {
         let worker = self.worker()?;
-        closure.apply(&worker).map(|_| worker)
+        if let Err(error) = closure.apply(&worker) {
+            worker.terminate();
+            return Err(error);
+        }
+        Ok(worker)
     }
 
     /// Configures an `onmessage` callback for the `worker` specified for the
@@ -194,6 +206,8 @@ impl WorkerPool {
         let reclaim = Closure::<dyn FnMut(_)>::new(move |_: MessageEvent| {
             if let Some(state) = state.upgrade() {
                 state.push(worker2.clone());
+            } else {
+                worker2.terminate();
             }
             *slot2.borrow_mut() = None;
         });
@@ -240,12 +254,16 @@ impl PoolState {
         worker.set_onmessage(Some(self.callback.as_ref().unchecked_ref()));
         worker.set_onerror(Some(self.callback.as_ref().unchecked_ref()));
         let mut workers = self.workers.borrow_mut();
-        for prev in workers.iter() {
-            let prev: &JsValue = prev;
-            let worker: &JsValue = &worker;
-            assert!(prev != worker);
-        }
+        debug_assert!(!workers.contains(&worker));
         workers.push(worker);
+    }
+}
+
+impl Drop for PoolState {
+    fn drop(&mut self) {
+        for worker in self.workers.get_mut() {
+            worker.terminate();
+        }
     }
 }
 

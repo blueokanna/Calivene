@@ -8,8 +8,7 @@ import 'package:build_cli_annotations/build_cli_annotations.dart';
 import 'package:dio/dio.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
-import 'package:toml/toml.dart';
-import 'package:yaml/yaml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 part 'released_version.g.dart';
 
@@ -155,7 +154,7 @@ Set<String> pubDevVersions(Map<String, dynamic> json) =>
         .toSet();
 
 ({String name, String version}) parseDartPackageManifest(String raw) {
-  final yaml = loadYaml(raw) as Map<Object?, Object?>;
+  final yaml = decodeYaml(raw);
   return (name: yaml['name'] as String, version: yaml['version'] as String);
 }
 
@@ -175,5 +174,5 @@ String getWorkspaceRustVersion() =>
     parseWorkspaceRustVersion(File('${exec.pwd}Cargo.toml').readAsStringSync());
 
 String parseWorkspaceRustVersion(String raw) =>
-    TomlDocument.parse(raw).toMap()['workspace']['package']['version']
+    decodeToml(raw)['workspace']['package']['version']
         as String;

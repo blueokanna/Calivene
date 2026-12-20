@@ -4,12 +4,14 @@ use crate::integration::integrator::pub_add_dependency_frb;
 use crate::library::commands::cargo::cargo_add;
 use crate::misc::FvmInstallMode;
 use crate::utils::dart_repository::dart_repo::{DartDependencyMode, DartRepository};
-use anyhow::{Result, anyhow};
+use crate::utils::nson::json_error;
+use anyhow::{Context, Result, anyhow};
+use nextjson::Value;
+use nextjson::formats::{Toml, decode_with};
 use semver::VersionReq;
 use std::fs;
 use std::path::Path;
 use std::str::FromStr;
-use toml_edit::{DocumentMut, Item};
 
 pub(super) fn execute(
     progress_bar_pack: &GeneratorProgressBarPack,
@@ -87,11 +89,14 @@ struct RustUpgrader<'a> {
 
 impl<'a> RustUpgrader<'a> {
     fn new(base_dir: &'a Path) -> Result<Self> {
-        let manifest: DocumentMut = fs::read_to_string(base_dir.join("Cargo.toml"))?.parse()?;
+        let path = base_dir.join("Cargo.toml");
+        let manifest: Value = decode_with(&fs::read(&path)?, Toml)
+            .map_err(json_error)
+            .with_context(|| format!("Cannot parse {}", path.display()))?;
         let (target_name, dependency) = Self::get_dependency(&manifest, "calivene")?;
         let requirement = dependency
             .as_str()
-            .or_else(|| dependency.get("version").and_then(Item::as_str))
+            .or_else(|| dependency.get("version").and_then(Value::as_str))
             .filter(|_| {
                 ["path", "git", "workspace"]
                     .iter()
@@ -107,9 +112,9 @@ impl<'a> RustUpgrader<'a> {
     }
 
     fn get_dependency<'manifest>(
-        manifest: &'manifest DocumentMut,
+        manifest: &'manifest Value,
         package_name: &str,
-    ) -> Result<(Option<&'manifest str>, &'manifest Item)> {
+    ) -> Result<(Option<&'manifest str>, &'manifest Value)> {
         if let Some(dependency) = manifest
             .get("dependencies")
             .and_then(|table| table.get(package_name))
@@ -118,7 +123,7 @@ impl<'a> RustUpgrader<'a> {
         }
         manifest
             .get("target")
-            .and_then(Item::as_table)
+            .and_then(Value::as_object)
             .and_then(|targets| {
                 targets.iter().find_map(|(name, target)| {
                     let dependency = target.get("dependencies")?.get(package_name)?;
@@ -267,8 +272,44 @@ mod tests {
         assert!(upgrade_error.execute(&config(true)).is_err());
     }
 
-    fn parse_manifest(text: &str) -> DocumentMut {
-        text.parse().unwrap()
+    fn parse_manifest(text: &str) -> Value {
+        decode_with(text.as_bytes(), Toml).unwrap()
+    }
+
+    #[test]
+    fn respects_target_order_and_dependency_sources() {
+        let dir = tempdir().unwrap();
+        let manifest = dir.path().join("Cargo.toml");
+        fs::write(
+            &manifest,
+            r#"
+            [target.'cfg(target_os = "windows")'.dependencies.calivene]
+            version = "=0.2.0"
+            features = ["a", "b"]
+            [target.aarch64-unknown-linux-ohos.dependencies]
+            calivene = "=0.1.0"
+        "#,
+        )
+        .unwrap();
+        let upgrader = RustUpgrader::new(dir.path()).unwrap();
+        assert_eq!(
+            upgrader.target_name.as_deref(),
+            Some(r#"cfg(target_os = "windows")"#)
+        );
+        assert_eq!(upgrader.requirement.as_deref(), Some("=0.2.0"));
+
+        for source in [
+            "path = '../local'",
+            "git = 'https://example.org/pkg'",
+            "workspace = true",
+        ] {
+            fs::write(
+                &manifest,
+                format!("[dependencies]\ncalivene = {{ version = '=0.1.0', {source} }}\n"),
+            )
+            .unwrap();
+            assert!(RustUpgrader::new(dir.path()).unwrap().requirement.is_none());
+        }
     }
 
     #[test]

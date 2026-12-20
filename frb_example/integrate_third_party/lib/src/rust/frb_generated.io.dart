@@ -63,6 +63,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamIdPtr;
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_AudioPlaybackStatsPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStatsPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_AudioProcessingEventPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEventPtr;
 
@@ -81,6 +85,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_BiquadFilterNodePtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNodePtr;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_BlobPtr => wire
+      ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobPtr;
 
   CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_BlobEventPtr =>
       wire._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEventPtr;
@@ -137,6 +144,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_MediaRecorderPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderPtr;
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_MediaRecorderOptionsPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptionsPtr;
 
   CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_MediaStreamPtr => wire
@@ -361,6 +372,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
+  AudioPlaybackStats
+      dco_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          dynamic raw);
+
+  @protected
   AudioProcessingEvent
       dco_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           dynamic raw);
@@ -383,6 +399,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BiquadFilterNode
       dco_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
+          dynamic raw);
+
+  @protected
+  Blob
+      dco_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
           dynamic raw);
 
   @protected
@@ -458,6 +479,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   MediaRecorder
       dco_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder(
+          dynamic raw);
+
+  @protected
+  MediaRecorderOptions
+      dco_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
           dynamic raw);
 
   @protected
@@ -566,6 +592,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
+  Blob
+      dco_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+          dynamic raw);
+
+  @protected
   BlobEvent
       dco_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent(
           dynamic raw);
@@ -578,6 +609,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ConvolverNode
       dco_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerConvolverNode(
+          dynamic raw);
+
+  @protected
+  MediaRecorderOptions
+      dco_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
           dynamic raw);
 
   @protected
@@ -651,6 +687,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
+  AudioPlaybackStats
+      dco_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          dynamic raw);
+
+  @protected
   AudioProcessingEvent
       dco_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           dynamic raw);
@@ -673,6 +714,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BiquadFilterNode
       dco_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
+          dynamic raw);
+
+  @protected
+  Blob
+      dco_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
           dynamic raw);
 
   @protected
@@ -741,6 +787,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
+  MediaRecorderOptions
+      dco_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+          dynamic raw);
+
+  @protected
   MediaStream
       dco_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStream(
           dynamic raw);
@@ -806,11 +857,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
+  int dco_decode_CastedPrimitive_u_64(dynamic raw);
+
+  @protected
   int dco_decode_CastedPrimitive_usize(dynamic raw);
 
   @protected
   FutureOr<void> Function(AudioProcessingEvent)
       dco_decode_DartFn_Inputs_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent_Output_unit_AnyhowException(
+          dynamic raw);
+
+  @protected
+  FutureOr<void> Function(BlobEvent)
+      dco_decode_DartFn_Inputs_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent_Output_unit_AnyhowException(
           dynamic raw);
 
   @protected
@@ -836,11 +895,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   AudioParam
       dco_decode_ProxyEnum_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
-          dynamic raw);
-
-  @protected
-  MediaStream
-      dco_decode_ProxyEnum_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
           dynamic raw);
 
   @protected
@@ -959,11 +1013,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
-  MediaStream
-      dco_decode_ProxyVariant_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamAudioDestinationNode_stream(
-          dynamic raw);
-
-  @protected
   AudioParam
       dco_decode_ProxyVariant_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerOscillatorNode_detune(
           dynamic raw);
@@ -1054,6 +1103,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
+  AudioPlaybackStats
+      dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          dynamic raw);
+
+  @protected
   AudioProcessingEvent
       dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           dynamic raw);
@@ -1077,6 +1131,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BiquadFilterNode
       dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
           dynamic raw);
+
+  @protected
+  Blob dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+      dynamic raw);
 
   @protected
   BlobEvent
@@ -1129,9 +1187,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           dynamic raw);
 
   @protected
-  Event
-      dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerEvent(
-          dynamic raw);
+  Event dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerEvent(
+      dynamic raw);
 
   @protected
   GainNode
@@ -1151,6 +1208,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   MediaRecorder
       dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder(
+          dynamic raw);
+
+  @protected
+  MediaRecorderOptions
+      dco_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
           dynamic raw);
 
   @protected
@@ -1277,6 +1339,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BiquadFilterNodeExt dco_decode_TraitDef_BiquadFilterNodeExt(dynamic raw);
 
   @protected
+  BlobEventExt dco_decode_TraitDef_BlobEventExt(dynamic raw);
+
+  @protected
+  BlobExt dco_decode_TraitDef_BlobExt(dynamic raw);
+
+  @protected
   ChannelMergerNodeExt dco_decode_TraitDef_ChannelMergerNodeExt(dynamic raw);
 
   @protected
@@ -1315,8 +1383,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       dco_decode_TraitDef_MediaElementAudioSourceNodeExt(dynamic raw);
 
   @protected
+  MediaRecorderExt dco_decode_TraitDef_MediaRecorderExt(dynamic raw);
+
+  @protected
   MediaStreamAudioDestinationNodeExt
       dco_decode_TraitDef_MediaStreamAudioDestinationNodeExt(dynamic raw);
+
+  @protected
+  MediaStreamAudioDestinationNodeMiscExt
+      dco_decode_TraitDef_MediaStreamAudioDestinationNodeMiscExt(dynamic raw);
 
   @protected
   MediaStreamAudioSourceNodeExt
@@ -1361,6 +1436,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   WaveShaperNodeMiscExt dco_decode_TraitDef_WaveShaperNodeMiscExt(dynamic raw);
 
   @protected
+  (
+    AudioParam,
+    AudioParamId
+  ) dco_decode___record__auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_id(
+      dynamic raw);
+
+  @protected
   AnalyserOptions dco_decode_analyser_options(dynamic raw);
 
   @protected
@@ -1393,17 +1475,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AudioParamDescriptor dco_decode_audio_param_descriptor(dynamic raw);
 
   @protected
+  AudioPlaybackStatsSnapshot dco_decode_audio_playback_stats_snapshot(
+      dynamic raw);
+
+  @protected
   AudioRenderCapacityOptions dco_decode_audio_render_capacity_options(
       dynamic raw);
 
   @protected
   Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
       dco_decode_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
-          dynamic raw);
-
-  @protected
-  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
-      dco_decode_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
           dynamic raw);
 
   @protected
@@ -1449,11 +1530,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
       dco_decode_box_autoadd_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
-          dynamic raw);
-
-  @protected
-  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
-      dco_decode_box_autoadd_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
           dynamic raw);
 
   @protected
@@ -1529,6 +1605,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
 
   @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
@@ -1569,14 +1648,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PeriodicWaveOptions dco_decode_periodic_wave_options(dynamic raw);
 
   @protected
-  (
-    AudioParam,
-    AudioParamId
-  ) dco_decode_record_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_id(
-      dynamic raw);
+  StereoPannerOptions dco_decode_stereo_panner_options(dynamic raw);
 
   @protected
-  StereoPannerOptions dco_decode_stereo_panner_options(dynamic raw);
+  BigInt dco_decode_u_64(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -1754,6 +1829,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
+  AudioPlaybackStats
+      sse_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          SseDeserializer deserializer);
+
+  @protected
   AudioProcessingEvent
       sse_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           SseDeserializer deserializer);
@@ -1776,6 +1856,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BiquadFilterNode
       sse_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
+          SseDeserializer deserializer);
+
+  @protected
+  Blob
+      sse_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
           SseDeserializer deserializer);
 
   @protected
@@ -1851,6 +1936,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   MediaRecorder
       sse_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaRecorderOptions
+      sse_decode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
           SseDeserializer deserializer);
 
   @protected
@@ -1959,6 +2049,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
+  Blob
+      sse_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+          SseDeserializer deserializer);
+
+  @protected
   BlobEvent
       sse_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent(
           SseDeserializer deserializer);
@@ -1971,6 +2066,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   ConvolverNode
       sse_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerConvolverNode(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaRecorderOptions
+      sse_decode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
           SseDeserializer deserializer);
 
   @protected
@@ -2044,6 +2144,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
+  AudioPlaybackStats
+      sse_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          SseDeserializer deserializer);
+
+  @protected
   AudioProcessingEvent
       sse_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           SseDeserializer deserializer);
@@ -2066,6 +2171,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   BiquadFilterNode
       sse_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
+          SseDeserializer deserializer);
+
+  @protected
+  Blob
+      sse_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
           SseDeserializer deserializer);
 
   @protected
@@ -2134,6 +2244,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
+  MediaRecorderOptions
+      sse_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+          SseDeserializer deserializer);
+
+  @protected
   MediaStream
       sse_decode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStream(
           SseDeserializer deserializer);
@@ -2199,6 +2314,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
+  int sse_decode_CastedPrimitive_u_64(SseDeserializer deserializer);
+
+  @protected
   int sse_decode_CastedPrimitive_usize(SseDeserializer deserializer);
 
   @protected
@@ -2210,11 +2328,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   AudioParam
       sse_decode_ProxyEnum_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
-          SseDeserializer deserializer);
-
-  @protected
-  MediaStream
-      sse_decode_ProxyEnum_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
           SseDeserializer deserializer);
 
   @protected
@@ -2333,11 +2446,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
-  MediaStream
-      sse_decode_ProxyVariant_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamAudioDestinationNode_stream(
-          SseDeserializer deserializer);
-
-  @protected
   AudioParam
       sse_decode_ProxyVariant_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerOscillatorNode_detune(
           SseDeserializer deserializer);
@@ -2428,6 +2536,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
+  AudioPlaybackStats
+      sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          SseDeserializer deserializer);
+
+  @protected
   AudioProcessingEvent
       sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           SseDeserializer deserializer);
@@ -2451,6 +2564,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BiquadFilterNode
       sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
           SseDeserializer deserializer);
+
+  @protected
+  Blob sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+      SseDeserializer deserializer);
 
   @protected
   BlobEvent
@@ -2503,9 +2620,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           SseDeserializer deserializer);
 
   @protected
-  Event
-      sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerEvent(
-          SseDeserializer deserializer);
+  Event sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerEvent(
+      SseDeserializer deserializer);
 
   @protected
   GainNode
@@ -2525,6 +2641,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   MediaRecorder
       sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaRecorderOptions
+      sse_decode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
           SseDeserializer deserializer);
 
   @protected
@@ -2606,6 +2727,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  (
+    AudioParam,
+    AudioParamId
+  ) sse_decode___record__auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_id(
+      SseDeserializer deserializer);
+
+  @protected
   AnalyserOptions sse_decode_analyser_options(SseDeserializer deserializer);
 
   @protected
@@ -2644,17 +2772,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       SseDeserializer deserializer);
 
   @protected
+  AudioPlaybackStatsSnapshot sse_decode_audio_playback_stats_snapshot(
+      SseDeserializer deserializer);
+
+  @protected
   AudioRenderCapacityOptions sse_decode_audio_render_capacity_options(
       SseDeserializer deserializer);
 
   @protected
   Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
       sse_decode_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
-          SseDeserializer deserializer);
-
-  @protected
-  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
-      sse_decode_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
           SseDeserializer deserializer);
 
   @protected
@@ -2704,11 +2831,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
       sse_decode_box_autoadd_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
-          SseDeserializer deserializer);
-
-  @protected
-  Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
-      sse_decode_box_autoadd_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
           SseDeserializer deserializer);
 
   @protected
@@ -2792,6 +2914,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
 
   @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
@@ -2835,15 +2960,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       SseDeserializer deserializer);
 
   @protected
-  (
-    AudioParam,
-    AudioParamId
-  ) sse_decode_record_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_id(
+  StereoPannerOptions sse_decode_stereo_panner_options(
       SseDeserializer deserializer);
 
   @protected
-  StereoPannerOptions sse_decode_stereo_panner_options(
-      SseDeserializer deserializer);
+  BigInt sse_decode_u_64(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -3024,6 +3145,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          AudioPlaybackStats self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           AudioProcessingEvent self, SseSerializer serializer);
 
@@ -3046,6 +3172,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
       sse_encode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
           BiquadFilterNode self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+          Blob self, SseSerializer serializer);
 
   @protected
   void
@@ -3121,6 +3252,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
       sse_encode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder(
           MediaRecorder self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+          MediaRecorderOptions self, SseSerializer serializer);
 
   @protected
   void
@@ -3229,6 +3365,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+      sse_encode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+          Blob self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent(
           BlobEvent self, SseSerializer serializer);
 
@@ -3241,6 +3382,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
       sse_encode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerConvolverNode(
           ConvolverNode self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+          MediaRecorderOptions self, SseSerializer serializer);
 
   @protected
   void
@@ -3314,6 +3460,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          AudioPlaybackStats self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
           AudioProcessingEvent self, SseSerializer serializer);
 
@@ -3336,6 +3487,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
       sse_encode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode(
           BiquadFilterNode self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+          Blob self, SseSerializer serializer);
 
   @protected
   void
@@ -3404,6 +3560,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+          MediaRecorderOptions self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStream(
           MediaStream self, SseSerializer serializer);
 
@@ -3468,6 +3629,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           WaveShaperNode self, SseSerializer serializer);
 
   @protected
+  void sse_encode_CastedPrimitive_u_64(int self, SseSerializer serializer);
+
+  @protected
   void sse_encode_CastedPrimitive_usize(int self, SseSerializer serializer);
 
   @protected
@@ -3475,6 +3639,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       sse_encode_DartFn_Inputs_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent_Output_unit_AnyhowException(
           FutureOr<void> Function(AudioProcessingEvent) self,
           SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_DartFn_Inputs_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent_Output_unit_AnyhowException(
+          FutureOr<void> Function(BlobEvent) self, SseSerializer serializer);
 
   @protected
   void
@@ -3501,11 +3670,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
       sse_encode_ProxyEnum_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
           AudioParam self, SseSerializer serializer);
-
-  @protected
-  void
-      sse_encode_ProxyEnum_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
-          MediaStream self, SseSerializer serializer);
 
   @protected
   void
@@ -3624,11 +3788,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void
-      sse_encode_ProxyVariant_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamAudioDestinationNode_stream(
-          MediaStream self, SseSerializer serializer);
-
-  @protected
-  void
       sse_encode_ProxyVariant_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerOscillatorNode_detune(
           AudioParam self, SseSerializer serializer);
 
@@ -3708,14 +3867,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           AudioListener self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParam(
-          AudioParam self, SseSerializer serializer);
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParam(
+      AudioParam self, SseSerializer serializer);
 
   @protected
   void
       sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamId(
           AudioParamId self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+          AudioPlaybackStats self, SseSerializer serializer);
 
   @protected
   void
@@ -3743,9 +3906,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           BiquadFilterNode self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent(
-          BlobEvent self, SseSerializer serializer);
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+      Blob self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobEvent(
+      BlobEvent self, SseSerializer serializer);
 
   @protected
   void
@@ -3778,9 +3944,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           ConvolverNode self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerDelayNode(
-          DelayNode self, SseSerializer serializer);
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerDelayNode(
+      DelayNode self, SseSerializer serializer);
 
   @protected
   void
@@ -3793,14 +3958,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           DynamicsCompressorNode self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerEvent(
-          Event self, SseSerializer serializer);
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerEvent(
+      Event self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerGainNode(
-          GainNode self, SseSerializer serializer);
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerGainNode(
+      GainNode self, SseSerializer serializer);
 
   @protected
   void
@@ -3816,6 +3979,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void
       sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder(
           MediaRecorder self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+          MediaRecorderOptions self, SseSerializer serializer);
 
   @protected
   void
@@ -3868,9 +4036,8 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
           OscillatorNode self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerPannerNode(
-          PannerNode self, SseSerializer serializer);
+  void sse_encode_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerPannerNode(
+      PannerNode self, SseSerializer serializer);
 
   @protected
   void
@@ -3894,6 +4061,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_String(String self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode___record__auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_id(
+          (AudioParam, AudioParamId) self, SseSerializer serializer);
 
   @protected
   void sse_encode_analyser_options(
@@ -3936,18 +4108,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       AudioParamDescriptor self, SseSerializer serializer);
 
   @protected
+  void sse_encode_audio_playback_stats_snapshot(
+      AudioPlaybackStatsSnapshot self, SseSerializer serializer);
+
+  @protected
   void sse_encode_audio_render_capacity_options(
       AudioRenderCapacityOptions self, SseSerializer serializer);
 
   @protected
   void sse_encode_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
       Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
-          self,
-      SseSerializer serializer);
-
-  @protected
-  void sse_encode_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
-      Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
           self,
       SseSerializer serializer);
 
@@ -3999,12 +4169,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_proxy_enum(
       Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioParamProxyEnum
-          self,
-      SseSerializer serializer);
-
-  @protected
-  void sse_encode_box_autoadd_auto_ref_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_media_stream_proxy_enum(
-      Auto_Ref_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaStreamProxyEnum
           self,
       SseSerializer serializer);
 
@@ -4095,6 +4259,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       Float64List self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_u_8_strict(
       Uint8List self, SseSerializer serializer);
 
@@ -4143,13 +4310,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       PeriodicWaveOptions self, SseSerializer serializer);
 
   @protected
-  void
-      sse_encode_record_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_auto_owned_rust_opaque_calivenefor_generated_rust_auto_opaque_inner_audio_param_id(
-          (AudioParam, AudioParamId) self, SseSerializer serializer);
-
-  @protected
   void sse_encode_stereo_panner_options(
       StereoPannerOptions self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
@@ -4468,6 +4633,38 @@ class RustLibWire implements BaseWire {
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void
+      rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStatsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_frb_example_integrate_third_party_rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats');
+  late final _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats =
+      _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStatsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStatsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_frb_example_integrate_third_party_rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats');
+  late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStats =
+      _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioPlaybackStatsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
       rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerAudioProcessingEvent(
     ffi.Pointer<ffi.Void> ptr,
   ) {
@@ -4625,6 +4822,38 @@ class RustLibWire implements BaseWire {
           'frbgen_frb_example_integrate_third_party_rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode');
   late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNode =
       _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBiquadFilterNodePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_frb_example_integrate_third_party_rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob');
+  late final _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob =
+      _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_frb_example_integrate_third_party_rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob');
+  late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlob =
+      _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerBlobPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void
@@ -5105,6 +5334,38 @@ class RustLibWire implements BaseWire {
           'frbgen_frb_example_integrate_third_party_rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder');
   late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorder =
       _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptionsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_frb_example_integrate_third_party_rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions');
+  late final _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions =
+      _rust_arc_increment_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptionsPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptionsPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_frb_example_integrate_third_party_rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions');
+  late final _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptions =
+      _rust_arc_decrement_strong_count_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerMediaRecorderOptionsPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

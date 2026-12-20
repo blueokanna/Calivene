@@ -131,16 +131,13 @@ class AndroidEnvironment {
     final runRustTool =
         Platform.isWindows ? 'run_build_tool.cmd' : 'run_build_tool.sh';
 
-    final packagePath = (await Isolate.resolvePackageUri(
-            Uri.parse('package:build_tool/buildtool.dart')))!
-        .toFilePath();
-    final selfPath = path.canonicalize(path.join(
-      packagePath,
-      '..',
-      '..',
-      '..',
-      runRustTool,
-    ));
+    final package = await Isolate.resolvePackageUri(
+      Uri.parse('package:build_tool/build_tool.dart'),
+    );
+    // AOT has no package resolver and can serve as the linker directly.
+    final selfPath = package == null
+        ? Platform.resolvedExecutable
+        : path.canonicalize(package.resolve('../../$runRustTool').toFilePath());
 
     // Make sure that run_build_tool is working properly even initially launched directly
     // through dart run.

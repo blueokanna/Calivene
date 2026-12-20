@@ -6,7 +6,7 @@
 
 ## 运行示例
 
-使用支持 Native Assets 且满足包和示例应用版本要求的 Flutter SDK，并安装 rustup 和目标平台的原生构建工具。`REPLACE_ME_RUST_CRATE_DIR/rust-toolchain.toml` 指定了 Rust 1.93.1。从包根目录开始执行，将 `windows` 换成原生设备 ID。退出应用后再运行测试。
+使用支持 Native Assets 且满足包和示例应用版本要求的 Flutter SDK，并安装 rustup 和目标平台的原生构建工具。`REPLACE_ME_RUST_CRATE_DIR/rust-toolchain.toml` 指定了 Rust 1.88.0。从包根目录开始执行，将 `windows` 换成原生设备 ID。退出应用后再运行测试。
 
 ```sh
 flutter pub get

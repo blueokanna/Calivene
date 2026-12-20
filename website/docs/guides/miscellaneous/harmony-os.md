@@ -40,6 +40,9 @@ packaged Rust library matched its Rust 1.88.0 build. Device execution requires
 a signed HAP and a device visible to `hdc`.
 
 CargoKit is the default and works with the OHOS Flutter FFI plugin and CMake.
+Its build tool requires Dart 3.11 or later and ships with the NextJson Wasm
+module for reading project settings. Keep `build_tool/calivene_config` with
+CargoKit when copying the tooling into a project.
 Native Assets also works with forks that pass the OHOS SDK compiler to build
 hooks and package bundled code assets into a HAP. The Dart runtime package
 requires Dart 3.9.2 or later. `calivene_hooks` and `calivene_utils` require

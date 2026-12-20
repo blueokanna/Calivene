@@ -137,13 +137,16 @@ Directory _findRepoRoot() {
 
 List<int> _computeCargokitPrelude(String targetPath) {
   final basename = path.basename(targetPath);
-  if (basename == '.gitignore') return const [];
+  if (basename == '.gitignore' || path.split(targetPath).contains('calivene_config')) {
+    return const [];
+  }
 
   final commentLeading = switch (path.extension(targetPath)) {
-    '.dart' || '.gradle' || '' => '///',
+    '.dart' => '//',
+    '.gradle' || '' => '///',
     '.md' => null,
     '.yaml' || '.toml' => '#',
-    '.lock' || '.cmake' || '.sh' || '.ps1' || '.cmd' => null,
+    '.lock' || '.cmake' || '.sh' || '.ps1' || '.cmd' || '.wasm' => null,
     final extension => throw Exception(
       'Unexpected Cargokit file extension `$extension` for `$targetPath`.',
     ),

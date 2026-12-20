@@ -16,6 +16,7 @@ import 'package:calivene_internal/src/makefile_dart/test.dart';
 import 'package:calivene_internal/src/misc/dart_sanitizer_tester/dart_sdk.dart';
 import 'package:calivene_internal/src/misc/dart_sanitizer_tester/runner.dart';
 import 'package:calivene_internal/src/misc/dart_sanitizer_tester/sanitizer.dart';
+import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 
 void main() {
@@ -151,7 +152,7 @@ void main() {
         'thread:frb_example_pure_dart_pde::api::async_spawn::'
         'simple_use_async_spawn_blocking::';
     expect(
-      File('../../tools/dart_tsan_pde.supp').readAsStringSync(),
+      File('../../tools/dart_tsan_pde.supp').readAsStringSync().replaceAll('\r\n', '\n'),
       '$rule\n',
     );
     const report =
@@ -182,7 +183,7 @@ void main() {
         'thread:frb_example_pure_dart::api::async_spawn::'
         'simple_use_async_spawn_blocking::';
     expect(
-      File('../../tools/dart_tsan_pure.supp').readAsStringSync(),
+      File('../../tools/dart_tsan_pure.supp').readAsStringSync().replaceAll('\r\n', '\n'),
       '$rule\n',
     );
     const report =
@@ -284,11 +285,10 @@ void main() {
   test('sanitized Dart cache path remains outside the repository', () {
     expect(
       sanitizedDartCacheRelativePathForTesting(
-        repoRootPath:
-            '/home/runner/work/calivene/calivene',
-        cacheRootPath: '/tmp/frb_sanitized_dart/release',
+        repoRootPath: path.absolute('home', 'runner', 'work', 'calivene', 'calivene'),
+        cacheRootPath: path.absolute('tmp', 'frb_sanitized_dart', 'release'),
       ),
-      '../../../../../tmp/frb_sanitized_dart/release',
+      path.join('..', '..', '..', '..', '..', 'tmp', 'frb_sanitized_dart', 'release'),
     );
   });
 
@@ -538,10 +538,10 @@ void main() {
   test(
     'pure dart generator resolves package from repo root instead of cwd',
     () {
+      final root = path.absolute('workspace', 'calivene');
       expect(
-        pureDartUriForTesting(repoRootPath: '/workspace/calivene/')
-            .toFilePath(),
-        '/workspace/calivene/frb_example/pure_dart/',
+        pureDartUriForTesting(repoRootPath: root),
+        Uri.directory(path.join(root, 'frb_example', 'pure_dart')),
       );
     },
   );
@@ -660,35 +660,38 @@ plain
     ];
     const disabledContents = '''
 dev_dependencies:
-  # Temporarily remove before https://github.com/kevmoo/build_cli/issues/168 is fixed
-  # build_cli: ^2.2.5
+  # Enabled by the internal generator, which uses Dart 3.13 or later.
+  # build_cli: ^2.3.2
 ''';
+    final runtime = '$disabledContents  ffigen: ^20.1.1\n'.replaceAll(
+      '\n',
+      '\r\n',
+    );
     for (final pubspec in pubspecs) {
       await pubspec.parent.create(recursive: true);
-      await pubspec.writeAsString(disabledContents);
     }
+    await pubspecs.first.writeAsString(runtime);
+    await pubspecs.last.writeAsString(disabledContents);
 
     await expectLater(
       withBuildCliEnabled(
         repoRootPath: tempDir.path,
         action: () async {
-          for (final pubspec in pubspecs) {
-            expect(
-              await pubspec.readAsString(),
-              contains(
-                '\n  build_cli: ^2.2.5\n'
-                '  source_helper: ">=1.3.10 <1.4.0"',
-              ),
-            );
-          }
+          expect(
+            await pubspecs.first.readAsString(),
+            contains('  build_cli: ^2.3.2\r\n  ffigen: ^23.0.0\r\n'),
+          );
+          expect(
+            await pubspecs.last.readAsString(),
+            endsWith('\n  build_cli: ^2.3.2\n'),
+          );
           throw StateError('generation failed');
         },
       ),
       throwsStateError,
     );
-    for (final pubspec in pubspecs) {
-      expect(await pubspec.readAsString(), disabledContents);
-    }
+    expect(await pubspecs.first.readAsString(), runtime);
+    expect(await pubspecs.last.readAsString(), disabledContents);
   });
 
   test('build_cli validates every pubspec before changing files', () async {
@@ -700,8 +703,8 @@ dev_dependencies:
     await secondPubspec.parent.create(recursive: true);
     const disabledContents = '''
 dev_dependencies:
-  # Temporarily remove before https://github.com/kevmoo/build_cli/issues/168 is fixed
-  # build_cli: ^2.2.5
+  # Enabled by the internal generator, which uses Dart 3.13 or later.
+  # build_cli: ^2.3.2
 ''';
     await firstPubspec.writeAsString(disabledContents);
     await secondPubspec.writeAsString('dev_dependencies:\n');
@@ -794,7 +797,7 @@ dev_dependencies:
   "packages": [
     {
       "name": "missing_lints",
-      "rootUri": "file://${tempDir.path}/missing_lints",
+      "rootUri": "${tempDir.uri.resolve('missing_lints/')}",
       "packageUri": "lib/"
     }
   ]
@@ -827,12 +830,13 @@ dev_dependencies:
   });
 
   test('quickstart smoke resolves package from repo root instead of cwd', () {
+    final root = path.absolute('workspace', 'calivene');
     expect(
-      quickstartSmokePackagePathForTesting(
+      path.normalize(quickstartSmokePackagePathForTesting(
         'frb_example/flutter_via_create',
-        repoRootPath: '/workspace/calivene/',
-      ),
-      '/workspace/calivene/frb_example/flutter_via_create',
+        repoRootPath: '$root${path.separator}',
+      )),
+      path.join(root, 'frb_example', 'flutter_via_create'),
     );
   });
 
@@ -845,7 +849,10 @@ dev_dependencies:
     Directory('$products/FlutterMacOS.framework').createSync();
     File('$products/not-an-app.app').writeAsStringSync('');
 
-    expect(quickstartSmokeMacosAppPathForTesting(package), app.absolute.path);
+    expect(
+      path.normalize(quickstartSmokeMacosAppPathForTesting(package)),
+      path.normalize(app.absolute.path),
+    );
   });
 
   test('quickstart smoke rejects missing or ambiguous macOS apps', () {

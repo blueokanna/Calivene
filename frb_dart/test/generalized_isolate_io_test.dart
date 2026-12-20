@@ -1,4 +1,6 @@
 @TestOn('vm')
+library;
+
 import 'package:calivene/src/generalized_isolate/generalized_isolate.dart';
 import 'package:test/test.dart';
 

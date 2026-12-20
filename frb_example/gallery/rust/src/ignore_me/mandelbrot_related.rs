@@ -6,12 +6,12 @@
 
 use crate::api::mandelbrot::{Point, Size};
 use crate::frb_generated::CALIVENE_HANDLER;
-use anyhow::*;
+use anyhow::{ensure, Result};
 use calivene::for_generated::futures::future::try_join_all;
 use calivene::spawn_blocking_with;
-use image::codecs::png::PngEncoder;
-use image::*;
-use num::Complex;
+use num_complex::Complex;
+use std::io::Write;
+use std::sync::LazyLock;
 
 /// Try to determine if `c` is in the Mandelbrot set, using at most `limit`
 /// iterations to decide.
@@ -83,41 +83,29 @@ fn test_pixel_to_point() {
     );
 }
 
-/// Render a rectangle of the Mandelbrot set into a buffer of pixels.
-///
-/// The `bounds` argument gives the width and height of the buffer `pixels`,
-/// which holds one grayscale pixel per byte. The `upper_left` and `lower_right`
-/// arguments specify points on the complex plane corresponding to the upper-
-/// left and lower-right corners of the pixel buffer.
-fn render(
-    pixels: &mut [u8],
+fn render_band(
+    rows: std::ops::Range<usize>,
     bounds: (usize, usize),
     upper_left: Complex<f64>,
     lower_right: Complex<f64>,
-) {
-    assert_eq!(pixels.len(), bounds.0 * bounds.1);
-
-    for row in 0..bounds.1 {
+) -> Result<Vec<u8>> {
+    let mut pixels = Vec::new();
+    pixels.try_reserve_exact(rows.len() * bounds.0)?;
+    for row in rows {
         for column in 0..bounds.0 {
             let point = pixel_to_point(bounds, (column, row), upper_left, lower_right);
-            pixels[row * bounds.0 + column] = match escape_time(point, 255) {
-                None => 0,
-                Some(count) => 255 - count as u8,
-            };
+            pixels.push(escape_time(point, 255).map_or(0, |count| 255 - count as u8));
         }
     }
+    Ok(pixels)
 }
 
-fn colorize(grey_pixels: &[u8]) -> Vec<u8> {
-    let mut ans = vec![0u8; grey_pixels.len() * 3];
-    for i in 0..grey_pixels.len() {
-        let (r, g, b) = colorize_pixel(grey_pixels[i]);
-        ans[i * 3] = r;
-        ans[i * 3 + 1] = g;
-        ans[i * 3 + 2] = b;
-    }
-    ans
-}
+static PALETTE: LazyLock<[[u8; 3]; 256]> = LazyLock::new(|| {
+    std::array::from_fn(|i| {
+        let (r, g, b) = colorize_pixel(i as u8);
+        [r, g, b]
+    })
+});
 
 const A: f64 = 1.0 * (1.0 / std::f64::consts::LOG2_10);
 const B: f64 = (1.0 / (3.0 * std::f64::consts::SQRT_2)) * (1.0 / std::f64::consts::LOG2_10);
@@ -134,21 +122,30 @@ pub fn colorize_pixel(it: u8) -> (u8, u8, u8) {
     let g = 255.0 * ((1.0 - (B * it).cos()) / 2.0);
     let b = 255.0 * ((1.0 - (c * it).cos()) / 2.0);
 
-    // print!(" {:?} ", [r, g, b]);
-
     (r as u8, b as u8, g as u8)
 }
 
-/// Write the buffer `pixels`, whose dimensions are given by `bounds`, to the
-/// file named `filename`.
-fn write_image(pixels: &[u8], bounds: (usize, usize)) -> Result<Vec<u8>> {
+fn write_image(bands: Vec<Vec<u8>>, bounds: (usize, usize)) -> Result<Vec<u8>> {
     let mut buf = Vec::new();
-
-    let encoder = PngEncoder::new(&mut buf);
-    #[allow(deprecated)]
-    encoder.encode(pixels, bounds.0 as u32, bounds.1 as u32, ColorType::Rgb8)?;
-
+    let mut encoder = png::Encoder::new(&mut buf, bounds.0 as u32, bounds.1 as u32);
+    encoder.set_color(png::ColorType::Indexed);
+    encoder.set_palette(PALETTE.as_flattened());
+    encoder.set_compression(png::Compression::Fast);
+    let mut writer = encoder.write_header()?;
+    let mut stream = writer.stream_writer()?;
+    for band in bands {
+        stream.write_all(&band)?;
+    }
+    stream.finish()?;
+    writer.finish()?;
     Ok(buf)
+}
+
+fn band_rows(height: usize, bands: usize, index: usize) -> std::ops::Range<usize> {
+    let rows = height / bands;
+    let remainder = height % bands;
+    let top = index * rows + index.min(remainder);
+    top..top + rows + usize::from(index < remainder)
 }
 
 pub async fn mandelbrot(
@@ -157,49 +154,82 @@ pub async fn mandelbrot(
     scale: f64,
     num_threads: i32,
 ) -> Result<Vec<u8>> {
-    let num_threads = num_threads as usize;
+    ensure!(
+        image_size.width > 0 && image_size.height > 0,
+        "Image dimensions must be positive"
+    );
+    ensure!(num_threads > 0, "Thread count must be positive");
     let bounds = (image_size.width as usize, image_size.height as usize);
+    // One byte per pixel. Apply the PNG decoder's allocation budget before spawning jobs.
+    ensure!(
+        bounds.0 <= png::Limits::default().bytes / bounds.1,
+        "Image exceeds the pixel budget"
+    );
+    ensure!(scale > 0.0 && (scale * 2.0).is_finite(), "Invalid scale");
     let upper_left = Complex::new(zoom_point.x - scale, zoom_point.y - scale);
     let lower_right = Complex::new(zoom_point.x + scale, zoom_point.y + scale);
+    ensure!(
+        upper_left.is_finite() && lower_right.is_finite(),
+        "Invalid viewport"
+    );
 
-    let band_rows = bounds.1 / num_threads;
-
-    let mut join_handles = vec![];
-    for i in 0..num_threads {
-        join_handles.push(spawn_blocking_with(
-            move || {
-                let top = band_rows * i;
-                let bottom = usize::min(band_rows * (i + 1), bounds.1);
-                let height = bottom - top;
-                let mut band = vec![0; bounds.0 * height];
-
-                let band_bounds = (bounds.0, height);
-                let band_upper_left = pixel_to_point(bounds, (0, top), upper_left, lower_right);
-                let band_lower_right =
-                    pixel_to_point(bounds, (bounds.0, top + height), upper_left, lower_right);
-                render(&mut band, band_bounds, band_upper_left, band_lower_right);
-
-                band
-            },
+    let parallelism = std::thread::available_parallelism().map_or(4, |n| n.get());
+    let bands = (num_threads as usize).min(bounds.1).min(parallelism);
+    let jobs = (0..bands).map(|i| async move {
+        let rows = band_rows(bounds.1, bands, i);
+        spawn_blocking_with(
+            move || render_band(rows, bounds, upper_left, lower_right),
             CALIVENE_HANDLER.thread_pool(),
-        ));
-    }
-
-    let bands_arr = try_join_all(join_handles).await?;
-    let pixels = bands_arr.concat();
-
-    write_image(&colorize(&pixels), bounds)
+        )
+        .await?
+    });
+    write_image(try_join_all(jobs).await?, bounds)
 }
 
-// pub fn tree_preorder_traversal(root: TreeNode) -> Vec<String> {
-//     let mut ans = Vec::new();
-//     tree_preorder_traversal_core(root, &mut ans);
-//     ans
-// }
-//
-// fn tree_preorder_traversal_core(node: TreeNode, dst: &mut Vec<String>) {
-//     dst.push(node.name);
-//     for child in node.children {
-//         tree_preorder_traversal_core(child, dst);
-//     }
-// }
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn uneven_bands_preserve_dimensions_and_pixel_values() -> Result<()> {
+        let bounds = (7, 5);
+        let render = |rows| render_band(rows, bounds, Complex::new(-2., -1.), Complex::new(1., 1.));
+        let bands = (0..3)
+            .map(|i| render(band_rows(5, 3, i)))
+            .collect::<Result<_>>()?;
+        let png = write_image(bands, bounds)?;
+        let image = image::load_from_memory(&png)?.into_rgb8();
+        assert_eq!(image.dimensions(), (7, 5));
+        let indices = render(0..5)?;
+        for (pixel, index) in image.pixels().zip(indices) {
+            let (r, g, b) = colorize_pixel(index);
+            assert_eq!(pixel.0, [r, g, b]);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn invalid_requests_fail_before_scheduling_workers() {
+        use calivene::for_generated::futures::executor::block_on;
+        for (width, height, workers, scale) in [
+            (0, 1, 1, 1.),
+            (1, -1, 1, 1.),
+            (1, 1, 0, 1.),
+            (1, 1, -1, 1.),
+            (i32::MAX, i32::MAX, 1, 1.),
+            (1, 1, 1, 0.),
+            (1, 1, 1, -1.),
+            (1, 1, 1, f64::NAN),
+            (1, 1, 1, f64::INFINITY),
+            (1, 1, 1, f64::MAX),
+        ] {
+            let result = block_on(mandelbrot(
+                Size { width, height },
+                Point { x: 0., y: 0. },
+                scale,
+                workers,
+            ));
+            assert!(result.is_err());
+        }
+    }
+}

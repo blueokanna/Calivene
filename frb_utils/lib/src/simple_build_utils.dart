@@ -48,7 +48,7 @@ Future<void> simpleBuild(
         extraCargoBuildArgs: cargoExtraArgs,
         extraCargoEnvironmentVariables: {
           if (cargoNightly) 'RUSTUP_TOOLCHAIN': 'nightly',
-          if (rustflags != null) 'RUSTFLAGS': rustflags,
+          'RUSTFLAGS': ?rustflags,
           if (Platform.isWindows) 'CARGO_INCREMENTAL': '0',
         },
       ).run(input: input, output: output);
@@ -75,7 +75,7 @@ Future<void> simpleBuild(
       pwd: rustCrateDir.toFilePath(),
       printCommandInStderr: true,
       env: {
-        if (rustflags != null) 'RUSTFLAGS': rustflags,
+        'RUSTFLAGS': ?rustflags,
         // Hacky workaround for internal FRB tooling only.
         if (Platform.isWindows) 'CARGO_INCREMENTAL': '0',
       },

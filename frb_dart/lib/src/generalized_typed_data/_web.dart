@@ -10,6 +10,12 @@ class _Int64OrUint64List extends TypedList<BigInt, BigInt> {
   /// {@macro calivene.only_for_generated_code}
   _Int64OrUint64List.raw(this.inner);
 
+  /// {@macro calivene.internal}
+  Uint8List? get hostBytes {
+    final list = inner;
+    return list is _HostInt64View ? list.bytes : null;
+  }
+
   @override
   BigInt inner2outer(BigInt value) => value;
 
@@ -86,6 +92,8 @@ class _HostInt64View extends ListBase<BigInt> {
 
   final ByteData _data;
   final bool signed;
+
+  Uint8List get bytes => Uint8List.sublistView(_data);
 
   @override
   final int length;

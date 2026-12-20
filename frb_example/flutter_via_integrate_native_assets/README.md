@@ -6,7 +6,7 @@
 
 ## Run and verify
 
-The [app manifest](pubspec.yaml) allows Dart `^3.11.0`. The [lockfile](pubspec.lock) resolves with Dart 3.11.5 from Flutter OHOS 3.41.9. Install rustup and the native toolchain for your target. The [Rust toolchain file](rust/rust-toolchain.toml) pins Rust 1.93.1. Run from this directory in the full checkout. Replace `windows` with your native device ID from `flutter devices`. Quit the app before starting the test.
+The [app manifest](pubspec.yaml) allows Dart `^3.11.0`. The [lockfile](pubspec.lock) resolves with Dart 3.11.5 from Flutter OHOS 3.41.9. Install rustup and the native toolchain for your target. The [Rust toolchain file](rust/rust-toolchain.toml) pins Rust 1.88.0. Run from this directory in the full checkout. Replace `windows` with your native device ID from `flutter devices`. Quit the app before starting the test.
 
 ```sh
 flutter pub get

@@ -27,11 +27,17 @@ pub(crate) fn serialize_generalized_item_fn<S: FormatEncoder>(
     x: &GeneralizedItemFn,
     s: &mut S,
 ) -> Result<(), S::Error> {
+    // Keep the diagnostic format independent of syn's token Debug representation.
+    let visibility = match x.vis_raw() {
+        Some(syn::Visibility::Public(_)) => "Some(Visibility::Public(Pub))",
+        Some(syn::Visibility::Inherited) => "Some(Visibility::Inherited)",
+        Some(restricted) => &format!("Some(Visibility::Restricted({}))", ty_to_string(restricted)),
+        None => "None",
+    };
     s.write_str(&format!(
-        "GeneralizedItemFn(name={}, vis={:?}, attrs=[{}])",
-        x.name(),
-        x.vis_raw(),
-        x.attrs().iter().map(ty_to_string).join(", "),
+        "GeneralizedItemFn(name={}, vis={visibility}, attrs=[{}])",
+        x.sig().ident,
+        x.attrs().iter().map(ty_to_string).format(", "),
     ))
 }
 
@@ -62,6 +68,7 @@ mod tests {
         );
         let serialized = nextjson::to_string(&SerializableFunction(&function)).unwrap();
         assert!(serialized.contains("GeneralizedItemFn(name=example"));
+        assert!(serialized.contains("vis=Some(Visibility::Public(Pub))"));
         assert!(serialized.contains("attrs=["));
         assert!(serialized.contains("inline"));
     }

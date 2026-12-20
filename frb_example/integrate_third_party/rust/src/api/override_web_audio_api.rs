@@ -1,10 +1,13 @@
 use crate::api::media_element::MyMediaElement;
 use crate::frb_generated::CALIVENE_HANDLER;
-use extend::ext;
 use calivene::for_generated::anyhow;
 use calivene::{frb, BaseAsyncRuntime, DartFnFuture};
+use extend::ext;
 use std::sync::Arc;
-use web_audio_api::context::{AudioContext, BaseAudioContext, OfflineAudioContext};
+use web_audio_api::context::{
+    AudioContext, AudioContextOptions, BaseAudioContext, OfflineAudioContext,
+};
+use web_audio_api::media_recorder::{Blob, BlobEvent, MediaRecorder, MediaRecorderOptions};
 use web_audio_api::media_streams::{MediaStream, MediaStreamTrack};
 use web_audio_api::node::*;
 use web_audio_api::{
@@ -13,6 +16,10 @@ use web_audio_api::{
 
 #[ext]
 pub impl AudioContext {
+    fn frb_override_try_new(options: AudioContextOptions) -> anyhow::Result<AudioContext> {
+        AudioContext::try_new(options).map_err(|error| anyhow::anyhow!("{error}"))
+    }
+
     fn frb_override_decode_audio_data_sync(
         &self,
         input_path: String,
@@ -178,6 +185,96 @@ pub impl AudioBufferSourceNode {
     fn frb_override_set_buffer(&mut self, audio_buffer: &AudioBuffer) {
         let clone = audio_buffer.clone();
         self.set_buffer(clone)
+    }
+}
+
+#[ext]
+pub impl MediaRecorder {
+    fn frb_override_new(stream: &MediaStream) -> MediaRecorder {
+        MediaRecorder::new(stream, MediaRecorderOptions::default())
+    }
+
+    fn new_with_options(
+        stream: &MediaStream,
+        options: MediaRecorderOptions,
+    ) -> anyhow::Result<MediaRecorder> {
+        anyhow::ensure!(
+            MediaRecorder::is_type_supported(&options.mime_type),
+            "Unsupported recording MIME type: {}",
+            options.mime_type
+        );
+        Ok(MediaRecorder::new(stream, options))
+    }
+
+    fn set_on_data_available(
+        &self,
+        callback: impl Fn(BlobEvent) -> DartFnFuture<()> + Send + Sync + 'static,
+    ) {
+        let callback = Arc::new(callback);
+        self.set_ondataavailable(move |event| {
+            let callback = Arc::clone(&callback);
+            CALIVENE_HANDLER
+                .async_runtime()
+                .spawn(async move { callback(event).await });
+        });
+    }
+}
+
+#[ext]
+pub impl Blob {
+    fn frb_override_type_(&self) -> String {
+        self.type_().to_owned()
+    }
+}
+
+#[ext]
+pub impl BlobEvent {
+    #[frb(sync, getter)]
+    fn blob(&self) -> Vec<u8> {
+        self.blob.data.clone()
+    }
+
+    /// Move the recording bytes out of this event without cloning the payload.
+    fn take_blob(&mut self) -> Vec<u8> {
+        std::mem::take(&mut self.blob.data)
+    }
+
+    #[frb(sync, setter)]
+    fn set_blob(&mut self, blob: Vec<u8>) {
+        self.blob.data = blob;
+    }
+
+    #[frb(sync, getter)]
+    fn mime_type(&self) -> String {
+        self.blob.type_().to_owned()
+    }
+
+    #[frb(sync, getter)]
+    fn timecode(&self) -> f64 {
+        self.timecode
+    }
+
+    #[frb(sync, setter)]
+    fn set_timecode(&mut self, timecode: f64) {
+        self.timecode = timecode;
+    }
+
+    #[frb(sync, getter)]
+    fn event(&self) -> Event {
+        self.event.clone()
+    }
+
+    #[frb(sync, setter)]
+    fn set_event(&mut self, event: Event) {
+        self.event = event;
+    }
+}
+
+#[ext(name = MediaStreamAudioDestinationNodeMiscExt)]
+pub impl MediaStreamAudioDestinationNode {
+    // Match the owned stream returned by MediaStream::from_tracks. Tracks share their audio state.
+    fn frb_override_stream(&self) -> MediaStream {
+        self.stream().clone()
     }
 }
 

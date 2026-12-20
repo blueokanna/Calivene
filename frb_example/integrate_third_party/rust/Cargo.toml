@@ -2,17 +2,19 @@
 name = "rust_lib_frb_example_integrate_third_party"
 version = "0.1.0"
 edition = "2021"
+rust-version = "1.88"
+resolver = "3"
 
 [lib]
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
 calivene = { path = "../../../frb_rust" }
-web-audio-api = { version = "1.0.0-rc.6", default-features = false }
+web-audio-api = { version = "1.8.0", default-features = false }
 extend = "1.2.0"
-anyhow = "1.0.103"
+anyhow = "1.0.105"
 pastey = "0.2.3"
-delegate-attr = "0.3.0"
+delegate-attr = "0.3.1"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

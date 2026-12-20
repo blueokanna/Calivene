@@ -131,6 +131,7 @@ where
         self.parse_type_rust_auto_opaque_implicit(
             Some(namespaced_name.namespace.clone()),
             &Type::Path(TypePath {
+                attrs: vec![],
                 path: path.to_owned(),
                 qself: None,
             }),

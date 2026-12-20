@@ -1,4 +1,6 @@
 @TestOn('browser')
+library;
+
 import 'package:calivene/src/consts.dart';
 import 'package:test/test.dart';
 

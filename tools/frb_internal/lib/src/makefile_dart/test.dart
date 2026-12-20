@@ -16,8 +16,7 @@ import 'package:calivene_internal/src/utils/codecov_transformer.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:meta/meta.dart';
 import 'package:retry/retry.dart';
-import 'package:toml/toml.dart';
-import 'package:yaml/yaml.dart';
+import 'package:calivene_config/calivene_config.dart';
 
 part 'test.g.dart';
 
@@ -359,7 +358,7 @@ Future<void> testUpgrade() async {
 
     final baseDir = MimicQuickstartTester._baseDir;
 
-    final pubspecYaml = loadYaml(
+    final pubspecYaml = decodeYaml(
       File('${baseDir}pubspec.yaml').readAsStringSync(),
     );
     final dartVersion = pubspecYaml['dependencies']['calivene'];
@@ -369,9 +368,9 @@ Future<void> testUpgrade() async {
       );
     }
 
-    final cargoToml = TomlDocument.parse(
+    final cargoToml = decodeToml(
       File('${baseDir}rust/Cargo.toml').readAsStringSync(),
-    ).toMap();
+    );
     final rustVersion = cargoToml['dependencies']['calivene'];
     if (rustVersion != '=$expectVersion') {
       throw Exception('rustVersion=$rustVersion expectVersion=$expectVersion');

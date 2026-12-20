@@ -143,7 +143,6 @@ Future<void> precommit(PrecommitConfig config) async {
   if (config.mode == PrecommitMode.slow) {
     await generateInternal(
       const GenerateConfig(setExitIfChanged: false, coverage: false),
-      canSkipAllContributor: true,
     );
     await lintDartFormat(const LintConfig(fix: true));
     await testRust(const TestRustConfig(updateGoldens: true, coverage: false));

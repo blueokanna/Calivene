@@ -132,20 +132,18 @@ fn syntheize_receiver_type(
     receiver: &Receiver,
     method: &MirFuncOwnerInfoMethod,
 ) -> anyhow::Result<Type> {
-    let mut ty_str = "".to_owned();
-    if let Some(reference) = &receiver.reference {
-        ty_str += "&";
-        if let Some(lifetime) = &reference.1 {
-            ty_str += &lifetime.to_string();
-        }
+    let owner = parse_str::<Type>(&method.owner_ty_raw)
+        .with_context(|| format!("Invalid method owner: {}", method.owner_ty_raw))?;
+    if let ReceiverKind::Reference(and_token, lifetime, mutability) = &receiver.kind {
+        return Ok(Type::Reference(TypeReference {
+            attrs: vec![],
+            and_token: *and_token,
+            lifetime: lifetime.clone(),
+            mutability: *mutability,
+            elem: Box::new(owner),
+        }));
     }
-    if receiver.mutability.is_some() {
-        ty_str += " mut";
-    }
-    ty_str += " ";
-    ty_str += &method.owner_ty_raw;
-
-    parse_str::<Type>(&ty_str).with_context(|| format!("ty_str={ty_str}"))
+    Ok(owner)
 }
 
 fn split_ownership_from_ty_except_ref_mut(

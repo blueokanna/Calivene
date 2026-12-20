@@ -1,0 +1,10 @@
+name: calivene_config
+description: Build-time YAML and TOML decoding with Calivene's NextJson WebAssembly module.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  wasd: 0.6.2

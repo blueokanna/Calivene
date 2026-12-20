@@ -13,6 +13,7 @@ pub mod logs;
 pub(crate) mod namespace;
 pub(crate) mod nson;
 pub(crate) mod path_utils;
+mod project_yaml;
 pub(crate) mod rust_project_utils;
 pub(crate) mod simple_cache;
 pub(crate) mod syn_utils;

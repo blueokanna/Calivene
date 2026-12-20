@@ -179,6 +179,11 @@ class WriteBuffer {
   /// Write all the values from an [Uint64List] into the buffer.
   void putUint64List(Uint64List list) {
     assert(!_isDone);
+    final bytes = list.hostBytes;
+    if (bytes != null) {
+      _append(bytes);
+      return;
+    }
     for (final value in list) {
       putBigUint64(value);
     }
@@ -206,7 +211,11 @@ class WriteBuffer {
   /// Write all the values from an [Int64List] into the buffer.
   void putInt64List(Int64List list) {
     assert(!_isDone);
-    // _alignTo(8);
+    final bytes = list.hostBytes;
+    if (bytes != null) {
+      _append(bytes);
+      return;
+    }
     for (final value in list) {
       putBigInt64(value);
     }

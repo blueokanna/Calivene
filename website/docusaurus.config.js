@@ -1,8 +1,7 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
-const lightCodeTheme = require('prism-react-renderer/themes/github');
-const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {themes} = require('prism-react-renderer');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -12,7 +11,6 @@ const config = {
     baseUrl: '/Calivene/',
     favicon: 'calivene-mark.svg',
     onBrokenLinks: 'throw',
-    onBrokenMarkdownLinks: 'warn',
     staticDirectories: ['static'],
 
     // GitHub pages deployment config.
@@ -34,6 +32,7 @@ const config = {
 
     markdown: {
         mermaid: true,
+        hooks: {onBrokenMarkdownLinks: 'warn'},
     },
     themes: ['@docusaurus/theme-mermaid'],
 
@@ -90,8 +89,8 @@ const config = {
             },
             image: 'logo_github_social.png',
             prism: {
-                theme: lightCodeTheme,
-                darkTheme: darkCodeTheme,
+                theme: themes.github,
+                darkTheme: themes.dracula,
                 defaultLanguage: "dart",
                 additionalLanguages: ["dart", "cpp", "yaml", "toml", "rust", "kotlin"],
             },
@@ -111,14 +110,11 @@ const config = {
                 }
             };
         },
-        // https://dev.to/sajclarke_62/using-tailwindcss-v3-in-docusaurus-in-5-steps-5c26
-        async function myPlugin(context, options) {
+        function tailwindPlugin() {
             return {
                 name: "docusaurus-tailwindcss",
                 configurePostCss(postcssOptions) {
-                    // Appends TailwindCSS and AutoPrefixer.
-                    postcssOptions.plugins.push(require("tailwindcss"));
-                    postcssOptions.plugins.push(require("autoprefixer"));
+                    postcssOptions.plugins.push(require('@tailwindcss/postcss')());
                     return postcssOptions;
                 },
             };
