@@ -66,11 +66,7 @@ jobs:
         if: runner.os == 'Linux'
         uses: taiki-e/install-action@cross
       - name: Build
-<<<<<<< HEAD
-        run: ${{ runner.os == 'Linux' && 'cross' || 'cargo' }} build --release --target ${{ matrix.target }} --manifest-path frb_codegen/Cargo.toml
-=======
         run: ${{ runner.os == 'Linux' && 'cross' || 'cargo' }} build --release --locked --target ${{ matrix.target }} --manifest-path frb_codegen/Cargo.toml
->>>>>>> 78158d4b119426ff0cd964b929a59442950173f6
       - name: Post-build (Windows)
         if: matrix.os == 'windows-latest'
         run: |

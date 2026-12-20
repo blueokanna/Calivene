@@ -86,14 +86,8 @@ Future<void> main(List<String> args) => tool.runMain(args);
     _runner.path,
   ]);
   if (status == 0) {
-<<<<<<< HEAD
-    File.fromUri(
-      _tool.uri.resolve('calivene_config/lib/calivene_config.wasm'),
-    ).copySync(_module.path);
-=======
     File.fromUri(_tool.uri.resolve('calivene_config/lib/calivene_config.wasm'))
         .copySync(_module.path);
->>>>>>> 78158d4b119426ff0cd964b929a59442950173f6
   } else {
     if (_runner.existsSync()) _runner.deleteSync();
     stderr.writeln('AOT compilation failed. Using the Dart kernel runner.');
