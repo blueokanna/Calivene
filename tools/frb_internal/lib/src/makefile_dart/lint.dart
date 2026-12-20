@@ -104,7 +104,7 @@ Future<void> lintDartFfigen() async {
   String readInterestText(String name) {
     final path =
         '${exec.pwd}frb_example/$name/lib/src/rust/frb_generated.io.dart';
-    final text = File(path).readAsStringSync();
+    final text = File(path).readAsStringSync().replaceAll('\r\n', '\n');
 
     const startPattern = 'class RustLibWire implements BaseWire {';
     final start = text.indexOf(startPattern) + startPattern.length - 1;

@@ -215,7 +215,10 @@ import 'package:flutter/material.dart';
       'rust_builder/ohos',
       'rust_builder/pubspec.yaml',
     ]);
-    expect(preservedOhosScaffoldPaths('frb_example/flutter_package'), ['ohos']);
+    expect(preservedOhosScaffoldPaths('frb_example/flutter_package'), [
+      'ohos',
+      'pubspec.yaml',
+    ]);
   });
 
   test(

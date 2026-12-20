@@ -267,12 +267,12 @@ class MimicQuickstartTester {
       coverageName: 'MimicQuickstartStepCreate',
     );
 
-    // avoid workspace issue (only exist in our setup, not in real user's)
-    simpleReplaceFile(
-      '${exec.pwd}frb_example/$_kMimicQuickstartPackageName/rust/Cargo.toml',
-      '[lib]',
-      '[workspace]\n\n[lib]',
-    );
+    // Older releases may create a crate that inherits the repository workspace.
+    final manifest = '${_baseDir}rust/Cargo.toml';
+    if (!decodeToml(File(manifest).readAsStringSync())
+        .containsKey('workspace')) {
+      simpleReplaceFile(manifest, '[lib]', '[workspace]\n\n[lib]');
+    }
   }
 
   Future<void> _quickstartStepRun() async {
@@ -471,8 +471,9 @@ Future<void> testDartNative(TestDartNativeConfig config) async {
           '${_testCommand(dartMode)} $extraFlags ${config.coverage ? ' --coverage="coverage"' : ""}',
           relativePwd: config.package,
           extraEnv: {
-            // Deliberately do not provide backtrace env to see whether the test_utils work
-            // ...kEnvEnableRustBacktrace,
+            if (config.package == 'frb_example/pure_dart' ||
+                config.package == 'frb_example/pure_dart_pde')
+              ...kEnvEnableRustBacktrace,
             ...rustEnvMap,
           },
         );

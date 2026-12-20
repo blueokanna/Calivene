@@ -7,7 +7,7 @@ import 'frb_generated.dart';
 import 'package:calivene/calivene_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `check`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `eq`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `clone`, `clone`, `eq`, `fmt`
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<RustState>>
 abstract class RustState implements RustOpaqueInterface {

@@ -25,7 +25,7 @@ thread_local! {
 struct BroadcastChannelState {
     channel_of_name: HashMap<String, MessagePort>,
     pending_close: Vec<MessagePort>,
-    close_scheduled: bool,
+    scheduled_close: Vec<MessagePort>,
     close_callback: Closure<dyn FnMut()>,
 }
 
@@ -34,7 +34,7 @@ impl BroadcastChannelState {
         Self {
             channel_of_name: Default::default(),
             pending_close: Default::default(),
-            close_scheduled: false,
+            scheduled_close: Default::default(),
             close_callback: Closure::wrap(Box::new(close_pending_message_ports) as Box<dyn FnMut()>),
         }
     }
@@ -57,11 +57,14 @@ impl BroadcastChannelState {
 
     fn close_message_port_later(&mut self, port: MessagePort) {
         self.pending_close.push(port);
-        if self.close_scheduled {
-            return;
+        if self.scheduled_close.is_empty() {
+            self.schedule_close();
         }
+    }
 
-        self.close_scheduled = true;
+    fn schedule_close(&mut self) {
+        // Give ports added during a running timer their own full delivery window.
+        std::mem::swap(&mut self.pending_close, &mut self.scheduled_close);
         if let Err(error) = js_set_timeout(
             self.close_callback.as_ref().unchecked_ref(),
             BROADCAST_CHANNEL_CLOSE_DELAY_MILLIS,
@@ -72,11 +75,13 @@ impl BroadcastChannelState {
     }
 
     fn close_pending_message_ports(&mut self) {
-        self.close_scheduled = false;
-        for port in self.pending_close.drain(..) {
+        for port in self.scheduled_close.drain(..) {
             if let Err(error) = port.close() {
                 crate::console_error!("close broadcast channel: {:?}", error);
             }
+        }
+        if !self.pending_close.is_empty() {
+            self.schedule_close();
         }
     }
 }

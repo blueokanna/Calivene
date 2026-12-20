@@ -202,7 +202,7 @@ Future<void> generateInternalDartSource(GenerateConfig config) async {
     set -eux
     mkdir -p $path && cd $path
 
-    git clone --depth 1 --filter=blob:none --sparse --branch stable https://github.com/dart-lang/sdk.git
+    git clone --depth 1 --filter=blob:none --sparse --branch 3.14.0 https://github.com/dart-lang/sdk.git
     (cd sdk && git sparse-checkout set runtime/include)
     cp -rf ./sdk/runtime/include/* ${exec.pwd}frb_rust/src/dart_api/
     rm -rf sdk
@@ -221,8 +221,8 @@ Future<void> generateInternalRust(GenerateConfig config) async {
       relativePwd: 'frb_codegen',
       coverage: config.coverage,
       coverageName: 'GenerateInternalRust',
-      // cbindgen needs this (e.g. https://github.com/mozilla/cbindgen/issues/674)
-      nightly: true,
+      // cbindgen expands macros with rustc -Zunpretty=expanded.
+      toolchain: kCodegenNightly,
     );
   });
 }
@@ -253,8 +253,16 @@ Future<void> generateInternalBookHelp(GenerateConfig config) async {
 }
 
 String normalizeBookHelpForTesting(String text) {
-  final lines = text.split('\n');
-  return lines.map((line) => line.trimRight()).join('\n');
+  final windowsUsage = RegExp(r'^Usage: calivene_codegen\.exe ');
+  return text
+      .split('\n')
+      .map(
+        (line) => line.trimRight().replaceFirst(
+          windowsUsage,
+          'Usage: calivene_codegen ',
+        ),
+      )
+      .join('\n');
 }
 
 Future<void> generateInternalReadme(GenerateConfig config) async {
@@ -357,6 +365,10 @@ Future<void> _formatPackageAfterGenerate(String package) async {
       await exec('dart format lib test benchmark', relativePwd: package);
     default:
       await exec('dart format .', relativePwd: package);
+  }
+  final rustPackage = '$package/rust';
+  if (kRustPackages.contains(rustPackage)) {
+    await executeRustFormat(pwd: path.join(exec.pwd!, rustPackage));
   }
 }
 
@@ -479,6 +491,23 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
           originalPackageDir: dirTempOriginal,
           generatedPackageDir: dirPackage,
         );
+        const launchImages = 'ios/Runner/Assets.xcassets/LaunchImage.imageset';
+        for (final subdir in [
+          '',
+          'example',
+          'rust_builder',
+          launchImages,
+          'example/$launchImages',
+        ]) {
+          final generatedDir = Directory(path.join(dirPackage, subdir));
+          if (!generatedDir.existsSync()) continue;
+          for (final name in ['README.md', 'README.zh-CN.md']) {
+            final original = File(path.join(dirTempOriginal, subdir, name));
+            if (original.existsSync()) {
+              original.copySync(path.join(generatedDir.path, name));
+            }
+          }
+        }
         normalizePubspecFiles(packageRoot: dirPackage);
         if (isPlugin) normalizePubspecFiles(packageRoot: appDir);
         await runPubGet(config.package, kDartModeOfPackage[config.package]!);
@@ -495,7 +524,7 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
           coverage: false,
           coverageName: 'GenerateRunFrbCodegenCommandIntegrateFinal',
         );
-        await exec('dart format .', relativePwd: config.package);
+        await _formatPackageAfterGenerate(config.package);
         if (config.includeOhos) {
           await restoreOriginalPackageWithGeneratedOhosScaffold(
             package: config.package,
@@ -553,7 +582,7 @@ Future<RunCommandOutput> executeFrbCodegen(
   required bool coverage,
   bool postRelease = false,
   required String coverageName,
-  bool nightly = false,
+  String? toolchain,
   Map<String, String>? extraEnv,
 }) async {
   if (postRelease) {
@@ -565,7 +594,7 @@ Future<RunCommandOutput> executeFrbCodegen(
     );
   } else {
     final outputCodecovPath = '${getCoverageDir(coverageName)}/codecov.json';
-    final toolchainPrefix = nightly ? '+$kPinnedRustfmtNightly ' : '';
+    final toolchainPrefix = toolchain == null ? '' : '+$toolchain ';
     final ans = await exec(
       'cargo $toolchainPrefix${coverage ? "llvm-cov run --codecov --output-path $outputCodecovPath" : "run"} --manifest-path ${exec.pwd}frb_codegen/Cargo.toml -- $cmd',
       relativePwd: relativePwd,

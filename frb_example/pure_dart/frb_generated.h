@@ -3635,6 +3635,8 @@ typedef struct wire_cst_vec_of_primitive_pack_twin_sync {
   struct wire_cst_list_bool *bool_list;
 } wire_cst_vec_of_primitive_pack_twin_sync;
 
+#define CONST_ARRAY_TWIN_NORMAL { 1.5, 3.0, 6.0, }
+
 void benchmark_raw_void_sync(void);
 
 struct benchmark_raw_list_prim_u_8 benchmark_raw_new_list_prim_u_8(int32_t len);

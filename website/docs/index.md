@@ -91,4 +91,4 @@ dart pub get
 dart test
 ```
 
-Calivene is distributed under Apache-2.0. The repository includes the license notices for inherited code. [Apache-2.0 license](https://github.com/blueokanna/Calivene/blob/main/LICENSE) · [Upstream MIT license](https://github.com/blueokanna/Calivene/blob/main/LICENSE-MIT)
+Calivene is distributed under Apache-2.0. The repository includes the license notices for inherited code. [Apache-2.0 license](https://github.com/blueokanna/Calivene/blob/main/LICENSE)

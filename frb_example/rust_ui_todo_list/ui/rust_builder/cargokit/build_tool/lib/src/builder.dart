@@ -163,7 +163,11 @@ class RustBuilder {
       environment.crateInfo.packageName,
       if (!environment.configuration.isDebug) '--release',
       '--target',
+<<<<<<< HEAD
       target.rust + (_useZigBuild ? '.${environment.glibcVersion!}' : ""),
+=======
+      target.rust + (_useZigBuild ? '.${environment.glibcVersion!}' : ''),
+>>>>>>> 78158d4b119426ff0cd964b929a59442950173f6
       '--target-dir',
       environment.targetTempDir,
     ], environment: await _buildEnvironment());

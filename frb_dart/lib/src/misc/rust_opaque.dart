@@ -1,5 +1,6 @@
-import 'package:calivene/src/rust_arc/_common.dart';
+import 'package:calivene/src/droppable/_common.dart';
 import 'package:calivene/src/manual_impl/manual_impl.dart';
+import 'package:calivene/src/rust_arc/_common.dart';
 import 'package:meta/meta.dart';
 
 /// {@macro calivene.only_for_generated_code}
@@ -54,6 +55,21 @@ abstract class RustOpaque implements RustOpaqueInterface {
          externalSizeOnNative: externalSizeOnNative,
          staticData: staticData,
        );
+
+  /// {@macro calivene.only_for_generated_code}
+  @internal
+  static void frbInternalValidateCstHandles(List<RustOpaqueInterface> values) {
+    Set<RustOpaque>? moved;
+    for (final value in values) {
+      final opaque = value as RustOpaque;
+      if (opaque.isDisposed || (moved?.contains(opaque) ?? false)) {
+        throw DroppableDisposedException('${opaque._arc.runtimeType}');
+      }
+      if (opaque._move == true) {
+        (moved ??= Set<RustOpaque>.identity()).add(opaque);
+      }
+    }
+  }
 
   /// {@macro calivene.only_for_generated_code}
   @internal

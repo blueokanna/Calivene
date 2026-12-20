@@ -3,9 +3,25 @@ use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::*;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::misc::dart_wire_type_from_rust_wire_type_or_web;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
+use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::structure::validate_cst_struct_handles;
 use crate::codegen::ir::mir::ty::enumeration::{MirEnumVariant, MirVariantKind};
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use itertools::Itertools;
+
+// Check the selected variant before allocating the box that holds its wire data.
+pub(super) fn validate_cst_enum_handles(variants: &[MirEnumVariant]) -> String {
+    variants
+        .iter()
+        .filter_map(|variant| {
+            let MirVariantKind::Struct(structure) = &variant.kind else {
+                return None;
+            };
+            let validate = validate_cst_struct_handles(structure);
+            let wrapper_name = &variant.wrapper_name;
+            (!validate.is_empty()).then(|| format!("if (raw is {wrapper_name}) {{\n{validate}}}\n"))
+        })
+        .collect()
+}
 
 impl WireDartCodecCstGeneratorEncoderTrait for EnumRefWireDartCodecCstGenerator<'_> {
     fn generate_encode_func_body(&self) -> Acc<Option<String>> {

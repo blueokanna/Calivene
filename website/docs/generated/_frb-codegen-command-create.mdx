@@ -1,7 +1,7 @@
 ```
 Create a new Flutter + Rust project
 
-Usage: calivene_codegen.exe create [OPTIONS] <NAME>
+Usage: calivene_codegen create [OPTIONS] <NAME>
 
 Arguments:
   <NAME>
@@ -20,20 +20,20 @@ Options:
   -t, --template <TEMPLATE>
           The template type to use to generate the flutter files
 
-          [default: app]
-
           Possible values:
           - app:    (default) a Flutter application
           - plugin: A shareable Flutter project that can be used across multiple Flutter applications
 
+          [default: app]
+
       --integration-backend <INTEGRATION_BACKEND>
           The integration backend used to compile and bundle Rust
-
-          [default: cargokit]
 
           Possible values:
           - cargokit:      (default) Use Cargokit and generated platform scaffold
           - native-assets: Use Dart/Flutter Native Assets build hooks
+
+          [default: cargokit]
 
       --platforms <PLATFORMS>
           Specify the platforms to be supported

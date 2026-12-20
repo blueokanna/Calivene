@@ -52,9 +52,10 @@ Future<void> _generateExampleBuildRunnerOutputs() async {
 
 Future<void> _prepareFromScratchCodegenDependencies() async {
   await exec(
-    'rustup toolchain install $kPinnedRustfmtNightly && '
-    'rustup component add rustfmt --toolchain '
-    '$kPinnedRustfmtNightly-x86_64-unknown-linux-gnu',
+    'rustup toolchain install $kPinnedRustfmtNightly --profile minimal --component rustfmt',
+  );
+  await exec(
+    'rustup toolchain install $kCodegenNightly --profile minimal --component rustfmt',
   );
 }
 
