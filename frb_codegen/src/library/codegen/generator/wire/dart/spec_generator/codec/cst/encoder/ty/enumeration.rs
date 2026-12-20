@@ -3,7 +3,7 @@ use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::*;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::misc::dart_wire_type_from_rust_wire_type_or_web;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
-use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::structure::validate_cst_struct_handles;
 use crate::codegen::ir::mir::ty::enumeration::{MirEnumVariant, MirVariantKind};
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use itertools::Itertools;
@@ -16,20 +16,9 @@ pub(super) fn validate_cst_enum_handles(variants: &[MirEnumVariant]) -> String {
             let MirVariantKind::Struct(structure) = &variant.kind else {
                 return None;
             };
-            let handles = structure
-                .fields
-                .iter()
-                .filter(|field| matches!(field.ty, MirType::RustOpaque(_)))
-                .map(|field| format!("raw.{}", field.name.dart_style()))
-                .join(", ");
+            let validate = validate_cst_struct_handles(structure);
             let wrapper_name = &variant.wrapper_name;
-            (!handles.is_empty()).then(|| {
-                format!(
-                    "if (raw is {wrapper_name}) {{
-                       RustOpaque.frbInternalValidateCstHandles([{handles}]);
-                     }}\n"
-                )
-            })
+            (!validate.is_empty()).then(|| format!("if (raw is {wrapper_name}) {{\n{validate}}}\n"))
         })
         .collect()
 }

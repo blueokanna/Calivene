@@ -8,9 +8,24 @@ use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::*;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::misc::dart_wire_type_from_rust_wire_type_or_web;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
 use crate::codegen::ir::mir::field::MirField;
+use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::structure::{MirStruct, MirTypeStructRef};
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use itertools::Itertools;
+
+pub(super) fn validate_cst_struct_handles(structure: &MirStruct) -> String {
+    let handles = structure
+        .fields
+        .iter()
+        .filter(|field| matches!(field.ty, MirType::RustOpaque(_)))
+        .map(|field| format!("raw.{}", field.name.dart_style()))
+        .join(", ");
+    if handles.is_empty() {
+        String::new()
+    } else {
+        format!("RustOpaque.frbInternalValidateCstHandles([{handles}]);\n")
+    }
+}
 
 impl WireDartCodecCstGeneratorEncoderTrait for StructRefWireDartCodecCstGenerator<'_> {
     fn generate_encode_func_body(&self) -> Acc<Option<String>> {

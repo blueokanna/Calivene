@@ -655,26 +655,16 @@ jobs:
 
       # execute
       - if: matrix.info.prepare_ohos_package != null
+        run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
+      - if: matrix.info.prepare_ohos_package != null
         name: Generate OHOS scaffold for integration scenario
         run: ./frb_internal generate-run-frb-codegen-command-integrate --package ${{ matrix.info.prepare_ohos_package }} --include-ohos
-      - if: matrix.info.target != 'android-apk'
+      - if: ${{ !startsWith(matrix.info.target, 'android-') }}
         run: ./frb_internal build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
-      - if: matrix.info.target == 'android-apk'
-        name: Build Android APK
+      - if: startsWith(matrix.info.target, 'android-')
+        name: Build Flutter for Android
         shell: bash
-        env:
-          PACKAGE: ${{ matrix.info.package }}
-        run: |
-          log="$RUNNER_TEMP/android-apk.log"
-          for attempt in 1 2 3; do
-            if ./frb_internal build-flutter --package "$PACKAGE" --target android-apk 2>&1 | tee "$log"; then
-              exit 0
-            fi
-            if [[ $attempt == 3 ]] || ! grep -qE 'HTTP 429|status code 429' "$log"; then
-              exit 1
-            fi
-            sleep "$((30 * attempt))"
-          done
+        run: bash .github/scripts/retry-android-build.sh ./frb_internal build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
 
       # report
       - uses: actions/upload-artifact@v4
@@ -1098,7 +1088,7 @@ jobs:
           # emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           arch: x86_64
           profile: ${{ matrix.device }}
-          script: ./frb_internal test-flutter-native --flutter-test-args '--device-id emulator-5554' --package ${{ matrix.package }}
+          script: bash .github/scripts/retry-android-build.sh ./frb_internal test-flutter-native --flutter-test-args '--device-id emulator-5554' --package ${{ matrix.package }}
 
   # ref https://medium.com/flutter-community/run-flutter-driver-tests-on-github-actions-13c639c7e4ab
   test_flutter_native_ios:
@@ -1316,7 +1306,7 @@ jobs:
           api-level: ${{ matrix.info.api-level }}
           arch: x86_64
           profile: ${{ matrix.info.device }}
-          script: ./frb_internal test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target android --device-id emulator-5554
+          script: bash .github/scripts/retry-android-build.sh ./frb_internal test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target android --device-id emulator-5554
       - if: ${{ matrix.info.platform == 'nixos' }}
         shell: bash
         run: |-

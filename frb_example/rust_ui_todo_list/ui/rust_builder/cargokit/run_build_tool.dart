@@ -81,8 +81,13 @@ import 'package:build_tool/build_tool.dart' as tool;
 Future<void> main(List<String> args) => tool.runMain(args);
 ''');
   await _require(['pub', 'get']);
-  final status =
-      await _run(_dart, ['compile', 'exe', entry, '-o', _runner.path]);
+  final status = await _run(_dart, [
+    'compile',
+    'exe',
+    entry,
+    '-o',
+    _runner.path,
+  ]);
   if (status == 0) {
     File.fromUri(_tool.uri.resolve('calivene_config/lib/calivene_config.wasm'))
         .copySync(_module.path);
@@ -102,7 +107,10 @@ Future<void> _require(List<String> args) async {
 }
 
 Future<int> _run(String executable, List<String> args) async {
-  final process = await Process.start(executable, args,
-      mode: ProcessStartMode.inheritStdio);
+  final process = await Process.start(
+    executable,
+    args,
+    mode: ProcessStartMode.inheritStdio,
+  );
   return process.exitCode;
 }

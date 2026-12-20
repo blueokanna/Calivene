@@ -5,6 +5,7 @@ use crate::codegen::generator::wire::dart::spec_generator::codec::cst::base::*;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::WireDartCodecCstGeneratorEncoderTrait;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::enumeration::validate_cst_enum_handles;
 use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::primitive::dart_native_type_of_primitive;
+use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::ty::structure::validate_cst_struct_handles;
 use crate::codegen::generator::wire::rust::spec_generator::codec::cst::base::WireRustCodecCstGenerator;
 use crate::codegen::ir::mir::ty::MirType::StructRef;
 use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
@@ -38,6 +39,9 @@ impl WireDartCodecCstGeneratorEncoderTrait for BoxedWireDartCodecCstGenerator<'_
                         MirType::EnumRef(enumeration) => validate_cst_enum_handles(
                             enumeration.get(self.context.mir_pack).variants(),
                         ),
+                        MirType::StructRef(structure) => {
+                            validate_cst_struct_handles(structure.get(self.context.mir_pack))
+                        }
                         _ => String::new(),
                     };
                     format!(

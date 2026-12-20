@@ -84,4 +84,4 @@ dart pub get
 dart test
 ```
 
-Calivene 依据 Apache-2.0 许可证分发。仓库保留上游代码的许可证声明。[Apache-2.0 许可证](LICENSE) 
+Calivene 依据 Apache-2.0 许可证分发。仓库保留上游代码的许可证声明。[Apache-2.0 许可证](LICENSE)

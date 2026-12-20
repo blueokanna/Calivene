@@ -27197,6 +27197,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_opaque_nested_twin_moi>
   cst_encode_box_autoadd_opaque_nested_twin_moi(OpaqueNestedTwinMoi raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles([raw.first, raw.second]);
     final ptr = wire.cst_new_box_autoadd_opaque_nested_twin_moi();
     cst_api_fill_to_wire_opaque_nested_twin_moi(raw, ptr.ref);
     return ptr;
@@ -27206,6 +27207,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_opaque_nested_twin_normal>
   cst_encode_box_autoadd_opaque_nested_twin_normal(OpaqueNestedTwinNormal raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles([raw.first, raw.second]);
     final ptr = wire.cst_new_box_autoadd_opaque_nested_twin_normal();
     cst_api_fill_to_wire_opaque_nested_twin_normal(raw, ptr.ref);
     return ptr;
@@ -27217,6 +27219,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     OpaqueNestedTwinRustAsync raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles([raw.first, raw.second]);
     final ptr = wire.cst_new_box_autoadd_opaque_nested_twin_rust_async();
     cst_api_fill_to_wire_opaque_nested_twin_rust_async(raw, ptr.ref);
     return ptr;
@@ -27228,6 +27231,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     OpaqueNestedTwinRustAsyncMoi raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles([raw.first, raw.second]);
     final ptr = wire.cst_new_box_autoadd_opaque_nested_twin_rust_async_moi();
     cst_api_fill_to_wire_opaque_nested_twin_rust_async_moi(raw, ptr.ref);
     return ptr;
@@ -27237,6 +27241,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ffi.Pointer<wire_cst_opaque_nested_twin_sync>
   cst_encode_box_autoadd_opaque_nested_twin_sync(OpaqueNestedTwinSync raw) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles([raw.first, raw.second]);
     final ptr = wire.cst_new_box_autoadd_opaque_nested_twin_sync();
     cst_api_fill_to_wire_opaque_nested_twin_sync(raw, ptr.ref);
     return ptr;
@@ -27248,6 +27253,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     OpaqueNestedTwinSyncMoi raw,
   ) {
     // Codec=Cst (C-struct based), see doc to use other codecs
+    RustOpaque.frbInternalValidateCstHandles([raw.first, raw.second]);
     final ptr = wire.cst_new_box_autoadd_opaque_nested_twin_sync_moi();
     cst_api_fill_to_wire_opaque_nested_twin_sync_moi(raw, ptr.ref);
     return ptr;
