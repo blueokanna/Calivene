@@ -350,6 +350,7 @@ jobs:
         with:
           toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
+      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
@@ -410,6 +411,7 @@ jobs:
         with:
           toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
+      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - if: matrix.platforms != 'ohos'
         uses: ./.github/actions/setup-flutter
         with:
@@ -471,6 +473,7 @@ jobs:
         with:
           toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
+      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true

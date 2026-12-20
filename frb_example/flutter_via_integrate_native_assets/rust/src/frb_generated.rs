@@ -29,7 +29,7 @@
 // Section: imports
 
 use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+use calivene::for_generated::{Lifetimeable, Lockable, transform_result_dco};
 use calivene::{Handler, IntoIntoDart};
 
 // Section: boilerplate
@@ -240,7 +240,7 @@ mod io {
 
     use super::*;
     use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
-    use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use calivene::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use calivene::{Handler, IntoIntoDart};
 
     // Section: boilerplate
@@ -262,7 +262,7 @@ mod web {
     use calivene::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
     use calivene::for_generated::wasm_bindgen;
     use calivene::for_generated::wasm_bindgen::prelude::*;
-    use calivene::for_generated::{transform_result_dco, Lifetimeable, Lockable};
+    use calivene::for_generated::{Lifetimeable, Lockable, transform_result_dco};
     use calivene::{Handler, IntoIntoDart};
 
     // Section: boilerplate

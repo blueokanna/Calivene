@@ -253,8 +253,16 @@ Future<void> generateInternalBookHelp(GenerateConfig config) async {
 }
 
 String normalizeBookHelpForTesting(String text) {
-  final lines = text.split('\n');
-  return lines.map((line) => line.trimRight()).join('\n');
+  final windowsUsage = RegExp(r'^Usage: calivene_codegen\.exe ');
+  return text
+      .split('\n')
+      .map(
+        (line) => line.trimRight().replaceFirst(
+          windowsUsage,
+          'Usage: calivene_codegen ',
+        ),
+      )
+      .join('\n');
 }
 
 Future<void> generateInternalReadme(GenerateConfig config) async {
@@ -357,6 +365,10 @@ Future<void> _formatPackageAfterGenerate(String package) async {
       await exec('dart format lib test benchmark', relativePwd: package);
     default:
       await exec('dart format .', relativePwd: package);
+  }
+  final rustPackage = '$package/rust';
+  if (kRustPackages.contains(rustPackage)) {
+    await executeRustFormat(pwd: path.join(exec.pwd!, rustPackage));
   }
 }
 
@@ -512,7 +524,7 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
           coverage: false,
           coverageName: 'GenerateRunFrbCodegenCommandIntegrateFinal',
         );
-        await exec('dart format .', relativePwd: config.package);
+        await _formatPackageAfterGenerate(config.package);
         if (config.includeOhos) {
           await restoreOriginalPackageWithGeneratedOhosScaffold(
             package: config.package,

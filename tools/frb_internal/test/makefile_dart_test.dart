@@ -658,20 +658,25 @@ late final callback = ptr.asFunction<voidFunction(ffi.Pointer<ffi.Void>)>();
     );
   });
 
-  test('book help normalization removes trailing line whitespace', () {
-    expect(
-      normalizeBookHelpForTesting(
-        'line with spaces   \n'
-        '          \n'
-        'plain\n',
-      ),
-      '''
+  test(
+    'book help normalization removes trailing spaces and Windows suffix',
+    () {
+      expect(
+        normalizeBookHelpForTesting(
+          'line with spaces   \n'
+          '          \n'
+          'Usage: calivene_codegen.exe [OPTIONS]  \n'
+          'plain\n',
+        ),
+        '''
 line with spaces
 
+Usage: calivene_codegen [OPTIONS]
 plain
 ''',
-    );
-  });
+      );
+    },
+  );
 
   test('build_cli state is restored when internal generation fails', () async {
     final tempDir = await Directory.systemTemp.createTemp('frb_build_cli_');
