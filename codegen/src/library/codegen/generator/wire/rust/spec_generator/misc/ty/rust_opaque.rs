@@ -53,7 +53,7 @@ impl WireRustGeneratorMiscTrait for RustOpaqueWireRustGenerator<'_> {
 
         let common = if self.mir.codec == RustOpaqueCodecMode::Moi {
             format!(
-                "calivene::frb_generated_moi_arc_impl_value!({});\n",
+                "calivene::calivene_generated_moi_arc_impl_value!({});\n",
                 self.mir.inner.0.with_static_lifetime()
             )
         } else {

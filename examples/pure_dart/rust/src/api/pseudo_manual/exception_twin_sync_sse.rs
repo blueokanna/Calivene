@@ -1,43 +1,43 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `exception.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `exception.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use backtrace::Backtrace;
 
 // ------------------------------ built-in errors ----------------------------------
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_return_error_twin_sync_sse() -> Result<i32> {
     Err(anyhow!("deliberate error"))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_type_fallible_panic_twin_sync_sse() -> Result<i32> {
     panic!("deliberate panic")
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_type_infallible_panic_twin_sync_sse() -> i32 {
     panic!("deliberate panic")
 }
 
 // ------------------------------ custom error + return ok/panic ----------------------------------
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn custom_enum_error_return_ok_twin_sync_sse(
     arg: u32,
 ) -> Result<u32, CustomEnumErrorTwinSyncSse> {
     Ok(arg)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn custom_enum_error_panic_twin_sync_sse() -> Result<(), CustomEnumErrorTwinSyncSse> {
     panic!("deliberate panic");
 }
@@ -55,8 +55,8 @@ pub enum CustomEnumErrorTwinSyncSse {
     },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn custom_enum_error_return_error_twin_sync_sse() -> Result<u32, CustomEnumErrorTwinSyncSse> {
     Err(CustomEnumErrorTwinSyncSse::One {
         message: "deliberate error".into(),
@@ -76,8 +76,8 @@ pub enum CustomNestedErrorInnerTwinSyncSse {
     Four(u32),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn custom_nested_error_return_error_twin_sync_sse(
     arg: CustomNestedErrorOuterTwinSyncSse,
 ) -> Result<(), CustomNestedErrorOuterTwinSyncSse> {
@@ -90,8 +90,8 @@ pub struct CustomStructErrorTwinSyncSse {
     pub a: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn custom_struct_error_return_error_twin_sync_sse(
     arg: CustomStructErrorTwinSyncSse,
 ) -> Result<(), CustomStructErrorTwinSyncSse> {
@@ -105,8 +105,8 @@ pub enum CustomErrorTwinSyncSse {
     Error1 { e: u32, backtrace: Backtrace },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_err_custom_error_twin_sync_sse() -> Result<u32, CustomErrorTwinSyncSse> {
     Err(CustomErrorTwinSyncSse::Error0 {
         e: "".into(),
@@ -114,14 +114,14 @@ pub fn return_err_custom_error_twin_sync_sse() -> Result<u32, CustomErrorTwinSyn
     })
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_ok_custom_error_twin_sync_sse() -> Result<u32, CustomErrorTwinSyncSse> {
     Ok(3)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_error_variant_twin_sync_sse(variant: u32) -> Result<u32, CustomErrorTwinSyncSse> {
     match variant {
         0 => Err(CustomErrorTwinSyncSse::Error0 {
@@ -141,14 +141,14 @@ pub struct SomeStructTwinSyncSse {
 }
 
 impl SomeStructTwinSyncSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new_twin_sync_sse(value: u32) -> SomeStructTwinSyncSse {
         SomeStructTwinSyncSse { value }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn static_return_err_custom_error_twin_sync_sse() -> Result<u32, CustomErrorTwinSyncSse> {
         Err(CustomErrorTwinSyncSse::Error1 {
             e: 3,
@@ -156,14 +156,14 @@ impl SomeStructTwinSyncSse {
         })
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn static_return_ok_custom_error_twin_sync_sse() -> Result<u32, CustomErrorTwinSyncSse> {
         Ok(3)
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn non_static_return_err_custom_error_twin_sync_sse(
         &self,
     ) -> Result<u32, CustomErrorTwinSyncSse> {
@@ -173,8 +173,8 @@ impl SomeStructTwinSyncSse {
         })
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn non_static_return_ok_custom_error_twin_sync_sse(
         &self,
     ) -> Result<u32, CustomErrorTwinSyncSse> {
@@ -192,16 +192,16 @@ pub enum CustomNestedError2TwinSyncSse {
     CustomNested2Number(u32),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_custom_nested_error_1_twin_sync_sse() -> Result<(), CustomNestedError1TwinSyncSse> {
     Err(CustomNestedError1TwinSyncSse::ErrorNested(
         CustomNestedError2TwinSyncSse::CustomNested2Number(3),
     ))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_custom_nested_error_1_variant1_twin_sync_sse(
 ) -> Result<(), CustomNestedError1TwinSyncSse> {
     Err(CustomNestedError1TwinSyncSse::CustomNested1(
@@ -209,8 +209,8 @@ pub fn return_custom_nested_error_1_variant1_twin_sync_sse(
     ))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_custom_nested_error_2_twin_sync_sse() -> Result<(), CustomNestedError2TwinSyncSse> {
     Err(CustomNestedError2TwinSyncSse::CustomNested2(
         "custom".to_string(),
@@ -220,8 +220,8 @@ pub struct CustomStructErrorAnotherTwinSyncSse {
     pub message: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_custom_struct_error_twin_sync_sse() -> Result<(), CustomStructErrorAnotherTwinSyncSse>
 {
     Err(CustomStructErrorAnotherTwinSyncSse {
@@ -229,8 +229,8 @@ pub fn return_custom_struct_error_twin_sync_sse() -> Result<(), CustomStructErro
     })
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn return_custom_struct_ok_twin_sync_sse() -> Result<u32, CustomStructErrorAnotherTwinSyncSse> {
     Ok(3)
 }
@@ -240,14 +240,14 @@ pub struct CustomStructTwinSyncSse {
 }
 
 impl CustomStructTwinSyncSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new_twin_sync_sse(message: String) -> CustomStructTwinSyncSse {
         CustomStructTwinSyncSse { message }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn static_return_custom_struct_error_twin_sync_sse(
     ) -> Result<(), CustomStructErrorAnotherTwinSyncSse> {
         Err(CustomStructErrorAnotherTwinSyncSse {
@@ -255,15 +255,15 @@ impl CustomStructTwinSyncSse {
         })
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn static_return_custom_struct_ok_twin_sync_sse(
     ) -> Result<u32, CustomStructErrorAnotherTwinSyncSse> {
         Ok(3)
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn nonstatic_return_custom_struct_error_twin_sync_sse(
         &self,
     ) -> Result<(), CustomStructErrorAnotherTwinSyncSse> {
@@ -272,8 +272,8 @@ impl CustomStructTwinSyncSse {
         })
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn nonstatic_return_custom_struct_ok_twin_sync_sse(
         &self,
     ) -> Result<u32, CustomStructErrorAnotherTwinSyncSse> {
@@ -281,21 +281,21 @@ impl CustomStructTwinSyncSse {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn throw_anyhow_twin_sync_sse() -> Result<(), anyhow::Error> {
     Err(anyhow!("anyhow error"))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn panic_with_custom_result_twin_sync_sse() -> Result<(), CustomErrorTwinSyncSse> {
     panic!("just a panic");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn stream_sink_throw_anyhow_twin_sync_sse(
     _sink: StreamSink<String, calivene::SseCodec>,
 ) -> Result<()> {

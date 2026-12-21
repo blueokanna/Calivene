@@ -23,7 +23,9 @@ void main() {
         );
         expect(
           plan.enabledJobs,
-          contains('generate_run_frb_codegen_command_generate_from_scratch'),
+          contains(
+            'generate_run_calivene_codegen_command_generate_from_scratch',
+          ),
           reason: filter,
         );
         expect(plan.matrixByJob['test_dart_web'], {
@@ -563,10 +565,10 @@ void main() {
         },
       ),
       const _CiFilterExample(
-        filter: 'generate_run_frb_codegen_command_generate[image=ubuntu-24.04,package=examples--integrate_third_party]',
-        enabledJobs: {'generate_run_frb_codegen_command_generate'},
+        filter: 'generate_run_calivene_codegen_command_generate[image=ubuntu-24.04,package=examples--integrate_third_party]',
+        enabledJobs: {'generate_run_calivene_codegen_command_generate'},
         matrixByJob: {
-          'generate_run_frb_codegen_command_generate': {
+          'generate_run_calivene_codegen_command_generate': {
             'include': [
               {
                 'image': 'ubuntu-24.04',
@@ -577,10 +579,11 @@ void main() {
         },
       ),
       const _CiFilterExample(
-        filter: 'generate_run_frb_codegen_command_integrate[platforms=ohos]',
-        enabledJobs: {'generate_run_frb_codegen_command_integrate'},
+        filter:
+            'generate_run_calivene_codegen_command_integrate[platforms=ohos]',
+        enabledJobs: {'generate_run_calivene_codegen_command_integrate'},
         matrixByJob: {
-          'generate_run_frb_codegen_command_integrate': {
+          'generate_run_calivene_codegen_command_integrate': {
             'include': [
               {
                 'image': 'ubuntu-24.04',

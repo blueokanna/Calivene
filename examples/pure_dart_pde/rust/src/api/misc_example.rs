@@ -122,7 +122,10 @@ pub fn handle_struct_twin_normal(arg: MySize, boxed: Box<MySize>) -> MySize {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = r#"calivene: dart_metadata = ("freezed")"#)
+)]
 #[derive(Debug, Clone)]
 pub struct MySizeFreezedTwinNormal {
     pub width: i32,
@@ -130,7 +133,7 @@ pub struct MySizeFreezedTwinNormal {
 }
 
 // TODO move it to a non-auto-generated test
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 // pub fn handle_struct_sync_freezed_twin_normal(
 //     arg: MySizeFreezedTwinNormal,
 //     boxed: Box<MySizeFreezedTwinNormal>,
@@ -146,7 +149,7 @@ pub struct MySizeFreezedTwinNormal {
 #[allow(dead_code)]
 pub(super) fn visibility_restricted_func_twin_normal() {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: positional"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: positional"))]
 pub fn positional_arguments_twin_normal(a: i32, b: i32) -> i32 {
     a + b
 }

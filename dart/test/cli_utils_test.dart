@@ -13,7 +13,7 @@ void main() {
 
   test('findDartPackageDirectory finds the closest pubspec ancestor', () async {
     final temporaryDirectory = await Directory.systemTemp.createTemp(
-      'frb_cli_utils_test_',
+      'calivene_cli_utils_test_',
     );
     final packageDirectory = Directory('${temporaryDirectory.path}/package');
     final nestedDirectory = Directory('${packageDirectory.path}/lib/src');
@@ -39,7 +39,7 @@ void main() {
 
   test('findDartPackageDirectory reports a missing package root', () async {
     final temporaryDirectory = await Directory.systemTemp.createTemp(
-      'frb_cli_utils_missing_test_',
+      'calivene_cli_utils_missing_test_',
     );
 
     try {

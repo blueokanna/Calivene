@@ -1,7 +1,7 @@
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/loader/_common.dart';
 import 'package:calivene/src/loader/loader.dart';
-import 'package:calivene/src/logging/frb_logging.dart';
+import 'package:calivene/src/logging/calivene_logging.dart';
 import 'package:calivene/src/main_components/api.dart';
 import 'package:calivene/src/main_components/api_impl.dart';
 import 'package:calivene/src/main_components/handler.dart';
@@ -57,21 +57,21 @@ abstract class BaseEntrypoint<
 
     externalLibrary ??= await _loadDefaultExternalLibrary();
     handler ??= BaseHandler();
-    final generalizedFrbRustBinding = GeneralizedFrbRustBinding(
+    final generalizedCaliveneRustBinding = GeneralizedCaliveneRustBinding(
       externalLibrary,
       nativeSymbolPrefix: nativeSymbolPrefix,
     );
-    _sanityCheckContentHash(generalizedFrbRustBinding);
-    final portManager = PortManager(generalizedFrbRustBinding, handler);
+    _sanityCheckContentHash(generalizedCaliveneRustBinding);
+    final portManager = PortManager(generalizedCaliveneRustBinding, handler);
     api ??= _createDefaultApi(
       handler,
-      generalizedFrbRustBinding,
+      generalizedCaliveneRustBinding,
       portManager,
       externalLibrary,
     );
 
     __state = _EntrypointState(
-      generalizedFrbRustBinding: generalizedFrbRustBinding,
+      generalizedCaliveneRustBinding: generalizedCaliveneRustBinding,
       portManager: portManager,
       api: api,
     );
@@ -92,7 +92,7 @@ abstract class BaseEntrypoint<
   /// {@macro calivene.only_for_generated_code}
   @protected
   void disposeImpl() {
-    kFrbDartLogging.dispose();
+    kCaliveneDartLogging.dispose();
     final state = __state;
     __state = null;
     state?.dispose();
@@ -113,13 +113,13 @@ abstract class BaseEntrypoint<
   @internal
   @visibleForTesting
   static void initializeRustBinding(
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
   ) {
     // Count this isolate before storing the post function, or the last
     // isolate's shutdown could replace it with a no-op in between.
-    _initializeShutdownWatcher(generalizedFrbRustBinding);
-    _setUpRustToDartCommunication(generalizedFrbRustBinding);
-    _initializeApiDlData(generalizedFrbRustBinding);
+    _initializeShutdownWatcher(generalizedCaliveneRustBinding);
+    _setUpRustToDartCommunication(generalizedCaliveneRustBinding);
+    _initializeApiDlData(generalizedCaliveneRustBinding);
   }
 
   void _sanityCheckCodegenVersion(bool forceSameCodegenVersion) {
@@ -146,9 +146,9 @@ abstract class BaseEntrypoint<
   }
 
   void _sanityCheckContentHash(
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
   ) {
-    final rustSideRustContentHash = generalizedFrbRustBinding
+    final rustSideRustContentHash = generalizedCaliveneRustBinding
         .getRustContentHash();
     if (rustContentHash != rustSideRustContentHash) {
       throw StateError(
@@ -188,13 +188,13 @@ abstract class BaseEntrypoint<
 
   A _createDefaultApi(
     BaseHandler handler,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
     PortManager portManager,
     ExternalLibrary externalLibrary,
   ) {
     return apiImplConstructor(
           handler: handler,
-          generalizedFrbRustBinding: generalizedFrbRustBinding,
+          generalizedCaliveneRustBinding: generalizedCaliveneRustBinding,
           portManager: portManager,
           wire: wireConstructor(externalLibrary),
         )
@@ -203,16 +203,16 @@ abstract class BaseEntrypoint<
 }
 
 class _EntrypointState<A extends BaseApi> {
-  final GeneralizedFrbRustBinding generalizedFrbRustBinding;
+  final GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding;
   final PortManager portManager;
   final A api;
 
   _EntrypointState({
-    required this.generalizedFrbRustBinding,
+    required this.generalizedCaliveneRustBinding,
     required this.portManager,
     required this.api,
   }) {
-    BaseEntrypoint.initializeRustBinding(generalizedFrbRustBinding);
+    BaseEntrypoint.initializeRustBinding(generalizedCaliveneRustBinding);
   }
 
   void dispose() {
@@ -236,17 +236,19 @@ class _FakeEntrypointState<A extends BaseApi> implements _EntrypointState<A> {
 }
 
 void _setUpRustToDartCommunication(
-  GeneralizedFrbRustBinding generalizedFrbRustBinding,
+  GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
 ) {
-  generalizedFrbRustBinding.storeDartPostCObject();
+  generalizedCaliveneRustBinding.storeDartPostCObject();
 }
 
-void _initializeApiDlData(GeneralizedFrbRustBinding generalizedFrbRustBinding) {
-  generalizedFrbRustBinding.initFrbDartApiDl();
+void _initializeApiDlData(
+  GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
+) {
+  generalizedCaliveneRustBinding.initCaliveneDartApiDl();
 }
 
 void _initializeShutdownWatcher(
-  GeneralizedFrbRustBinding generalizedFrbRustBinding,
+  GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
 ) {
-  generalizedFrbRustBinding.initShutdownWatcher();
+  generalizedCaliveneRustBinding.initShutdownWatcher();
 }

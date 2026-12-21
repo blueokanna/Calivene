@@ -21,14 +21,14 @@ fn serialize_modules<E: nextjson::FormatEncoder>(
 }
 
 // This is surely used, but not counted by coverage tools
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 #[derive(Clone, Debug, NsonSerialize)]
 pub struct HirTreeModuleMeta {
     pub parent_vis: Vec<HirVisibility>,
     pub vis: HirVisibility,
     pub namespace: Namespace,
 }
-// frb-coverage:ignore-end
+// calivene-coverage:ignore-end
 
 impl HirTreeModule {
     // Have this method because also need get_mut etc

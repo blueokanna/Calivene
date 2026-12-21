@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
@@ -18,7 +18,7 @@ abstract class ConstructorOpaqueStructTwinNormal
 
   void check();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
   static Future<ConstructorOpaqueStructTwinNormal> newInstance() => RustLib
       .instance
       .api
@@ -43,7 +43,7 @@ class ConstructorTranslatableStructTwinNormal {
 
   const ConstructorTranslatableStructTwinNormal({required this.one});
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
   static Future<ConstructorTranslatableStructTwinNormal> newInstance() =>
       RustLib.instance.api
           .crateApiConstructorConstructorTranslatableStructTwinNormalNew();

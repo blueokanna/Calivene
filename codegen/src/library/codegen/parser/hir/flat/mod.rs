@@ -25,8 +25,8 @@ pub(crate) fn parse(
     let pack = transformer::copy_trait_def_to_impl_transformer::transform(pack)?;
     dumper.dump("4_copy_trait_def_to_impl_transformer.json", &pack)?;
 
-    let pack = transformer::function_frb_override_transformer::transform(pack)?;
-    dumper.dump("5_function_frb_override_transformer.json", &pack)?;
+    let pack = transformer::function_calivene_override_transformer::transform(pack)?;
+    dumper.dump("5_function_calivene_override_transformer.json", &pack)?;
 
     let pack = transformer::merge_duplicate_transformer::transform(pack)?;
     dumper.dump("6_merge_duplicate_transformer.json", &pack)?;

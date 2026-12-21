@@ -1,6 +1,6 @@
-# Linking multiple FRB packages into one native binary
+# Linking multiple CALIVENE packages into one native binary
 
-When statically linking multiple packages with generated FRB bindings, assign a
+When statically linking multiple packages with generated CALIVENE bindings, assign a
 unique prefix to each package in its `calivene.yaml`:
 
 ```yaml
@@ -10,7 +10,7 @@ native_symbol_prefix: package_a_
 The equivalent CLI option is `--native-symbol-prefix package_a_`.
 Regenerate both Rust and Dart bindings together. The prefix applies to the
 package content hash, primary and synchronous dispatchers, and Dart callback
-output delivery. Shared FRB runtime exports retain their names.
+output delivery. Shared CALIVENE runtime exports retain their names.
 
 The default is an empty prefix, preserving existing exports. Use ASCII letters,
 digits and underscores. Prefixes must be unique within the final binary. On
@@ -20,9 +20,9 @@ existing names.
 
 ## Keep the exports when linking
 
-When a secondary FRB package is linked as a Rust `rlib` and only Dart calls its
+When a secondary CALIVENE package is linked as a Rust `rlib` and only Dart calls its
 exports, the native linker can omit them. In that case, `RustLib.init()` can fail
-with `Failed to lookup symbol 'package_a_frb_get_rust_content_hash'`.
+with `Failed to lookup symbol 'package_a_calivene_get_rust_content_hash'`.
 
 Keep the exports reachable from the final binary and visible to Dart. For
 example, the [`native_symbol_prefix` fixture](https://github.com/blueokanna/Calivene/blob/main/examples/native_symbol_prefix/rust/src/lib.rs)

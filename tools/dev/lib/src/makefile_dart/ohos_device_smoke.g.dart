@@ -37,7 +37,7 @@ ArgParser _$populateOhosDeviceSmokeConfigParser(ArgParser parser) => parser
   ..addOption('hap')
   ..addOption('bundle')
   ..addOption('ability', defaultsTo: 'EntryAbility')
-  ..addOption('expected-log', defaultsTo: 'FRB_OHOS_SMOKE_RESULT=PASS')
+  ..addOption('expected-log', defaultsTo: 'CALIVENE_OHOS_SMOKE_RESULT=PASS')
   ..addOption('timeout-seconds', defaultsTo: '30')
   ..addOption('device-id')
   ..addOption('artifact-dir', defaultsTo: 'target/ohos_device_smoke');

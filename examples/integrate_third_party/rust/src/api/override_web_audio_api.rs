@@ -1,5 +1,5 @@
 use crate::api::media_element::MyMediaElement;
-use crate::frb_generated::CALIVENE_HANDLER;
+use crate::calivene_generated::CALIVENE_HANDLER;
 use calivene::for_generated::anyhow;
 use calivene::{BaseAsyncRuntime, DartFnFuture};
 use extend::ext;
@@ -16,11 +16,11 @@ use web_audio_api::{
 
 #[ext]
 pub impl AudioContext {
-    fn frb_override_try_new(options: AudioContextOptions) -> anyhow::Result<AudioContext> {
+    fn calivene_override_try_new(options: AudioContextOptions) -> anyhow::Result<AudioContext> {
         AudioContext::try_new(options).map_err(|error| anyhow::anyhow!("{error}"))
     }
 
-    fn frb_override_decode_audio_data_sync(
+    fn calivene_override_decode_audio_data_sync(
         &self,
         input_path: String,
     ) -> anyhow::Result<AudioBuffer> {
@@ -29,7 +29,7 @@ pub impl AudioContext {
             .map_err(|e| anyhow::anyhow!("{:?}", e))
     }
 
-    fn frb_override_create_media_element_source(
+    fn calivene_override_create_media_element_source(
         &self,
         media_element: &mut MyMediaElement,
     ) -> MediaElementAudioSourceNode {
@@ -57,13 +57,13 @@ pub impl AudioContext {
 
 #[ext(name = AnalyserNodeMiscExt)]
 pub impl AnalyserNode {
-    fn frb_override_get_byte_time_domain_data(&mut self, len: usize) -> Vec<u8> {
+    fn calivene_override_get_byte_time_domain_data(&mut self, len: usize) -> Vec<u8> {
         let mut bins = vec![0; len];
         self.get_byte_time_domain_data(&mut bins);
         bins
     }
 
-    fn frb_override_get_float_time_domain_data(&mut self, len: usize) -> Vec<f32> {
+    fn calivene_override_get_float_time_domain_data(&mut self, len: usize) -> Vec<f32> {
         let mut bins = vec![0.0; len];
         self.get_float_time_domain_data(&mut bins);
         bins
@@ -88,7 +88,7 @@ macro_rules! handle_audio_node_trait_impls_override {
     ($name:ident) => {
         #[ext]
         pub impl $name {
-            fn frb_override_connect(&self, dest: &dyn AudioNode) {
+            fn calivene_override_connect(&self, dest: &dyn AudioNode) {
                 self.connect(dest);
             }
 
@@ -156,7 +156,7 @@ handle_audio_scheduled_source_node_trait_impls_override!(AudioBufferSourceNode);
 
 #[ext]
 pub impl Event {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, getter"))]
     fn type_(&self) -> String {
         self.type_.to_owned()
     }
@@ -165,7 +165,7 @@ pub impl Event {
 #[ext(name = ScriptProcessorNodeMiscExt)]
 pub impl ScriptProcessorNode {
     // NOTE: The original name was `set_onaudioprocess` and here the new name has `_`
-    fn frb_override_set_onaudioprocess(
+    fn calivene_override_set_onaudioprocess(
         &self,
         callback: impl Fn(AudioProcessingEvent) -> DartFnFuture<()> + Send + 'static + std::marker::Sync,
     ) {
@@ -182,7 +182,7 @@ pub impl ScriptProcessorNode {
 #[ext(name = AudioBufferSourceNodeMiscExt)]
 pub impl AudioBufferSourceNode {
     // calls the regular fn `setBuffer()` after cloning the argument.
-    fn frb_override_set_buffer(&mut self, audio_buffer: &AudioBuffer) {
+    fn calivene_override_set_buffer(&mut self, audio_buffer: &AudioBuffer) {
         let clone = audio_buffer.clone();
         self.set_buffer(clone)
     }
@@ -190,7 +190,7 @@ pub impl AudioBufferSourceNode {
 
 #[ext]
 pub impl MediaRecorder {
-    fn frb_override_new(stream: &MediaStream) -> MediaRecorder {
+    fn calivene_override_new(stream: &MediaStream) -> MediaRecorder {
         MediaRecorder::new(stream, MediaRecorderOptions::default())
     }
 
@@ -222,14 +222,14 @@ pub impl MediaRecorder {
 
 #[ext]
 pub impl Blob {
-    fn frb_override_type_(&self) -> String {
+    fn calivene_override_type_(&self) -> String {
         self.type_().to_owned()
     }
 }
 
 #[ext]
 pub impl BlobEvent {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, getter"))]
     fn blob(&self) -> Vec<u8> {
         self.blob.data.clone()
     }
@@ -239,32 +239,32 @@ pub impl BlobEvent {
         std::mem::take(&mut self.blob.data)
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, setter"))]
     fn set_blob(&mut self, blob: Vec<u8>) {
         self.blob.data = blob;
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, getter"))]
     fn mime_type(&self) -> String {
         self.blob.type_().to_owned()
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, getter"))]
     fn timecode(&self) -> f64 {
         self.timecode
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, setter"))]
     fn set_timecode(&mut self, timecode: f64) {
         self.timecode = timecode;
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, getter"))]
     fn event(&self) -> Event {
         self.event.clone()
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, setter"))]
     fn set_event(&mut self, event: Event) {
         self.event = event;
     }
@@ -273,21 +273,21 @@ pub impl BlobEvent {
 #[ext(name = MediaStreamAudioDestinationNodeMiscExt)]
 pub impl MediaStreamAudioDestinationNode {
     // Match the owned stream returned by MediaStream::from_tracks. Tracks share their audio state.
-    fn frb_override_stream(&self) -> MediaStream {
+    fn calivene_override_stream(&self) -> MediaStream {
         self.stream().clone()
     }
 }
 
 #[ext]
 pub impl MediaStream {
-    fn frb_override_get_tracks(&self) -> Vec<MediaStreamTrack> {
+    fn calivene_override_get_tracks(&self) -> Vec<MediaStreamTrack> {
         self.get_tracks().to_owned()
     }
 }
 
 #[ext(name = WaveShaperNodeMiscExt)]
 pub impl WaveShaperNode {
-    fn frb_override_curve(&self) -> Option<Vec<f32>> {
+    fn calivene_override_curve(&self) -> Option<Vec<f32>> {
         self.curve().map(|x| x.to_owned())
     }
 }

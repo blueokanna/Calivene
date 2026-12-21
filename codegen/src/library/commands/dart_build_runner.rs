@@ -41,14 +41,14 @@ pub fn dart_build_runner(
     )?;
     if !out.status.success() {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         bail!(
             "Failed to run build_runner for {:?}: {}\n{}",
             dart_root,
             String::from_utf8_lossy(&out.stdout),
             String::from_utf8_lossy(&out.stderr)
         );
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
     Ok(())
 }
@@ -57,7 +57,7 @@ pub(super) fn dart_run_extra_env() -> HashMap<String, String> {
     // Hack before https://github.com/dart-lang/native/issues/822 is fixed
     // Otherwise every call to `ffigen`, `build_runner`, etc will need to
     // trigger `build.dart`, which takes minutes to compile the `./rust` crate
-    [("FRB_SIMPLE_BUILD_SKIP".to_owned(), "1".to_owned())].into()
+    [("CALIVENE_SIMPLE_BUILD_SKIP".to_owned(), "1".to_owned())].into()
 }
 
 fn build_runner_output_filters(
@@ -319,7 +319,7 @@ mod tests {
     #[test]
     fn test_dart_run_extra_env() {
         assert_eq!(
-            dart_run_extra_env().get("FRB_SIMPLE_BUILD_SKIP"),
+            dart_run_extra_env().get("CALIVENE_SIMPLE_BUILD_SKIP"),
             Some(&"1".to_owned())
         );
     }

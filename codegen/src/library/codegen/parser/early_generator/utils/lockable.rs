@@ -1,5 +1,5 @@
 use crate::codegen::parser::hir::flat::extra_code_injector::InjectExtraCodeBlock;
-use crate::codegen::parser::mir::parser::function::real::FUNC_PREFIX_FRB_INTERNAL_NO_IMPL;
+use crate::codegen::parser::mir::parser::function::real::FUNC_PREFIX_CALIVENE_INTERNAL_NO_IMPL;
 use convert_case::{Case, Casing};
 use itertools::Itertools;
 use strum_macros::Display;
@@ -40,7 +40,7 @@ pub(crate) fn generate(
             code: format!(
                 "{code_enum_def}
 
-                pub fn {FUNC_PREFIX_FRB_INTERNAL_NO_IMPL}_dummy_function_{enum_name}(a: {enum_name}) {{ }}
+                pub fn {FUNC_PREFIX_CALIVENE_INTERNAL_NO_IMPL}_dummy_function_{enum_name}(a: {enum_name}) {{ }}
                 "
             ),
             should_parse: true,

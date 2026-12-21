@@ -126,7 +126,7 @@ jobs:
           platforms: ${{ matrix.platform }}
           load: true
           push: false
-          tags: frb-dev-image-smoke:${{ needs.metadata.outputs.sha_tag }}-${{ matrix.arch }}
+          tags: calivene-dev-image-smoke:${{ needs.metadata.outputs.sha_tag }}-${{ matrix.arch }}
 
       - name: Smoke test local image
         shell: bash
@@ -135,7 +135,7 @@ jobs:
 
           docker run --rm --platform "${{ matrix.platform }}" \
             -v "$PWD:/workspace" -w /workspace \
-            "frb-dev-image-smoke:${{ needs.metadata.outputs.sha_tag }}-${{ matrix.arch }}" bash -lc '
+            "calivene-dev-image-smoke:${{ needs.metadata.outputs.sha_tag }}-${{ matrix.arch }}" bash -lc '
             set -euo pipefail
             flutter --version
             dart --version

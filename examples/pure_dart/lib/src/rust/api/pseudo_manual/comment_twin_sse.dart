@@ -5,11 +5,11 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `ComplexEnumWithCommentsTwinSse`, `SimpleEnumWithCommentsTwinSse`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `ComplexEnumWithCommentsTwinSse`, `SimpleEnumWithCommentsTwinSse`
 
 /// This is single line comment
 Future<void> functionWithCommentsTripleSlashSingleLineTwinSse() => RustLib

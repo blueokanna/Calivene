@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.example" "\0"
-            VALUE "FileDescription", "frb_example_integrate_third_party" "\0"
+            VALUE "FileDescription", "calivene_example_integrate_third_party" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "frb_example_integrate_third_party" "\0"
+            VALUE "InternalName", "calivene_example_integrate_third_party" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.example. All rights reserved." "\0"
-            VALUE "OriginalFilename", "frb_example_integrate_third_party.exe" "\0"
-            VALUE "ProductName", "frb_example_integrate_third_party" "\0"
+            VALUE "OriginalFilename", "calivene_example_integrate_third_party.exe" "\0"
+            VALUE "ProductName", "calivene_example_integrate_third_party" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

@@ -35,7 +35,7 @@ impl BaseMerger for TraitDefDefaultImplMerger {
     }
 
     // Does not care about this empty impl, since it does nothing
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn merge_traits(
         &self,
         _base: &HirFlatTrait,
@@ -43,7 +43,7 @@ impl BaseMerger for TraitDefDefaultImplMerger {
     ) -> Option<HirFlatTrait> {
         None
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 }
 
 #[cfg(test)]
@@ -77,7 +77,7 @@ mod tests {
     #[test]
     fn does_not_merge_non_normal_replacement() {
         let base = function(vec![HirGenerationSource::CopyFromTraitDef]);
-        let overrider = function(vec![HirGenerationSource::FromFrbOverride]);
+        let overrider = function(vec![HirGenerationSource::FromCaliveneOverride]);
 
         assert!(
             TraitDefDefaultImplMerger

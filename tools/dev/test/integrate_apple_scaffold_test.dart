@@ -127,7 +127,9 @@ void main() {
   );
 
   test('copyDirectoryRecursive preserves dotfiles and nested workspace files', () {
-    final tempDir = Directory.systemTemp.createTempSync('frb-copy-recursive-');
+    final tempDir = Directory.systemTemp.createTempSync(
+      'calivene-copy-recursive-',
+    );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 
     final source = Directory('${tempDir.path}/source');

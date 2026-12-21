@@ -7,7 +7,7 @@ Verify that the published calivene website demo at `$CALIVENE_SITE/Calivene/demo
 ## Source
 
 - Context: Maintainer request to catch regressions in the public website demo before users discover that the hosted demo is broken.
-- Related docs or skills: `.claude/skills/frb-manual-test/SKILL.md`, `website/docs/demo.md`, `website/src/components/FrbExampleGallery.tsx`
+- Related docs or skills: `.claude/skills/calivene-manual-test/SKILL.md`, `website/docs/demo.md`, `website/src/components/CaliveneExampleGallery.tsx`
 
 ## When To Run
 

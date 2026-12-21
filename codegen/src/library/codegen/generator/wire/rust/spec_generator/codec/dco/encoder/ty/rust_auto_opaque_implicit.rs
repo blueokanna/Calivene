@@ -33,7 +33,7 @@ impl WireRustCodecDcoGeneratorEncoderTrait for RustAutoOpaqueImplicitWireRustCod
 
 // Similar to "mirror"
 fn rust_auto_opaque_local_struct_type(mir: &MirTypeRustAutoOpaqueImplicit) -> String {
-    format!("FrbWrapper<{}>", mir.rust_api_type())
+    format!("CaliveneWrapper<{}>", mir.rust_api_type())
 }
 
 #[cfg(test)]
@@ -75,7 +75,7 @@ mod tests {
     fn rust_auto_opaque_local_struct_type_uses_owned_api_type() {
         assert_eq!(
             rust_auto_opaque_local_struct_type(&implicit_opaque(OwnershipMode::Owned)),
-            "FrbWrapper<crate::api::Handle>"
+            "CaliveneWrapper<crate::api::Handle>"
         );
     }
 
@@ -101,10 +101,12 @@ mod tests {
         .generate_impl_into_dart()
         .expect("owned implicit opaque values must generate DCO conversions");
 
-        assert!(owned.contains("IntoDart for FrbWrapper<crate::api::Handle>"));
+        assert!(owned.contains("IntoDart for CaliveneWrapper<crate::api::Handle>"));
         assert!(owned.contains("rust_auto_opaque_encode::<_, StdArc<_>>(self.0).into_dart()"));
         assert!(
-            owned.contains("IntoIntoDart<FrbWrapper<crate::api::Handle>> for crate::api::Handle")
+            owned.contains(
+                "IntoIntoDart<CaliveneWrapper<crate::api::Handle>> for crate::api::Handle"
+            )
         );
         assert_eq!(
             RustAutoOpaqueImplicitWireRustCodecDcoGenerator::new(

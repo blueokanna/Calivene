@@ -9,10 +9,10 @@ import 'package:calivene_config/calivene_config.dart';
 
 Future<void> buildOhos(String package) async {
   final target = resolveOhosTargetForTesting(
-    Platform.environment['FRB_OHOS_TARGET_PLATFORM'],
+    Platform.environment['CALIVENE_OHOS_TARGET_PLATFORM'],
   );
   final buildMode = resolveOhosBuildModeForTesting(
-    Platform.environment['FRB_OHOS_BUILD_MODE'],
+    Platform.environment['CALIVENE_OHOS_BUILD_MODE'],
   );
   await _runOhosBuildPreflight(
     targetPlatform: target.flutterTargetPlatform,
@@ -212,7 +212,7 @@ bool ohosFlutterCreateHelpSupportsPlatformForTesting(String help) {
 ) {
   if (!output.existsSync()) return (output: output, backup: null);
   final backup = Directory(
-    '${output.path}.frb_backup_${pid}_${DateTime.now().microsecondsSinceEpoch}',
+    '${output.path}.calivene_backup_${pid}_${DateTime.now().microsecondsSinceEpoch}',
   );
   output.renameSync(backup.path);
   return (output: output, backup: backup);

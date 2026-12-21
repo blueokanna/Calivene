@@ -148,7 +148,7 @@ description:
 
   test('pubspec normalization handles nested package paths', () {
     final temp = Directory.systemTemp.createTempSync(
-      'frb_pubspec_normalizer_test_',
+      'calivene_pubspec_normalizer_test_',
     );
     addTearDown(() => temp.deleteSync(recursive: true));
 
@@ -180,7 +180,7 @@ sdks:
 
   test('pubspec normalization keeps internal tooling on the primary SDK', () {
     final temp = Directory.systemTemp.createTempSync(
-      'frb_pubspec_normalizer_test_',
+      'calivene_pubspec_normalizer_test_',
     );
     addTearDown(() => temp.deleteSync(recursive: true));
 

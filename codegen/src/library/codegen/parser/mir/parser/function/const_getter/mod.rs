@@ -10,7 +10,7 @@ use crate::codegen::ir::misc::skip::IrSkipReason::{
 use crate::codegen::ir::misc::skip::{IrSkip, IrSkipReason, IrValueOrSkip, MirFuncOrSkip};
 use crate::codegen::parser::mir::ParseMode;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::auto_accessor::create_simplified_parsing_context;
 use crate::codegen::parser::mir::parser::function::real::compute_codec_mode_pack;
 use crate::codegen::parser::mir::parser::ty::TypeParser;
@@ -41,7 +41,7 @@ fn parse_constant(
     let namespace = &constant.namespace;
     let name = constant.item_const.ident.to_string();
     let context = create_simplified_parsing_context(namespace.clone(), config, parse_mode)?;
-    let attributes = FrbAttributes::parse(&constant.item_const.attrs)?;
+    let attributes = CaliveneAttributes::parse(&constant.item_const.attrs)?;
 
     // reserved name
     if &name == "_" {
@@ -81,7 +81,7 @@ fn parse_constant(
         accessor: Some(MirFuncAccessorMode::Getter),
         comments: vec![],
         codec_mode_pack: compute_codec_mode_pack(
-            &FrbAttributes::parse(&[])?,
+            &CaliveneAttributes::parse(&[])?,
             &config.force_codec_mode_pack,
         ),
         rust_call_code: Some(rust_call_code),

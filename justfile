@@ -29,4 +29,4 @@ _port_forward_ubuntu:
 
 [no-cd]
 _expand *args:
-    cargo expand --config 'build.rustflags="--cfg frb_expand"' {{args}}
+    cargo expand --config 'build.rustflags="--cfg calivene_expand"' {{args}}

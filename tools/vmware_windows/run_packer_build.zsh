@@ -3,23 +3,23 @@ set -euo pipefail
 
 SCRIPT_DIR="${0:A:h}"
 REPO_ROOT="${SCRIPT_DIR:h:h}"
-HELPER="${SCRIPT_DIR}/frb_vmware_windows_env.py"
+HELPER="${SCRIPT_DIR}/calivene_vmware_windows_env.py"
 
 json_field() {
   local key="$1"
   /usr/bin/python3 -c 'import json, sys; value = json.load(sys.stdin).get(sys.argv[1]); print("" if value is None else value)' "${key}" <<< "${CONFIG_JSON}"
 }
 
-STORAGE_ROOT="${FRB_WINDOWS_VM_ROOT:-}"
-ISO_PATH="${FRB_WINDOWS_ISO:-}"
+STORAGE_ROOT="${CALIVENE_WINDOWS_VM_ROOT:-}"
+ISO_PATH="${CALIVENE_WINDOWS_ISO:-}"
 ISO_PATH_WAS_DEFAULT=1
-if [[ -n "${FRB_WINDOWS_ISO:-}" ]]; then
+if [[ -n "${CALIVENE_WINDOWS_ISO:-}" ]]; then
   ISO_PATH_WAS_DEFAULT=0
 fi
-HOST_PROXY_URL="${FRB_WINDOWS_HOST_PROXY_URL:-}"
-PACKER_WINRM_HOST="${FRB_WINDOWS_PACKER_WINRM_HOST:-}"
-MIN_FREE_GB="${FRB_WINDOWS_MIN_FREE_GB:-100}"
-MONITOR_INTERVAL_SECONDS="${FRB_WINDOWS_DISK_MONITOR_INTERVAL_SECONDS:-300}"
+HOST_PROXY_URL="${CALIVENE_WINDOWS_HOST_PROXY_URL:-}"
+PACKER_WINRM_HOST="${CALIVENE_WINDOWS_PACKER_WINRM_HOST:-}"
+MIN_FREE_GB="${CALIVENE_WINDOWS_MIN_FREE_GB:-100}"
+MONITOR_INTERVAL_SECONDS="${CALIVENE_WINDOWS_DISK_MONITOR_INTERVAL_SECONDS:-300}"
 
 GUI_FLAG="--gui"
 ON_ERROR="abort"
@@ -46,11 +46,11 @@ Options:
   -h, --help             Show this help.
 
 Environment:
-  FRB_WINDOWS_CONFIG overrides the user config path
-  FRB_WINDOWS_VM_ROOT overrides vm_root from the user config
-  FRB_WINDOWS_ISO overrides iso_path from the user config
-  FRB_WINDOWS_HOST_PROXY_URL overrides host_proxy_url from the user config
-  FRB_WINDOWS_MIN_FREE_GB defaults to 100
+  CALIVENE_WINDOWS_CONFIG overrides the user config path
+  CALIVENE_WINDOWS_VM_ROOT overrides vm_root from the user config
+  CALIVENE_WINDOWS_ISO overrides iso_path from the user config
+  CALIVENE_WINDOWS_HOST_PROXY_URL overrides host_proxy_url from the user config
+  CALIVENE_WINDOWS_MIN_FREE_GB defaults to 100
 USAGE
 }
 
@@ -182,12 +182,12 @@ mkdir -p "${LOG_DIR}"
 rm -f "${STOP_MARKER}" "${PID_FILE}"
 exec > >(tee -a "${LOG_PATH}") 2>&1
 
-export FRB_WINDOWS_VM_ROOT="${STORAGE_ROOT}"
-export FRB_WINDOWS_ISO="${ISO_PATH}"
+export CALIVENE_WINDOWS_VM_ROOT="${STORAGE_ROOT}"
+export CALIVENE_WINDOWS_ISO="${ISO_PATH}"
 export NO_PROXY="localhost,127.0.0.1,::1,${PACKER_WINRM_HOST}"
 export no_proxy="localhost,127.0.0.1,::1,${PACKER_WINRM_HOST}"
 if [[ -n "${HOST_PROXY_URL}" ]]; then
-  export FRB_WINDOWS_HOST_PROXY_URL="${HOST_PROXY_URL}"
+  export CALIVENE_WINDOWS_HOST_PROXY_URL="${HOST_PROXY_URL}"
   export HTTP_PROXY="${HOST_PROXY_URL}"
   export HTTPS_PROXY="${HOST_PROXY_URL}"
   export ALL_PROXY="${HOST_PROXY_URL}"
@@ -338,7 +338,7 @@ fi
 run_step "${packer_args[@]}"
 
 if (( ADD_BOX )); then
-  box_args=("${HELPER}" vagrant-box-add --box-file "${STORAGE_ROOT}/packer/boxes/frb-windows11-arm64.box")
+  box_args=("${HELPER}" vagrant-box-add --box-file "${STORAGE_ROOT}/packer/boxes/calivene-windows11-arm64.box")
   if (( FORCE_BOX )); then
     box_args+=(--force)
   fi

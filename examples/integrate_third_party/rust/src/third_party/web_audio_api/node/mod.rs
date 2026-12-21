@@ -1,99 +1,99 @@
-#[cfg(frb_expand)]
+#[cfg(calivene_expand)]
 use web_audio_api::node::*;
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl AnalyserNode {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn get_float_frequency_data() {}
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn get_byte_frequency_data() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl AudioBufferSourceNode {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn buffer() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl BiquadFilterNode {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn get_frequency_response() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl ConvolverNode {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn buffer() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl IIRFilterNode {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn get_frequency_response() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl WaveShaperNode {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn curve() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: generate_implementor_enum"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: generate_implementor_enum"))]
 pub trait AudioNode {
     // This returns borrowed type, but users usually already has the context (otherwise they seem
     // cannot create this node). Thus, we ignore this function currently.
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn context();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn set_onprocessorerror();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn connect_from_output_to_input();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn disconnect_dest();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn disconnect_dest_from_output();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn disconnect_dest_from_output_to_input();
 
     // The trait definition and implementation has conflicting parameter names ("v" vs "value"),
     // thus we ignore it temporarily. To fix it, maybe we should PR the web-audio-api
     // library to ensure parameter names agree.
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn set_channel_count();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn set_channel_count_mode();
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn set_channel_interpretation();
 }
 
 #[macro_export]
 macro_rules! handle_audio_node_trait_impls_marker {
     ($name:ident) => {
-        #[cfg(frb_expand)]
-        #[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+        #[cfg(calivene_expand)]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
         impl $name {
             // Please refer to comments in `AudioNode`
-            #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
             pub fn context() {}
-            #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
             pub fn set_onprocessorerror() {}
-            #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
             pub fn connect_from_output_to_input() {}
-            #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
             pub fn disconnect_dest() {}
-            #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
             pub fn disconnect_dest_from_output() {}
-            #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
             pub fn disconnect_dest_from_output_to_input() {}
         }
     };
@@ -124,11 +124,11 @@ handle_audio_node_trait_impls_marker!(WaveShaperNode);
 #[macro_export]
 macro_rules! handle_getter_audio_param {
     ($struct_name:ident ; $($func_name:ident),+) => {
-        #[cfg(frb_expand)]
-        #[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+        #[cfg(calivene_expand)]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
         impl $struct_name {
             $(
-                #[cfg_attr(frb_expand, allow(reason = "frb: proxy, sync, getter"))]
+                #[cfg_attr(calivene_expand, allow(reason = "calivene: proxy, sync, getter"))]
                 pub fn $func_name() {}
             )+
         }

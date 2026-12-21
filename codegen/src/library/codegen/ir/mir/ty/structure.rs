@@ -36,9 +36,9 @@ pub struct MirStruct {
 impl MirTypeStructRef {
     pub fn get<'a>(&self, mir_context: &'a impl MirContext) -> &'a MirStruct {
         (mir_context.struct_pool().get(&self.ident))
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             .unwrap_or_else(|| panic!("no entry found for key={:?}", self.ident))
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 

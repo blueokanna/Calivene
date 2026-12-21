@@ -60,15 +60,15 @@ Downgrade Android NDK to version 22. This is an [ongoing issue](https://github.c
 with `cargo-ndk`, a library unrelated to calivene but solely used to build the examples, when using Android
 NDK version 23. (See upstream issue #149)
 
-## Fail to run `calivene_codegen` on MacOS, "Please supply one or more path/to/llvm..."
+## ffigen cannot find libclang
 
-If you are running macOS, you will need to specify a path to your llvm:
+Projects with `full_dep: true` need LLVM for Dart's `ffigen`. If automatic discovery fails, pass the installed LLVM directory with `--llvm-path`. For Homebrew on macOS, use its configured LLVM prefix.
 
-```shell
-calivene_codegen --rust-input path/to/your/api.rs --dart-output path/to/file/being/bridge_generated.dart --llvm-path /usr/local/homebrew/opt/llvm/
+```sh
+calivene_codegen generate --llvm-path "$(brew --prefix llvm)"
 ```
 
-You can install llvm using `brew install llvm` and it will be installed at `/usr/local/homebrew/opt/llvm/` by default.
+Run the command from the Dart or Flutter project root. See the platform instructions for installing LLVM. [ffigen setup](https://pub.dev/packages/ffigen#installing-llvm)
 
 ## Freezed file is sometimes not generated when it should be
 
@@ -107,11 +107,9 @@ Indeed all generated code are necessary (if you find something that can be simpl
 code generation tools also generate long code - for example, when using Google protobuf, a very popular serialization
 library, I see >10k lines of Java code generated for a quite simple source proto file.
 
-## Why need Dart `2.17.0`
+## Dart SDK constraint conflicts
 
-Dart SDK `>=2.15.0` is supported by this library, but by the latest version of the `ffigen` tool requires `>=2.17.0`.
-Therefore, write `sdk: ">=2.17.0 <3.0.0"` in the `environment` section of `pubspec.yaml`. If you do not want that,
-consider installing a older version of the `ffigen` tool.
+The `calivene` runtime requires Dart 3.10 or later in the 3.x series. CargoKit needs Dart 3.11 or later on the build host. Example and development packages may require newer SDKs for their build and test tools. Check the affected package's `environment.sdk` constraint and the Dart version bundled with your Flutter installation.
 
 ## Why doesn't `calivene_serve` work on Firefox?
 
@@ -159,7 +157,7 @@ Try to uninstall the rust toolchain and install it again from the scratch:
 
 Check the related issue on GitHub (upstream issue #2348) for the context.
 
-## Warning: unexpected `cfg` condition name: `frb_expand`
+## Warning: unexpected `cfg` condition name: `calivene_expand`
 
 Please refer to upstream issue #2425 for more details.
 
@@ -168,7 +166,7 @@ Instead, users may need to add the section below in `Cargo.toml`:
 
 ```
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }
 ```
 
 ## `calivene_codegen` is running forever
@@ -191,5 +189,4 @@ Related issue: upstream issue #2802
 
 ## Other problems?
 
-Don't hesitate to [open an issue](https://github.com/blueokanna/Calivene/issues/new/choose)! I usually reply
-within minutes or hours (except when sleeping, of course).
+Include the failing command, Calivene and SDK versions, target platform, and the relevant error in your report. [Open an issue](https://github.com/blueokanna/Calivene/issues/new/choose)

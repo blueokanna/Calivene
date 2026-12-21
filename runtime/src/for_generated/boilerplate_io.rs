@@ -1,19 +1,19 @@
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_boilerplate_io {
+macro_rules! calivene_generated_boilerplate_io {
     () => {
-        $crate::frb_generated_boilerplate_io!("");
+        $crate::calivene_generated_boilerplate_io!("");
     };
     ($prefix:literal) => {
-        $crate::frb_generated_io_cst_codec!();
-        $crate::frb_generated_io_content_hash!($prefix);
-        $crate::frb_generated_io_extern_func!($prefix);
+        $crate::calivene_generated_io_cst_codec!();
+        $crate::calivene_generated_io_content_hash!($prefix);
+        $crate::calivene_generated_io_extern_func!($prefix);
     };
 }
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_io_cst_codec {
+macro_rules! calivene_generated_io_cst_codec {
     () => {
         pub trait NewWithNullPtr {
             fn new_with_null_ptr() -> Self;
@@ -29,13 +29,13 @@ macro_rules! frb_generated_io_cst_codec {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_io_content_hash {
+macro_rules! calivene_generated_io_content_hash {
     () => {
-        $crate::frb_generated_io_content_hash!("");
+        $crate::calivene_generated_io_content_hash!("");
     };
     ($prefix:literal) => {
-        #[unsafe(export_name = concat!($prefix, "frb_get_rust_content_hash"))]
-        pub extern "C" fn frb_get_rust_content_hash() -> i32 {
+        #[unsafe(export_name = concat!($prefix, "calivene_get_rust_content_hash"))]
+        pub extern "C" fn calivene_get_rust_content_hash() -> i32 {
             CALIVENE_CODEGEN_CONTENT_HASH
         }
     };

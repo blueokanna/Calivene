@@ -15,7 +15,7 @@ mixin TimeoutHandlerMixin on BaseHandler {
     if (timeLimitForExecuteNormal != null) {
       future = future.timeout(
         timeLimitForExecuteNormal,
-        onTimeout: () => throw FrbTimeoutException(
+        onTimeout: () => throw CaliveneTimeoutException(
           timeLimitForExecuteNormal,
           task.constMeta.debugName,
           stackTrace,
@@ -33,7 +33,7 @@ mixin TimeoutHandlerMixin on BaseHandler {
 
 /// Exception when timeout happens using [CaliveneTimeoutMixin]
 @immutable
-class FrbTimeoutException {
+class CaliveneTimeoutException {
   /// The duration to trigger timeout
   final Duration duration;
 
@@ -44,9 +44,13 @@ class FrbTimeoutException {
   final StackTrace stackTrace;
 
   /// Constructs the exception
-  const FrbTimeoutException(this.duration, this.debugName, this.stackTrace);
+  const CaliveneTimeoutException(
+    this.duration,
+    this.debugName,
+    this.stackTrace,
+  );
 
   @override
   String toString() =>
-      'FrbTimeoutException(debugName=$debugName, duration=$duration, stackTrace=$stackTrace)';
+      'CaliveneTimeoutException(debugName=$debugName, duration=$duration, stackTrace=$stackTrace)';
 }

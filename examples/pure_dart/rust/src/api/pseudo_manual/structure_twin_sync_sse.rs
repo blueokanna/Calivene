@@ -1,11 +1,11 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `structure.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `structure.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 pub struct StructWithZeroFieldTwinSyncSse {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_struct_with_zero_field_twin_sync_sse(
     arg: StructWithZeroFieldTwinSyncSse,
 ) -> StructWithZeroFieldTwinSyncSse {
@@ -16,8 +16,8 @@ pub struct StructWithOneFieldTwinSyncSse {
     pub a: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_struct_with_one_field_twin_sync_sse(
     arg: StructWithOneFieldTwinSyncSse,
 ) -> StructWithOneFieldTwinSyncSse {
@@ -29,8 +29,8 @@ pub struct StructWithTwoFieldTwinSyncSse {
     pub b: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_struct_with_two_field_twin_sync_sse(
     arg: StructWithTwoFieldTwinSyncSse,
 ) -> StructWithTwoFieldTwinSyncSse {
@@ -39,8 +39,8 @@ pub fn func_struct_with_two_field_twin_sync_sse(
 
 pub struct TupleStructWithOneFieldTwinSyncSse(pub i32);
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_tuple_struct_with_one_field_twin_sync_sse(
     arg: TupleStructWithOneFieldTwinSyncSse,
 ) -> TupleStructWithOneFieldTwinSyncSse {
@@ -49,22 +49,22 @@ pub fn func_tuple_struct_with_one_field_twin_sync_sse(
 
 pub struct TupleStructWithTwoFieldTwinSyncSse(pub i32, pub i32);
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_tuple_struct_with_two_field_twin_sync_sse(
     arg: TupleStructWithTwoFieldTwinSyncSse,
 ) -> TupleStructWithTwoFieldTwinSyncSse {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 pub struct StructWithFieldRenameTwinSyncSse {
-    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
+    #[cfg_attr(calivene_expand, allow(reason = r#"calivene: name = "renamed_field""#))]
     pub class: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_for_struct_with_field_rename_twin_sync_sse(
     arg: StructWithFieldRenameTwinSyncSse,
 ) -> StructWithFieldRenameTwinSyncSse {
@@ -76,8 +76,8 @@ pub struct StructWithDartKeywordFieldTwinSyncSse {
     pub interface: i64,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_for_struct_with_dart_keyword_field_twin_sync_sse(
     arg: StructWithDartKeywordFieldTwinSyncSse,
 ) -> StructWithDartKeywordFieldTwinSyncSse {

@@ -18,7 +18,7 @@ use crate::codegen::ir::misc::skip::IrSkipReason::{
 use crate::codegen::ir::misc::skip::{IrSkip, IrSkipReason, IrValueOrSkip, MirFuncOrSkip};
 use crate::codegen::parser::mir::ParseMode;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::real::lifetime::parse_function_lifetime;
 use crate::codegen::parser::mir::parser::function::ui_related::UI_MUTATION_FUNCTION_RUST_AOP_AFTER;
 use crate::codegen::parser::mir::parser::ty::concrete::ERROR_MESSAGE_FORBID_TYPE_SELF;
@@ -105,7 +105,7 @@ impl<'a, 'b> FunctionParser<'a, 'b> {
             Ok(output) => Ok(output),
             Err(err) => {
                 // This will stop the whole generator and tell the users, so we do not care about testing it
-                // frb-coverage:ignore-start
+                // calivene-coverage:ignore-start
                 if stop_on_error {
                     Err(err.context(format!(
                         "parse_function halt since stop_on_error=true and see error (function={})",
@@ -120,7 +120,7 @@ impl<'a, 'b> FunctionParser<'a, 'b> {
                     );
                     Ok(create_output_skip(func, IrSkipReason::Err))
                 }
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
             }
         }
     }
@@ -141,7 +141,7 @@ impl<'a, 'b> FunctionParser<'a, 'b> {
         debug!("parse_function function name: {:?}", func.item_fn.name());
 
         let src_lineno = func.item_fn.span().start().line;
-        let attributes = FrbAttributes::parse(func.item_fn.attrs())?;
+        let attributes = CaliveneAttributes::parse(func.item_fn.attrs())?;
 
         if func.is_public() == Some(false) {
             return Ok(create_output_skip(func, IgnoreBecauseFunctionNotPub));
@@ -274,7 +274,7 @@ impl<'a, 'b> FunctionParser<'a, 'b> {
 
 fn compute_dart_async(
     func: &HirFlatFunction,
-    attributes: &FrbAttributes,
+    attributes: &CaliveneAttributes,
     default_dart_async: bool,
 ) -> bool {
     attributes
@@ -348,15 +348,15 @@ impl FunctionPartialInfo {
 fn merge_option<T: Debug>(a: Option<T>, b: Option<T>) -> anyhow::Result<Option<T>> {
     if a.is_some() && b.is_some() {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         bail!("Function has conflicting arguments and/or outputs: {a:?} and {b:?}");
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
     Ok(a.or(b))
 }
 
 pub(crate) fn compute_codec_mode_pack(
-    attributes: &FrbAttributes,
+    attributes: &CaliveneAttributes,
     force_ans: &Option<CodecModePack>,
 ) -> CodecModePack {
     const DEFAULT_ANS: CodecModePack = CodecModePack {
@@ -397,15 +397,15 @@ pub(crate) fn is_struct_or_enum_or_opaque_from_them(ty: &MirType) -> bool {
     }
 }
 
-pub(crate) const FUNC_PREFIX_FRB_INTERNAL_NO_IMPL: &str = "frb_internal_no_impl";
+pub(crate) const FUNC_PREFIX_CALIVENE_INTERNAL_NO_IMPL: &str = "calivene_internal_no_impl";
 
 fn compute_impl_mode(
     is_owner_trait_def: bool,
     func_name: &str,
-    attributes: &FrbAttributes,
+    attributes: &CaliveneAttributes,
     output: &MirFuncOutput,
 ) -> MirFuncImplMode {
-    if is_owner_trait_def || func_name.starts_with(FUNC_PREFIX_FRB_INTERNAL_NO_IMPL) {
+    if is_owner_trait_def || func_name.starts_with(FUNC_PREFIX_CALIVENE_INTERNAL_NO_IMPL) {
         return MirFuncImplMode::NoImpl;
     }
 
@@ -420,7 +420,7 @@ fn compute_impl_mode(
     MirFuncImplMode::Normal
 }
 
-fn parse_dart_name(attributes: &FrbAttributes, func_name_raw: &str) -> Option<String> {
+fn parse_dart_name(attributes: &CaliveneAttributes, func_name_raw: &str) -> Option<String> {
     (attributes.name()).or_else(|| {
         (attributes.accessor()).and_then(|accessor| {
             (func_name_raw.strip_prefix(&format!("{}_", accessor.verb_str())))

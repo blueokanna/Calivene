@@ -16,15 +16,15 @@ packer fmt -check .
 packer init .
 ```
 
-[模板](packer/frb-tart-base.pkr.hcl)要求 Tart 插件版本 `>= 1.20.0`，为虚拟机分配 4 个 CPU、16 GB 内存和 140 GB 虚拟磁盘。`packer init` 会下载插件。请检查 Tart 实际存储卷上的剩余空间。APFS 克隆最初会共享数据块，后续的缓存、模拟器数据和构建产物则会各自占用空间。`du` 可能重复计算共享数据，建议用 `df` 查看可用空间。
+[模板](packer/calivene-tart-base.pkr.hcl)要求 Tart 插件版本 `>= 1.20.0`，为虚拟机分配 4 个 CPU、16 GB 内存和 140 GB 虚拟磁盘。`packer init` 会下载插件。请检查 Tart 实际存储卷上的剩余空间。APFS 克隆最初会共享数据块，后续的缓存、模拟器数据和构建产物则会各自占用空间。`du` 可能重复计算共享数据，建议用 `df` 查看可用空间。
 
 - 选择来源可信、带明确版本的 OCI 镜像，记录镜像摘要和配置脚本的版本。标签指向的镜像可能变化。本文示例使用 `ghcr.io/cirruslabs/macos-sonoma-xcode:16.1`。
-- 模板使用镜像中 `admin` 账户的默认 SSH 凭据。请将虚拟机置于隔离网络中。[环境配置脚本](packer/scripts/provision-frb-tart-base.sh)需要 sudo 权限、Xcode、`xcrun`、Git、curl、Python 3，以及已检出到 `~/flutter` 的 Flutter Git 仓库。如果还没有安装 CocoaPods，脚本还需要 Homebrew。脚本会接受 Xcode 许可协议并完成首次启动配置。
+- 模板使用镜像中 `admin` 账户的默认 SSH 凭据。请将虚拟机置于隔离网络中。[环境配置脚本](packer/scripts/provision-calivene-tart-base.sh)需要 sudo 权限、Xcode、`xcrun`、Git、curl、Python 3，以及已检出到 `~/flutter` 的 Flutter Git 仓库。如果还没有安装 CocoaPods，脚本还需要 Homebrew。脚本会接受 Xcode 许可协议并完成首次启动配置。
 - 脚本会切换到 Flutter 3.50.0，安装 Rust 1.93.1，为指定版本和稳定版工具链添加两个 iOS 模拟器目标，预缓存 iOS 和 macOS 构建资源，并关闭 Spotlight 索引。调整版本时，请核对 [CI](../../.github/workflows/ci.yaml) 和[开发容器](../../.devcontainer/Dockerfile)的配置。添加编译目标时，脚本要求 `stable-aarch64-apple-darwin` 工具链可用。
 
 ## 构建候选镜像
 
-先用 `tart list` 检查名称是否冲突。`target_vm` 默认为 `frb-tart-base-candidate`。如有重名，可用 `-var 'target_vm=…'` 指定未占用的名称，并相应替换后续命令中的名称。下面两种镜像来源**任选一种**。
+先用 `tart list` 检查名称是否冲突。`target_vm` 默认为 `calivene-tart-base-candidate`。如有重名，可用 `-var 'target_vm=…'` 指定未占用的名称，并相应替换后续命令中的名称。下面两种镜像来源**任选一种**。
 
 ### 从 GHCR 直接下载
 
@@ -74,7 +74,7 @@ packer validate . && packer build .
 
 ```bash
 tart list
-tart clone frb-tart-base-candidate frb-tart-probe && tart run frb-tart-probe
+tart clone calivene-tart-base-candidate calivene-tart-probe && tart run calivene-tart-probe
 ```
 
 在**验证用虚拟机内**打开终端，核对工具版本是否与构建配置一致。两份编译目标列表中都应包含 `aarch64-apple-ios-sim` 和 `x86_64-apple-ios`。
@@ -96,20 +96,20 @@ xcrun simctl list devices available
 
 ## 启用并使用基础镜像
 
-关闭验证用虚拟机，或在宿主机的另一个终端运行 `tart stop frb-tart-probe`。确认名称并保存所需结果后，才可用 `tart delete frb-tart-probe` 删除这台临时虚拟机。
+关闭验证用虚拟机，或在宿主机的另一个终端运行 `tart stop calivene-tart-probe`。确认名称并保存所需结果后，才可用 `tart delete calivene-tart-probe` 删除这台临时虚拟机。
 
-验证通过后，在宿主机上将已关机的候选虚拟机克隆为基础虚拟机。如果已有 `frb-tart-base`，请保留它以便回退，并将 `base` 改为带版本号的新名称。
+验证通过后，在宿主机上将已关机的候选虚拟机克隆为基础虚拟机。如果已有 `calivene-tart-base`，请保留它以便回退，并将 `base` 改为带版本号的新名称。
 
 ```bash
-base=frb-tart-base
-tart clone frb-tart-base-candidate "$base"
+base=calivene-tart-base
+tart clone calivene-tart-base-candidate "$base"
 ```
 
 为每个工作树创建虚拟机时，请使用已验证的基础虚拟机名称，并为新虚拟机选择未占用的名称。如果已有准备好的基础虚拟机，可从这一步开始，将 `base` 设为它的名称。
 
 ```bash
-tart clone "${base:-frb-tart-base}" frb-tart-worktree-1 &&
-  tart run frb-tart-worktree-1
+tart clone "${base:-calivene-tart-base}" calivene-tart-worktree-1 &&
+  tart run calivene-tart-worktree-1
 ```
 
 请在工作树对应的虚拟机中单独检出 Calivene。Packer 不会传输源码。在虚拟机内的仓库根目录运行 [macOS 集成测试](../../examples/flutter_via_create/integration_test/simple_test.dart)，或使用[模拟器查询脚本](../find_ios_simulator_udid.py)选择已安装的设备进行 iOS 测试。
@@ -126,4 +126,4 @@ udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 16 Pro Simulator (18.1)'
   bash ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args "--device-id $udid"
 ```
 
-预期结果和需要记录的信息见[手动测试方案](../manual_tests/frb-local-tart-apple-dev-env.md)。该方案提到的虚拟机管理脚本未随仓库提供，本文直接使用 Tart。
+预期结果和需要记录的信息见[手动测试方案](../manual_tests/calivene-local-tart-apple-dev-env.md)。该方案提到的虚拟机管理脚本未随仓库提供，本文直接使用 Tart。

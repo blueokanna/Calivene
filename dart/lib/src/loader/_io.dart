@@ -41,7 +41,7 @@ ExternalLibrary loadExternalLibraryRaw({
   ) => openPreferringPackaged(
     name: name,
     overrideNativeLibDir: Platform
-        .environment['FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR']
+        .environment['CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR']
         ?.toUriDirectory(),
     nativeLibDirWhenNonPackaged: nativeLibDirWhenNonPackaged,
     openPackaged: openPackaged,

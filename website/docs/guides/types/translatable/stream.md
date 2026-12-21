@@ -14,7 +14,7 @@ some partial results on the user interface.
 
 ## How to use Streams?
 
-Create a Rust function that asks for a `frb_generated::StreamSink` as a parameter, like `fn f(sink: StreamSink<T>, ..) -> Result<()>`. This is translated to a
+Create a Rust function that asks for a `calivene_generated::StreamSink` as a parameter, like `fn f(sink: StreamSink<T>, ..) -> Result<()>`. This is translated to a
 Dart function `Stream<T> f(..)`. When `f()` is called on the Dart side it returns a Dart `Stream<T>` that is connected to the `sink` on the Rust side.
 
 Notice that, you can hold that `StreamSink` forever, and use it freely even *after the Rust function itself returns*.
@@ -34,7 +34,7 @@ See example 3 below for more details.
 By default, the stream is immediately usable in Dart, and the Rust function is *not* awaited.
 
 If you need the Rust function to finish execution *before* the stream can be obtained in Dart,
-just add `frb: stream_dart_await` (to await the stream) or `frb: sync` (to let the whole function be synchronous) to
+just add `calivene: stream_dart_await` (to await the stream) or `calivene: sync` (to let the whole function be synchronous) to
 the function.
 
 ## Add an error
@@ -74,7 +74,7 @@ and upstream issue #347.
 use anyhow::Result;
 use std::{thread::sleep, time::Duration};
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 
 const ONE_SECOND: Duration = Duration::from_secs(1);
 

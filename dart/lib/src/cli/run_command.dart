@@ -89,7 +89,7 @@ Future<RunCommandOutput> runCommand(
     );
   }
   if ((checkExitCode ?? true) && (exitCode != 0)) {
-    const envKey = 'FRB_DART_RUN_COMMAND_STDERR';
+    const envKey = 'CALIVENE_DART_RUN_COMMAND_STDERR';
     final enableStderr = Platform.environment[envKey] == '1';
     final info = enableStderr
         ? 'stderr=${stderrText.join("")}'

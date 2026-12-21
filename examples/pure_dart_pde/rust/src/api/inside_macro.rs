@@ -1,6 +1,6 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
 macro_rules! generate_struct {
     ($name:ident) => {
@@ -18,10 +18,10 @@ generate_struct!(MacroStruct);
 
 macro_rules! generate_another_struct {
     () => {
-        #[cfg_attr(frb_expand, allow(reason = "frb:"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
         pub struct AnotherMacroStructTwinNormal {
             pub data: i32,
-            #[cfg_attr(frb_expand, allow(reason = "frb: non_final"))]
+            #[cfg_attr(calivene_expand, allow(reason = "calivene: non_final"))]
             pub non_final_data: i32,
         }
         #[allow(unused)]

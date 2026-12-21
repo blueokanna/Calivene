@@ -15,7 +15,7 @@ pub(super) fn generalized_rust_opaque_generate_impl_decode_body(
     context: WireDartCodecDcoGeneratorContext,
 ) -> String {
     format!(
-        "return {}Impl.frbInternalDcoDecode(dcoDecodeList(raw));",
+        "return {}Impl.caliveneInternalDcoDecode(dcoDecodeList(raw));",
         ApiDartGenerator::new(mir, context.as_api_dart_context()).dart_api_type()
     )
 }
@@ -52,7 +52,7 @@ mod tests {
 
         assert_eq!(
             output,
-            "return HandleImpl.frbInternalDcoDecode(dcoDecodeList(raw));"
+            "return HandleImpl.caliveneInternalDcoDecode(dcoDecodeList(raw));"
         );
     }
 }

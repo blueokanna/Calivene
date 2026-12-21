@@ -50,7 +50,7 @@ mod tests {
     use tempfile::TempDir;
 
     lazy_static! {
-        static ref FRB_EXAMPLES_FOLDER: PathBuf =
+        static ref CALIVENE_EXAMPLES_FOLDER: PathBuf =
             PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("examples");
     }
 
@@ -64,7 +64,7 @@ mod tests {
     #[test]
     fn guess_dart_toolchain() {
         guess_toolchain_base(
-            FRB_EXAMPLES_FOLDER.join("pure_dart").as_path(),
+            CALIVENE_EXAMPLES_FOLDER.join("pure_dart").as_path(),
             DartToolchain::Dart,
         );
     }
@@ -73,7 +73,9 @@ mod tests {
     #[test]
     fn guess_flutter_toolchain() {
         guess_toolchain_base(
-            FRB_EXAMPLES_FOLDER.join("flutter_via_integrate").as_path(),
+            CALIVENE_EXAMPLES_FOLDER
+                .join("flutter_via_integrate")
+                .as_path(),
             DartToolchain::Flutter,
         );
     }

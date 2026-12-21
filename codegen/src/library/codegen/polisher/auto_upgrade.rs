@@ -75,9 +75,9 @@ impl Upgrader for DartUpgrader<'_> {
         log::info!("Auto upgrade Dart dependency");
         // This shell-command forwarding path is exercised by integration workflows; llvm-cov
         // does not see the external Dart command behavior as meaningful Rust coverage.
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         pub_add_dependency_calivene(false, Some(self.base_dir), fvm_install_mode)
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 

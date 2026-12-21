@@ -1,11 +1,12 @@
 import 'package:calivene/src/codec/base.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:calivene/src/platform_types/platform_types.dart';
 
 /// {@macro calivene.only_for_generated_code}
 class DcoCodec<S, E extends Object>
-    extends BaseCodec<S, E, WireSyncRust2DartDco> {
+    extends BaseCodec<S, E, WireSyncRust2DartDco>
+    with MessageDecoder<S, E, List<dynamic>> {
   /// {@macro calivene.only_for_generated_code}
   final S Function(dynamic) decodeSuccessData;
 
@@ -25,10 +26,7 @@ class DcoCodec<S, E extends Object>
     if (rawList.isEmpty) {
       throw const FormatException('Missing DCO action');
     }
-    return _DcoSimpleDecoder(
-      this,
-      rawList,
-    ).decode(dcoDecodePrimitiveInt(rawList[0]));
+    return decodeMessage(dcoDecodePrimitiveInt(rawList[0]), rawList);
   }
 
   @override
@@ -38,17 +36,10 @@ class DcoCodec<S, E extends Object>
   @override
   void freeWireSyncRust2Dart(
     WireSyncRust2DartDco raw,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
-  ) => generalizedFrbRustBinding.freeWireSyncRust2DartDco(raw);
-}
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
+  ) => generalizedCaliveneRustBinding.freeWireSyncRust2DartDco(raw);
 
-class _DcoSimpleDecoder<S, E extends Object> extends SimpleDecoder<S, E> {
-  final DcoCodec<S, E> codec;
-  final List<dynamic> rawList;
-
-  _DcoSimpleDecoder(this.codec, this.rawList);
-
-  dynamic get _payload {
+  static dynamic _payload(List<dynamic> rawList) {
     if (rawList.length != 2) {
       throw const FormatException('Invalid DCO payload length');
     }
@@ -56,21 +47,23 @@ class _DcoSimpleDecoder<S, E extends Object> extends SimpleDecoder<S, E> {
   }
 
   @override
-  S decodeSuccess() => codec.decodeSuccessData(_payload);
+  S decodeSuccess(List<dynamic> rawList) =>
+      decodeSuccessData(_payload(rawList));
 
   @override
-  E decodeError() {
-    final payload = _payload;
-    final decodeErrorData = codec.decodeErrorData;
-    if (decodeErrorData == null) {
+  E decodeError(List<dynamic> rawList) {
+    final payload = _payload(rawList);
+    final decode = decodeErrorData;
+    if (decode == null) {
       throw Exception(
         'transformRust2DartMessage received error message, but no decodeErrorData to parse it. '
         'Raw data: $rawList',
       );
     }
-    return decodeErrorData(payload);
+    return decode(payload);
   }
 
   @override
-  Object decodePanic() => dcoDecodePanicError(_payload);
+  Object decodePanic(List<dynamic> rawList) =>
+      dcoDecodePanicError(_payload(rawList));
 }

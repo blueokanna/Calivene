@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Project-level configuration.
-set(PROJECT_NAME "rust_lib_frb_example_integrate_third_party")
+set(PROJECT_NAME "rust_lib_calivene_example_integrate_third_party")
 set(TARGET_LIB_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../../libs/${OHOS_ARCH}")
 project(${PROJECT_NAME} LANGUAGES CXX)
 if (OHOS_ARCH STREQUAL "arm64-v8a")

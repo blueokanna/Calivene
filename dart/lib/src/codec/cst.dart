@@ -1,5 +1,5 @@
 import 'package:calivene/src/codec/base.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 
 // This is nothing but "unreachable", so by definition it will not be covered
 // coverage:ignore-start
@@ -11,7 +11,7 @@ class CstCodec<S, E extends Object> extends BaseCodec<S, E, dynamic> {
   @override
   void freeWireSyncRust2Dart(
     dynamic raw,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
   ) => throw UnimplementedError('unreachable');
 
   @override

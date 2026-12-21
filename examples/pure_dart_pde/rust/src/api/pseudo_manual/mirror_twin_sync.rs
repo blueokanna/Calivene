@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `mirror.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `mirror.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
@@ -10,8 +10,8 @@
 
 // To use an external type with mirroring, it MUST be imported publicly (aka. re-export)
 use crate::auxiliary::sample_types::{MyEnum, MyStruct};
-use crate::frb_generated::StreamSink;
-pub use frb_example_pure_dart_example_external_lib::{
+use crate::calivene_generated::StreamSink;
+pub use calivene_example_pure_dart_example_external_lib::{
     ApplicationEnv, ApplicationEnvVar, ApplicationMessage, ApplicationMode, ApplicationSettings,
     HashMapValue, ListOfNestedRawStringMirrored, NestedRawStringMirrored, Numbers,
     RawStringEnumMirrored, RawStringMirrored, Sequences, StructWithHashMap,
@@ -19,7 +19,10 @@ pub use frb_example_pure_dart_example_external_lib::{
 use std::collections::{HashMap, HashSet};
 
 // To mirror an external struct, you need to define a placeholder type with the same definition
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationSettings)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(ApplicationSettings)")
+)]
 pub struct _ApplicationSettingsTwinSync {
     pub name: String,
     pub version: String,
@@ -28,62 +31,62 @@ pub struct _ApplicationSettingsTwinSync {
     pub env_optional: Option<ApplicationEnv>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMode)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(ApplicationMode)"))]
 pub enum _ApplicationModeTwinSync {
     Standalone,
     Embedded,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnvVar)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(ApplicationEnvVar)"))]
 pub struct _ApplicationEnvVarTwinSync(pub String, pub bool);
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnv)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(ApplicationEnv)"))]
 pub struct _ApplicationEnvTwinSync {
     pub vars: Vec<ApplicationEnvVar>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(HashMapValue)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(HashMapValue)"))]
 pub struct _HashMapValue {
     pub inner: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(StructWithHashMap)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(StructWithHashMap)"))]
 pub struct _StructWithHashMap {
     pub map: HashMap<String, HashMapValue>,
 }
 
 // This function can directly return an object of the external type ApplicationSettings because it has a mirror
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn get_app_settings_twin_sync() -> ApplicationSettings {
-    frb_example_pure_dart_example_external_lib::get_app_settings()
+    calivene_example_pure_dart_example_external_lib::get_app_settings()
 }
 
 // This function can return a Result, that includes an object of the external type ApplicationSettings because it has a mirror
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn get_fallible_app_settings_twin_sync() -> anyhow::Result<ApplicationSettings> {
-    Ok(frb_example_pure_dart_example_external_lib::get_app_settings())
+    Ok(calivene_example_pure_dart_example_external_lib::get_app_settings())
 }
 
 // Similarly, receiving an object from Dart works. Please note that the mirror definition must match entirely and the original struct must have all its fields public.
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn is_app_embedded_twin_sync(app_settings: ApplicationSettings) -> bool {
     // info!("env: {:?}", app_settings.env.vars);
     matches!(app_settings.mode, ApplicationMode::Embedded)
 }
 
 // use a stream of a mirrored type
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn app_settings_stream_twin_sync(sink: StreamSink<ApplicationSettings>) {
-    let app_settings = frb_example_pure_dart_example_external_lib::get_app_settings();
+    let app_settings = calivene_example_pure_dart_example_external_lib::get_app_settings();
     sink.add(app_settings).unwrap();
 }
 
 // use a stream of a vec of mirrored type
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn app_settings_vec_stream_twin_sync(sink: StreamSink<Vec<ApplicationSettings>>) {
     let app_settings = vec![
-        frb_example_pure_dart_example_external_lib::get_app_settings(),
-        frb_example_pure_dart_example_external_lib::get_app_settings(),
+        calivene_example_pure_dart_example_external_lib::get_app_settings(),
+        calivene_example_pure_dart_example_external_lib::get_app_settings(),
     ];
     sink.add(app_settings).unwrap();
 }
@@ -96,27 +99,27 @@ pub struct MirrorStructTwinSync {
 }
 
 // use a Struct consisting of mirror types as argument to a Stream
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_struct_stream_twin_sync(sink: StreamSink<MirrorStructTwinSync>) {
     let val = MirrorStructTwinSync {
-        a: frb_example_pure_dart_example_external_lib::get_app_settings(),
+        a: calivene_example_pure_dart_example_external_lib::get_app_settings(),
         b: MyStruct { content: true },
         c: vec![MyEnum::True, MyEnum::False],
         d: vec![
-            frb_example_pure_dart_example_external_lib::get_app_settings(),
-            frb_example_pure_dart_example_external_lib::get_app_settings(),
+            calivene_example_pure_dart_example_external_lib::get_app_settings(),
+            calivene_example_pure_dart_example_external_lib::get_app_settings(),
         ],
     };
     sink.add(val).unwrap();
 }
 
 // usa a tuple of Mirror types for a StreamSink
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_tuple_stream_twin_sync(
     sink: StreamSink<(ApplicationSettings, RawStringEnumMirrored)>,
 ) {
     let tuple = (
-        frb_example_pure_dart_example_external_lib::get_app_settings(),
+        calivene_example_pure_dart_example_external_lib::get_app_settings(),
         RawStringEnumMirrored::Raw(RawStringMirrored {
             value: String::from("test"),
             r#type: "".to_string(),
@@ -125,53 +128,65 @@ pub fn mirror_tuple_stream_twin_sync(
     sink.add(tuple).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMessage)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(ApplicationMessage)")
+)]
 pub enum _ApplicationMessageTwinSync {
     DisplayMessage(String),
     RenderPixel { x: i32, y: i32 },
     Exit,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn get_message_twin_sync() -> ApplicationMessage {
-    frb_example_pure_dart_example_external_lib::poll_messages()[1].clone()
+    calivene_example_pure_dart_example_external_lib::poll_messages()[1].clone()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(Numbers, Sequences)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(Numbers, Sequences)")
+)]
 pub struct _NumbersTwinSync(pub Vec<i32>);
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn repeat_number_twin_sync(num: i32, times: usize) -> Numbers {
-    frb_example_pure_dart_example_external_lib::repeat_number(num, times)
+    calivene_example_pure_dart_example_external_lib::repeat_number(num, times)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn repeat_sequence_twin_sync(seq: i32, times: usize) -> Sequences {
-    frb_example_pure_dart_example_external_lib::repeat_sequences(seq, times)
+    calivene_example_pure_dart_example_external_lib::repeat_sequences(seq, times)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn first_number_twin_sync(nums: Numbers) -> Option<i32> {
     nums.0.first().copied()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn first_sequence_twin_sync(seqs: Sequences) -> Option<i32> {
     seqs.0.first().copied()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(RawStringMirrored)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(RawStringMirrored)"))]
 pub struct _RawStringMirroredTwinSync {
     pub r#value: String,
     pub r#type: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(NestedRawStringMirrored)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(NestedRawStringMirrored)")
+)]
 pub struct _NestedRawStringMirroredTwinSync {
     pub raw: RawStringMirrored,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(RawStringEnumMirrored)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(RawStringEnumMirrored)")
+)]
 pub enum _RawStringEnumMirroredTwinSync {
     Raw(RawStringMirrored),
     Nested(NestedRawStringMirrored),
@@ -179,14 +194,14 @@ pub enum _RawStringEnumMirroredTwinSync {
 }
 
 #[cfg_attr(
-    frb_expand,
-    allow(reason = "frb: mirror(ListOfNestedRawStringMirrored)")
+    calivene_expand,
+    allow(reason = "calivene: mirror(ListOfNestedRawStringMirrored)")
 )]
 pub struct _ListOfRawNestedStringMirroredTwinSync {
     pub raw: Vec<NestedRawStringMirrored>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_raw_string_mirrored_twin_sync() -> RawStringMirrored {
     RawStringMirrored {
         r#value: "test".to_owned(),
@@ -194,7 +209,7 @@ pub fn test_raw_string_mirrored_twin_sync() -> RawStringMirrored {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_nested_raw_string_mirrored_twin_sync() -> NestedRawStringMirrored {
     NestedRawStringMirrored {
         raw: RawStringMirrored {
@@ -204,7 +219,7 @@ pub fn test_nested_raw_string_mirrored_twin_sync() -> NestedRawStringMirrored {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_raw_string_enum_mirrored_twin_sync(nested: bool) -> RawStringEnumMirrored {
     if nested {
         RawStringEnumMirrored::Nested(NestedRawStringMirrored {
@@ -221,7 +236,7 @@ pub fn test_raw_string_enum_mirrored_twin_sync(nested: bool) -> RawStringEnumMir
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_list_of_raw_nested_string_mirrored_twin_sync() -> ListOfNestedRawStringMirrored {
     ListOfNestedRawStringMirrored {
         raw: vec![NestedRawStringMirrored {
@@ -233,7 +248,7 @@ pub fn test_list_of_raw_nested_string_mirrored_twin_sync() -> ListOfNestedRawStr
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_fallible_of_raw_string_mirrored_twin_sync() -> anyhow::Result<Vec<RawStringMirrored>> {
     Ok(vec![RawStringMirrored {
         r#value: "test".to_owned(),
@@ -241,7 +256,7 @@ pub fn test_fallible_of_raw_string_mirrored_twin_sync() -> anyhow::Result<Vec<Ra
     }])
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_list_of_nested_enums_mirrored_twin_sync() -> Vec<RawStringEnumMirrored> {
     vec![
         RawStringEnumMirrored::Nested(NestedRawStringMirrored {
@@ -258,8 +273,8 @@ pub fn test_list_of_nested_enums_mirrored_twin_sync() -> Vec<RawStringEnumMirror
 }
 
 // TODO rm (use the auto-generated sync code)
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_return_mirror_twin_sync() -> SyncReturn<ApplicationSettings> {
-//     SyncReturn(frb_example_pure_dart_example_external_lib::get_app_settings())
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn sync_return_mirror_twin_sync() -> SyncReturn<ApplicationSettings> {
+//     SyncReturn(calivene_example_pure_dart_example_external_lib::get_app_settings())
 // }
 
 pub struct AnotherTwinSync {
@@ -271,7 +286,7 @@ pub struct ContainsMirroredSubStructTwinSync {
     pub test2: AnotherTwinSync,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_contains_mirrored_sub_struct_twin_sync() -> ContainsMirroredSubStructTwinSync {
     ContainsMirroredSubStructTwinSync {
         test: RawStringMirrored {
@@ -284,7 +299,7 @@ pub fn test_contains_mirrored_sub_struct_twin_sync() -> ContainsMirroredSubStruc
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_hashmap_with_mirrored_value_twin_sync() -> StructWithHashMap {
     StructWithHashMap {
         map: {
@@ -299,26 +314,26 @@ pub fn test_hashmap_with_mirrored_value_twin_sync() -> StructWithHashMap {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_enum_stream_twin_sync(sink: StreamSink<ApplicationMode>) {
     sink.add(ApplicationMode::Embedded).unwrap();
     sink.add(ApplicationMode::Standalone).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_option_enum_stream_twin_sync(sink: StreamSink<Option<ApplicationMode>>) {
     sink.add(Some(ApplicationMode::Embedded)).unwrap();
     sink.add(None).unwrap();
     sink.add(Some(ApplicationMode::Standalone)).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_vec_enum_stream_twin_sync(sink: StreamSink<Vec<ApplicationMode>>) {
     sink.add(vec![ApplicationMode::Embedded]).unwrap();
     sink.add(vec![ApplicationMode::Standalone]).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_map_enum_stream_twin_sync(sink: StreamSink<HashMap<u8, ApplicationMode>>) {
     sink.add(HashMap::from([
         (0, ApplicationMode::Embedded),
@@ -327,7 +342,7 @@ pub fn mirror_map_enum_stream_twin_sync(sink: StreamSink<HashMap<u8, Application
     .unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_set_enum_stream_twin_sync(sink: StreamSink<HashSet<ApplicationMode>>) {
     sink.add(HashSet::from([
         ApplicationMode::Embedded,
@@ -336,7 +351,7 @@ pub fn mirror_set_enum_stream_twin_sync(sink: StreamSink<HashSet<ApplicationMode
     .unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn mirror_array_enum_stream_twin_sync(sink: StreamSink<[ApplicationMode; 2]>) {
     sink.add([ApplicationMode::Embedded, ApplicationMode::Standalone])
         .unwrap();

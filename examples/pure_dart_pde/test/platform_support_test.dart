@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
 import 'package:calivene/calivene.dart';
 import 'package:test/test.dart';

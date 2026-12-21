@@ -1,8 +1,8 @@
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
 #[cfg_attr(
-    frb_expand,
-    allow(reason = r#"frb: non_hash,
+    calivene_expand,
+    allow(reason = r#"calivene: non_hash,
     non_eq,
     non_to_string,
     dart_code = "
@@ -34,8 +34,8 @@ impl TranslatableStructWithDartCodeTwinNormal {
 }
 
 #[cfg_attr(
-    frb_expand,
-    allow(reason = r#"frb: opaque, dart_code = "static int get dartCodeGetter => 123;""#)
+    calivene_expand,
+    allow(reason = r#"calivene: opaque, dart_code = "static int get dartCodeGetter => 123;""#)
 )]
 pub struct OpaqueStructWithDartCodeTwinNormal;
 

@@ -20,12 +20,12 @@ pub(super) fn parse_existing_handler(
         .collect_vec();
     ensure!(
         existing_handlers.len() <= 1,
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         // This will stop the whole generator and tell the users, so we do not care about testing it
         "Should have at most one custom handler (currently: {})",
         existing_handlers.iter().map(|x| x.rust_style()).join(", ")
     );
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     Ok(existing_handlers.first().cloned())
 }
 

@@ -199,10 +199,10 @@ fn generate_boilerplate(
         match target {
             TargetOrCommon::Io | TargetOrCommon::Web => {
                 vec![
-                    // generate_boilerplate_frb_initialize_rust(target).into(),
+                    // generate_boilerplate_calivene_initialize_rust(target).into(),
                     // generate_boilerplate_dart_fn_deliver_output(target).into(),
                     format!(
-                        "{rust_preamble_formatted}calivene::frb_generated_boilerplate_{}!({macro_args});",
+                        "{rust_preamble_formatted}calivene::calivene_generated_boilerplate_{}!({macro_args});",
                         target.to_string().to_lowercase()
                     )
                     .into(),
@@ -210,7 +210,7 @@ fn generate_boilerplate(
             }
             TargetOrCommon::Common => vec![
                 format!(
-                    r#"{rust_preamble_formatted}calivene::frb_generated_boilerplate!(
+                    r#"{rust_preamble_formatted}calivene::calivene_generated_boilerplate!(
                     default_stream_sink_codec = {default_stream_sink_codec}Codec,
                     default_rust_opaque = RustOpaque{default_rust_opaque_codec},
                     default_rust_auto_opaque = RustAutoOpaque{default_rust_opaque_codec},
@@ -226,7 +226,7 @@ fn generate_boilerplate(
     })
 }
 
-// fn generate_boilerplate_frb_initialize_rust(target: TargetOrCommon) -> ExternFunc {
+// fn generate_boilerplate_calivene_initialize_rust(target: TargetOrCommon) -> ExternFunc {
 //     let message_port_type = match target {
 //         TargetOrCommon::Common | TargetOrCommon::Web => {
 //             "calivene::for_generated::MessagePort"
@@ -236,7 +236,7 @@ fn generate_boilerplate(
 //     };
 //
 //     ExternFunc {
-//         func_name: "frb_initialize_rust".into(),
+//         func_name: "calivene_initialize_rust".into(),
 //         params: vec![
 //             ExternFuncParam {
 //                 name: "dart_opaque_drop_port".to_owned(),
@@ -267,7 +267,7 @@ fn generate_handler(mir_pack: &MirPack) -> String {
     if let Some(existing_handler) = &mir_pack.existing_handler {
         format!("pub use {};", existing_handler.rust_style())
     } else {
-        r#"calivene::frb_generated_default_handler!();"#.to_owned()
+        r#"calivene::calivene_generated_default_handler!();"#.to_owned()
     }
 }
 
@@ -316,7 +316,7 @@ mod tests {
 
         assert_eq!(
             generate_handler(&pack),
-            "calivene::frb_generated_default_handler!();"
+            "calivene::calivene_generated_default_handler!();"
         );
         assert_eq!(generate_content_hash(&pack), -291_292_710);
 
@@ -354,12 +354,12 @@ mod tests {
         assert!(
             boilerplate.io[0]
                 .body
-                .contains("frb_generated_boilerplate_io!()")
+                .contains("calivene_generated_boilerplate_io!()")
         );
         assert!(
             boilerplate.web[0]
                 .body
-                .contains("frb_generated_boilerplate_web!()")
+                .contains("calivene_generated_boilerplate_web!()")
         );
         assert!(
             boilerplate.common[0]
@@ -379,12 +379,12 @@ mod tests {
         assert!(
             code.io[0]
                 .body
-                .contains("frb_generated_boilerplate_io!(\"package_a_\")")
+                .contains("calivene_generated_boilerplate_io!(\"package_a_\")")
         );
         assert!(
             code.web[0]
                 .body
-                .contains("frb_generated_boilerplate_web!()")
+                .contains("calivene_generated_boilerplate_web!()")
         );
     }
 }

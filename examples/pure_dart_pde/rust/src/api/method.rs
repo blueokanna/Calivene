@@ -1,7 +1,7 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-use crate::frb_generated::StreamSink;
-use crate::frb_generated::CALIVENE_HANDLER;
+use crate::calivene_generated::StreamSink;
+use crate::calivene_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
 use calivene::transfer;
 
@@ -28,7 +28,7 @@ impl ConcatenateWithTwinNormal {
         format!("{a}{b}")
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
     pub fn simple_getter_twin_normal(&self) -> String {
         self.a.clone()
     }
@@ -188,11 +188,11 @@ impl StaticOnlyTwinNormal {
 }
 
 // #1838
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StaticGetterOnlyTwinNormal {}
 
 impl StaticGetterOnlyTwinNormal {
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
     pub fn static_getter_twin_normal() -> i32 {
         42
     }

@@ -8,7 +8,7 @@ Calivene's production Rust package is `calivene`, defined by the repository's ro
 - If your bridge already uses `default-features = false`, add `runtime` to its feature list and keep any other features your project enables.
 - For portable data code, replace `calivene_core` with `calivene` and set `default-features = false`. Import codecs from `calivene::wire` and use `calivene::nextjson` and `calivene::tzcraft`. These APIs support `no_std` with `alloc`.
 - Replace the `calivene_codegen` build dependency with `calivene` and enable `codegen`. Import the API from `calivene::codegen` and logging helpers from `calivene::utils::logs`.
-- Remove `calivene_macros` dependencies and `use calivene::frb` imports when you migrate the annotations. Update any local Rust dependency paths to point to the checkout root.
+- Remove the old procedural macro dependency and its attribute imports when you migrate the annotations. Update any local Rust dependency paths to point to the checkout root.
 
 For example, this manifest enables a minimal bridge at runtime and uses the generator during the build.
 
@@ -38,30 +38,30 @@ cargo install --path . --locked --no-default-features --features codegen --bin c
 
 The `calivene` Dart package includes the runtime and the Native Assets build hook. It requires Dart 3.10.0 or later. If your project depends on `calivene_hooks`, remove that dependency and import `package:calivene/native_assets.dart` from `hook/build.dart`. In local checkouts, point Dart path dependencies for `calivene` to `dart/`. CargoKit builds require Dart 3.11 or later on the build host.
 
-Regenerate the bindings with the matching `calivene_codegen` executable. Keep the generated `frb_generated.*` filenames and symbols, including asset paths that refer to them.
+Regenerate both the Rust and Dart bindings with the matching `calivene_codegen` executable. Update application imports, Rust module declarations, configured output paths, and any Native Assets paths that refer to the earlier output names. Current defaults use `calivene_generated.*`. Rebuild the native libraries and Rust WebAssembly bundle together with the Dart application because exported bridge symbols changed. Once the new application builds, remove the earlier generated files and libraries from the build inputs.
 
 ## Migrate annotations
 
-Replace `#[frb(...)]` on each item, field, or parameter with `#[cfg_attr(frb_expand, allow(reason = "frb: ..."))]`. Put the former attribute arguments after `frb:` and use a raw string when the arguments contain quotes. For a bare `#[frb]`, use `allow(reason = "frb:")` inside the same `cfg_attr`. A field or parameter can carry its own metadata without an enclosing annotation.
+Replace the previous bridge attributes on each item, field, or parameter with `#[cfg_attr(calivene_expand, allow(reason = "calivene: ..."))]`. Put the former arguments after `calivene:` and use a raw string when the arguments contain quotes. For a bare marker, use `allow(reason = "calivene:")` inside the same `cfg_attr`. A field or parameter can carry its own metadata without an enclosing annotation.
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn greet(
-    #[cfg_attr(frb_expand, allow(reason = r#"frb: default = "world""#))]
+    #[cfg_attr(calivene_expand, allow(reason = r#"calivene: default = "world""#))]
     name: String,
 ) -> String {
     format!("Hello, {name}!")
 }
 ```
 
-Declare `frb_expand` as an expected configuration in the Cargo manifest of each crate that contains the attributes. Calivene sets this cfg when it expands Rust for binding generation.
+Declare `calivene_expand` as an expected configuration in the Cargo manifest of each crate that contains the attributes. Calivene sets this cfg when it expands Rust for binding generation.
 
 ```toml
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }
 ```
 
-Add `#[cfg(frb_expand)]` as well as the `frb: external` annotation to metadata-only external declarations. The cfg excludes these declarations from normal Rust builds. For a type marked with `frb: ui_state`, add the `base_state` field of type `crate::frb_generated::BaseRustState`, initialize it in constructors, and provide a public `set_base_state` method. The previous macro supplied the field and setter. [External methods](../../third-party/manual/external-methods.md) · [Rust UI utilities](../../misc-features/rust-ui-utilities.md)
+Add `#[cfg(calivene_expand)]` as well as the `calivene: external` annotation to metadata-only external declarations. The cfg excludes these declarations from normal Rust builds. For a type marked with `calivene: ui_state`, add the `base_state` field of type `crate::calivene_generated::BaseRustState`, initialize it in constructors, and provide a public `set_base_state` method. The previous macro supplied the field and setter. [External methods](../../third-party/manual/external-methods.md) · [Rust UI utilities](../../misc-features/rust-ui-utilities.md)
 
 Run `calivene_codegen generate` in the directory containing `calivene.yaml` and rebuild the application. Keep the generator and both the Rust and Dart runtimes on the same Calivene release.
 

@@ -1,6 +1,6 @@
-# `frb_override_*` prefix
+# `calivene_override_*` prefix
 
-If a method name starts with `frb_override_`,
+If a method name starts with `calivene_override_`,
 then it will be automatically recognized as if it does not have that prefix,
 and it gains privilege to override other existing methods (i.e. remove methods with same name).
 
@@ -13,7 +13,7 @@ We may extend this to other things as well in the future, such as struct names.
 
 ```rust
 impl MyStruct {
-    pub fn frb_override_hello(&self, a: i32) -> i32 {}
+    pub fn calivene_override_hello(&self, a: i32) -> i32 {}
 }
 ```
 

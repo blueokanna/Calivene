@@ -6,12 +6,12 @@ Verify that a calivene checkout is usable at the most basic level: the repositor
 
 ## Source
 
-- Context: Example manual test for the `frb-manual-test` workflow.
-- Related docs or skills: `.claude/skills/frb-manual-test/SKILL.md`, `.claude/skills/frb-dev-env/SKILL.md`
+- Context: Example manual test for the `calivene-manual-test` workflow.
+- Related docs or skills: `.claude/skills/calivene-manual-test/SKILL.md`, `.claude/skills/calivene-dev-env/SKILL.md`
 
 ## When To Run
 
-Run this as a lightweight smoke test after cloning a new checkout, switching to a branch for manual work, changing development scripts, or preparing a machine before heavier FRB validation.
+Run this as a lightweight smoke test after cloning a new checkout, switching to a branch for manual work, changing development scripts, or preparing a machine before heavier CALIVENE validation.
 
 ## Preconditions
 
@@ -56,7 +56,7 @@ Run preparation commands from the repository root of the checkout being tested.
    git submodule status --recursive
    ```
 
-3. Confirm the internal FRB development entrypoint starts.
+3. Confirm the internal CALIVENE development entrypoint starts.
 
    ```bash
    ./calivene_dev --help

@@ -1,10 +1,10 @@
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/main_components/handler.dart';
 import 'package:calivene/src/main_components/port_manager.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
-class _MockBinding extends Mock implements GeneralizedFrbRustBinding {}
+class _MockBinding extends Mock implements GeneralizedCaliveneRustBinding {}
 
 class _MockHandler extends Mock implements BaseHandler {}
 

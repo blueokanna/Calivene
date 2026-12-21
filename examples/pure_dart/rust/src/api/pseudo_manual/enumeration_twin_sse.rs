@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `enumeration.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `enumeration.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_sse::WeekdaysTwinSse;
 use log::info;
@@ -10,7 +10,7 @@ pub enum EnumSimpleTwinSse {
     B,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_enum_simple_twin_sse(arg: EnumSimpleTwinSse) -> EnumSimpleTwinSse {
     arg
 }
@@ -21,7 +21,7 @@ pub enum EnumWithItemMixedTwinSse {
     C { c_field: String },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_enum_with_item_mixed_twin_sse(
     arg: EnumWithItemMixedTwinSse,
 ) -> EnumWithItemMixedTwinSse {
@@ -33,7 +33,7 @@ pub enum EnumWithItemTupleTwinSse {
     B(i32),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_enum_with_item_tuple_twin_sse(
     arg: EnumWithItemTupleTwinSse,
 ) -> EnumWithItemTupleTwinSse {
@@ -45,7 +45,7 @@ pub enum EnumWithItemStructTwinSse {
     B { b_field: Vec<i32> },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_enum_with_item_struct_twin_sse(
     arg: EnumWithItemStructTwinSse,
 ) -> EnumWithItemStructTwinSse {
@@ -58,31 +58,31 @@ pub enum EnumWithDiscriminantTwinSse {
     Fifty = 50,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_enum_with_discriminant_twin_sse(
     arg: EnumWithDiscriminantTwinSse,
 ) -> EnumWithDiscriminantTwinSse {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub struct NoteTwinSse {
     #[cfg_attr(
-        frb_expand,
-        allow(reason = r#"frb: default = "WeekdaysTwinSse.Sunday""#)
+        calivene_expand,
+        allow(reason = r#"calivene: default = "WeekdaysTwinSse.Sunday""#)
     )]
     pub day: Box<WeekdaysTwinSse>,
     pub body: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn print_note_twin_sse(note: NoteTwinSse) -> Vec<u8> {
     info!("{:#?}", note);
     vec![1, 2, 3]
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_return_enum_twin_sse(input: String) -> Option<WeekdaysTwinSse> {
     match input.as_str() {
         "Monday" => Some(WeekdaysTwinSse::Monday),
@@ -96,7 +96,7 @@ pub fn handle_return_enum_twin_sse(input: String) -> Option<WeekdaysTwinSse> {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_enum_parameter_twin_sse(weekday: WeekdaysTwinSse) -> WeekdaysTwinSse {
     info!("The weekday is {:?}", weekday);
     weekday
@@ -120,7 +120,7 @@ pub enum MeasureTwinSse {
     Distance(Box<DistanceTwinSse>),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn multiply_by_ten_twin_sse(measure: MeasureTwinSse) -> Option<MeasureTwinSse> {
     match measure {
         MeasureTwinSse::Speed(b) => match *b {
@@ -138,15 +138,15 @@ pub fn multiply_by_ten_twin_sse(measure: MeasureTwinSse) -> Option<MeasureTwinSs
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinSse {
     /// Comment on variant
     Empty,
-    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
@@ -154,28 +154,28 @@ pub enum KitchenSinkTwinSse {
     Nested(
         i32,
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "KitchenSinkTwinSse.empty()""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "KitchenSinkTwinSse.empty()""#)
         )]
         Box<KitchenSinkTwinSse>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
     Enums(
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "WeekdaysTwinSse.Sunday""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "WeekdaysTwinSse.Sunday""#)
         )]
         WeekdaysTwinSse,
     ),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_enum_struct_twin_sse(val: KitchenSinkTwinSse) -> KitchenSinkTwinSse {
     use KitchenSinkTwinSse::*;
     use WeekdaysTwinSse::*;

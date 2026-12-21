@@ -19,17 +19,17 @@ dart test test/native_symbol_prefix_test.dart
 
 [pure_dart 测试](../pure_dart/test/native_symbol_prefix_test.dart) 和 [PDE 测试](../pure_dart_pde/test/native_symbol_prefix_test.dart) 各自只加载一次宿主动态库，并将**同一个** `ExternalLibrary` 传给两次 `RustLib.init` 调用。测试验证两套绑定的内容哈希不同，检查异步加法结果 `50`、同步加法结果 `90` 和 Dart 回调结果 `123`，然后再次调用宿主 API。
 
-[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的宿主库，失败后再从宿主的 `rust/target/release/` 查找。如果使用自定义构建目录，可将 `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为**宿主动态库**所在目录。调用本包的 `RustLib.init()` 时如果省略库句柄，加载器会查找名为 `frb_example_native_symbol_prefix` 的独立动态库，而 `rlib` 构建不会生成该文件。
+[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的宿主库，失败后再从宿主的 `rust/target/release/` 查找。如果使用自定义构建目录，可将 `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为**宿主动态库**所在目录。调用本包的 `RustLib.init()` 时如果省略库句柄，加载器会查找名为 `calivene_example_native_symbol_prefix` 的独立动态库，而 `rlib` 构建不会生成该文件。
 
 ## 两套绑定如何共存
 
-[calivene.yaml](calivene.yaml) 选择 `rust/` 下的 `crate::api`，禁用 Web 输出，并将 `native_symbol_prefix` 设为 `example_2nd_pkg_`。[Dart 运行时](../../dart/lib/src/generalized_frb_rust_binding/_io.dart) 为以下四个包级符号添加前缀。[link_bridge()](rust/src/lib.rs) 引用这些导出符号，防止链接器将它们移除。
+[calivene.yaml](calivene.yaml) 选择 `rust/` 下的 `crate::api`，禁用 Web 输出，并将 `native_symbol_prefix` 设为 `example_2nd_pkg_`。[Dart 运行时](../../dart/lib/src/generalized_calivene_rust_binding/_io.dart) 为以下四个包级符号添加前缀。[link_bridge()](rust/src/lib.rs) 引用这些导出符号，防止链接器将它们移除。
 
-- `frb_get_rust_content_hash` 标识生成的 API。
-- `frb_pde_ffi_dispatcher_primary` 和 `frb_pde_ffi_dispatcher_sync` 负责分发调用。
-- `frb_dart_fn_deliver_output` 负责传递回调结果。
+- `calivene_get_rust_content_hash` 标识生成的 API。
+- `calivene_pde_ffi_dispatcher_primary` 和 `calivene_pde_ffi_dispatcher_sync` 负责分发调用。
+- `calivene_dart_fn_deliver_output` 负责传递回调结果。
 
-例如，第二套绑定会查找 `example_2nd_pkg_frb_get_rust_content_hash`。[pure_dart](../pure_dart/rust/src/api/customization.rs) 和 [pure_dart_pde](../pure_dart_pde/rust/src/api/customization.rs) 都在初始化时调用 `link_bridge()`。
+例如，第二套绑定会查找 `example_2nd_pkg_calivene_get_rust_content_hash`。[pure_dart](../pure_dart/rust/src/api/customization.rs) 和 [pure_dart_pde](../pure_dart_pde/rust/src/api/customization.rs) 都在初始化时调用 `link_bridge()`。
 
 ## 修改 API 或前缀后重新生成
 

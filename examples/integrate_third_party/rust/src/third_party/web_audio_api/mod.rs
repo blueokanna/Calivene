@@ -5,43 +5,43 @@ pub mod node;
 pub mod worklet;
 
 use crate::{handle_audio_node_trait_impls_marker, handle_getter_audio_param};
-#[cfg(frb_expand)]
+#[cfg(calivene_expand)]
 use web_audio_api::{AudioBuffer, AudioListener, AudioParam, AudioRenderCapacity};
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl AudioRenderCapacity {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn set_onupdate() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl AudioBuffer {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn copy_from_channel() {}
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn copy_from_channel_with_offset() {}
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn copy_to_channel() {}
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub fn copy_to_channel_with_offset() {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl AudioParam {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, getter"))]
     pub fn value() {}
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync, setter"))]
     pub fn set_value() {}
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
 pub struct ErrorEvent;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
 pub struct MediaElement;
 
 handle_audio_node_trait_impls_marker!(AudioParam);

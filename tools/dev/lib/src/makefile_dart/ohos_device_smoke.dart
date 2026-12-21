@@ -30,7 +30,7 @@ class OhosDeviceSmokeConfig {
   @CliOption(defaultsTo: 'EntryAbility')
   final String ability;
 
-  @CliOption(defaultsTo: 'FRB_OHOS_SMOKE_RESULT=PASS')
+  @CliOption(defaultsTo: 'CALIVENE_OHOS_SMOKE_RESULT=PASS')
   final String expectedLog;
 
   @CliOption(defaultsTo: 30)

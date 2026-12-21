@@ -21,4 +21,4 @@ flutter test integration_test/simple_test.dart -d windows
 
 Flutter 会调用 [hook/build.dart](hook/build.dart)。入口 [`package:calivene/native_assets.dart`](../../dart/lib/native_assets.dart) 提供的 `CaliveneNativeAssetsBuilder` 默认以 release 模式编译 `rust/` 下的 [`rust_lib_flutter_via_create_native_assets`](rust/Cargo.toml)，并将原生库作为代码资源打包。钩子的参数由 Flutter 提供。
 
-仓库已包含生成的绑定。修改公开的 Rust API 后，安装[本仓库的生成器](../README.zh-CN.md)和 `cargo-expand`，在当前目录运行 `calivene_codegen generate`。[calivene.yaml](calivene.yaml) 指定 `rust/` 下的 `crate::api` 为输入，生成 [Dart 绑定](lib/src/rust)和 [Rust 桥接代码](rust/src/frb_generated.rs)。重新启动应用以加载新编译的原生库。
+仓库已包含生成的绑定。修改公开的 Rust API 后，安装[本仓库的生成器](../README.zh-CN.md)和 `cargo-expand`，在当前目录运行 `calivene_codegen generate`。[calivene.yaml](calivene.yaml) 指定 `rust/` 下的 `crate::api` 为输入，生成 [Dart 绑定](lib/src/rust)和 [Rust 桥接代码](rust/src/calivene_generated.rs)。重新启动应用以加载新编译的原生库。

@@ -22,13 +22,13 @@ impl TypeParserWithContext<'_, '_, '_> {
                 let inner = self.parse_type(inner)?;
 
                 // This will stop the whole generator and tell the users, so we do not care about testing it
-                // frb-coverage:ignore-start
+                // calivene-coverage:ignore-start
                 ensure!(
                     !matches!(inner, Optional(_)),
                     "Nested optionals without indirection are not supported. {}",
                     type_path.to_token_stream()
                 );
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
 
                 Optional(match inner {
                     StructRef(..)
@@ -48,9 +48,9 @@ impl TypeParserWithContext<'_, '_, '_> {
                     PrimitiveList(_) | GeneralList(_) | Boxed(_) | Dynamic(_) | Delegate(_) => {
                         MirTypeOptional::new(inner.clone())
                     }
-                    // frb-coverage:ignore-start
+                    // calivene-coverage:ignore-start
                     Optional(_) | MirType::TraitDef(_) => unreachable!(),
-                    // frb-coverage:ignore-end
+                    // calivene-coverage:ignore-end
                 })
             }
 

@@ -135,7 +135,7 @@ void main() {
     'executeBuildWeb compiles configured Dart JavaScript and wasm outputs',
     () async {
       final crateDir = await Directory.systemTemp.createTemp(
-        'frb_build_web_test_',
+        'calivene_build_web_test_',
       );
       addTearDown(() async {
         if (await crateDir.exists()) {
@@ -272,7 +272,7 @@ void main() {
 
   test('executeBuildWeb runs wasm-bindgen when flags are configured', () async {
     final crateDir = await Directory.systemTemp.createTemp(
-      'frb_build_web_test_',
+      'calivene_build_web_test_',
     );
     addTearDown(() async {
       if (await crateDir.exists()) {
@@ -369,7 +369,7 @@ void main() {
     'executeBuildWeb installs wasm-bindgen when configured binary is missing',
     () async {
       final crateDir = await Directory.systemTemp.createTemp(
-        'frb_build_web_test_',
+        'calivene_build_web_test_',
       );
       addTearDown(() async {
         if (await crateDir.exists()) {

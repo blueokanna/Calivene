@@ -1,12 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- Consolidate the Rust runtime, portable codecs, and optional `calivene_codegen` executable in the `calivene` crate.
+- Include Native Assets build hooks in the `calivene` Dart package at `package:calivene/native_assets.dart` and raise its minimum Dart SDK to 3.10.0. CargoKit requires Dart 3.11 or later on the build host.
+- Move repository developer utilities into `tools/dev` and use `calivene_dev` or `calivene_dev.bat` to run them. The Dart tooling package remains `calivene_internal`.
+- Use Rust built-in attributes for bridge metadata. Existing inputs that use `#[frb]` must migrate before building against the consolidated crate.
+- Log failed asynchronous Rust panic delivery when the Dart port is unavailable.
+
 ## 1.0.0
 
 - Establish the Calivene source baseline on Rust 1.88 and Edition 2024.
 - Add a portable Rust data-contract crate backed by Tzcraft, NextJson, and RustBinary.
 - Support SDK paths containing spaces in the HarmonyOS CargoKit build and stage shared objects by ABI.
 - Avoid copying asynchronous SSE byte lists and validate message framing in release builds.
-- Include Native Assets build hooks in `package:calivene/native_assets.dart` and require Dart 3.10 or later.
 
 # Upstream history
 

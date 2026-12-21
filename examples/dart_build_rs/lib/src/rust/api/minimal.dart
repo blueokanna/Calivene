@@ -3,27 +3,28 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `frb_log_record_to_console`, `frb_parse_logging_max_level`, `load_sink`, `swap_sink`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `FrbDartLogger`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `enabled`, `flush`, `fmt`, `log`
+// These functions are ignored because they are not marked as `pub`: `calivene_log_record_to_console`, `calivene_parse_logging_max_level`, `load_sink`, `swap_sink`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `CaliveneDartLogger`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `clone`, `enabled`, `flush`, `fmt`, `log`
 
-Stream<FrbLogRecord> frbInternalInitLogger({required String maxLevel}) =>
-    RustLib.instance.api.crateApiMinimalFrbInternalInitLogger(
-      maxLevel: maxLevel,
-    );
+Stream<CaliveneLogRecord> caliveneInternalInitLogger({
+  required String maxLevel,
+}) => RustLib.instance.api.crateApiMinimalCaliveneInternalInitLogger(
+  maxLevel: maxLevel,
+);
 
-void frbInternalDisposeLogger() =>
-    RustLib.instance.api.crateApiMinimalFrbInternalDisposeLogger();
+void caliveneInternalDisposeLogger() =>
+    RustLib.instance.api.crateApiMinimalCaliveneInternalDisposeLogger();
 
-String frbInternalLoggingMaxLevel() =>
-    RustLib.instance.api.crateApiMinimalFrbInternalLoggingMaxLevel();
+String caliveneInternalLoggingMaxLevel() =>
+    RustLib.instance.api.crateApiMinimalCaliveneInternalLoggingMaxLevel();
 
-bool frbInternalLoggingSetupDartLoggingOutput() => RustLib.instance.api
-    .crateApiMinimalFrbInternalLoggingSetupDartLoggingOutput();
+bool caliveneInternalLoggingSetupDartLoggingOutput() => RustLib.instance.api
+    .crateApiMinimalCaliveneInternalLoggingSetupDartLoggingOutput();
 
 Future<int> minimalAdder({required int a, required int b}) =>
     RustLib.instance.api.crateApiMinimalMinimalAdder(a: a, b: b);
@@ -31,7 +32,7 @@ Future<int> minimalAdder({required int a, required int b}) =>
 Future<void> emitLogMessage({required String message}) =>
     RustLib.instance.api.crateApiMinimalEmitLogMessage(message: message);
 
-class FrbLogRecord {
+class CaliveneLogRecord {
   final String level;
   final String message;
   final String target;
@@ -39,7 +40,7 @@ class FrbLogRecord {
   final String? file;
   final int? line;
 
-  const FrbLogRecord({
+  const CaliveneLogRecord({
     required this.level,
     required this.message,
     required this.target,
@@ -50,7 +51,7 @@ class FrbLogRecord {
 
   @override
   String toString() =>
-      'FrbLogRecord(level: $level, message: $message, target: $target, modulePath: $modulePath, file: $file, line: $line)';
+      'CaliveneLogRecord(level: $level, message: $message, target: $target, modulePath: $modulePath, file: $file, line: $line)';
 
   @override
   int get hashCode =>
@@ -64,7 +65,7 @@ class FrbLogRecord {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is FrbLogRecord &&
+      other is CaliveneLogRecord &&
           runtimeType == other.runtimeType &&
           level == other.level &&
           message == other.message &&

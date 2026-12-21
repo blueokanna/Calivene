@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:calivene/src/codec/base.dart';
 import 'package:calivene/src/codec/dco.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:calivene/src/platform_types/platform_types.dart';
 import 'package:calivene/src/platform_utils/platform_utils.dart';
@@ -11,7 +11,8 @@ import 'package:calivene/src/third_party/flutter_foundation_serialization/write_
 
 /// {@macro calivene.only_for_generated_code}
 class SseCodec<S, E extends Object>
-    extends BaseCodec<S, E, WireSyncRust2DartSse> {
+    extends BaseCodec<S, E, WireSyncRust2DartSse>
+    with MessageDecoder<S, E, SseDeserializer> {
   /// {@macro calivene.only_for_generated_code}
   final S Function(SseDeserializer deserializer) decodeSuccessData;
 
@@ -45,7 +46,7 @@ class SseCodec<S, E extends Object>
       copyLists: copyLists,
     );
     final action = deserializer.buffer.getUint8();
-    final ans = _SseSimpleDecoder(this, deserializer).decode(action);
+    final ans = decodeMessage(action, deserializer);
     if (deserializer.buffer.hasRemaining) {
       throw const FormatException('Trailing bytes in SSE message');
     }
@@ -55,33 +56,28 @@ class SseCodec<S, E extends Object>
   @override
   void freeWireSyncRust2Dart(
     WireSyncRust2DartSse raw,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
-  ) => generalizedFrbRustBinding.freeWireSyncRust2DartSse(raw);
-}
-
-class _SseSimpleDecoder<S, E extends Object> extends SimpleDecoder<S, E> {
-  final SseCodec<S, E> codec;
-  final SseDeserializer deserializer;
-
-  _SseSimpleDecoder(this.codec, this.deserializer);
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
+  ) => generalizedCaliveneRustBinding.freeWireSyncRust2DartSse(raw);
 
   @override
-  S decodeSuccess() => codec.decodeSuccessData(deserializer);
+  S decodeSuccess(SseDeserializer deserializer) =>
+      decodeSuccessData(deserializer);
 
   @override
-  E decodeError() {
-    final decodeErrorData = codec.decodeErrorData;
-    if (decodeErrorData == null) {
+  E decodeError(SseDeserializer deserializer) {
+    final decode = decodeErrorData;
+    if (decode == null) {
       throw Exception(
         'transformRust2DartMessage received error message, but no decodeErrorData to parse it. '
         'Payload length: ${deserializer.buffer.data.lengthInBytes} bytes.',
       );
     }
-    return decodeErrorData(deserializer);
+    return decode(deserializer);
   }
 
   @override
-  Object decodePanic() => sseDecodePanicError(deserializer);
+  Object decodePanic(SseDeserializer deserializer) =>
+      sseDecodePanicError(deserializer);
 }
 
 /// {@macro calivene.only_for_generated_code}
@@ -90,7 +86,7 @@ class SseSerializer {
   final WriteBuffer buffer;
 
   /// {@macro calivene.only_for_generated_code}
-  SseSerializer(GeneralizedFrbRustBinding binding)
+  SseSerializer(GeneralizedCaliveneRustBinding binding)
     : buffer = WriteBuffer(binding: binding);
 
   /// {@macro calivene.only_for_generated_code}

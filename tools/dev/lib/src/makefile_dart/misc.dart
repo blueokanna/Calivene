@@ -159,7 +159,7 @@ Future<void> precommitGenerate() async {
   // pure_dart and pure_dart_pde compile the namespaced bridge as a native dependency.
   // Finish writing its bindings before those generators read them.
   const dependencyPackage = 'examples/native_symbol_prefix';
-  await generateRunFrbCodegenCommandGenerate(
+  await generateRunCaliveneCodegenCommandGenerate(
     const GeneratePackageConfig(
       setExitIfChanged: false,
       package: dependencyPackage,
@@ -170,7 +170,7 @@ Future<void> precommitGenerate() async {
     for (final package in kDartExamplePackages.where(
       (p) => p != dependencyPackage,
     ))
-      generateRunFrbCodegenCommandGenerate(
+      generateRunCaliveneCodegenCommandGenerate(
         GeneratePackageConfig(
           setExitIfChanged: false,
           package: package,
@@ -211,7 +211,7 @@ void _throwCommandFailed(String command, RunCommandOutput output) {
 Future<void> precommitIntegrate() async {
   await Future.wait([
     for (final package in kDartExampleIntegratePackages)
-      generateRunFrbCodegenCommandIntegrate(
+      generateRunCaliveneCodegenCommandIntegrate(
         GenerateIntegratePackageConfig(
           setExitIfChanged: false,
           package: package,

@@ -36,13 +36,13 @@ impl IrSkipReason {
                 "These functions are ignored because they have generic arguments".to_owned()
             }
             Self::IgnoreBecauseTypeNotUsedByPub => {
-                "These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`".to_owned()
+                "These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`".to_owned()
             }
             Self::IgnoreBecauseNotDefinedTrait => {
-                "These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore)".to_owned()
+                "These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore)".to_owned()
             }
             Self::IgnoreBecauseParseOwnerCannotFindTrait => {
-                "These function are ignored because cannot find trait when parsing owner (put an empty `#[frb]` on it to unignore)".to_owned()
+                "These function are ignored because cannot find trait when parsing owner (put an empty `#[calivene]` on it to unignore)".to_owned()
             }
             Self::IgnoreSilently => return None,
             Self::Err => {

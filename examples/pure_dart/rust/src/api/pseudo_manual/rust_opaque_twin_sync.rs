@@ -1,12 +1,12 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `rust_opaque.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `rust_opaque.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 #[allow(unused_imports)]
-use crate::frb_generated::{RustOpaque, RustOpaqueMoi};
+use crate::calivene_generated::{RustOpaque, RustOpaqueMoi};
 use anyhow::Result;
 #[allow(unused_imports)]
 use calivene::{opaque_dyn, RustOpaqueNom};
@@ -18,9 +18,9 @@ pub struct HideDataTwinSync(pub HideDataRaw);
 pub struct NonCloneDataTwinSync(pub NonCloneDataRaw);
 
 /// Structure for testing the RustOpaque code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-pub struct FrbOpaqueReturnTwinSync;
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+pub struct CaliveneOpaqueReturnTwinSync;
 
 /// Opaque types
 pub trait DartDebugTwinSync: Debug + Send + Sync {}
@@ -42,12 +42,12 @@ pub struct OpaqueNestedTwinSync {
     pub second: RustOpaqueNom<HideDataTwinSync>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn create_opaque_twin_sync() -> RustOpaque<HideDataTwinSync> {
     RustOpaque::new(HideDataTwinSync(HideDataRaw::new()))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn create_option_opaque_twin_sync(
     opaque: Option<RustOpaque<HideDataTwinSync>>,
 ) -> Option<RustOpaque<HideDataTwinSync>> {
@@ -55,11 +55,11 @@ pub fn create_option_opaque_twin_sync(
 }
 
 // TODO about sync
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_create_opaque_twin_sync() -> SyncReturn<RustOpaque<HideDataTwinSync>> {
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn sync_create_opaque_twin_sync() -> SyncReturn<RustOpaque<HideDataTwinSync>> {
 //     SyncReturn(RustOpaque::new(HideDataTwinSync(HideDataRaw::new())))
 // }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn create_array_opaque_enum_twin_sync() -> [EnumOpaqueTwinSync; 5] {
     [
         EnumOpaqueTwinSync::Struct(RustOpaque::new(HideDataTwinSync(HideDataRaw::new()))),
@@ -74,7 +74,7 @@ pub fn create_array_opaque_enum_twin_sync() -> [EnumOpaqueTwinSync; 5] {
     ]
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn run_enum_opaque_twin_sync(opaque: EnumOpaqueTwinSync) -> String {
     match opaque {
         EnumOpaqueTwinSync::Struct(s) => s.0.hide_data(),
@@ -90,12 +90,12 @@ pub fn run_enum_opaque_twin_sync(opaque: EnumOpaqueTwinSync) -> String {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn run_opaque_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> String {
     opaque.0.hide_data()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn run_opaque_with_delay_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> String {
     // If WASM + main thread (i.e. "sync"), the `sleep` cannot be used, which is a Rust / WASM limit.
     // (But if on native, or on WASM + async mode, it is OK)
@@ -105,7 +105,7 @@ pub fn run_opaque_with_delay_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> 
     opaque.0.hide_data()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn opaque_array_twin_sync() -> [RustOpaque<HideDataTwinSync>; 2] {
     [
         RustOpaque::new(HideDataTwinSync(HideDataRaw::new())),
@@ -114,26 +114,26 @@ pub fn opaque_array_twin_sync() -> [RustOpaque<HideDataTwinSync>; 2] {
 }
 
 // TODO about sync
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_create_non_clone_twin_sync() -> SyncReturn<RustOpaque<NonCloneDataTwinSync>> {
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn sync_create_non_clone_twin_sync() -> SyncReturn<RustOpaque<NonCloneDataTwinSync>> {
 //     SyncReturn(RustOpaque::new(NonCloneDataTwinSync::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn run_non_clone_twin_sync(clone: RustOpaque<NonCloneDataTwinSync>) -> String {
     // Tests whether `.clone()` works even without the generic type wrapped by it
     // implementing Clone.
     clone.clone().0.hide_data()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn opaque_array_run_twin_sync(data: [RustOpaque<HideDataTwinSync>; 2]) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn opaque_vec_twin_sync() -> Vec<RustOpaque<HideDataTwinSync>> {
     vec![
         RustOpaque::new(HideDataTwinSync(HideDataRaw::new())),
@@ -141,14 +141,14 @@ pub fn opaque_vec_twin_sync() -> Vec<RustOpaque<HideDataTwinSync>> {
     ]
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn opaque_vec_run_twin_sync(data: Vec<RustOpaque<HideDataTwinSync>>) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn create_nested_opaque_twin_sync() -> OpaqueNestedTwinSync {
     OpaqueNestedTwinSync {
         first: RustOpaque::new(HideDataTwinSync(HideDataRaw::new())),
@@ -156,13 +156,13 @@ pub fn create_nested_opaque_twin_sync() -> OpaqueNestedTwinSync {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn run_nested_opaque_twin_sync(opaque: OpaqueNestedTwinSync) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn unwrap_rust_opaque_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> Result<String> {
     let data: HideDataTwinSync = opaque
         .try_unwrap()
@@ -171,9 +171,9 @@ pub fn unwrap_rust_opaque_twin_sync(opaque: RustOpaque<HideDataTwinSync>) -> Res
 }
 
 /// Function to check the code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
-pub fn frb_generator_test_twin_sync() -> RustOpaque<FrbOpaqueReturnTwinSync> {
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
+pub fn calivene_generator_test_twin_sync() -> RustOpaque<CaliveneOpaqueReturnTwinSync> {
     panic!("dummy code");
 }

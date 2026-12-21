@@ -1,12 +1,12 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `rust_opaque.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `rust_opaque.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 #[allow(unused_imports)]
-use crate::frb_generated::{RustOpaque, RustOpaqueMoi};
+use crate::calivene_generated::{RustOpaque, RustOpaqueMoi};
 use anyhow::Result;
 #[allow(unused_imports)]
 use calivene::{opaque_dyn, RustOpaqueNom};
@@ -18,9 +18,9 @@ pub struct HideDataTwinRustAsync(pub HideDataRaw);
 pub struct NonCloneDataTwinRustAsync(pub NonCloneDataRaw);
 
 /// Structure for testing the RustOpaque code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-pub struct FrbOpaqueReturnTwinRustAsync;
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+pub struct CaliveneOpaqueReturnTwinRustAsync;
 
 /// Opaque types
 pub trait DartDebugTwinRustAsync: Debug + Send + Sync {}
@@ -161,8 +161,9 @@ pub async fn unwrap_rust_opaque_twin_rust_async(
 }
 
 /// Function to check the code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-pub async fn frb_generator_test_twin_rust_async() -> RustOpaque<FrbOpaqueReturnTwinRustAsync> {
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+pub async fn calivene_generator_test_twin_rust_async(
+) -> RustOpaque<CaliveneOpaqueReturnTwinRustAsync> {
     panic!("dummy code");
 }

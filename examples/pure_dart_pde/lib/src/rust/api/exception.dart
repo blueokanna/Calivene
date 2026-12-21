@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
@@ -81,15 +81,15 @@ Future<Stream<String>> streamSinkThrowAnyhowTwinNormal() =>
 @freezed
 sealed class CustomEnumErrorTwinNormal
     with _$CustomEnumErrorTwinNormal
-    implements FrbException {
+    implements CaliveneException {
   const CustomEnumErrorTwinNormal._();
 
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomEnumErrorTwinNormal.one({
     required String message,
     required String backtrace,
   }) = CustomEnumErrorTwinNormal_One;
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomEnumErrorTwinNormal.two({
     required int message,
     required String backtrace,
@@ -99,15 +99,15 @@ sealed class CustomEnumErrorTwinNormal
 @freezed
 sealed class CustomErrorTwinNormal
     with _$CustomErrorTwinNormal
-    implements FrbException {
+    implements CaliveneException {
   const CustomErrorTwinNormal._();
 
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomErrorTwinNormal.error0({
     required String e,
     required String backtrace,
   }) = CustomErrorTwinNormal_Error0;
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomErrorTwinNormal.error1({
     required int e,
     required String backtrace,
@@ -117,7 +117,7 @@ sealed class CustomErrorTwinNormal
 @freezed
 sealed class CustomNestedError1TwinNormal
     with _$CustomNestedError1TwinNormal
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedError1TwinNormal._();
 
   const factory CustomNestedError1TwinNormal.customNested1(String field0) =
@@ -130,7 +130,7 @@ sealed class CustomNestedError1TwinNormal
 @freezed
 sealed class CustomNestedError2TwinNormal
     with _$CustomNestedError2TwinNormal
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedError2TwinNormal._();
 
   const factory CustomNestedError2TwinNormal.customNested2(String field0) =
@@ -153,7 +153,7 @@ sealed class CustomNestedErrorInnerTwinNormal
 @freezed
 sealed class CustomNestedErrorOuterTwinNormal
     with _$CustomNestedErrorOuterTwinNormal
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedErrorOuterTwinNormal._();
 
   const factory CustomNestedErrorOuterTwinNormal.one(String field0) =
@@ -163,7 +163,7 @@ sealed class CustomNestedErrorOuterTwinNormal
   ) = CustomNestedErrorOuterTwinNormal_Two;
 }
 
-class CustomStructErrorAnotherTwinNormal implements FrbException {
+class CustomStructErrorAnotherTwinNormal implements CaliveneException {
   final String message;
 
   const CustomStructErrorAnotherTwinNormal({required this.message});
@@ -182,7 +182,7 @@ class CustomStructErrorAnotherTwinNormal implements FrbException {
           message == other.message;
 }
 
-class CustomStructErrorTwinNormal implements FrbException {
+class CustomStructErrorTwinNormal implements CaliveneException {
   final String a;
 
   const CustomStructErrorTwinNormal({required this.a});

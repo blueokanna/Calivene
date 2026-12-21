@@ -7,81 +7,115 @@
 
 [English](README.md)
 
-Calivene 1.0.0 为 Rust 库生成 Dart 绑定，支持同步调用、异步任务、流和跨语言类型转换。Flutter 应用可通过 CargoKit 或 Native Assets 打包 Rust 原生库。
+Calivene 为 Dart 和 Flutter 应用使用的 Rust 库生成 Dart 绑定。生成的 API 支持同步调用、异步调用、流以及 Dart 与 Rust 之间的类型转换。原生构建使用 FFI，浏览器构建以多线程 WebAssembly 模块加载 Rust 代码。
 
-## 从源码构建
+## 项目组成
 
-根目录的 `calivene` crate 采用 Rust Edition 2024，最低版本为 Rust 1.88。`calivene` Dart 包包含运行时和 Native Assets 构建钩子，要求 Dart 3.10.0 或更高版本。生成绑定需要 `cargo-expand`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令和可供 Dart `ffigen` 使用的 Clang 环境。
+| 包 | 职责 | 最低 SDK 要求 |
+| --- | --- | --- |
+| [`calivene` Rust crate](Cargo.toml) | 唯一的生产 Rust crate。默认启用的功能包含 `runtime`，提供 FFI、任务执行、流和平台传输。启用 `codegen` 可使用 `calivene::codegen` API 和 `calivene_codegen` 命令行工具。 | Rust 1.88，Edition 2024 |
+| [`calivene` Dart 包](dart/README.zh-CN.md) | 为生成的 Dart 绑定提供运行时，并通过 `package:calivene/native_assets.dart` 提供 Native Assets 构建器。 | Dart 3.10 |
 
-CargoKit 要求构建机使用 Dart 3.11 或更高版本。生成器通过 NextJson 解析 JSON、YAML 和 TOML。CargoKit 随附 [NextJson WebAssembly 模块](tools/README.zh-CN.md#配置编解码)，无需安装 Rust 或 Node.js 即可读取配置并选择预编译库。从源码构建原生库仍需 Rust 工具链。
+生成器和两个运行时应使用同一 Calivene 版本。[示例](examples/README.zh-CN.md)是独立项目，通过本地路径依赖当前检出的源码。
+
+从旧版桥接符号和文件名迁移时，需要重新生成 Rust 和 Dart 两侧绑定，更新导入和输出路径，并随 Dart 应用重新构建原生库和 WebAssembly 模块。[迁移指南](website/docs/guides/miscellaneous/upgrade/single-crate.md)
+
+## 从源码安装
+
+在仓库根目录构建命令行工具并检查版本。
 
 ```sh
 cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 
-在 `examples` 目录执行 `calivene_codegen create my_app --local`，可创建依赖当前检出源码的应用。生成的应用及其集成后端可能需要更新版本的 Dart SDK。`calivene_codegen generate` 读取 `calivene.yaml` 并生成 Rust 与 Dart 绑定。
+生成绑定需要安装 `cargo-expand` 和 `rustfmt`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令以及 Dart 的 `ffigen` 可用的 Clang 环境。修改 Rust API 后，在 Flutter 或 Dart 项目根目录运行 `calivene_codegen generate`，读取 `calivene.yaml` 并更新 Rust 与 Dart 绑定。[快速入门](website/docs/quickstart.md)
 
-旧版 Rust 依赖和 `#[frb(...)]` 标记的迁移步骤见[单一 Rust crate 迁移指南（英文）](website/docs/guides/miscellaneous/upgrade/single-crate.md)。
+## 原生集成
 
-## HarmonyOS
+- **Dart VM** 通过生成的绑定加载 Rust 原生库。最小示例使用 Dart 构建钩子编译原生库，测试通过同一套绑定调用 Rust。[最小 Dart 示例](examples/dart_minimal/README.zh-CN.md)
+- **Flutter 与 CargoKit** 通过平台构建脚本编译并打包 Rust 库。CargoKit 是默认后端，要求构建机使用 Dart 3.11 或更高版本。随附的 NextJson WebAssembly 模块读取构建配置并选择预编译库。从 Rust 源码构建需要 Cargo 和目标平台工具链。[CargoKit 指南](website/docs/manual/integrate/04-cargokit.md)
+- **Flutter 与 Native Assets** 通过 `hook/build.dart` 调用 Cargo 编译 Rust crate，并将原生库注册为代码资产。Flutter SDK 须支持构建钩子和代码资产，并满足应用的 SDK 约束。在 Rust crate 的 `rust-toolchain.toml` 中固定工具链版本。[Native Assets 指南](website/docs/manual/integrate/03-native-assets.md)
 
-使用支持 OHOS 的 Flutter SDK、DevEco Studio 和 OpenHarmony 原生 SDK。将 `OHOS_SDK_HOME` 指向包含 `llvm` 和 `sysroot` 的原生 SDK 目录。CargoKit 将 `arm64-v8a` 和 `x86_64` 映射到相应的 Rust OHOS 目标，并将生成的 `.so` 放入 HAP 打包目录。
+安装 Flutter 后，从 `examples/` 目录创建示例应用，`--local` 会让应用依赖当前检出的源码。为 `create` 添加 `--integration-backend native-assets` 可选择 Native Assets。对于现有 Flutter 应用，在应用根目录运行 `calivene_codegen integrate`，并按需传入同一后端选项。
 
 ```sh
-export RUSTUP_TOOLCHAIN=1.88.0
+cd examples
+calivene_codegen create my_app --local --skip-fvm-install
+cd my_app
+flutter run
+```
+
+### HarmonyOS / OpenHarmony
+
+两种 Flutter 后端均支持 ARM64（`ohos-arm64`、`aarch64-unknown-linux-ohos`）和 x86-64（`ohos-x64`、`x86_64-unknown-linux-ohos`）。使用支持 OHOS 的 Flutter SDK、DevEco Studio 和 OpenHarmony 原生 SDK。将 `OHOS_SDK_HOME` 指向包含 `llvm` 和 `sysroot` 的 SDK 目录。使用 Native Assets 时，Flutter SDK 还须向构建钩子传递 OHOS 目标和编译器信息。[HarmonyOS 配置](website/docs/guides/miscellaneous/harmony-os.md)
+
+从仓库根目录使用 CargoKit 示例构建未签名的 ARM64 发布版 HAP。构建 x86-64 时使用 `ohos-x64`。
+
+```sh
 rustup target add aarch64-unknown-linux-ohos x86_64-unknown-linux-ohos
 cd examples/flutter_via_create
 flutter pub get
 flutter build hap --release --target-platform ohos-arm64 --no-codesign --target ohos/ohos_device_smoke_main.dart
 ```
 
-x86-64 构建使用 `ohos-x64`。每种架构应使用干净的构建目录，并分别保存 HAP。使用 Native Assets 时，Flutter SDK 需要向构建钩子提供 OHOS 目标信息。钩子负责为相应架构构建并注册 Rust 共享库。
+配置指南记录了两种后端的未签名 HAP 打包验证结果。运行真机冒烟测试时，需要签署 HAP 并使用 `hdc` 能识别的设备。[真机冒烟测试](tools/manual_tests/ohos-device-smoke.md)
 
-CargoKit 与 Native Assets 均已在 Flutter `3.41.9+ohos-1.0.4` 上生成 ARM64 和 x86-64 未签名发布版 HAP。每个 HAP 的目标 ABI 均已通过 Rust 1.88.0 机器码比对。设备部署需要签名，以及 `hdc` 能识别的设备。[HarmonyOS 配置](website/docs/guides/miscellaneous/harmony-os.md) · [设备验证流程](tools/manual_tests/ohos-device-smoke.md)
+## 多线程 WebAssembly
 
-已验证的 Native Assets 配置使用 `code_assets` 1.2.1、`hooks` 2.0.2 和 `native_toolchain_rust` 1.0.4+0，兼容 OHOS Flutter SDK 固定使用的 `meta` 1.17.0。每个 Native Assets HAP 包含目标 ABI 的 Rust 库。两个 CargoKit HAP 均额外包含另一 ABI 的 Rust 库。
+Dart 可编译为 JavaScript 或 WebAssembly。两种模式都会加载多线程 Rust WebAssembly 模块。安装 `wasm-pack`，并安装带 `rust-src` 组件和 `wasm32-unknown-unknown` 目标的 Rust nightly 工具链。构建默认使用 `nightly`，可通过 `CALIVENE_WASM_TOOLCHAIN` 选择指定版本。
 
-[Rust UI 计数器](examples/rust_ui_counter/README.zh-CN.md)也已通过 ARM64 未签名发布版 HAP 核验。其集成测试覆盖状态更新和句柄释放。打包验证无法确认真机上的运行表现。
-
-## WebAssembly
-
-Dart 可编译为 JavaScript 或 WebAssembly。两种模式都通过支持多线程的 WebAssembly 模块运行 Rust 代码。安装 `wasm-pack`，为 Rust nightly 安装 `rust-src` 和 `wasm32-unknown-unknown` 目标，使用 `CALIVENE_WASM_TOOLCHAIN` 选择编译器。部署时需启用跨源隔离，允许浏览器共享 WebAssembly 内存。
-
-[最小浏览器测试](examples/dart_minimal/README.zh-CN.md#浏览器测试)覆盖初始化和 Rust 调用。[完整 FFI](examples/pure_dart/README.zh-CN.md) 和 [PDE](examples/pure_dart_pde/README.zh-CN.md) 两套测试均覆盖时间与 JSON 转换。
-
-## 运行时与数据契约
-
-| 组件 | 职责 |
-| --- | --- |
-| `calivene` Rust crate | 默认启用 `runtime`，提供 FFI、任务执行、流和平台传输。启用 `codegen` 后可使用 `calivene::codegen` 和 `calivene_codegen` 命令。 |
-| [`calivene::wire`](runtime/WIRE.zh-CN.md) | 提供可用于 `no_std` 与 `alloc` 环境的 Tzcraft 时间转换以及带限额的 NextJson 和 RustBinary 编解码器。关闭默认 feature 后仍可使用。 |
-| [`calivene` Dart 包](dart/README.zh-CN.md) | 为生成的绑定提供 Dart 运行时，并通过 `package:calivene/native_assets.dart` 提供 Native Assets 构建钩子。 |
-
-时间类型使用 `calivene::tzcraft::{Ticks, Date, CivilDateTime, Duration}`，JSON 值使用 `calivene::nextjson::Value`。更新包名和 Rust 签名后重新生成绑定。Dart 的时间戳使用 UTC，在展示时可调用 `toLocal()`。
-
-Calivene 的 Cargo 工作区已移除 Chrono 和 Serde 依赖。可选的 C 头文件生成流程通过独立的 cbindgen 命令运行。
-
-`calivene::wire::BinaryCodec` 向调用方提供的缓冲区编码，并支持借用式解码。限额涵盖字节数、集合长度、嵌套深度、值数量和解码工作量。`JsonCodec` 限制 JSON 字节数和解码深度。Dart 异步 SSE 字节列表与对齐的类型化列表可共享消息缓冲区。同步结果在 Rust 释放 FFI 缓冲区前复制列表。未对齐的数据按照 Dart 类型化数据 API 的要求复制。SSE 可一次性将已有字节存储的 64 位整数列表复制到发送缓冲区。
-
-在 Windows 上使用 Dart 3.14.2 AOT 和 Rust 1.88.0 测量同步 SSE 往返。每次样本包含 128 个有符号列表和 128 个无符号列表，每个列表为 1 MiB。耗时中位数从 4.12 秒降至 0.90 秒，进程峰值 RSS 的中位数从 54.0 MiB 降至 50.5 MiB。每种实现运行三个进程，每个进程计时七次。
-
-## 结构化诊断
-
-在已配置的项目目录中运行 `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary`，即可导出二进制诊断文件。也可在 `calivene.yaml` 中设置 `dump: [mir, generator_spec]` 和 `dump_format: rustbinary`。结构化诊断默认为 JSON，源码产物使用纯文本。诊断文件可能包含源码和本机路径。
-
-可移植数据 API 依赖 `core` 和 `alloc`。生成器需要宿主机文件系统和子进程，Rust 运行时依赖 `std` 调度任务并接入平台。原生时间戳与 SSE 使用微秒，Web 的 CST 和 DCO 使用毫秒。[时间转换](website/docs/guides/types/translatable/detailed/tzcraft.md) · [JSON 值](website/docs/guides/types/translatable/detailed/nextjson.md)
-
-## 验证
+从仓库根目录构建 Rust Web 模块，再在 Chrome 中启动 Flutter 示例。为 `flutter run` 添加 `--wasm` 可将 Dart 编译为 WebAssembly。
 
 ```sh
-cargo +1.88.0 install cbindgen --version 0.29.4 --locked
+cd examples/flutter_via_create
+flutter pub get
+calivene_codegen build-web
+flutter run -d chrome --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
+```
+
+部署时启用跨源隔离，使浏览器工作线程能够共享 WebAssembly 内存。[服务器响应头](website/docs/manual/miscellaneous/02-web-cross-origin.md) · [浏览器测试](examples/dart_minimal/README.zh-CN.md#浏览器测试)
+
+## 数据契约
+
+- **时间。** `calivene::tzcraft::{Ticks, Date, CivilDateTime}` 映射为 UTC 的 Dart `DateTime`。`Date` 对应 UTC 午夜，`Duration` 对应 Dart 的 `Duration`。以本地时间展示时可调用 `toLocal()`。原生编解码器及 SSE 使用微秒，Web 上的 CST 和 DCO 使用毫秒。[时间转换](website/docs/guides/types/translatable/detailed/tzcraft.md)
+- **JSON。** `calivene::nextjson::Value` 映射为 Dart 的 `Object?`。桥接层传输 JSON 文本，数值受 Dart 的 JSON 数字表示范围和精度约束。[JSON 值](website/docs/guides/types/translatable/detailed/nextjson.md)
+- **可移植编解码器。** 关闭默认功能后，`calivene::wire` 仍可在支持 `alloc` 的 `no_std` 目标上进行时间转换，并提供带限额的编解码器。`BinaryCodec` 支持由调用方提供缓冲区和借用式解码，可限制字节数、集合长度、嵌套深度、值数量和解码工作量。`JsonCodec` 限制文档大小和解码深度。[传输格式约定](runtime/WIRE.zh-CN.md)
+
+在已配置的项目中运行 `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary` 可导出二进制诊断信息。结构化诊断默认为 JSON，源码产物使用纯文本。诊断文件可能包含源码和本机路径。
+
+## 验证源码检出
+
+从仓库根目录运行 Rust 库测试，并在裸机目标上检查可移植 API。第一条命令安装 CI 运行生成器测试时使用的 `cbindgen` 版本。
+
+```sh
+cargo install cbindgen --version 0.29.4 --locked
 cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
 cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+```
+
+从仓库根目录开始，使用满足测试依赖版本约束的 Dart SDK 运行 Dart 运行时测试。
+
+```sh
 cd dart
 dart pub get
 dart test
 ```
 
-Calivene 依据 Apache-2.0 许可证分发。仓库保留上游代码的许可证声明。[Apache-2.0 许可证](LICENSE)
+从仓库根目录开始，使用 Dart 3.13 或更高的 3.x 版本和原生链接器进行端到端验证。示例会输出 `Call Rust and get: 100+200 = 300`。
+
+```sh
+cd examples/dart_minimal
+dart pub get
+dart run lib/main.dart
+dart test test/minimal_test.dart
+```
+
+## 许可证
+
+Calivene 依据 [Apache-2.0](LICENSE) 分发。继承的代码保留原有许可证声明，包括[生成器代码](codegen/LICENSE-MIT)和 [Dart 运行时代码](dart/LICENSE-MIT)的 MIT 声明、[Dart SDK 声明](runtime/src/dart_api/LICENSE)以及 [CargoKit 声明](codegen/assets/integration_template/cargokit/app/rust_builder/cargokit/LICENSE)。
+
+## 致谢
+
+Calivene 源自 [flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge)。感谢上游项目的维护者和贡献者。

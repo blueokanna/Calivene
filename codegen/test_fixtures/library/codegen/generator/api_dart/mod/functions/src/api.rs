@@ -1,4 +1,4 @@
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
-pub fn fn_with_default_arg(#[cfg_attr(frb_expand, allow(reason = "frb: default = 1"))] foo: i32) {
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
+pub fn fn_with_default_arg(#[cfg_attr(calivene_expand, allow(reason = "calivene: default = 1"))] foo: i32) {
     drop(foo);
 }

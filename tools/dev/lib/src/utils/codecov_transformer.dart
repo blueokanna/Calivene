@@ -59,7 +59,7 @@ Map<String, dynamic> _transformByCodeComments(
     final lineContent = fileLines[i];
     final lineNumber = i + 1;
 
-    if (lineContent.contains('frb-coverage:ignore-start')) {
+    if (lineContent.contains('calivene-coverage:ignore-start')) {
       ignoring = true;
     }
 
@@ -70,7 +70,7 @@ Map<String, dynamic> _transformByCodeComments(
       // }
     }
 
-    if (lineContent.contains('frb-coverage:ignore-end')) {
+    if (lineContent.contains('calivene-coverage:ignore-end')) {
       ignoring = false;
     }
   }

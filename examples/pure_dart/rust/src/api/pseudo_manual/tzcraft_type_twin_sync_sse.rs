@@ -1,11 +1,11 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `tzcraft_type.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `tzcraft_type.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use calivene::tzcraft;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn datetime_utc_twin_sync_sse(d: tzcraft::Ticks) -> tzcraft::Ticks {
     let civil = d.to_civil_utc().unwrap();
     assert_sample_date(civil.date());
@@ -13,29 +13,29 @@ pub fn datetime_utc_twin_sync_sse(d: tzcraft::Ticks) -> tzcraft::Ticks {
     d
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn datetime_local_twin_sync_sse(d: tzcraft::Ticks) -> tzcraft::Ticks {
     d
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn naivedate_twin_sync_sse(d: tzcraft::Date) -> tzcraft::Date {
     assert_sample_date(d);
     d
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn naivedatetime_twin_sync_sse(d: tzcraft::CivilDateTime) -> tzcraft::CivilDateTime {
     assert_sample_date(d.date());
     assert_sample_time(d.time());
     d
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn optional_empty_datetime_utc_twin_sync_sse(
     d: Option<tzcraft::Ticks>,
 ) -> Option<tzcraft::Ticks> {
@@ -43,15 +43,15 @@ pub fn optional_empty_datetime_utc_twin_sync_sse(
     d
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn duration_twin_sync_sse(d: tzcraft::Duration) -> tzcraft::Duration {
     assert_eq!(d.num_hours().unwrap(), 4);
     d
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_timestamps_twin_sync_sse(
     timestamps: Vec<tzcraft::CivilDateTime>,
     epoch: tzcraft::CivilDateTime,
@@ -63,8 +63,8 @@ pub fn handle_timestamps_twin_sync_sse(
         .collect()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_durations_twin_sync_sse(
     durations: Vec<tzcraft::Duration>,
     since: tzcraft::Ticks,
@@ -82,14 +82,14 @@ pub struct TestTzcraftTwinSyncSse {
     pub du: Option<tzcraft::Duration>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_tzcraft_twin_sync_sse() -> TestTzcraftTwinSyncSse {
     test_time(1631297333, 1631297333)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_precise_tzcraft_twin_sync_sse() -> TestTzcraftTwinSyncSse {
     test_time(1014466435, -5362715015)
 }
@@ -102,8 +102,8 @@ pub struct FeatureTzcraftTwinSyncSse {
     pub naive_date_time: tzcraft::CivilDateTime,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn how_long_does_it_take_twin_sync_sse(
     mine: FeatureTzcraftTwinSyncSse,
 ) -> anyhow::Result<tzcraft::Duration> {

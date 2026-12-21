@@ -1,15 +1,15 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `rust_opaque_web_locking.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `rust_opaque_web_locking.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
-use crate::frb_generated::RustAutoOpaque;
+use crate::calivene_generated::RustAutoOpaque;
 use std::future::poll_fn;
 use std::task::Poll;
 use std::time::Duration;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct RustOpaqueWebLockingDataTwinSse {
     value: i32,
 }
@@ -18,18 +18,18 @@ pub struct RustAutoOpaqueWebLockingDataTwinSse {
     value: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_opaque_web_locking_create_twin_sse(initial: i32) -> RustOpaqueWebLockingDataTwinSse {
     RustOpaqueWebLockingDataTwinSse { value: initial }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_opaque_web_locking_get_twin_sse(arg: &RustOpaqueWebLockingDataTwinSse) -> i32 {
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_opaque_web_locking_sync_add_twin_sse(
     arg: &mut RustOpaqueWebLockingDataTwinSse,
     adder: i32,
@@ -38,7 +38,7 @@ pub fn rust_opaque_web_locking_sync_add_twin_sse(
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_opaque_web_locking_worker_add_twin_sse(
     arg: &mut RustOpaqueWebLockingDataTwinSse,
     adder: i32,
@@ -49,7 +49,7 @@ pub fn rust_opaque_web_locking_worker_add_twin_sse(
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_opaque_web_locking_async_add_twin_sse(
     arg: &mut RustOpaqueWebLockingDataTwinSse,
     adder: i32,
@@ -59,29 +59,29 @@ pub async fn rust_opaque_web_locking_async_add_twin_sse(
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_opaque_web_locking_hold_mut_borrow_forever_twin_sse(
     _arg: &mut RustOpaqueWebLockingDataTwinSse,
 ) {
     futures::future::pending::<()>().await;
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_auto_opaque_web_locking_create_twin_sse(
     initial: i32,
 ) -> RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinSse> {
     RustAutoOpaque::new(RustAutoOpaqueWebLockingDataTwinSse { value: initial })
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_auto_opaque_web_locking_get_twin_sse(
     arg: RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinSse>,
 ) -> i32 {
     arg.blocking_read().value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_auto_opaque_web_locking_sync_add_twin_sse(
     arg: RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinSse>,
     adder: i32,
@@ -91,7 +91,7 @@ pub fn rust_auto_opaque_web_locking_sync_add_twin_sse(
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn rust_auto_opaque_web_locking_worker_add_twin_sse(
     arg: RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinSse>,
     adder: i32,
@@ -103,7 +103,7 @@ pub fn rust_auto_opaque_web_locking_worker_add_twin_sse(
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_auto_opaque_web_locking_async_add_twin_sse(
     arg: RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinSse>,
     adder: i32,
@@ -114,7 +114,7 @@ pub async fn rust_auto_opaque_web_locking_async_add_twin_sse(
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_auto_opaque_web_locking_hold_mut_borrow_forever_twin_sse(
     arg: RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinSse>,
 ) {

@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
-typedef struct _Dart_Handle *Dart_Handle;
+typedef struct _Dart_Handle* Dart_Handle;
 struct DartCObject;
 typedef struct DartCObject DartCObject;
 #include "dart_api.h"

@@ -1,4 +1,4 @@
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/main_components/handler.dart';
 import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:calivene/src/platform_types/platform_types.dart';
@@ -15,10 +15,10 @@ class PortManager {
 
   /// {@macro calivene.internal}
   PortManager(
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
     BaseHandler handler,
   ) : _dartHandlerPortManager = DartHandlerPortManager(
-        generalizedFrbRustBinding,
+        generalizedCaliveneRustBinding,
         handler,
       );
 
@@ -30,22 +30,25 @@ class PortManager {
 
 /// {@macro calivene.internal}
 class DartHandlerPortManager extends BaseLazyPortManager {
-  final GeneralizedFrbRustBinding _generalizedFrbRustBinding;
+  final GeneralizedCaliveneRustBinding _generalizedCaliveneRustBinding;
   final BaseHandler _handler;
 
   /// {@macro calivene.internal}
-  DartHandlerPortManager(this._generalizedFrbRustBinding, this._handler);
+  DartHandlerPortManager(this._generalizedCaliveneRustBinding, this._handler);
 
   @override
   void onData(covariant List<dynamic> message) {
     switch (dcoDecodePrimitiveInt(message[0])) {
       case _DartHandlerPortAction.dartOpaqueDrop:
         assert(message.length == 2);
-        _generalizedFrbRustBinding.dartOpaqueDropThreadBoxPersistentHandle(
+        _generalizedCaliveneRustBinding.dartOpaqueDropThreadBoxPersistentHandle(
           dcoDecodePrimitiveInt(message[1]),
         );
       case _DartHandlerPortAction.dartFnInvoke:
-        _handler.dartFnInvoke(message.sublist(1), _generalizedFrbRustBinding);
+        _handler.dartFnInvoke(
+          message.sublist(1),
+          _generalizedCaliveneRustBinding,
+        );
       // coverage:ignore-start
       default:
         throw UnimplementedError('Unsupported message: $message');

@@ -137,6 +137,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "calivene_example_native_symbol_prefix"
+version = "0.1.0"
+dependencies = [
+ "calivene",
+]
+
+[[package]]
+name = "calivene_example_pure_dart_example_external_lib"
+version = "0.1.0"
+
+[[package]]
+name = "calivene_example_pure_dart_pde"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "backtrace",
+ "byteorder",
+ "calivene",
+ "calivene_example_native_symbol_prefix",
+ "calivene_example_pure_dart_example_external_lib",
+ "futures",
+ "lazy_static",
+ "log",
+ "nextjson",
+ "protobuf",
+ "tokio",
+ "uuid",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "cc"
 version = "1.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -210,37 +241,6 @@ name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
-
-[[package]]
-name = "frb_example_native_symbol_prefix"
-version = "0.1.0"
-dependencies = [
- "calivene",
-]
-
-[[package]]
-name = "frb_example_pure_dart_example_external_lib"
-version = "0.1.0"
-
-[[package]]
-name = "frb_example_pure_dart_pde"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "backtrace",
- "byteorder",
- "calivene",
- "frb_example_native_symbol_prefix",
- "frb_example_pure_dart_example_external_lib",
- "futures",
- "lazy_static",
- "log",
- "nextjson",
- "protobuf",
- "tokio",
- "uuid",
- "wasm-bindgen",
-]
 
 [[package]]
 name = "futures"

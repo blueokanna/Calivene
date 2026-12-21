@@ -86,13 +86,13 @@ mod tests {
     use super::*;
     use crate::codegen::generator::codec::structs::CodecMode;
     use crate::codegen::parser::mir::ParseMode;
-    use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+    use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
     use crate::utils::namespace::Namespace;
 
     fn context(type_64bit_int: bool) -> TypeParserParsingContext {
         TypeParserParsingContext {
             initiated_namespace: Namespace::default(),
-            func_attributes: FrbAttributes::parse(&[]).unwrap(),
+            func_attributes: CaliveneAttributes::parse(&[]).unwrap(),
             struct_or_enum_attributes: None,
             rust_output_path_namespace: Namespace::default(),
             default_stream_sink_codec: CodecMode::Dco,

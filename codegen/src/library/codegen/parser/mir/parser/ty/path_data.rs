@@ -17,14 +17,14 @@ fn parse_path_segment(segment: &PathSegment) -> Result<NameComponent> {
             parse_angle_bracketed_generic_arguments(args)
             // .with_context(|| {
             //     // This will stop the whole generator and tell the users, so we do not care about testing it
-            //     // frb-coverage:ignore-start
+            //     // calivene-coverage:ignore-start
             //     anyhow!("\"{ident}\" of \"{}\" is not valid", path.to_token_stream())
-            //     // frb-coverage:ignore-end
+            //     // calivene-coverage:ignore-end
             // })?
         }
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         _ => unreachable!(),
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
 
         // not used yet (detected by codecov)
         // syn doc says "The `(A, B) -> C` in `Fn(A, B) -> C`",

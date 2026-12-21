@@ -53,7 +53,7 @@ Future<String> readOhosHapBundleName(String hapPath) async {
     packInfo = result.stdout as String;
   } else if (lister.executable == 'jar') {
     final temporaryDirectory = Directory.systemTemp.createTempSync(
-      'frb_ohos_hap_metadata_',
+      'calivene_ohos_hap_metadata_',
     );
     try {
       final result = await Process.run('jar', [

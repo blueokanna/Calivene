@@ -76,7 +76,7 @@ impl InternalConfig {
 
         let web_enabled = config.web.unwrap_or(true);
 
-        let dump_directory = rust_crate_dir.join("target").join("frb_dump");
+        let dump_directory = rust_crate_dir.join("target").join("calivene_dump");
 
         let full_dep = config.full_dep.unwrap_or(false);
         let default_stream_sink_codec = generate_default_stream_sink_codec(full_dep);
@@ -423,7 +423,10 @@ mod tests {
         assert_eq!(result.polisher.dart_format_line_length, 120);
         assert_eq!(
             result.polisher.rust_output_path,
-            result.polisher.rust_crate_dir.join("src/frb_generated.rs")
+            result
+                .polisher
+                .rust_crate_dir
+                .join("src/calivene_generated.rs")
         );
         assert_eq!(
             result

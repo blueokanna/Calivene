@@ -34,14 +34,14 @@ mod tests {
         let result = parse(
             &config,
             Path::new("native"),
-            Path::new("native/src/frb_generated.rs"),
+            Path::new("native/src/calivene_generated.rs"),
         )?;
 
         assert!(result.watch);
         assert_eq!(result.watching_paths, vec![PathBuf::from("native/src")]);
         assert_eq!(
             result.exclude_paths,
-            vec![PathBuf::from("native/src/frb_generated.rs")]
+            vec![PathBuf::from("native/src/calivene_generated.rs")]
         );
         assert_eq!(result.max_count, None);
         Ok(())

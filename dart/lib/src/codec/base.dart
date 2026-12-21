@@ -1,4 +1,4 @@
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:meta/meta.dart';
 
 /// {@macro calivene.only_for_generated_code}
@@ -15,7 +15,7 @@ abstract class BaseCodec<S, E extends Object, WireSyncType> {
   /// {@macro calivene.only_for_generated_code}
   void freeWireSyncRust2Dart(
     WireSyncType raw,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
   );
 }
 
@@ -23,18 +23,19 @@ abstract class BaseCodec<S, E extends Object, WireSyncType> {
 class CloseStreamException implements Exception {}
 
 /// {@macro calivene.internal}
-abstract class SimpleDecoder<S, E extends Object> {
+mixin MessageDecoder<S, E extends Object, Payload> {
   /// {@macro calivene.internal}
-  S decode(int action) {
+  @protected
+  S decodeMessage(int action, Payload payload) {
     switch (action) {
       case _Rust2DartAction.success:
-        return decodeSuccess();
+        return decodeSuccess(payload);
 
       case _Rust2DartAction.error:
-        throw decodeError();
+        throw decodeError(payload);
 
       case _Rust2DartAction.panic:
-        throw decodePanic();
+        throw decodePanic(payload);
 
       case _Rust2DartAction.closeStream:
         throw CloseStreamException();
@@ -48,15 +49,15 @@ abstract class SimpleDecoder<S, E extends Object> {
 
   /// {@macro calivene.internal}
   @protected
-  S decodeSuccess();
+  S decodeSuccess(Payload payload);
 
   /// {@macro calivene.internal}
   @protected
-  E decodeError();
+  E decodeError(Payload payload);
 
   /// {@macro calivene.internal}
   @protected
-  Object decodePanic();
+  Object decodePanic(Payload payload);
 }
 
 /// NOTE: Please keep in sync with the Rust side

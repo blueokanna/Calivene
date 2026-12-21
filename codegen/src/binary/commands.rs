@@ -89,7 +89,7 @@ pub(crate) struct GenerateCommandArgsPrimary {
     #[arg(long)]
     pub rust_output: Option<String>,
 
-    /// Prefix the package-specific native FRB exports (for static linking).
+    /// Prefix the package-specific native CALIVENE exports (for static linking).
     #[arg(long)]
     pub native_symbol_prefix: Option<String>,
 
@@ -117,7 +117,7 @@ pub(crate) struct GenerateCommandArgsPrimary {
     #[arg(long)]
     pub no_dart_enums_style: bool,
 
-    /// Skip automatically adding `mod frb_generated;` to `lib.rs`
+    /// Skip automatically adding `mod calivene_generated;` to `lib.rs`
     #[arg(long)]
     pub no_add_mod_to_lib: bool,
 
@@ -137,7 +137,7 @@ pub(crate) struct GenerateCommandArgsPrimary {
     #[arg(long)]
     pub no_build_runner: bool,
 
-    /// Scope the automatic build_runner run to FRB outputs with `--build-filter`
+    /// Scope the automatic build_runner run to CALIVENE outputs with `--build-filter`
     #[arg(long)]
     pub enable_build_runner_filter: bool,
 
@@ -446,9 +446,9 @@ mod tests {
         ]);
         let Commands::Create(args) = cli.command else {
             // The assertion branch only guards the test setup.
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!("expected create command");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         };
 
         assert_eq!(
@@ -469,9 +469,9 @@ mod tests {
         ]);
         let Commands::Integrate(args) = cli.command else {
             // The assertion branch only guards the test setup.
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!("expected integrate command");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         };
 
         assert_eq!(

@@ -96,7 +96,7 @@ class DroppableStaticData {
 }
 
 /// {@macro calivene.internal}
-class DroppableDisposedException implements FrbException {
+class DroppableDisposedException implements CaliveneException {
   /// {@macro calivene.internal}
   final String name;
 

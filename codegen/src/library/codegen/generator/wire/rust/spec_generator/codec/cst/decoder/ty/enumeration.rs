@@ -19,9 +19,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for EnumRefWireRustCodecCstGenerator<
         if src.mode == MirEnumMode::Simple {
             return None;
         }
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         // This blank line is weirdly reported as non-covered, so we ignore it
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         let variants = src.variants();
 
         let union_fields = variants

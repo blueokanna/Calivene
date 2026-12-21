@@ -3,5 +3,5 @@
 version = 3
 
 [[package]]
-name = "frb_example_pure_dart_example_external_lib"
+name = "calivene_example_pure_dart_example_external_lib"
 version = "0.1.0"

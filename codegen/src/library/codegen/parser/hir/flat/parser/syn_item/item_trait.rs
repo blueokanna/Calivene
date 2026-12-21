@@ -60,7 +60,7 @@ mod tests {
         parse_syn_item_trait(
             &mut pack,
             parse_quote!(
-                #[frb]
+                #[calivene]
                 pub trait Service {
                     fn run(&self);
                     const ID: u8;

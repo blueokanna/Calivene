@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:calivene/calivene.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:meta/meta.dart';
 import 'package:test/test.dart';
 

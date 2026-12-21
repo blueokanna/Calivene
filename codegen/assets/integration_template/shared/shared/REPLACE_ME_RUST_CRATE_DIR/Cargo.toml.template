@@ -11,7 +11,7 @@ resolver = "3"
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
-calivene = REPLACE_ME_RUST_FRB_DEPENDENCY
+calivene = REPLACE_ME_RUST_CALIVENE_DEPENDENCY
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }

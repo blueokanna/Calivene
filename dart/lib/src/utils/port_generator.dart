@@ -12,7 +12,7 @@ class ExecuteStreamPortGenerator {
       (value) => value + 1,
       ifAbsent: () => 0,
     );
-    return '__frb_streamsink_${funcName}_$nextIndex';
+    return '__calivene_streamsink_${funcName}_$nextIndex';
   }
 }
 
@@ -22,5 +22,5 @@ class BaseLazyPortIdGenerator {
   static int _nextPort = 0;
 
   /// {@macro calivene.internal}
-  static String create() => '__frb_lazy_port_${_nextPort++}';
+  static String create() => '__calivene_lazy_port_${_nextPort++}';
 }

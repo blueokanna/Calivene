@@ -1,3 +1,3 @@
 pub mod api;
-mod frb_generated; /* AUTO INJECTED BY calivene. This line may not be accurate, and you can change it according to your needs. */
+mod calivene_generated; /* AUTO INJECTED BY calivene. This line may not be accurate, and you can change it according to your needs. */
 pub mod third_party;

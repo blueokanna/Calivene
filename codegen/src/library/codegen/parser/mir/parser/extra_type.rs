@@ -5,7 +5,7 @@ use crate::codegen::ir::hir::misc::syn_item_struct_or_enum::SynItemStructOrEnum;
 use crate::codegen::ir::mir::extra_type::MirExtraType;
 use crate::codegen::parser::mir::ParseMode;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::auto_accessor::create_simplified_parsing_context;
 use crate::codegen::parser::mir::parser::function::real::compute_codec_mode_pack;
 use crate::codegen::parser::mir::parser::ty::TypeParser;
@@ -34,8 +34,8 @@ fn parse_structs_or_enums<Item: SynItemStructOrEnum>(
     (items.values())
         .filter(|item| (config.rust_input_namespace_pack).is_interest(&item.name.namespace))
         .filter(|item| {
-            let attrs = FrbAttributes::parse(item.src.attrs())
-                .unwrap_or_else(|_| FrbAttributes::parse(&[]).unwrap());
+            let attrs = CaliveneAttributes::parse(item.src.attrs())
+                .unwrap_or_else(|_| CaliveneAttributes::parse(&[]).unwrap());
             attrs.unignore()
         })
         .map(|item| parse_item(config, item, type_parser, parse_mode))
@@ -54,7 +54,7 @@ fn parse_item<Item: SynItemStructOrEnum>(
     Ok(MirExtraType {
         ty,
         codec_mode_pack: compute_codec_mode_pack(
-            &FrbAttributes::parse(&[])?,
+            &CaliveneAttributes::parse(&[])?,
             &config.force_codec_mode_pack,
         ),
     })

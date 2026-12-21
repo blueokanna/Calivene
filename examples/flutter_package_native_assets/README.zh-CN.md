@@ -21,7 +21,7 @@ flutter test integration_test/simple_test.dart -d windows
 
 ## 构建 Rust 库
 
-Flutter 在构建时执行 `hook/build.dart`。该钩子调用 `package:calivene/native_assets.dart` 中的 `CaliveneNativeAssetsBuilder`，将 `cratePath` 设为 `rust`。构建器默认以 release 模式编译 `flutter_package_native_assets`，并将原生库作为代码资源打包。默认资源名 `src/rust/frb_generated.io.dart` 相对于 `lib/` 目录。
+Flutter 在构建时执行 `hook/build.dart`。该钩子调用 `package:calivene/native_assets.dart` 中的 `CaliveneNativeAssetsBuilder`，将 `cratePath` 设为 `rust`。构建器默认以 release 模式编译 `flutter_package_native_assets`，并将原生库作为代码资源打包。默认资源名 `src/rust/calivene_generated.io.dart` 相对于 `lib/` 目录。
 
 在 [HarmonyOS](../../website/docs/guides/miscellaneous/harmony-os.md) 上，Flutter SDK 需要向构建钩子传递 OHOS 目标或 SDK 编译器路径。钩子根据目标架构选择 ARM64 或 x86-64 Rust 工具链，并将生成的动态库打包。
 
@@ -33,4 +33,4 @@ Flutter 在构建时执行 `hook/build.dart`。该钩子调用 `package:calivene
 calivene_codegen generate
 ```
 
-配置以 `crate::api` 为输入，将绑定写入 `lib/src/rust/` 和 `rust/src/frb_generated.rs`。如有新增的公开模块，请在 `lib/flutter_package_native_assets.dart` 中导出。重新构建示例应用以加载新编译的原生库。
+配置以 `crate::api` 为输入，将绑定写入 `lib/src/rust/` 和 `rust/src/calivene_generated.rs`。如有新增的公开模块，请在 `lib/flutter_package_native_assets.dart` 中导出。重新构建示例应用以加载新编译的原生库。

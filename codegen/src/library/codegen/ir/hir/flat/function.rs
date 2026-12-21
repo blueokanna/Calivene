@@ -3,7 +3,7 @@ use crate::codegen::ir::hir::misc::generation_source::HirGenerationSource;
 use crate::codegen::ir::hir::misc::item_fn::GeneralizedItemFn;
 use crate::codegen::ir::hir::misc::serializers::serialize_generalized_item_fn;
 use crate::codegen::ir::hir::misc::serializers::serialize_syn;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::utils::namespace::{Namespace, NamespacedName};
 use crate::utils::syn_utils::ty_to_string;
 use nextjson::NsonSerialize;
@@ -39,7 +39,7 @@ impl HirFlatFunction {
     }
 
     pub(crate) fn name_for_dedup(&self) -> String {
-        let attributes = FrbAttributes::parse(self.item_fn.attrs()).unwrap();
+        let attributes = CaliveneAttributes::parse(self.item_fn.attrs()).unwrap();
         attributes.name().unwrap_or_else(|| self.item_fn.name())
     }
 
@@ -102,13 +102,14 @@ mod tests {
         }
     }
 
-    /// Uses the FRB rename and namespace for a free-function deduplication key.
+    /// Uses the CALIVENE rename and namespace for a free-function deduplication key.
     #[test]
     fn deduplication_key_uses_free_function_namespace_and_rename() {
         let function = function(
             HirFlatFunctionOwner::Function,
             GeneralizedItemFn::ItemFn(
-                syn::parse_str("#[frb(name = \"exposed\")] pub async fn original() {}").unwrap(),
+                syn::parse_str("#[calivene(name = \"exposed\")] pub async fn original() {}")
+                    .unwrap(),
             ),
         );
 

@@ -64,9 +64,9 @@ fn execute_dart_command(
 
     if !status.success() {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         bail!("Fail to execute command, please see logs above for details.")
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 
     Ok(())

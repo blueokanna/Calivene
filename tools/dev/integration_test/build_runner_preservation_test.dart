@@ -17,7 +17,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 15)));
 }
 
-/// Runs code generation against a package that mixes FRB outputs with the
+/// Runs code generation against a package that mixes CALIVENE outputs with the
 /// outputs of other builders.
 class _Fixture {
   final Directory _temp;
@@ -37,7 +37,7 @@ class _Fixture {
   _Fixture._(this._temp, this._repoRoot)
     : _environment = {
         'PATH': '${_binaryDir(_repoRoot)}:${Platform.environment['PATH']}',
-        'FRB_SIMPLE_BUILD_SKIP': '1',
+        'CALIVENE_SIMPLE_BUILD_SKIP': '1',
       },
       _unrelated = File('${_temp.path}/lib/unrelated_model.g.dart'),
       _custom = File('${_temp.path}/test/other.custom.dart'),
@@ -49,9 +49,11 @@ class _Fixture {
   /// Copies the fixture into a temporary package and generates once.
   static Future<_Fixture> prepare() async {
     final repoRoot = Directory.current.parent.parent.path;
-    final temp = await Directory.systemTemp.createTemp('frb_build_runner_');
+    final temp = await Directory.systemTemp.createTemp(
+      'calivene_build_runner_',
+    );
     _copyFixture(temp);
-    _rewriteFrbdartPath(temp: temp, repoRoot: repoRoot);
+    _rewriteCalivenedartPath(temp: temp, repoRoot: repoRoot);
 
     final fixture = _Fixture._(temp, repoRoot);
     await fixture._buildCodegen();
@@ -78,7 +80,7 @@ class _Fixture {
     expect(_freezed.existsSync(), isTrue, reason: output);
   }
 
-  /// Scopes the build to the FRB outputs once the flag is enabled.
+  /// Scopes the build to the CALIVENE outputs once the flag is enabled.
   Future<void> checkFilteredBuild() async {
     _config.writeAsStringSync(
       _config.readAsStringSync().replaceFirst(
@@ -118,7 +120,7 @@ class _Fixture {
         file.existsSync(),
         isTrue,
         reason:
-            'FRB generation did not generate an unrelated builder output '
+            'CALIVENE generation did not generate an unrelated builder output '
             '$file\n$output',
       );
     }
@@ -140,7 +142,7 @@ class _Fixture {
         file.existsSync(),
         isTrue,
         reason:
-            'FRB generation deleted an unrelated builder output $file\n$reason',
+            'CALIVENE generation deleted an unrelated builder output $file\n$reason',
       );
     }
     expect(_unrelated.readAsStringSync(), _originalUnrelated);
@@ -196,7 +198,10 @@ void _copyFixture(Directory temp) {
   }
 }
 
-void _rewriteFrbdartPath({required Directory temp, required String repoRoot}) {
+void _rewriteCalivenedartPath({
+  required Directory temp,
+  required String repoRoot,
+}) {
   final pubspec = File('${temp.path}/pubspec.yaml');
   pubspec.writeAsStringSync(
     pubspec.readAsStringSync().replaceFirst(

@@ -6,7 +6,7 @@ use crate::utils::crate_name::CrateName;
 use anyhow::Result;
 use std::path::Path;
 
-pub(crate) const CODEGEN_RUNNING_ENV: &str = "_FRB_CODEGEN_IS_RUNNING";
+pub(crate) const CODEGEN_RUNNING_ENV: &str = "_CALIVENE_CODEGEN_IS_RUNNING";
 
 pub(crate) fn run_cargo_expand(
     rust_crate_dir: &Path,

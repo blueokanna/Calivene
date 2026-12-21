@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `primitive_list_misc.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `primitive_list_misc.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 pub struct VecOfPrimitivePackTwinRustAsyncSse {
     pub int8list: Vec<i8>,
@@ -16,7 +16,7 @@ pub struct VecOfPrimitivePackTwinRustAsyncSse {
     pub bool_list: Vec<bool>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_vec_of_primitive_twin_rust_async_sse(
     n: i32,
 ) -> VecOfPrimitivePackTwinRustAsyncSse {
@@ -49,7 +49,7 @@ pub async fn handle_vec_of_primitive_twin_rust_async_sse(
 //     pub float64list: ZeroCopyBuffer<Vec<f64>>,
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub async fn handle_zero_copy_vec_of_primitive_twin_rust_async_sse(
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))] pub async fn handle_zero_copy_vec_of_primitive_twin_rust_async_sse(
 //     n: i32,
 // ) -> ZeroCopyVecOfPrimitivePackTwinRustAsyncSse {
 //     ZeroCopyVecOfPrimitivePackTwinRustAsyncSse {

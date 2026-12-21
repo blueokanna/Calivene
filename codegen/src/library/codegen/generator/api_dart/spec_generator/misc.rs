@@ -49,7 +49,7 @@ pub(crate) fn generate_dart_metadata(metadata: &[MirDartAnnotation]) -> String {
 
 pub(crate) fn generate_dart_maybe_implements_exception(is_exception: bool) -> &'static str {
     if is_exception {
-        "implements FrbException"
+        "implements CaliveneException"
     } else {
         ""
     }
@@ -102,12 +102,12 @@ fn generate_imports_from_ty(
             );
             let path_b = (path_b_inner.parent()).with_context(|| {
                 // This will stop the whole generator and tell the users, so we do not care about testing it
-                // frb-coverage:ignore-start
+                // calivene-coverage:ignore-start
                 format!(
                     "no parent for path_b_inner={path_b_inner:?} \
                     (current_file_namespace={current_file_namespace}, ty_namespace={ty_namespace} current_file_namespace={current_file_namespace:?} ty={ty:?})"
                 )
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
             });
 
             let path_diff = diff_paths(path_a, path_b?).context("cannot diff path")?;
@@ -161,7 +161,7 @@ mod tests {
         );
         assert_eq!(
             generate_dart_maybe_implements_exception(true),
-            "implements FrbException"
+            "implements CaliveneException"
         );
         assert_eq!(generate_dart_maybe_implements_exception(false), "");
     }

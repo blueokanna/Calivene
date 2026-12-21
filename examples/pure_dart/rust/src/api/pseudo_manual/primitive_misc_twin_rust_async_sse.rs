@@ -1,10 +1,10 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `primitive_misc.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `primitive_misc.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use log::info;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn primitive_types_twin_rust_async_sse(
     my_i32: i32,
     my_i64: i64,
@@ -18,7 +18,7 @@ pub async fn primitive_types_twin_rust_async_sse(
     42
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn primitive_u32_twin_rust_async_sse(my_u32: u32) -> u32 {
     info!("primitive_u32({})", my_u32);
     assert_eq!(my_u32, 0xff112233);

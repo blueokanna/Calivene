@@ -1,22 +1,22 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `rust_auto_opaque.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `rust_auto_opaque.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 #[allow(unused_imports)]
-use crate::frb_generated::RustAutoOpaque;
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::RustAutoOpaque;
+use crate::calivene_generated::StreamSink;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub struct NonCloneSimpleTwinRustAsyncMoi {
     inner: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub enum NonCloneSimpleEnumTwinRustAsyncMoi {
     Apple,
@@ -25,7 +25,7 @@ pub enum NonCloneSimpleEnumTwinRustAsyncMoi {
 
 // ==================================== simple =======================================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_arg_own_twin_rust_async_moi(
     arg: NonCloneSimpleTwinRustAsyncMoi,
     expect: i32,
@@ -33,7 +33,7 @@ pub async fn rust_auto_opaque_arg_own_twin_rust_async_moi(
     assert_eq!(arg.inner, expect);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_arg_borrow_twin_rust_async_moi(
     arg: &NonCloneSimpleTwinRustAsyncMoi,
     expect: i32,
@@ -41,7 +41,7 @@ pub async fn rust_auto_opaque_arg_borrow_twin_rust_async_moi(
     assert_eq!(arg.inner, expect);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_arg_mut_borrow_twin_rust_async_moi(
     arg: &mut NonCloneSimpleTwinRustAsyncMoi,
     expect: i32,
@@ -51,7 +51,7 @@ pub async fn rust_auto_opaque_arg_mut_borrow_twin_rust_async_moi(
     arg.inner += adder;
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_return_own_twin_rust_async_moi(
     initial: i32,
 ) -> NonCloneSimpleTwinRustAsyncMoi {
@@ -60,7 +60,7 @@ pub async fn rust_auto_opaque_return_own_twin_rust_async_moi(
 
 // ==================================== with other args =======================================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_arg_own_and_return_own_twin_rust_async_moi(
     arg: NonCloneSimpleTwinRustAsyncMoi,
 ) -> NonCloneSimpleTwinRustAsyncMoi {
@@ -68,7 +68,7 @@ pub async fn rust_auto_opaque_arg_own_and_return_own_twin_rust_async_moi(
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_two_args_twin_rust_async_moi(
     a: NonCloneSimpleTwinRustAsyncMoi,
     b: NonCloneSimpleTwinRustAsyncMoi,
@@ -77,7 +77,7 @@ pub async fn rust_auto_opaque_two_args_twin_rust_async_moi(
     assert_eq!(b.inner, 20);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_normal_and_opaque_arg_twin_rust_async_moi(
     a: NonCloneSimpleTwinRustAsyncMoi,
     b: String,
@@ -98,27 +98,27 @@ impl MyTraitTwinRustAsyncMoi for String {
 }
 
 /// "+" inside the type signature
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_plus_sign_arg_twin_rust_async_moi(
     arg: Box<dyn MyTraitTwinRustAsyncMoi + Send + Sync>,
 ) {
     assert_eq!(arg.f(), "hello");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_plus_sign_return_twin_rust_async_moi(
 ) -> Box<dyn MyTraitTwinRustAsyncMoi + Send + Sync> {
     Box::new("hello".to_owned())
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_callable_arg_twin_rust_async_moi(
     arg: Box<dyn Fn(String) -> String + Send + Sync>,
 ) {
     assert_eq!(&arg("hello".into()), "hellohello");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_callable_return_twin_rust_async_moi(
 ) -> Box<dyn Fn(String) -> String + Send + Sync> {
     Box::new(|x: String| x.repeat(2))
@@ -130,7 +130,7 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_moi(
 //     fn func_hello(&self) -> &str;
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 // pub struct HelloOneStructTwinRustAsyncMoi {
 //     inner: String,
 // }
@@ -155,7 +155,7 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_moi(
 //     }
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_arg_own_twin_rust_async_moi(
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_arg_own_twin_rust_async_moi(
 //     arg: Box<dyn HelloTraitTwinRustAsyncMoi>,
 //     expect: String,
 // ) {
@@ -163,27 +163,27 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_moi(
 // }
 //
 // #[allow(clippy::borrowed_box)]
-// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_arg_borrow_twin_rust_async_moi(
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_arg_borrow_twin_rust_async_moi(
 //     arg: &Box<dyn HelloTraitTwinRustAsyncMoi>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_rust_async_moi(
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_rust_async_moi(
 //     arg: &mut Box<dyn HelloTraitTwinRustAsyncMoi>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_return_own_one_twin_rust_async_moi() -> Box<dyn HelloTraitTwinRustAsyncMoi> {
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_return_own_one_twin_rust_async_moi() -> Box<dyn HelloTraitTwinRustAsyncMoi> {
 //     Box::new(HelloOneStructTwinRustAsyncMoi {
 //         inner: "hello".into(),
 //     })
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_return_own_two_twin_rust_async_moi() -> Box<dyn HelloTraitTwinRustAsyncMoi> {
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))] pub async fn rust_auto_opaque_trait_object_return_own_two_twin_rust_async_moi() -> Box<dyn HelloTraitTwinRustAsyncMoi> {
 //     Box::new(HelloTwoEnumTwinRustAsyncMoi::B)
 // }
 //
@@ -191,26 +191,26 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async_moi(
 // ==================================== static method =======================================
 
 impl NonCloneSimpleTwinRustAsyncMoi {
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn static_method_arg_own_twin_rust_async_moi(arg: NonCloneSimpleTwinRustAsyncMoi) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn static_method_arg_borrow_twin_rust_async_moi(
         arg: &NonCloneSimpleTwinRustAsyncMoi,
     ) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn static_method_arg_mut_borrow_twin_rust_async_moi(
         arg: &mut NonCloneSimpleTwinRustAsyncMoi,
     ) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn static_method_return_own_twin_rust_async_moi() -> NonCloneSimpleTwinRustAsyncMoi {
         NonCloneSimpleTwinRustAsyncMoi { inner: 42 }
     }
@@ -220,48 +220,48 @@ impl NonCloneSimpleTwinRustAsyncMoi {
 
 impl NonCloneSimpleTwinRustAsyncMoi {
     /// unnamed constructor
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn new_twin_rust_async_moi() -> NonCloneSimpleTwinRustAsyncMoi {
         Self { inner: 42 }
     }
 
     /// named constructor
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn new_custom_name_twin_rust_async_moi() -> NonCloneSimpleTwinRustAsyncMoi {
         Self { inner: 42 }
     }
 
     /// constructor with Result
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn new_with_result_twin_rust_async_moi(
     ) -> anyhow::Result<NonCloneSimpleTwinRustAsyncMoi> {
         Ok(Self { inner: 42 })
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn instance_method_arg_own_twin_rust_async_moi(self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn instance_method_arg_borrow_twin_rust_async_moi(&self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn instance_method_arg_mut_borrow_twin_rust_async_moi(&mut self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn instance_method_return_own_twin_rust_async_moi(
         &self,
     ) -> NonCloneSimpleTwinRustAsyncMoi {
         Self { inner: 42 }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
     pub async fn instance_method_getter_twin_rust_async_moi(&self) -> i32 {
         self.inner
     }
@@ -269,7 +269,7 @@ impl NonCloneSimpleTwinRustAsyncMoi {
 
 // ================ struct with both encodable and opaque fields ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: non_opaque"))]
 pub struct StructWithGoodAndOpaqueFieldTwinRustAsyncMoi {
     pub good: String,
     pub opaque: NonCloneSimpleTwinRustAsyncMoi,
@@ -277,7 +277,7 @@ pub struct StructWithGoodAndOpaqueFieldTwinRustAsyncMoi {
     pub option_opaque: Option<NonCloneSimpleTwinRustAsyncMoi>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_rust_async_moi(
     arg: StructWithGoodAndOpaqueFieldTwinRustAsyncMoi,
 ) {
@@ -286,7 +286,7 @@ pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_rus
     assert_eq!(arg.option_opaque.unwrap().inner, 42);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_rust_async_moi(
 ) -> StructWithGoodAndOpaqueFieldTwinRustAsyncMoi {
     StructWithGoodAndOpaqueFieldTwinRustAsyncMoi {
@@ -298,13 +298,13 @@ pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_
 
 // ================ enum with both encodable and opaque fields ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: non_opaque"))]
 pub enum EnumWithGoodAndOpaqueTwinRustAsyncMoi {
     Good(String),
     Opaque(NonCloneSimpleTwinRustAsyncMoi),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_rust_async_moi(
     arg: EnumWithGoodAndOpaqueTwinRustAsyncMoi,
 ) {
@@ -314,13 +314,13 @@ pub async fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_rust_async_
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_rust_async_moi(
 ) -> EnumWithGoodAndOpaqueTwinRustAsyncMoi {
     EnumWithGoodAndOpaqueTwinRustAsyncMoi::Good("hello".to_owned())
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_rust_async_moi(
 ) -> EnumWithGoodAndOpaqueTwinRustAsyncMoi {
     EnumWithGoodAndOpaqueTwinRustAsyncMoi::Opaque(NonCloneSimpleTwinRustAsyncMoi { inner: 42 })
@@ -340,7 +340,7 @@ pub enum EnumWithGoodAndOpaqueWithoutOptionTwinRustAsyncMoi {
 }
 
 #[allow(unused_variables)]
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_dummy_twin_rust_async_moi(
     a: StructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsyncMoi,
     b: EnumWithGoodAndOpaqueWithoutOptionTwinRustAsyncMoi,
@@ -349,14 +349,14 @@ pub async fn rust_auto_opaque_dummy_twin_rust_async_moi(
 
 // ================ enum opaque type ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_enum_arg_borrow_twin_rust_async_moi(
     arg: &NonCloneSimpleEnumTwinRustAsyncMoi,
 ) {
     assert!(matches!(arg, NonCloneSimpleEnumTwinRustAsyncMoi::Orange));
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_enum_return_own_twin_rust_async_moi(
 ) -> NonCloneSimpleEnumTwinRustAsyncMoi {
     NonCloneSimpleEnumTwinRustAsyncMoi::Orange
@@ -364,7 +364,7 @@ pub async fn rust_auto_opaque_enum_return_own_twin_rust_async_moi(
 
 // ================ stream sink ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_stream_sink_twin_rust_async_moi(
     sink: StreamSink<NonCloneSimpleTwinRustAsyncMoi>,
 ) {
@@ -374,7 +374,7 @@ pub async fn rust_auto_opaque_stream_sink_twin_rust_async_moi(
 
 // ================ vec of opaque ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_arg_vec_own_twin_rust_async_moi(
     arg: Vec<NonCloneSimpleTwinRustAsyncMoi>,
     expect: Vec<i32>,
@@ -384,7 +384,7 @@ pub async fn rust_auto_opaque_arg_vec_own_twin_rust_async_moi(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_return_vec_own_twin_rust_async_moi(
 ) -> Vec<NonCloneSimpleTwinRustAsyncMoi> {
     vec![
@@ -395,47 +395,49 @@ pub async fn rust_auto_opaque_return_vec_own_twin_rust_async_moi(
 
 // ================ use explicit type ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_explicit_arg_twin_rust_async_moi(
-    arg: crate::frb_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncMoi>,
+    arg: crate::calivene_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncMoi>,
     expect: i32,
 ) {
     assert_eq!(arg.try_read().unwrap().inner, expect);
 }
 
 pub struct StructWithExplicitAutoOpaqueFieldTwinRustAsyncMoi {
-    pub auto_opaque: crate::frb_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncMoi>,
+    pub auto_opaque: crate::calivene_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncMoi>,
     pub normal: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_explicit_struct_twin_rust_async_moi(
     arg: StructWithExplicitAutoOpaqueFieldTwinRustAsyncMoi,
 ) {
     assert_eq!(arg.auto_opaque.try_read().unwrap().inner, arg.normal);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_explicit_return_struct_twin_rust_async_moi(
 ) -> StructWithExplicitAutoOpaqueFieldTwinRustAsyncMoi {
     StructWithExplicitAutoOpaqueFieldTwinRustAsyncMoi {
         normal: 100,
-        auto_opaque: crate::frb_generated::RustAutoOpaqueMoi::new(NonCloneSimpleTwinRustAsyncMoi {
-            inner: 100,
-        }),
+        auto_opaque: crate::calivene_generated::RustAutoOpaqueMoi::new(
+            NonCloneSimpleTwinRustAsyncMoi { inner: 100 },
+        ),
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_explicit_return_twin_rust_async_moi(
     initial: i32,
-) -> crate::frb_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncMoi> {
-    crate::frb_generated::RustAutoOpaqueMoi::new(NonCloneSimpleTwinRustAsyncMoi { inner: initial })
+) -> crate::calivene_generated::RustAutoOpaqueMoi<NonCloneSimpleTwinRustAsyncMoi> {
+    crate::calivene_generated::RustAutoOpaqueMoi::new(NonCloneSimpleTwinRustAsyncMoi {
+        inner: initial,
+    })
 }
 
 // ================ deadlock detection ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_sleep_twin_rust_async_moi(
     apple: &mut NonCloneSimpleTwinRustAsyncMoi,
     orange: &mut NonCloneSimpleTwinRustAsyncMoi,
@@ -452,23 +454,23 @@ pub async fn rust_auto_opaque_sleep_twin_rust_async_moi(
 
 // #1577 - this should generate valid Dart code without name collisions
 #[allow(dead_code)]
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct OpaqueOneTwinRustAsyncMoi(PathBuf);
 #[allow(dead_code)]
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct OpaqueTwoTwinRustAsyncMoi(PathBuf);
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_return_opaque_one_and_two_twin_rust_async_moi(
 ) -> (OpaqueOneTwinRustAsyncMoi, OpaqueTwoTwinRustAsyncMoi) {
     unimplemented!()
 }
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_return_opaque_two_twin_rust_async_moi() -> OpaqueTwoTwinRustAsyncMoi {
     unimplemented!()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_borrow_and_mut_borrow_twin_rust_async_moi(
     borrow: &NonCloneSimpleTwinRustAsyncMoi,
     mut_borrow: &mut NonCloneSimpleTwinRustAsyncMoi,
@@ -476,7 +478,7 @@ pub async fn rust_auto_opaque_borrow_and_mut_borrow_twin_rust_async_moi(
     borrow.inner + mut_borrow.inner
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: rust_opaque_codec_moi"))]
 pub async fn rust_auto_opaque_borrow_and_borrow_twin_rust_async_moi(
     a: &NonCloneSimpleTwinRustAsyncMoi,
     b: &NonCloneSimpleTwinRustAsyncMoi,

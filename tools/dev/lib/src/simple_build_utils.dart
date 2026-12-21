@@ -9,14 +9,14 @@ import 'package:calivene/native_assets.dart';
 /// New simpleBuild for Dart 3.10+ hooks.
 ///
 /// Environment variable mapping (using NIX_ prefix to bypass semi-hermetic environment):
-/// - `NIX_FRB_SIMPLE_BUILD_CARGO_NIGHTLY` → use nightly cargo
-/// - `NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS` → extra cargo args (space-separated)
-/// - `NIX_FRB_SIMPLE_BUILD_SKIP` → skip build
-/// - `NIX_FRB_RUSTFLAGS` → RUSTFLAGS (set in cargo command)
-/// - `NIX_FRB_OHOS_SDK_HOME` → OHOS native SDK when the hook has no compiler
-/// - `NIX_FRB_RUSTUP_TOOLCHAIN` → optional Rust toolchain for OHOS builds
+/// - `NIX_CALIVENE_SIMPLE_BUILD_CARGO_NIGHTLY` → use nightly cargo
+/// - `NIX_CALIVENE_SIMPLE_BUILD_CARGO_EXTRA_ARGS` → extra cargo args (space-separated)
+/// - `NIX_CALIVENE_SIMPLE_BUILD_SKIP` → skip build
+/// - `NIX_CALIVENE_RUSTFLAGS` → RUSTFLAGS (set in cargo command)
+/// - `NIX_CALIVENE_OHOS_SDK_HOME` → OHOS native SDK when the hook has no compiler
+/// - `NIX_CALIVENE_RUSTUP_TOOLCHAIN` → optional Rust toolchain for OHOS builds
 ///
-/// Note: Old environment variables (FRB_*) are no longer supported because
+/// Note: Old environment variables (CALIVENE_*) are no longer supported because
 /// new hooks run in a semi-hermetic environment.
 Future<void> simpleBuild(
   List<String> args, {
@@ -27,17 +27,16 @@ Future<void> simpleBuild(
     final rustCrateDir = input.packageRoot.resolve('$rustCrateName/');
 
     final cargoNightly =
-        Platform.environment['NIX_FRB_SIMPLE_BUILD_CARGO_NIGHTLY'] == '1';
+        Platform.environment['NIX_CALIVENE_SIMPLE_BUILD_CARGO_NIGHTLY'] == '1';
     final cargoExtraArgs =
-        Platform.environment['NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS']?.split(
-          ' ',
-        ) ??
+        Platform.environment['NIX_CALIVENE_SIMPLE_BUILD_CARGO_EXTRA_ARGS']
+            ?.split(' ') ??
         const <String>[];
-    final skip = Platform.environment['NIX_FRB_SIMPLE_BUILD_SKIP'] == '1';
-    final rustflags = Platform.environment['NIX_FRB_RUSTFLAGS'];
+    final skip = Platform.environment['NIX_CALIVENE_SIMPLE_BUILD_SKIP'] == '1';
+    final rustflags = Platform.environment['NIX_CALIVENE_RUSTFLAGS'];
 
     if (skip) {
-      print('simpleBuild SKIP BUILD (NIX_FRB_SIMPLE_BUILD_SKIP=1)');
+      print('simpleBuild SKIP BUILD (NIX_CALIVENE_SIMPLE_BUILD_SKIP=1)');
       return;
     }
 
@@ -76,7 +75,7 @@ Future<void> simpleBuild(
       printCommandInStderr: true,
       env: {
         'RUSTFLAGS': ?rustflags,
-        // Hacky workaround for internal FRB tooling only.
+        // Hacky workaround for internal CALIVENE tooling only.
         if (Platform.isWindows) 'CARGO_INCREMENTAL': '0',
       },
     );

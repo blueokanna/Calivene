@@ -1,12 +1,12 @@
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
 use crate::api::rust_opaque::NonCloneDataRaw;
-use crate::frb_generated::RustAutoOpaque;
+use crate::calivene_generated::RustAutoOpaque;
 pub use std::any::Any;
 use std::sync::{Arc, Mutex};
 
 // Reproduce #1630
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructInMiscNoTwinExampleA {}
 
 impl StructInMiscNoTwinExampleA {
@@ -14,7 +14,7 @@ impl StructInMiscNoTwinExampleA {
 }
 
 // Reproduce "multi impl block" in #1630
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructWithImplBlockInMultiFile {}
 
 impl StructWithImplBlockInMultiFile {
@@ -30,14 +30,20 @@ pub struct StructWithImplBlockInAnotherFile {}
 pub struct StructWithCustomNameMethodTwinNormal(pub i32);
 
 impl StructWithCustomNameMethodTwinNormal {
-    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamedMethod", sync"#))]
+    #[cfg_attr(
+        calivene_expand,
+        allow(reason = r#"calivene: name = "renamedMethod", sync"#)
+    )]
     pub fn method_with_custom_name_twin_normal(&self) {}
 }
 
-#[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamedFunction""#))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = r#"calivene: name = "renamedFunction""#)
+)]
 pub fn function_with_custom_name_twin_normal() {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructWithSimpleSetterTwinNormal(i32);
 
 impl StructWithSimpleSetterTwinNormal {
@@ -45,28 +51,28 @@ impl StructWithSimpleSetterTwinNormal {
         clippy::new_without_default,
         reason = "fixture tests the generated constructor"
     )]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new() -> Self {
         Self(100)
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter, sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter, sync"))]
     pub fn simple_getter(&self) -> i32 {
         self.0
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: setter, sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: setter, sync"))]
     pub fn simple_setter(&mut self, value: i32) {
         self.0 = value;
     }
 
     // should auto strip prefix "get_" and "set_"
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter, sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter, sync"))]
     pub fn get_something(&self) -> i32 {
         self.0
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: setter, sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: setter, sync"))]
     pub fn set_something(&mut self, value: i32) {
         self.0 = value;
     }
@@ -74,12 +80,12 @@ impl StructWithSimpleSetterTwinNormal {
 
 // #1937
 // Suppose this is opaque
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 #[derive(Clone)]
 pub struct OpaqueItemTwinNormal(i32);
 
 // #1937
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct ItemContainerSolutionOneTwinNormal {
     // TODO auto generate getter/setter
     pub name: String,
@@ -100,9 +106,9 @@ impl ItemContainerSolutionOneTwinNormal {
 }
 
 // #1937
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 pub struct ItemContainerSolutionTwoTwinNormal {
-    #[cfg_attr(frb_expand, allow(reason = "frb: non_final"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: non_final"))]
     pub name: String,
     pub items: Vec<RustAutoOpaque<OpaqueItemTwinNormal>>,
 }
@@ -120,7 +126,7 @@ impl ItemContainerSolutionTwoTwinNormal {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct DeliberateFailSanityCheckTwinNormal {
     pub good_field_a: String,
     pub good_field_b: i32,
@@ -139,7 +145,7 @@ pub fn function_with_arg_type_name_override(a: Box<dyn Any + Send + Sync + 'stat
 }
 
 #[derive(Debug, Clone)]
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct SimpleLogger(Arc<Mutex<Vec<String>>>);
 
 impl SimpleLogger {
@@ -147,7 +153,7 @@ impl SimpleLogger {
         clippy::new_without_default,
         reason = "fixture tests the generated constructor"
     )]
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new() -> Self {
         Self(Arc::new(Mutex::new(vec![])))
     }
@@ -156,20 +162,20 @@ impl SimpleLogger {
         self.0.lock().unwrap().push(message.to_owned());
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn get_and_reset(&self) -> Vec<String> {
         self.0.lock().unwrap().drain(..).collect()
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct MyStructWithTryFromTwinNormal(String);
 
 // #2103
 impl TryFrom<String> for MyStructWithTryFromTwinNormal {
     type Error = calivene::for_generated::anyhow::Error;
 
-    #[cfg_attr(frb_expand, allow(reason = "frb:"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
     fn try_from(value: String) -> calivene::for_generated::anyhow::Result<Self> {
         Ok(Self(value))
     }
@@ -199,18 +205,18 @@ impl std::fmt::Debug for Issue2170Struct {
 pub struct MyStructWithSync {}
 impl MyStructWithSync {
     // #2194
-    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "sync""#))]
+    #[cfg_attr(calivene_expand, allow(reason = r#"calivene: name = "sync""#))]
     pub fn sync(&self) {}
 }
 
 #[derive(Debug, Clone, Default)]
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructWithRustAutoOpaqueFieldWithManyDeriveInner {}
 
 #[derive(Debug, Clone, Default)]
 pub struct StructWithRustAutoOpaqueFieldWithManyDerive {
     pub content:
-        crate::frb_generated::RustAutoOpaque<StructWithRustAutoOpaqueFieldWithManyDeriveInner>,
+        crate::calivene_generated::RustAutoOpaque<StructWithRustAutoOpaqueFieldWithManyDeriveInner>,
 }
 
 impl StructWithRustAutoOpaqueFieldWithManyDerive {
@@ -219,7 +225,7 @@ impl StructWithRustAutoOpaqueFieldWithManyDerive {
 
 #[derive(Clone)]
 pub struct StructWithRustAutoOpaqueWithNonCloneData {
-    pub content: crate::frb_generated::RustAutoOpaque<NonCloneDataRaw>,
+    pub content: crate::calivene_generated::RustAutoOpaque<NonCloneDataRaw>,
 }
 
 impl StructWithRustAutoOpaqueWithNonCloneData {
@@ -236,11 +242,11 @@ pub struct StructWithRawNameField {
 }
 
 impl StructWithRawNameField {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn dummy_function() {}
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn r#for(r#type: String) {
     let _ = r#type;
 }
@@ -254,10 +260,10 @@ pub(crate) const CONST_PUB_CRATE_SHOULD_IGNORE: i32 = 42;
 #[allow(dead_code)]
 const CONST_PRIVATE_SHOULD_IGNORE: i32 = 42;
 #[allow(dead_code)]
-#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
 pub const CONST_WITH_EXPLICIT_IGNORE_SHOULD_IGNORE: i32 = 42;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: json_serializable"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: json_serializable"))]
 pub enum MyEnumWithJsonSerializableTwinNormal {
     Apple(String),
     Orange { a: i32 },
@@ -267,7 +273,7 @@ impl MyEnumWithJsonSerializableTwinNormal {
     pub fn f(&self) {}
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: json_serializable"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: json_serializable"))]
 pub struct MyStructWithJsonSerializableTwinNormal {
     pub field_one: String,
 }
@@ -276,24 +282,27 @@ impl MyStructWithJsonSerializableTwinNormal {
     pub fn f(&self) {}
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: unignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: unignore"))]
 pub struct MyStructWithoutFnWithUnignoreTwinNormal {
     pub a: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: unignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: unignore"))]
 pub enum MyEnumWithoutFnWithUnignoreTwinNormal {
     One(String),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: unignore, json_serializable"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: unignore, json_serializable")
+)]
 pub struct MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal {
     pub a: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct TypeForIgnore {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub field_1: u32,
 }
 
@@ -313,10 +322,10 @@ impl Default for TypeForIgnore {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque, ignore_all"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque, ignore_all"))]
 pub struct TypeForIgnoreAll {
     pub field_1: u32,
-    #[cfg_attr(frb_expand, allow(reason = "frb: unignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: unignore"))]
     pub field_2: u32,
 }
 

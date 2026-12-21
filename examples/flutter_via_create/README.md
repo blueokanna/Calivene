@@ -21,6 +21,6 @@ flutter test integration_test/simple_test.dart -d windows
 
 Flutter resolves the local [`rust_lib_flutter_via_create` plugin](rust_builder/README.md) from `rust_builder/`. Its platform build scripts use CargoKit to compile and bundle the [Rust crate](rust/Cargo.toml).
 
-The bindings are checked in. After changing the public Rust API, run `calivene_codegen generate` here with the [workspace generator](../README.md) and `cargo-expand` installed. [calivene.yaml](calivene.yaml) selects `crate::api` under `rust/` and writes [Dart bindings](lib/src/rust) and [Rust glue](rust/src/frb_generated.rs). Restart the app to load the rebuilt library.
+The bindings are checked in. After changing the public Rust API, run `calivene_codegen generate` here with the [workspace generator](../README.md) and `cargo-expand` installed. [calivene.yaml](calivene.yaml) selects `crate::api` under `rust/` and writes [Dart bindings](lib/src/rust) and [Rust glue](rust/src/calivene_generated.rs). Restart the app to load the rebuilt library.
 
-For HarmonyOS, use an OHOS-enabled Flutter SDK and follow the [platform setup](../../website/docs/guides/miscellaneous/harmony-os.md). The [device smoke entry point](ohos/ohos_device_smoke_main.dart) logs `FRB_OHOS_SMOKE_RESULT=PASS` when the greeting matches.
+For HarmonyOS, use an OHOS-enabled Flutter SDK and follow the [platform setup](../../website/docs/guides/miscellaneous/harmony-os.md). The [device smoke entry point](ohos/ohos_device_smoke_main.dart) logs `CALIVENE_OHOS_SMOKE_RESULT=PASS` when the greeting matches.

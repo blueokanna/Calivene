@@ -2,7 +2,7 @@
 
 [English](README.md) · [Calivene](../README.zh-CN.md)
 
-从仓库根目录开始操作。对外发布的 Dart/Flutter 运行时和 Native Assets 钩子位于 [`dart/`](../dart/)。原 `frb_utils` 的构建与浏览器测试工具已合并到 [`tools/dev/`](dev/)。CargoKit 的配置解析器由 [`tools/calivene_config/`](calivene_config/) 构建和同步。
+从仓库根目录开始操作。对外发布的 Dart/Flutter 运行时和 Native Assets 钩子位于 [`dart/`](../dart/)。原 `calivene_utils` 的构建与浏览器测试工具已合并到 [`tools/dev/`](dev/)。CargoKit 的配置解析器由 [`tools/calivene_config/`](calivene_config/) 构建和同步。
 
 ## 运行内部命令行工具
 
@@ -72,8 +72,8 @@ dart tools/calivene_config/rebuild.dart --check
 | 任务 | 命令和前提条件 |
 | --- | --- |
 | 查询 [iOS 模拟器 UDID](find_ios_simulator_udid.py) | 在装有 Xcode 和 Python 3.9 或更高版本的 macOS 上运行 `python3 tools/find_ios_simulator_udid.py 'iPhone 17 Pro Max Simulator (26.5)'`。请换成本机已有的设备名称。 |
-| 检查 [Tart macOS 模板](tart_macos/README.zh-CN.md) | 在装有 Packer 的 Apple 芯片 Mac 上运行 `packer fmt -check tools/tart_macos/packer` 检查模板格式。[环境配置脚本](tart_macos/packer/scripts/provision-frb-tart-base.sh)在虚拟机内运行。 |
-| 检查 [VMware Windows 测试环境](vmware_windows/README.zh-CN.md)的宿主机 | 在 macOS 上运行 `python3 tools/vmware_windows/frb_vmware_windows_env.py check-host`，确认能找到 Fusion 的 `vmrun`、Vagrant 和 Packer。[构建脚本](vmware_windows/run_packer_build.zsh)还有其他运行条件。 |
+| 检查 [Tart macOS 模板](tart_macos/README.zh-CN.md) | 在装有 Packer 的 Apple 芯片 Mac 上运行 `packer fmt -check tools/tart_macos/packer` 检查模板格式。[环境配置脚本](tart_macos/packer/scripts/provision-calivene-tart-base.sh)在虚拟机内运行。 |
+| 检查 [VMware Windows 测试环境](vmware_windows/README.zh-CN.md)的宿主机 | 在 macOS 上运行 `python3 tools/vmware_windows/calivene_vmware_windows_env.py check-host`，确认能找到 Fusion 的 `vmrun`、Vagrant 和 Packer。[构建脚本](vmware_windows/run_packer_build.zsh)还有其他运行条件。 |
 | 运行 [NixOS 冒烟测试](nixos/flutter_quickstart_smoke.nix) | 在配置好 Nix、`<nixpkgs>` 和 KVM 的 x86-64 Linux 上，先到[示例目录](../examples/flutter_via_create/)运行 `flutter build linux --debug`，再回到仓库根目录运行 `nix-build tools/nixos/flutter_quickstart_smoke.nix --no-out-link`。虚拟机会用 OCR 检查界面上的问候语。 |
 
 模拟器脚本还支持在设备标签后加上 `--simctl-json PATH`，读取事先保存的 `xcrun simctl list devices available -j` 输出。如果指定的运行时不可用，脚本会发出警告，改用包含同名设备的最新运行时。最终必须恰好匹配一台设备，标准输出中只有 UDID。

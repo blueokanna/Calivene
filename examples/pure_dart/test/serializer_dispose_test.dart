@@ -5,13 +5,13 @@ import 'dart:ffi';
 
 import 'package:calivene/src/codec/sse.dart';
 import 'package:calivene/src/droppable/_common.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/generalized_uint8list/rust_vec_u8.dart';
 import 'package:calivene/src/main_components/handler.dart';
 import 'package:calivene/src/main_components/port_manager.dart';
-import 'package:frb_example_pure_dart/src/rust/api/lifetimeable.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.io.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/lifetimeable.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.io.dart';
 import 'package:test/test.dart';
 
 Future<void> main({bool skipRustLibInit = false}) async {
@@ -77,16 +77,16 @@ Future<void> main({bool skipRustLibInit = false}) async {
 }
 
 class _RecordingApi extends RustLibApiImpl {
-  _RecordingApi(GeneralizedFrbRustBinding binding)
+  _RecordingApi(GeneralizedCaliveneRustBinding binding)
     : super(
         handler: BaseHandler(),
         wire: RustLibWire(DynamicLibrary.process()),
-        generalizedFrbRustBinding: binding,
+        generalizedCaliveneRustBinding: binding,
         portManager: PortManager(binding, BaseHandler()),
       );
 }
 
-class _AllocationBinding implements GeneralizedFrbRustBinding {
+class _AllocationBinding implements GeneralizedCaliveneRustBinding {
   final pointer = Pointer<Uint8>.fromAddress(0x1000);
   int? freedLength;
   Pointer<Uint8>? freedPointer;

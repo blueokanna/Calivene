@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.io.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.io.dart';
 
 var dummyValue = 0;
 

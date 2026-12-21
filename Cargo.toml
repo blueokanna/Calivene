@@ -31,8 +31,8 @@ path = "codegen/tests/cargokit_submodule_guard.rs"
 required-features = ["codegen"]
 
 [[test]]
-name = "frb_logging_test"
-path = "runtime/tests/frb_logging_test.rs"
+name = "calivene_logging_test"
+path = "runtime/tests/calivene_logging_test.rs"
 required-features = ["runtime"]
 
 [[test]]
@@ -177,4 +177,4 @@ codegen-units = 1
 strip = "debuginfo"
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }

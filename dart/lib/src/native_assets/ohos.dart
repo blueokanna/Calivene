@@ -45,7 +45,7 @@ extension on CaliveneNativeAssetsBuilder {
     }
     final triple = '$arch-unknown-linux-ohos';
     final env = {...Platform.environment, ...extraCargoEnvironmentVariables};
-    final home = env['NIX_FRB_OHOS_SDK_HOME'] ?? env['OHOS_SDK_HOME'];
+    final home = env['NIX_CALIVENE_OHOS_SDK_HOME'] ?? env['OHOS_SDK_HOME'];
     final sdk =
         code.cCompiler?.compiler.resolve('../../') ??
         (home == null || home.trim().isEmpty
@@ -53,7 +53,7 @@ extension on CaliveneNativeAssetsBuilder {
             : Directory(home).absolute.uri);
     if (sdk == null) {
       throw StateError(
-        'Set NIX_FRB_OHOS_SDK_HOME to the OHOS SDK native directory or use CargoKit.',
+        'Set NIX_CALIVENE_OHOS_SDK_HOME to the OHOS SDK native directory or use CargoKit.',
       );
     }
     final environment = _ohosEnvironment(sdk, triple, '$arch-linux-ohos', env);
@@ -81,7 +81,7 @@ extension on CaliveneNativeAssetsBuilder {
       args,
       workingDirectory: crate.path,
       environment: {
-        'RUSTUP_TOOLCHAIN': ?env['NIX_FRB_RUSTUP_TOOLCHAIN'],
+        'RUSTUP_TOOLCHAIN': ?env['NIX_CALIVENE_RUSTUP_TOOLCHAIN'],
         ...extraCargoEnvironmentVariables,
         ...environment,
       },

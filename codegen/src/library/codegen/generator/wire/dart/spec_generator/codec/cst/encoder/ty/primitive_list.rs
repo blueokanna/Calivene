@@ -8,7 +8,7 @@ use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 impl WireDartCodecCstGeneratorEncoderTrait for PrimitiveListWireDartCodecCstGenerator<'_> {
     fn generate_encode_func_body(&self) -> Acc<Option<String>> {
         // We do not care about codecov of unsupported things
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         if matches!(
             self.mir.primitive,
             MirTypePrimitive::Isize | MirTypePrimitive::Usize
@@ -17,7 +17,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for PrimitiveListWireDartCodecCstGene
                 "throw UnimplementedError('Not implemented in this codec');".to_owned(),
             ));
         }
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
 
         Acc {
             // NOTE Dart code *only* allocates memory. It never *release* memory by itself.

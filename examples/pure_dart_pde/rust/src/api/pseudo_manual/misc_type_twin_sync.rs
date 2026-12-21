@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `misc_type.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `misc_type.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
@@ -8,18 +8,18 @@ use crate::auxiliary::sample_types::MySize;
 use log::info;
 
 #[allow(clippy::unused_unit)]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn func_return_unit_twin_sync() -> () {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_list_of_struct_twin_sync(mut l: Vec<MySize>) -> Vec<MySize> {
-    info!("handle_list_of_struct({:?})", &l);
+    info!("handle_list_of_struct({:?})", l);
     let mut ans = l.clone();
     ans.append(&mut l);
     ans
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_string_list_twin_sync(names: Vec<String>) -> Vec<String> {
     for name in &names {
         info!("Hello, {}", name);
@@ -30,7 +30,7 @@ pub fn handle_string_list_twin_sync(names: Vec<String>) -> Vec<String> {
 #[derive(Debug, Clone)]
 pub struct EmptyTwinSync {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn empty_struct_twin_sync(empty: EmptyTwinSync) -> EmptyTwinSync {
     empty
 }

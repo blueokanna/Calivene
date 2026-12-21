@@ -4,7 +4,7 @@ pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn add_sync(a: i32, b: i32) -> i32 {
     a + b
 }

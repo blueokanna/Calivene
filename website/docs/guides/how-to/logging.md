@@ -5,7 +5,7 @@
 calivene provides three kinds of logging support:
 
 - Builtin Rust console logging via `setup_default_user_utils()`.
-- Builtin Rust-to-Dart logging via `enable_frb_rust_to_dart_logging!()`.
+- Builtin Rust-to-Dart logging via `enable_calivene_rust_to_dart_logging!()`.
 - Alternative examples for full control over platform loggers or streams.
 
 ## Case 1: Builtin Rust console logging
@@ -35,19 +35,19 @@ log = "0.4"
 Then enable the bridge with one macro call in a Rust file covered by `rust_input`:
 
 ```rust
-calivene::enable_frb_rust_to_dart_logging!();
+calivene::enable_calivene_rust_to_dart_logging!();
 ```
 
 In your Rust initializer, replace `calivene::setup_default_user_utils()` with `calivene::setup_backtrace()`. The default utilities register a platform logger on Android, Apple platforms, and Web. Rust's `log` crate accepts only one global logger, so that logger would prevent the Rust-to-Dart bridge from receiving records.
 
-After code generation, `RustLib.init()` automatically initializes the generated log stream and connects it to Dart logging. By default, FRB also installs a simple Dart-side output listener, so items logged via the standard Rust calls like `log::info!` are visible in `flutter run`.
+After code generation, `RustLib.init()` automatically initializes the generated log stream and connects it to Dart logging. By default, CALIVENE also installs a simple Dart-side output listener, so items logged via the standard Rust calls like `log::info!` are visible in `flutter run`.
 
 ### Customize Dart output
 
 The default output is meant for quick start. For an app-specific logging setup, disable it:
 
 ```rust
-calivene::enable_frb_rust_to_dart_logging!(
+calivene::enable_calivene_rust_to_dart_logging!(
     setup_dart_logging_output = false
 );
 ```
@@ -70,14 +70,14 @@ void setupLogging() {
 }
 ```
 
-Rust `log::info!`, `log::warn!`, and similar calls will enter this Dart listener through FRB.
+Rust `log::info!`, `log::warn!`, and similar calls will enter this Dart listener through CALIVENE.
 
 ### Change the Rust max level
 
 The bridge defaults to `log::LevelFilter::Info`. You can choose another Rust max level:
 
 ```rust
-calivene::enable_frb_rust_to_dart_logging!(
+calivene::enable_calivene_rust_to_dart_logging!(
     max_level = log::LevelFilter::Debug
 );
 ```

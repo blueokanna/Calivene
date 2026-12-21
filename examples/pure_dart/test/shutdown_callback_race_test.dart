@@ -8,8 +8,8 @@ import 'dart:ffi';
 import 'dart:isolate';
 
 import 'package:calivene/calivene_for_generated.dart';
-import 'package:frb_example_pure_dart/src/rust/api/simple.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/simple.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -96,7 +96,7 @@ Future<void> _hammer(SendPort messages) async {
       .lookupFunction<
         Pointer<NativeFunction<_ShutdownCallback>> Function(),
         Pointer<NativeFunction<_ShutdownCallback>> Function()
-      >('frb_create_shutdown_callback');
+      >('calivene_create_shutdown_callback');
   final shutdown = create().asFunction<void Function(Pointer<Void>)>();
   shutdown(nullptr);
 

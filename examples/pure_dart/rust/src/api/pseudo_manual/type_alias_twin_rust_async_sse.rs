@@ -1,15 +1,15 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `type_alias.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `type_alias.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::auxiliary::sample_types::{EnumAlias, Id, MyStruct, StructAlias, UserIdAlias};
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_type_alias_id_twin_rust_async_sse(input: Id) -> Id {
     input
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_type_nest_alias_id_twin_rust_async_sse(input: UserIdAlias) -> Id {
     input
 }
@@ -21,7 +21,7 @@ pub struct TestModelTwinRustAsyncSse {
     pub alias_struct: MyStruct,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_type_alias_model_twin_rust_async_sse(input: Id) -> TestModelTwinRustAsyncSse {
     TestModelTwinRustAsyncSse {
         id: input,
@@ -40,25 +40,25 @@ pub enum GenericAliasErrorTwinRustAsyncSse {
 
 pub type AppResultTwinRustAsyncSse<T> = std::result::Result<T, GenericAliasErrorTwinRustAsyncSse>;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_result_alias_ok_twin_rust_async_sse() -> AppResultTwinRustAsyncSse<i32> {
     Ok(42)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_result_alias_err_twin_rust_async_sse() -> AppResultTwinRustAsyncSse<i32> {
     Err(GenericAliasErrorTwinRustAsyncSse::Deliberate)
 }
 
 pub type ChainedAppResultTwinRustAsyncSse<T> = AppResultTwinRustAsyncSse<T>;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_result_alias_chained_ok_twin_rust_async_sse(
 ) -> ChainedAppResultTwinRustAsyncSse<i32> {
     Ok(43)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_result_alias_chained_err_twin_rust_async_sse(
 ) -> ChainedAppResultTwinRustAsyncSse<i32> {
     Err(GenericAliasErrorTwinRustAsyncSse::Deliberate)
@@ -66,13 +66,13 @@ pub async fn generic_result_alias_chained_err_twin_rust_async_sse(
 
 pub type FlexibleResultTwinRustAsyncSse<T, E> = std::result::Result<T, E>;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_result_alias_two_params_ok_twin_rust_async_sse(
 ) -> FlexibleResultTwinRustAsyncSse<i32, GenericAliasErrorTwinRustAsyncSse> {
     Ok(44)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_result_alias_two_params_err_twin_rust_async_sse(
 ) -> FlexibleResultTwinRustAsyncSse<i32, GenericAliasErrorTwinRustAsyncSse> {
     Err(GenericAliasErrorTwinRustAsyncSse::Deliberate)
@@ -80,7 +80,7 @@ pub async fn generic_result_alias_two_params_err_twin_rust_async_sse(
 
 pub type OptionalAliasTwinRustAsyncSse<T> = Option<T>;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_option_alias_return_twin_rust_async_sse(
     input: i32,
 ) -> OptionalAliasTwinRustAsyncSse<i32> {
@@ -91,7 +91,7 @@ pub async fn generic_option_alias_return_twin_rust_async_sse(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn generic_option_alias_arg_twin_rust_async_sse(
     input: OptionalAliasTwinRustAsyncSse<i32>,
 ) -> i32 {

@@ -7,7 +7,7 @@ use crate::codegen::ir::mir::ty::MirType::Boxed;
 use crate::codegen::ir::mir::ty::boxed::MirTypeBoxed;
 use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegateProxyEnum};
 use crate::codegen::ir::misc::skip::IrSkipReason;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::real::{FunctionParser, FunctionPartialInfo};
 use crate::codegen::parser::mir::parser::ty::misc::parse_comments;
 use crate::codegen::parser::mir::parser::ty::rust_auto_opaque_implicit::split_ownership_from_ty;
@@ -52,7 +52,7 @@ impl FunctionParser<'_, '_> {
         }
 
         let attrs = parse_attrs_from_fn_arg(sig_input);
-        let attributes = FrbAttributes::parse(attrs)?;
+        let attributes = CaliveneAttributes::parse(attrs)?;
 
         let ty = auto_add_boxed(ty);
 

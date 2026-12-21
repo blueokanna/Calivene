@@ -5,7 +5,7 @@ import 'dart:js_interop';
 import 'dart:js_interop_unsafe';
 
 import 'package:calivene/calivene.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/loader/_common.dart';
 import 'package:calivene/src/wasm_module/_web.dart';
 import 'package:test/test.dart';
@@ -17,7 +17,7 @@ void main() {
       let wasm_bindgen = Object.assign(async (options) => {
         wasm_bindgen.calls++;
         wasm_bindgen.wasmPath = options.module_or_path;
-      }, {calls: 0, frb_get_rust_content_hash: () => 42});
+      }, {calls: 0, calivene_get_rust_content_hash: () => 42});
     ''');
     final config = ExternalLibraryLoaderConfig(
       stem: root,
@@ -32,7 +32,7 @@ void main() {
     await loadExternalLibrary(config);
 
     for (final library in libraries) {
-      expect(GeneralizedFrbRustBinding(library).getRustContentHash(), 42);
+      expect(GeneralizedCaliveneRustBinding(library).getRustContentHash(), 42);
     }
     final glue = web.window.getProperty<JSObject>('wasm_bindgen'.toJS);
     expect(glue.getProperty<JSNumber>('calls'.toJS).toDartInt, 1);

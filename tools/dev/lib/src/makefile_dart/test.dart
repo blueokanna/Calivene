@@ -256,7 +256,7 @@ class MimicQuickstartTester {
       '${exec.pwd}examples/$_kMimicQuickstartPackageName/';
 
   Future<void> _quickstartStepCreate() async {
-    await executeFrbCodegen(
+    await executeCaliveneCodegen(
       [
         'create',
         _kMimicQuickstartPackageName,
@@ -328,7 +328,7 @@ class MimicQuickstartTester {
   }
 
   Future<void> _quickstartStepGenerate() async {
-    await executeFrbCodegen(
+    await executeCaliveneCodegen(
       'generate',
       relativePwd: 'examples/$_kMimicQuickstartPackageName',
       coverage: coverage,
@@ -379,7 +379,7 @@ Future<void> testUpgrade() async {
     }
   }
 
-  final newVersion = getFrbDartVersion();
+  final newVersion = getCaliveneDartVersion();
   final oldVersion = await resolvePreviousCodegenVersion(newVersion);
   if (oldVersion == null) {
     print(
@@ -440,7 +440,7 @@ Future<void> testRustPackage(TestRustPackageConfig config) async {
     'cargo $test $cargoArgs',
     relativePwd: config.package,
     extraEnv: {
-      'FRB_SKIP_GENERATE_FRB_EXAMPLE_TEST': '1',
+      'CALIVENE_SKIP_GENERATE_CALIVENE_EXAMPLE_TEST': '1',
       if (config.updateGoldens) 'UPDATE_GOLDENS': '1',
       ...kEnvEnableRustBacktrace,
     },
@@ -517,10 +517,10 @@ Future<T> withLlvmCovReport<T>(
       return MapEntry(m.group(1)!, m.group(2)!);
     }),
   );
-  // For Dart 3.10+ native-assets hooks, pass RUSTFLAGS via NIX_FRB_RUSTFLAGS
+  // For Dart 3.10+ native-assets hooks, pass RUSTFLAGS via NIX_CALIVENE_RUSTFLAGS
   // because hooks run in a semi-hermetic environment
   if (envMap.containsKey('RUSTFLAGS')) {
-    envMap['NIX_FRB_RUSTFLAGS'] = envMap['RUSTFLAGS']!;
+    envMap['NIX_CALIVENE_RUSTFLAGS'] = envMap['RUSTFLAGS']!;
   }
   print('envMap=$envMap');
 
@@ -737,7 +737,7 @@ Future<void> testFlutterWeb(TestFlutterWebConfig config) async {
   }
 
   final buildWebPackage = resolveBuildWebPackage(config.package);
-  await executeFrbCodegen(
+  await executeCaliveneCodegen(
     'build-web${config.coverage ? " --dart-coverage" : ""}',
     relativePwd: buildWebPackage,
     coverage: config.coverage,
@@ -783,7 +783,7 @@ Future<void> testFlutterQuickstartSmoke(
   await runPubGetIfNotRunYet(config.package);
   if (config.target == QuickstartSmokeTarget.web) {
     print('Building web wasm artifacts before quickstart smoke');
-    await executeFrbCodegen(
+    await executeCaliveneCodegen(
       'build-web',
       relativePwd: config.package,
       coverage: false,
@@ -798,8 +798,8 @@ Future<void> testFlutterQuickstartSmoke(
 }
 
 Future<void> _runFlutterDoctor() async {
-  if (Platform.environment['FRB_SKIP_FLUTTER_DOCTOR'] == '1') {
-    print('Skip flutter doctor because FRB_SKIP_FLUTTER_DOCTOR=1');
+  if (Platform.environment['CALIVENE_SKIP_FLUTTER_DOCTOR'] == '1') {
+    print('Skip flutter doctor because CALIVENE_SKIP_FLUTTER_DOCTOR=1');
     return;
   }
 
@@ -819,7 +819,7 @@ Future<String> _flutterWebChromeBinaryArg() async {
 Future<String?> _dockerChromeWrapperPath() async {
   if (!File('/.dockerenv').existsSync()) return null;
 
-  final wrapper = File('${Directory.systemTemp.path}/frb-test-chrome.sh');
+  final wrapper = File('${Directory.systemTemp.path}/calivene-test-chrome.sh');
   if (!wrapper.existsSync()) {
     wrapper.writeAsStringSync('''
 #!/bin/sh

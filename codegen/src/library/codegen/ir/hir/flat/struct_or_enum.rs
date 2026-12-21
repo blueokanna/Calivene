@@ -8,7 +8,7 @@ use nextjson::{FormatEncoder, NsonSchema, NsonSerialize, TypeSchema};
 use syn::{ItemEnum, ItemStruct};
 
 // This is surely used, but not counted by coverage tools
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 #[derive(Clone)]
 #[derive_where(Debug; Item)]
 pub struct HirFlatStructOrEnum<Item: SynItemStructOrEnum> {
@@ -19,7 +19,7 @@ pub struct HirFlatStructOrEnum<Item: SynItemStructOrEnum> {
     #[derive_where(skip)]
     pub(crate) src: Item,
 }
-// frb-coverage:ignore-end
+// calivene-coverage:ignore-end
 
 impl<Item: SynItemStructOrEnum> NsonSchema for HirFlatStructOrEnum<Item> {
     const SCHEMA: TypeSchema = TypeSchema::Opaque;

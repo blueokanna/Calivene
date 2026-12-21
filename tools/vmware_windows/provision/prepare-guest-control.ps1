@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-Write-Information -MessageData "[frb-windows-guest] Preparing guest command access" -InformationAction Continue
+Write-Information -MessageData "[calivene-windows-guest] Preparing guest command access" -InformationAction Continue
 
 Get-NetConnectionProfile |
     Where-Object -FilterScript { $_.NetworkCategory -eq "Public" } |
@@ -21,8 +21,8 @@ if (-not (
 Set-Service -Name sshd -StartupType Automatic
 Start-Service -Name sshd
 
-New-Item -ItemType Directory -Force -Path C:\frb | Out-Null
-New-Item -ItemType Directory -Force -Path C:\frb\logs | Out-Null
-New-Item -ItemType Directory -Force -Path C:\frb\worktree | Out-Null
+New-Item -ItemType Directory -Force -Path C:\calivene | Out-Null
+New-Item -ItemType Directory -Force -Path C:\calivene\logs | Out-Null
+New-Item -ItemType Directory -Force -Path C:\calivene\worktree | Out-Null
 
-Write-Information -MessageData "[frb-windows-guest] Guest command access ready" -InformationAction Continue
+Write-Information -MessageData "[calivene-windows-guest] Guest command access ready" -InformationAction Continue

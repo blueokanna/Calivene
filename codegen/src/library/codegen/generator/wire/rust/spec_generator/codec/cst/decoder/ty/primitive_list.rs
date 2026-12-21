@@ -50,9 +50,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for PrimitiveListWireRustCodecCstGene
         }
 
         match self.mir.primitive {
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             MirTypePrimitive::Bool | MirTypePrimitive::Unit => Some("todo!()".into()),
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
             MirTypePrimitive::I64 | MirTypePrimitive::U64 => Some(
                 format!(
                     "self.dyn_into::<{}>().unwrap().to_vec().into()",

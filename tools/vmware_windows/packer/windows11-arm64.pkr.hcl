@@ -34,7 +34,7 @@ variable "output_directory" {
 variable "vm_name" {
   type        = string
   description = "Base VM name created by Packer before Vagrant box packaging."
-  default     = "frb-windows11-arm64-base"
+  default     = "calivene-windows11-arm64-base"
 }
 
 variable "box_output_path" {
@@ -45,7 +45,7 @@ variable "box_output_path" {
 variable "guest_username" {
   type        = string
   description = "Windows local administrator user created by autounattend."
-  default     = "frb"
+  default     = "calivene"
 }
 
 variable "guest_password" {
@@ -116,7 +116,7 @@ source "vmware-iso" "windows11_arm64" {
 }
 
 build {
-  name    = "frb-windows11-arm64"
+  name    = "calivene-windows11-arm64"
   sources = ["source.vmware-iso.windows11_arm64"]
 
   provisioner "powershell" {
@@ -124,11 +124,11 @@ build {
     elevated_password = var.guest_password
 
     environment_vars = [
-      "FRB_WINDOWS_GUEST_PROXY_URL=${var.guest_proxy_url}",
+      "CALIVENE_WINDOWS_GUEST_PROXY_URL=${var.guest_proxy_url}",
     ]
     scripts = [
       "../provision/prepare-guest-control.ps1",
-      "../provision/install-frb-toolchain.ps1",
+      "../provision/install-calivene-toolchain.ps1",
     ]
   }
 

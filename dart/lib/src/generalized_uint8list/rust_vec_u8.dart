@@ -1,7 +1,7 @@
 import 'dart:ffi' as ffi;
 import 'dart:typed_data';
 
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/generalized_uint8list/generalized_uint8list.dart';
 
 /// The Rust `std::Vec<u8>` on the Dart side.
@@ -16,7 +16,7 @@ class RustVecU8 implements BaseGeneralizedUint8List<ffi.Pointer<ffi.Uint8>> {
   int _length;
 
   /// {@macro calivene.internal}
-  final GeneralizedFrbRustBinding binding;
+  final GeneralizedCaliveneRustBinding binding;
 
   Uint8List? _cachedView;
 

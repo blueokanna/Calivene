@@ -117,7 +117,7 @@ fn set_permission_executable(path: &Path) -> Result<()> {
 
     // the early-return branch is exercised by tests, but llvm-cov still reports the
     // branch lines as uncovered
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     if !path.exists() {
         debug!(
             "Skip executable permission for missing path {}",
@@ -125,7 +125,7 @@ fn set_permission_executable(path: &Path) -> Result<()> {
         );
         return Ok(());
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 
     debug!("Change \"{}\" to executable", path.display());
     let mut perms = std::fs::metadata(path)?.permissions();

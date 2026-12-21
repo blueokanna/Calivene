@@ -102,12 +102,14 @@ mod tests {
                 .collect_vec(),
             ["first", "second"]
         );
-        let rendered = output.all_code("frb_");
-        assert!(rendered.contains("pub extern \"C\" fn frb_first(value: i32)"));
-        assert!(rendered.contains("pub extern \"C\" fn frb_second(value: i32)"));
+        let rendered = output.all_code("calivene_");
+        assert!(rendered.contains("pub extern \"C\" fn calivene_first(value: i32)"));
+        assert!(rendered.contains("pub extern \"C\" fn calivene_second(value: i32)"));
         assert!(rendered.contains("pub struct NativeValue { value: i32, }"));
-        assert!(rendered.find("frb_first").unwrap() < rendered.find("frb_second").unwrap());
-        assert!(rendered.find("frb_second").unwrap() < rendered.find("NativeValue").unwrap());
+        assert!(
+            rendered.find("calivene_first").unwrap() < rendered.find("calivene_second").unwrap()
+        );
+        assert!(rendered.find("calivene_second").unwrap() < rendered.find("NativeValue").unwrap());
     }
 
     /// Converts one or many external functions without adding unrelated output.

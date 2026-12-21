@@ -2,13 +2,13 @@
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_io_extern_func {
+macro_rules! calivene_generated_io_extern_func {
     () => {
-        $crate::frb_generated_io_extern_func!("");
+        $crate::calivene_generated_io_extern_func!("");
     };
     ($prefix:literal) => {
-        #[unsafe(export_name = concat!($prefix, "frb_pde_ffi_dispatcher_primary"))]
-        pub extern "C" fn frb_pde_ffi_dispatcher_primary(
+        #[unsafe(export_name = concat!($prefix, "calivene_pde_ffi_dispatcher_primary"))]
+        pub extern "C" fn calivene_pde_ffi_dispatcher_primary(
             func_id: i32,
             port_: i64,
             ptr_: *mut u8,
@@ -18,8 +18,8 @@ macro_rules! frb_generated_io_extern_func {
             pde_ffi_dispatcher_primary_impl(func_id, port_, ptr_, rust_vec_len_, data_len_)
         }
 
-        #[unsafe(export_name = concat!($prefix, "frb_pde_ffi_dispatcher_sync"))]
-        pub extern "C" fn frb_pde_ffi_dispatcher_sync(
+        #[unsafe(export_name = concat!($prefix, "calivene_pde_ffi_dispatcher_sync"))]
+        pub extern "C" fn calivene_pde_ffi_dispatcher_sync(
             func_id: i32,
             ptr_: *mut u8,
             rust_vec_len_: i32,
@@ -28,8 +28,8 @@ macro_rules! frb_generated_io_extern_func {
             pde_ffi_dispatcher_sync_impl(func_id, ptr_, rust_vec_len_, data_len_)
         }
 
-        #[unsafe(export_name = concat!($prefix, "frb_dart_fn_deliver_output"))]
-        pub extern "C" fn frb_dart_fn_deliver_output(
+        #[unsafe(export_name = concat!($prefix, "calivene_dart_fn_deliver_output"))]
+        pub extern "C" fn calivene_dart_fn_deliver_output(
             call_id: i32,
             ptr_: *mut u8,
             rust_vec_len_: i32,
@@ -49,10 +49,10 @@ macro_rules! frb_generated_io_extern_func {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_web_extern_func {
+macro_rules! calivene_generated_web_extern_func {
     () => {
         #[wasm_bindgen]
-        pub fn frb_pde_ffi_dispatcher_primary(
+        pub fn calivene_pde_ffi_dispatcher_primary(
             func_id: i32,
             port_: $crate::for_generated::MessagePort,
             ptr_: $crate::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -63,7 +63,7 @@ macro_rules! frb_generated_web_extern_func {
         }
 
         #[wasm_bindgen]
-        pub fn frb_pde_ffi_dispatcher_sync(
+        pub fn calivene_pde_ffi_dispatcher_sync(
             func_id: i32,
             ptr_: $crate::for_generated::PlatformGeneralizedUint8ListPtr,
             rust_vec_len_: i32,
@@ -73,7 +73,7 @@ macro_rules! frb_generated_web_extern_func {
         }
 
         #[wasm_bindgen]
-        pub fn frb_dart_fn_deliver_output(
+        pub fn calivene_dart_fn_deliver_output(
             call_id: i32,
             ptr_: $crate::for_generated::PlatformGeneralizedUint8ListPtr,
             rust_vec_len_: i32,

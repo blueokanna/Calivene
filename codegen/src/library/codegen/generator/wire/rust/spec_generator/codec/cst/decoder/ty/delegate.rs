@@ -47,9 +47,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                     MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
                         format!(r#"calivene::tzcraft::{mir}::from_timestamp(s, ns).expect("invalid timestamp")"#)
                     }
-                    // frb-coverage:ignore-start
+                    // calivene-coverage:ignore-start
                     MirTypeDelegateTime::Duration => unreachable!(),
-                    // frb-coverage:ignore-end
+                    // calivene-coverage:ignore-end
                 };
                 Acc {
                     common: Some(format!("{codegen_timestamp}{codegen_conversion}")),
@@ -102,14 +102,14 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                 ..Default::default()
             },
             // Do not care about these unimplemented things
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             MirTypeDelegate::ProxyVariant(_)
             | MirTypeDelegate::ProxyEnum(_) =>
                 Acc::distribute(Some(r#"unimplemented!("Not implemented in this codec, please use the other one")"#.to_string())),
             MirTypeDelegate::CastedPrimitive(_)
             | MirTypeDelegate::CustomSerDes(_)
             | MirTypeDelegate::Lifetimeable(_) => Acc::distribute(None),
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
@@ -156,7 +156,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             MirTypeDelegate::CastedPrimitive(_)
             | MirTypeDelegate::CustomSerDes(_)
             | MirTypeDelegate::Lifetimeable(_) => return None,
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         })
     }
 
@@ -165,9 +165,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
     }
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn rust_wire_type(&self, target: Target) -> String {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         match (&self.mir, target) {
             (MirTypeDelegate::String, Target::Web) => "String".into(),
             _ => WireRustCodecCstGenerator::new(self.mir.get_delegate(), self.context)

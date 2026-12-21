@@ -1,7 +1,7 @@
 use crate::codegen::ir::hir::misc::visibility::HirVisibility;
 use crate::codegen::ir::hir::tree::module::{HirTreeModule, HirTreeModuleMeta};
 use crate::codegen::parser::hir::internal_config::ParserHirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::utils::namespace::Namespace;
 use syn::ItemMod;
 
@@ -39,7 +39,7 @@ fn parse_syn_item_mod(
     parent_vis: &[HirVisibility],
 ) -> anyhow::Result<Option<HirTreeModule>> {
     if let Some((_, items)) = item_mod.content
-        && !FrbAttributes::parse(&item_mod.attrs)?.ignore()
+        && !CaliveneAttributes::parse(&item_mod.attrs)?.ignore()
     {
         let info = HirTreeModuleMeta {
             parent_vis: parent_vis.to_owned(),
@@ -94,7 +94,7 @@ mod tests {
                     }
                 ),
                 parse_quote!(
-                    #[frb(ignore)]
+                    #[calivene(ignore)]
                     pub mod skipped {
                         pub struct Skipped;
                     }

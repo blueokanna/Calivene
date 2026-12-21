@@ -6,7 +6,7 @@ use crate::codegen::generator::wire::dart::spec_generator::codec::cst::encoder::
 impl WireDartCodecCstGeneratorEncoderTrait for DartOpaqueWireDartCodecCstGenerator<'_> {
     fn generate_encode_func_body(&self) -> Acc<Option<String>> {
         Acc::new_common(Some(
-            "return encodeDartOpaque(raw, portManager.dartHandlerPort, generalizedFrbRustBinding);"
+            "return encodeDartOpaque(raw, portManager.dartHandlerPort, generalizedCaliveneRustBinding);"
                 .to_owned(),
         ))
     }
@@ -42,7 +42,7 @@ mod tests {
         assert_eq!(
             generator.generate_encode_func_body().common.as_deref(),
             Some(
-                "return encodeDartOpaque(raw, portManager.dartHandlerPort, generalizedFrbRustBinding);"
+                "return encodeDartOpaque(raw, portManager.dartHandlerPort, generalizedCaliveneRustBinding);"
             )
         );
         assert_eq!(generator.dart_wire_type(Target::Io), "PlatformPointer");

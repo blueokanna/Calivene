@@ -1,10 +1,10 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
 import 'dart:async';
 
-import 'package:frb_example_pure_dart_pde/src/rust/api/frb_logging.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/api/simple.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/calivene_logging.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/simple.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
@@ -19,16 +19,17 @@ Future<void> main() async {
       .thenAnswer((_) async => null);
   when(() => mockApi.crateApiCustomizationMyInitTwo())
       .thenAnswer((_) async => null);
-  when(() => mockApi.crateApiFrbLoggingFrbInternalLoggingMaxLevel())
+  when(() => mockApi.crateApiCaliveneLoggingCaliveneInternalLoggingMaxLevel())
       .thenReturn('WARN');
   when(
-    () => mockApi.crateApiFrbLoggingFrbInternalLoggingSetupDartLoggingOutput(),
+    () => mockApi
+        .crateApiCaliveneLoggingCaliveneInternalLoggingSetupDartLoggingOutput(),
   ).thenReturn(false);
   when(
-    () => mockApi.crateApiFrbLoggingFrbInternalInitLogger(
+    () => mockApi.crateApiCaliveneLoggingCaliveneInternalInitLogger(
       maxLevel: any(named: 'maxLevel'),
     ),
-  ).thenAnswer((_) => Stream<FrbLogRecord>.empty());
+  ).thenAnswer((_) => Stream<CaliveneLogRecord>.empty());
 
   await RustLib.init(api: mockApi);
 

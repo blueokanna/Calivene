@@ -29,12 +29,12 @@ pub fn create(config: CreateConfig) -> anyhow::Result<()> {
     );
 
     // This will stop the whole generator and tell the users, so we do not care about testing it
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     ensure!(
         !dart_root.exists(),
         "The target folder {dart_root:?} already exists. Please use the `integrate` command in this case",
     );
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 
     let platforms = config.platforms.clone();
     flutter_create(
@@ -72,9 +72,9 @@ pub fn create(config: CreateConfig) -> anyhow::Result<()> {
 }
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 fn remove_unnecessary_app_files(dart_root: &Path) -> anyhow::Result<()> {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     let lib_dir = dart_root.join("lib");
     remove_files_in_dir(&lib_dir)?;
     let test_dir = dart_root.join("test");
@@ -84,12 +84,12 @@ fn remove_unnecessary_app_files(dart_root: &Path) -> anyhow::Result<()> {
 }
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 fn remove_unnecessary_plugin_files(
     dart_root: &Path,
     integration_backend: IntegrationBackend,
 ) -> anyhow::Result<()> {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     remove_flutter_plugin_template_files(dart_root)?;
     if integration_backend == IntegrationBackend::NativeAssets {
         remove_package_ffi_template_files(dart_root)?;

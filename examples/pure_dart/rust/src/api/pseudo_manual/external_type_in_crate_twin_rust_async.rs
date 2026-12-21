@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `external_type_in_crate.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `external_type_in_crate.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::auxiliary::new_module_system::{use_new_module_system, NewSimpleStruct};
 use crate::auxiliary::old_module_system::{use_old_module_system, OldSimpleStruct};

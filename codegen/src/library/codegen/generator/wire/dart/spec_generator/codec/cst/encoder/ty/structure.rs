@@ -23,7 +23,7 @@ pub(super) fn validate_cst_struct_handles(structure: &MirStruct) -> String {
     if handles.is_empty() {
         String::new()
     } else {
-        format!("RustOpaque.frbInternalValidateCstHandles([{handles}]);\n")
+        format!("RustOpaque.caliveneInternalValidateCstHandles([{handles}]);\n")
     }
 }
 

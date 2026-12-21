@@ -68,7 +68,7 @@ impl Drop for DartOpaqueNonClone {
     }
 }
 
-/// Drop by sending to a Dart port and let the handler there call [frb_dart_opaque_drop_thread_box_persistent_handle]
+/// Drop by sending to a Dart port and let the handler there call [calivene_dart_opaque_drop_thread_box_persistent_handle]
 fn drop_thread_box_persistent_handle_via_port(
     persistent_handle: GeneralizedDartHandleBox<GeneralizedAutoDropDartPersistentHandle>,
     dart_handler_port: &SendableMessagePortHandle,
@@ -83,27 +83,27 @@ fn drop_thread_box_persistent_handle_via_port(
 
     if !channel.post(msg) {
         // We do not care about the detailed error message
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         log_warn_or_println(
             "Drop DartOpaque after closing the port, thus the object will be leaked forever.",
         );
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     };
 }
 
 #[cfg(not(target_family = "wasm"))]
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_dart_opaque_drop_thread_box_persistent_handle(ptr: usize) {
-    unsafe { frb_dart_opaque_drop_thread_box_persistent_handle_inner(ptr) }
+pub unsafe extern "C" fn calivene_dart_opaque_drop_thread_box_persistent_handle(ptr: usize) {
+    unsafe { calivene_dart_opaque_drop_thread_box_persistent_handle_inner(ptr) }
 }
 
 #[cfg(target_family = "wasm")]
 #[wasm_bindgen]
-pub unsafe extern "C" fn frb_dart_opaque_drop_thread_box_persistent_handle(ptr: usize) {
-    unsafe { frb_dart_opaque_drop_thread_box_persistent_handle_inner(ptr) }
+pub unsafe extern "C" fn calivene_dart_opaque_drop_thread_box_persistent_handle(ptr: usize) {
+    unsafe { calivene_dart_opaque_drop_thread_box_persistent_handle_inner(ptr) }
 }
 
-unsafe fn frb_dart_opaque_drop_thread_box_persistent_handle_inner(ptr: usize) {
+unsafe fn calivene_dart_opaque_drop_thread_box_persistent_handle_inner(ptr: usize) {
     let value: GeneralizedDartHandleBox<GeneralizedAutoDropDartPersistentHandle> =
         *unsafe { box_from_leak_ptr(ptr as _) };
     drop(value);

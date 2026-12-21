@@ -73,7 +73,7 @@ Future<void> releaseUpdateCode() async {
   await cargoFetchAll();
 }
 
-class FrbDartCodeVersionInfo {
+class CaliveneDartCodeVersionInfo {
   static final kPath = '${exec.pwd}dart/lib/src/misc/version.dart';
 
   static String createCode(String version) =>
@@ -84,9 +84,9 @@ void _updateVersionInText() {
   final versionInfo = computeVersionInfo();
 
   _updateVersionMarker(
-    FrbDartCodeVersionInfo.kPath,
-    FrbDartCodeVersionInfo.createCode(versionInfo.oldVersion),
-    FrbDartCodeVersionInfo.createCode(versionInfo.newVersion),
+    CaliveneDartCodeVersionInfo.kPath,
+    CaliveneDartCodeVersionInfo.createCode(versionInfo.oldVersion),
+    CaliveneDartCodeVersionInfo.createCode(versionInfo.newVersion),
   );
 
   _updateVersionMarker(
@@ -245,7 +245,7 @@ List<String> _uninitializedSubmodulePaths(String status) => status
     .map((line) => line.trim().split(RegExp(r'\s+'))[1])
     .toList();
 
-String getFrbDartVersion() => decodeYaml(
+String getCaliveneDartVersion() => decodeYaml(
   File('${exec.pwd}dart/pubspec.yaml').readAsStringSync(),
 )['version'];
 

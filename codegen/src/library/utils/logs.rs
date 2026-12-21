@@ -103,9 +103,9 @@ fn log_level_from_str(value: &str) -> LevelFilter {
         "warn" => LevelFilter::Warn,
         "error" => LevelFilter::Error,
         "off" => LevelFilter::Off,
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         _ => panic!("{}", "unknown RUST_LOG level: {value}"),
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 

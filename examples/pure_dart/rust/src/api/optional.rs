@@ -154,12 +154,12 @@ pub fn handle_option_box_arguments_twin_normal(
 }
 
 // TODO move it to a non-auto-generated test
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 // pub fn sync_option_twin_normal() -> anyhow::Result<Option<String>> {
 //     Ok(Some("42".to_owned()))
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 // pub fn sync_option_null_twin_normal() -> anyhow::Result<Option<String>> {
 //     Ok(None)
 // }

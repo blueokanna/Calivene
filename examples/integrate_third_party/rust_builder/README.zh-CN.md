@@ -1,8 +1,8 @@
-# Calivene Rust 构建插件 · `rust_lib_frb_example_integrate_third_party`
+# Calivene Rust 构建插件 · `rust_lib_calivene_example_integrate_third_party`
 
 [English](README.md) · [示例说明](../README.zh-CN.md)
 
-[Flutter 应用](../pubspec.yaml) 通过路径依赖使用此插件。[插件清单](pubspec.yaml) 为 Android、iOS、Linux、macOS、Windows 和 [HarmonyOS](ohos/src/main/cpp/CMakeLists.txt) 声明了 `ffiPlugin`。平台构建脚本通过 CargoKit 编译并打包 [Rust crate `rust_lib_frb_example_integrate_third_party`](../rust/Cargo.toml)。[Linux 配置](linux/CMakeLists.txt) 展示了 crate 的相对路径和库名。
+[Flutter 应用](../pubspec.yaml) 通过路径依赖使用此插件。[插件清单](pubspec.yaml) 为 Android、iOS、Linux、macOS、Windows 和 [HarmonyOS](ohos/src/main/cpp/CMakeLists.txt) 声明了 `ffiPlugin`。平台构建脚本通过 CargoKit 编译并打包 [Rust crate `rust_lib_calivene_example_integrate_third_party`](../rust/Cargo.toml)。[Linux 配置](linux/CMakeLists.txt) 展示了 crate 的相对路径和库名。
 
 ## 验证构建
 

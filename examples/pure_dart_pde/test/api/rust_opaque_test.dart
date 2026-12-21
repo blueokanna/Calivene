@@ -1,10 +1,10 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 import 'package:calivene/src/droppable/droppable.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/api/rust_opaque.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/rust_opaque.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';

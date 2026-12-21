@@ -73,11 +73,11 @@ fn generate_func(func: &ExternFunc, c_symbol_prefix: &str) -> String {
         )
     } else {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         unreachable!(
             "Do not understand how to generate this func without ffigen yet (func={func:?})"
         )
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 
@@ -101,11 +101,11 @@ mod tests {
             needs_ffigen: false,
         };
 
-        let output = generate_func(&func, "frb_");
+        let output = generate_func(&func, "calivene_");
 
         assert!(output.contains("void drop_opaque("));
         assert!(output.contains("ffi.Pointer<ffi.Void> ptr"));
-        assert!(output.contains("_lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>('frb_drop_opaque')"));
+        assert!(output.contains("_lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>('calivene_drop_opaque')"));
         assert!(output.contains("asFunction<void Function(ffi.Pointer<ffi.Void>)>()"));
     }
 }

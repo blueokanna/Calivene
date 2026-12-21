@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `primitive_list_misc.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `primitive_list_misc.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 pub struct VecOfPrimitivePackTwinSyncSse {
     pub int8list: Vec<i8>,
@@ -16,8 +16,8 @@ pub struct VecOfPrimitivePackTwinSyncSse {
     pub bool_list: Vec<bool>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_vec_of_primitive_twin_sync_sse(n: i32) -> VecOfPrimitivePackTwinSyncSse {
     VecOfPrimitivePackTwinSyncSse {
         int8list: vec![42i8; n as usize],
@@ -48,7 +48,7 @@ pub fn handle_vec_of_primitive_twin_sync_sse(n: i32) -> VecOfPrimitivePackTwinSy
 //     pub float64list: ZeroCopyBuffer<Vec<f64>>,
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn handle_zero_copy_vec_of_primitive_twin_sync_sse(
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))] #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn handle_zero_copy_vec_of_primitive_twin_sync_sse(
 //     n: i32,
 // ) -> ZeroCopyVecOfPrimitivePackTwinSyncSse {
 //     ZeroCopyVecOfPrimitivePackTwinSyncSse {

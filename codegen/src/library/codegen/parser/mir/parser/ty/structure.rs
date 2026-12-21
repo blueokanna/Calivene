@@ -5,7 +5,7 @@ use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::MirType::StructRef;
 use crate::codegen::ir::mir::ty::rust_auto_opaque_implicit::MirTypeRustAutoOpaqueImplicitReason;
 use crate::codegen::ir::mir::ty::structure::{MirStruct, MirStructIdent, MirTypeStructRef};
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::ty::enum_or_struct::{
     EnumOrStructParser, EnumOrStructParserInfo, parse_struct_or_enum_should_ignore,
 };
@@ -43,15 +43,15 @@ impl TypeParserWithContext<'_, '_, '_> {
             Fields::Named(FieldsNamed { named, .. }) => (true, named),
             Fields::Unnamed(FieldsUnnamed { unnamed, .. }) => (false, unnamed),
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             Fields::Unit => bail!(
-                "struct with unit fields are not supported yet, what about using `struct {name} {{}}` or `#[frb(opaque)] struct {name};` instead",
+                "Use `struct {name} {{}}` for a translatable empty struct, or add `#[cfg_attr(calivene_expand, allow(reason = \"calivene: opaque\"))]` to the unit struct.",
                 name = src_struct.name.name
             ),
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         };
 
-        let attributes = FrbAttributes::parse(&src_struct.src.attrs)?;
+        let attributes = CaliveneAttributes::parse(&src_struct.src.attrs)?;
         let dart_metadata = attributes.dart_metadata();
 
         let fields = struct_fields
@@ -89,7 +89,7 @@ impl TypeParserWithContext<'_, '_, '_> {
         &mut self,
         idx: usize,
         field: &Field,
-        struct_attributes: &FrbAttributes,
+        struct_attributes: &CaliveneAttributes,
     ) -> anyhow::Result<MirField> {
         let field_name = field
             .ident
@@ -98,7 +98,7 @@ impl TypeParserWithContext<'_, '_, '_> {
         let field_type = self.parse_type_with_context(&field.ty, |c| {
             c.with_struct_or_enum_attributes(struct_attributes.clone())
         })?;
-        let attributes = FrbAttributes::parse(&field.attrs)?;
+        let attributes = CaliveneAttributes::parse(&field.attrs)?;
         Ok(MirField {
             name: MirIdent::new(field_name, attributes.name()),
             ty: field_type,

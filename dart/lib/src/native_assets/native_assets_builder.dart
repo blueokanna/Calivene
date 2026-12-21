@@ -20,7 +20,7 @@ typedef CaliveneBuildMode = native_toolchain_rust.BuildMode;
 final class CaliveneNativeAssetsBuilder implements Builder {
   /// Creates a Native Assets builder for a calivene Rust crate.
   const CaliveneNativeAssetsBuilder({
-    this.assetName = 'src/rust/frb_generated.io.dart',
+    this.assetName = 'src/rust/calivene_generated.io.dart',
     this.cratePath = 'rust',
     this.buildMode = native_toolchain_rust.BuildMode.release,
     this.enableDefaultFeatures = true,
@@ -118,7 +118,7 @@ Future<Uri> _prepareShortWindowsOutputDirectoryShared(
 ) async {
   final shortOutputDirectoryShared = Directory(
     '${Directory.systemTemp.path}${Platform.pathSeparator}'
-    'frb_native_assets_${_stablePathHash(outputDirectoryShared.toString())}',
+    'calivene_native_assets_${_stablePathHash(outputDirectoryShared.toString())}',
   );
   await shortOutputDirectoryShared.create(recursive: true);
   return shortOutputDirectoryShared.uri;

@@ -4,7 +4,7 @@ library;
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
 import 'package:calivene/src/generalized_uint8list/generalized_uint8list.dart';
 
@@ -26,7 +26,7 @@ class WriteBuffer {
   /// performance.
   factory WriteBuffer({
     int startCapacity = 8,
-    required GeneralizedFrbRustBinding binding,
+    required GeneralizedCaliveneRustBinding binding,
   }) {
     RangeError.checkValueInInterval(
       startCapacity,

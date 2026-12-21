@@ -1,5 +1,5 @@
 [package]
-name = "frb_example_deliberate_bad"
+name = "calivene_example_deliberate_bad"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.88"
@@ -9,7 +9,7 @@ resolver = "3"
 crate-type = ["cdylib"]
 
 [[bin]]
-name = "frb_example_deliberate_bad_bin"
+name = "calivene_example_deliberate_bad_bin"
 path = "src/main.rs"
 
 [dependencies]
@@ -18,4 +18,4 @@ calivene = { path = "../../.." }
 log = "0.4.35"
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }

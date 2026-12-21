@@ -9,7 +9,7 @@ use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::structure::MirStruct;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::auto_accessor::MirFuncAndSanityCheckInfo;
 use crate::codegen::parser::mir::parser::function::real::argument::merge_ownership_into_ty;
 use crate::codegen::parser::mir::parser::function::real::{
@@ -91,7 +91,7 @@ pub(super) fn parse_auto_accessor_of_field(
         accessor: Some(accessor_mode),
         comments: vec![],
         codec_mode_pack: compute_codec_mode_pack(
-            &FrbAttributes::parse(&[]).unwrap(),
+            &CaliveneAttributes::parse(&[]).unwrap(),
             &config.force_codec_mode_pack,
         ),
         rust_call_code: Some(rust_call_code),

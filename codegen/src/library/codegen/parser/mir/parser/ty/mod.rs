@@ -16,7 +16,7 @@ use crate::codegen::ir::mir::ty::rust_auto_opaque_implicit::MirTypeRustAutoOpaqu
 use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::codegen::ir::mir::ty::structure::{MirStruct, MirStructIdent};
 use crate::codegen::parser::mir::ParseMode;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::ty::array::ArrayParserInfo;
 use crate::codegen::parser::mir::parser::ty::enum_or_struct::EnumOrStructParserInfo;
 use crate::codegen::parser::mir::parser::ty::rust_auto_opaque_implicit::RustAutoOpaqueParserInfo;
@@ -154,8 +154,8 @@ impl<'a, 'b, 'c> TypeParserWithContext<'a, 'b, 'c> {
 #[derive(Clone)]
 pub(crate) struct TypeParserParsingContext {
     pub(crate) initiated_namespace: Namespace,
-    pub(crate) func_attributes: FrbAttributes,
-    pub(crate) struct_or_enum_attributes: Option<FrbAttributes>,
+    pub(crate) func_attributes: CaliveneAttributes,
+    pub(crate) struct_or_enum_attributes: Option<CaliveneAttributes>,
     // TODO if still not used later, rm it
     #[allow(dead_code)]
     pub(crate) rust_output_path_namespace: Namespace,
@@ -169,7 +169,7 @@ pub(crate) struct TypeParserParsingContext {
 }
 
 impl TypeParserParsingContext {
-    pub(crate) fn with_struct_or_enum_attributes(&self, x: FrbAttributes) -> Self {
+    pub(crate) fn with_struct_or_enum_attributes(&self, x: CaliveneAttributes) -> Self {
         Self {
             struct_or_enum_attributes: Some(x),
             ..self.clone()

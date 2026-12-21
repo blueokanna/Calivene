@@ -1,6 +1,6 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
 #![allow(clippy::new_without_default)]
 
@@ -16,7 +16,7 @@ impl ConstructorTranslatableStructTwinNormal {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct ConstructorOpaqueStructTwinNormal {
     pub one: String,
 }
@@ -28,7 +28,7 @@ impl ConstructorOpaqueStructTwinNormal {
         }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn check(&self) {
         assert_eq!(self.one, "hello");
     }
@@ -39,7 +39,7 @@ pub struct ConstructorTranslatableSyncStructTwinNormal {
 }
 
 impl ConstructorTranslatableSyncStructTwinNormal {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new() -> Self {
         Self {
             one: "hello".to_owned(),
@@ -47,20 +47,20 @@ impl ConstructorTranslatableSyncStructTwinNormal {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct ConstructorOpaqueSyncStructTwinNormal {
     pub one: String,
 }
 
 impl ConstructorOpaqueSyncStructTwinNormal {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new() -> Self {
         Self {
             one: "hello".to_owned(),
         }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn check(&self) {
         assert_eq!(self.one, "hello");
     }

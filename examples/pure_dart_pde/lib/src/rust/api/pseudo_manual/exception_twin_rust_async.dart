@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
@@ -91,15 +91,15 @@ Future<Stream<String>> streamSinkThrowAnyhowTwinRustAsync() => RustLib
 @freezed
 sealed class CustomEnumErrorTwinRustAsync
     with _$CustomEnumErrorTwinRustAsync
-    implements FrbException {
+    implements CaliveneException {
   const CustomEnumErrorTwinRustAsync._();
 
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomEnumErrorTwinRustAsync.one({
     required String message,
     required String backtrace,
   }) = CustomEnumErrorTwinRustAsync_One;
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomEnumErrorTwinRustAsync.two({
     required int message,
     required String backtrace,
@@ -109,15 +109,15 @@ sealed class CustomEnumErrorTwinRustAsync
 @freezed
 sealed class CustomErrorTwinRustAsync
     with _$CustomErrorTwinRustAsync
-    implements FrbException {
+    implements CaliveneException {
   const CustomErrorTwinRustAsync._();
 
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomErrorTwinRustAsync.error0({
     required String e,
     required String backtrace,
   }) = CustomErrorTwinRustAsync_Error0;
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomErrorTwinRustAsync.error1({
     required int e,
     required String backtrace,
@@ -127,7 +127,7 @@ sealed class CustomErrorTwinRustAsync
 @freezed
 sealed class CustomNestedError1TwinRustAsync
     with _$CustomNestedError1TwinRustAsync
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedError1TwinRustAsync._();
 
   const factory CustomNestedError1TwinRustAsync.customNested1(String field0) =
@@ -140,7 +140,7 @@ sealed class CustomNestedError1TwinRustAsync
 @freezed
 sealed class CustomNestedError2TwinRustAsync
     with _$CustomNestedError2TwinRustAsync
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedError2TwinRustAsync._();
 
   const factory CustomNestedError2TwinRustAsync.customNested2(String field0) =
@@ -164,7 +164,7 @@ sealed class CustomNestedErrorInnerTwinRustAsync
 @freezed
 sealed class CustomNestedErrorOuterTwinRustAsync
     with _$CustomNestedErrorOuterTwinRustAsync
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedErrorOuterTwinRustAsync._();
 
   const factory CustomNestedErrorOuterTwinRustAsync.one(String field0) =
@@ -174,7 +174,7 @@ sealed class CustomNestedErrorOuterTwinRustAsync
   ) = CustomNestedErrorOuterTwinRustAsync_Two;
 }
 
-class CustomStructErrorAnotherTwinRustAsync implements FrbException {
+class CustomStructErrorAnotherTwinRustAsync implements CaliveneException {
   final String message;
 
   const CustomStructErrorAnotherTwinRustAsync({required this.message});
@@ -194,7 +194,7 @@ class CustomStructErrorAnotherTwinRustAsync implements FrbException {
           message == other.message;
 }
 
-class CustomStructErrorTwinRustAsync implements FrbException {
+class CustomStructErrorTwinRustAsync implements CaliveneException {
   final String a;
 
   const CustomStructErrorTwinRustAsync({required this.a});

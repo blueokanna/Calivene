@@ -85,7 +85,7 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
                 | MirTypePrimitive::Usize
                 | MirTypePrimitive::Isize => "int".to_owned(),
                 _ => unreachable!(),
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
             },
             MirTypeDelegate::RustAutoOpaqueExplicit(mir) => {
                 ApiDartGenerator::new(mir.inner.clone(), self.context).dart_api_type()
@@ -204,9 +204,9 @@ impl ApiDartGeneratorInfoTrait for PrimitiveListApiDartGenerator<'_> {
                 MirTypePrimitive::I64 | MirTypePrimitive::Isize => "Int64List",
                 MirTypePrimitive::F32 => "Float32List",
                 MirTypePrimitive::F64 => "Float64List",
-                // frb-coverage:ignore-start
+                // calivene-coverage:ignore-start
                 _ => panic!("does not support {:?} yet", self.mir.primitive),
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
             }
             .to_string()
         } else {

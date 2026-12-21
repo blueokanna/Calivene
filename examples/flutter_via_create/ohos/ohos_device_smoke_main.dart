@@ -2,13 +2,13 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_via_create/src/rust/api/simple.dart';
-import 'package:flutter_via_create/src/rust/frb_generated.dart';
+import 'package:flutter_via_create/src/rust/calivene_generated.dart';
 
 Future<void> main() async {
   await RustLib.init();
   final result = greet(name: 'Tom');
   debugPrint(
-    'FRB_OHOS_SMOKE_RESULT=${result == 'Hello, Tom!' ? 'PASS' : 'FAIL'}',
+    'CALIVENE_OHOS_SMOKE_RESULT=${result == 'Hello, Tom!' ? 'PASS' : 'FAIL'}',
   );
   runApp(_SmokeApp(result: result));
 }

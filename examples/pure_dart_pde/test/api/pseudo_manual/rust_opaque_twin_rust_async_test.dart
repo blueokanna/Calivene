@@ -1,14 +1,14 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `rust_opaque_test.dart` by frb_internal
-// Please do not modify manually, but modify the origin and re-run frb_internal generator
+// and is auto-generated from `rust_opaque_test.dart` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 import 'package:calivene/src/droppable/droppable.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/api/pseudo_manual/rust_opaque_twin_rust_async.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/pseudo_manual/rust_opaque_twin_rust_async.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../../test_utils.dart';

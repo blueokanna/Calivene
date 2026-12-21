@@ -86,44 +86,44 @@ bundleName: com.example.smoke
     );
     expect(
       ohosDeviceSmokeLogPassedForTesting('''
-08-11 12:31:36.401 50093 50093 W Flutter: FRB_OHOS_SMOKE_RESULT=PASS
-''', expectedLog: 'FRB_OHOS_SMOKE_RESULT=PASS'),
+08-11 12:31:36.401 50093 50093 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASS
+''', expectedLog: 'CALIVENE_OHOS_SMOKE_RESULT=PASS'),
       isTrue,
     );
     expect(
       ohosDeviceSmokeLogPassedForTesting(
         '''
-08-11 12:30:00.500 40000 40000 W Flutter: FRB_OHOS_SMOKE_RESULT=PASS
+08-11 12:30:00.500 40000 40000 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASS
 ''',
         baselineLogs: '''
-08-11 12:30:00.500 40000 40000 W Flutter: FRB_OHOS_SMOKE_RESULT=PASS
+08-11 12:30:00.500 40000 40000 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASS
 ''',
-        expectedLog: 'FRB_OHOS_SMOKE_RESULT=PASS',
+        expectedLog: 'CALIVENE_OHOS_SMOKE_RESULT=PASS',
       ),
       isFalse,
     );
     expect(
       ohosDeviceSmokeLogPassedForTesting(
         '''
-08-11 12:30:00.500 40000 40000 W Flutter: FRB_OHOS_SMOKE_RESULT=PASS
-08-11 12:31:36.401 50093 50093 W Flutter: FRB_OHOS_SMOKE_RESULT=PASS
+08-11 12:30:00.500 40000 40000 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASS
+08-11 12:31:36.401 50093 50093 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASS
 ''',
         baselineLogs: '''
-08-11 12:30:00.500 40000 40000 W Flutter: FRB_OHOS_SMOKE_RESULT=PASS
+08-11 12:30:00.500 40000 40000 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASS
 ''',
-        expectedLog: 'FRB_OHOS_SMOKE_RESULT=PASS',
+        expectedLog: 'CALIVENE_OHOS_SMOKE_RESULT=PASS',
       ),
       isTrue,
     );
     expect(
       ohosDeviceSmokeLogPassedForTesting('''
-08-11 12:31:36.401 50093 50093 W Flutter: FRB_OHOS_SMOKE_RESULT=PASSIVE
-''', expectedLog: 'FRB_OHOS_SMOKE_RESULT=PASS'),
+08-11 12:31:36.401 50093 50093 W Flutter: CALIVENE_OHOS_SMOKE_RESULT=PASSIVE
+''', expectedLog: 'CALIVENE_OHOS_SMOKE_RESULT=PASS'),
       isFalse,
     );
     expect(
       ohosDeviceSmokeLogPassedForTesting(
-        'FRB_OHOS_SMOKE_RESULT=PASS',
+        'CALIVENE_OHOS_SMOKE_RESULT=PASS',
         expectedLog: '   ',
       ),
       isFalse,

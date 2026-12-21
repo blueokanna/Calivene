@@ -1,31 +1,31 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
 #![allow(unused_variables)]
 
-pub use frb_example_pure_dart_example_external_lib::{
+pub use calivene_example_pure_dart_example_external_lib::{
     SimpleOpaqueExternalStructWithMethod, SimpleTranslatableExternalStructWithMethod,
 };
 
 #[cfg_attr(
-    frb_expand,
-    allow(reason = "frb: mirror(SimpleTranslatableExternalStructWithMethod)")
+    calivene_expand,
+    allow(reason = "calivene: mirror(SimpleTranslatableExternalStructWithMethod)")
 )]
 pub struct _SimpleTranslatableExternalStructWithMethod {
     pub a: String,
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl SimpleTranslatableExternalStructWithMethod {
     pub fn simple_external_method(&self) -> String {}
 }
 
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl SimpleOpaqueExternalStructWithMethod {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn new(a: String) -> Self {}
 
     pub fn simple_external_method(&self) -> String {}

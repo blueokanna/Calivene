@@ -66,12 +66,12 @@ fn generate_end_api_text(
         .join("\n\n");
     let classes = item.classes.iter().map(|c| c.code.clone()).join("\n\n");
 
-    let path_frb_generated = diff_paths(
+    let path_calivene_generated = diff_paths(
         &dart_impl_output_path.common,
         dart_output_path.parent().unwrap(),
     )
     .with_context(|| "Fail to find relative path".to_string())?;
-    let path_frb_generated = path_to_string(&path_frb_generated)?.replace('\\', "/");
+    let path_calivene_generated = path_to_string(&path_calivene_generated)?.replace('\\', "/");
 
     let preamble = &item.preamble.as_str();
     let mut header = DartHeaderCode {
@@ -81,7 +81,7 @@ fn generate_end_api_text(
             + "\n\n// ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import\n",
         import: format!(
             "
-            import '{path_frb_generated}';
+            import '{path_calivene_generated}';
             import 'package:calivene/calivene_for_generated.dart';
             "
         ),

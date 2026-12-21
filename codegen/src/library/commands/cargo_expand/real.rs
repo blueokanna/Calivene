@@ -28,7 +28,7 @@ pub(super) fn run(
     features: Option<&[String]>,
     tool_install_mode: ToolInstallMode,
 ) -> Result<syn::File> {
-    let text = run_with_frb_aware(
+    let text = run_with_calivene_aware(
         rust_crate_dir,
         interest_crate_name,
         features,
@@ -38,16 +38,16 @@ pub(super) fn run(
     parse_bridge_source(&text)
 }
 
-fn run_with_frb_aware(
+fn run_with_calivene_aware(
     rust_crate_dir: &Path,
     interest_crate_name: Option<&CrateName>,
     features: Option<&[String]>,
     tool_install_mode: ToolInstallMode,
 ) -> Result<String> {
-    Ok(decode_macro_frb_encoded_comments(&run_raw(
+    Ok(decode_macro_calivene_encoded_comments(&run_raw(
         rust_crate_dir,
         interest_crate_name,
-        "--cfg frb_expand",
+        "--cfg calivene_expand",
         tool_install_mode == ToolInstallMode::Normal,
         features,
     )?)
@@ -55,11 +55,11 @@ fn run_with_frb_aware(
 }
 
 /// Restore item and parameter attributes after `cargo expand`.
-fn decode_macro_frb_encoded_comments(code: &str) -> Cow<'_, str> {
+fn decode_macro_calivene_encoded_comments(code: &str) -> Cow<'_, str> {
     lazy_static! {
         static ref PATTERN: Regex = Regex::new(concat!(
-            r#"#\[(?:doc\s*=\s*"frb_encoded\(([^"]*)\)""#,
-            r#"|allow\(\s*reason\s*=\s*"frb_encoded\(([^"]*)\)"\s*,?\s*\))\]"#,
+            r#"#\[(?:doc\s*=\s*"calivene_encoded\(([^"]*)\)""#,
+            r#"|allow\(\s*reason\s*=\s*"calivene_encoded\(([^"]*)\)"\s*,?\s*\))\]"#,
         ))
         .unwrap();
     }
@@ -98,7 +98,7 @@ fn run_raw(
         .map(PathBuf::from_str)
         .try_collect()?;
 
-    let target_dir = env::var_os("OUT_DIR").map(|path| PathBuf::from(path).join("frb-expand"));
+    let target_dir = env::var_os("OUT_DIR").map(|path| PathBuf::from(path).join("calivene-expand"));
     let mut args = command_args!(
         "expand",
         "--lib",
@@ -160,18 +160,18 @@ fn run_raw(
                 );
             }
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             bail!(
                 "cargo-expand is required but not installed. Install it with \
                  `cargo install cargo-expand`, or run without `--skip-tool-install` \
                  to let calivene install it automatically."
             );
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         bail!("cargo expand returned empty output: {stderr}");
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 
     if !output.status.success() {
@@ -239,59 +239,59 @@ fn cargo_expand_install_args(version: Option<&str>) -> Vec<PathBuf> {
 mod tests {
     use super::{
         append_encoded_rustflags, cargo_expand_fallback_version, cargo_expand_install_args,
-        decode_macro_frb_encoded_comments,
+        decode_macro_calivene_encoded_comments,
     };
 
     /// Build-script encoded flags preserve arguments and include the expansion cfg.
     #[test]
     fn test_encoded_rustflags_preserve_existing_arguments() {
         assert_eq!(
-            append_encoded_rustflags("--cfg\u{1f}custom=\"with spaces\"", "--cfg frb_expand"),
-            "--cfg\u{1f}custom=\"with spaces\"\u{1f}--cfg\u{1f}frb_expand"
+            append_encoded_rustflags("--cfg\u{1f}custom=\"with spaces\"", "--cfg calivene_expand"),
+            "--cfg\u{1f}custom=\"with spaces\"\u{1f}--cfg\u{1f}calivene_expand"
         );
         assert_eq!(
-            append_encoded_rustflags("", "--cfg frb_expand"),
-            "--cfg\u{1f}frb_expand"
+            append_encoded_rustflags("", "--cfg calivene_expand"),
+            "--cfg\u{1f}calivene_expand"
         );
     }
 
     /// Decodes every encoded macro comment, including adjacent comments.
     #[test]
-    fn test_decode_macro_frb_encoded_comments_decodes_multiple_adjacent_comments() {
+    fn test_decode_macro_calivene_encoded_comments_decodes_multiple_adjacent_comments() {
         let code = concat!(
-            "#[doc = \"frb_encoded(666f6f)\"]",
-            "#[doc = \"frb_encoded(626172)\"]"
+            "#[doc = \"calivene_encoded(666f6f)\"]",
+            "#[doc = \"calivene_encoded(626172)\"]"
         );
 
-        assert_eq!(decode_macro_frb_encoded_comments(code), "foobar");
+        assert_eq!(decode_macro_calivene_encoded_comments(code), "foobar");
     }
 
     /// Decodes a macro comment whose attribute formatting spans lines.
     #[test]
-    fn test_decode_macro_frb_encoded_comments_decodes_multiline_attribute() {
-        let code = "#[doc =\n \"frb_encoded(666f6f)\"]";
+    fn test_decode_macro_calivene_encoded_comments_decodes_multiline_attribute() {
+        let code = "#[doc =\n \"calivene_encoded(666f6f)\"]";
 
-        assert_eq!(decode_macro_frb_encoded_comments(code), "foo");
+        assert_eq!(decode_macro_calivene_encoded_comments(code), "foo");
     }
 
     #[test]
     fn decodes_parameter_metadata_without_rewriting_lint_reasons() {
-        let attr = "#[frb(default = 42)]";
+        let attr = "#[calivene(default = 42)]";
         let code = format!(
-            "#[allow(unused, reason = \"keep\")] fn f(#[allow(reason =\n \"frb_encoded({})\")] x: i32) {{}}",
+            "#[allow(unused, reason = \"keep\")] fn f(#[allow(reason =\n \"calivene_encoded({})\")] x: i32) {{}}",
             hex::encode(attr)
         );
         assert_eq!(
-            decode_macro_frb_encoded_comments(&code),
-            "#[allow(unused, reason = \"keep\")] fn f(#[frb(default = 42)] x: i32) {}"
+            decode_macro_calivene_encoded_comments(&code),
+            "#[allow(unused, reason = \"keep\")] fn f(#[calivene(default = 42)] x: i32) {}"
         );
     }
 
     /// Borrows the original code when no encoded macro comment is present.
     #[test]
-    fn test_decode_macro_frb_encoded_comments_keeps_unmatched_code_borrowed() {
+    fn test_decode_macro_calivene_encoded_comments_keeps_unmatched_code_borrowed() {
         let code = "#[doc = \"ordinary documentation\"]";
-        let decoded = decode_macro_frb_encoded_comments(code);
+        let decoded = decode_macro_calivene_encoded_comments(code);
 
         assert!(matches!(decoded, std::borrow::Cow::Borrowed(_)));
         assert_eq!(decoded, code);
@@ -300,8 +300,8 @@ mod tests {
     /// Panics for invalid encoded-comment payloads, preserving the existing contract.
     #[test]
     #[should_panic]
-    fn test_decode_macro_frb_encoded_comments_panics_for_invalid_hex() {
-        let _ = decode_macro_frb_encoded_comments("#[doc = \"frb_encoded(not-hex)\"]");
+    fn test_decode_macro_calivene_encoded_comments_panics_for_invalid_hex() {
+        let _ = decode_macro_calivene_encoded_comments("#[doc = \"calivene_encoded(not-hex)\"]");
     }
 
     /// Selects the pinned fallback when the latest cargo-expand needs newer Rust.

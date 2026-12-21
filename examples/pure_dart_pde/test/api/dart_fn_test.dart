@@ -1,11 +1,11 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
 import 'dart:io' show InternetAddress;
 
-import 'package:frb_example_pure_dart_pde/src/rust/api/dart_fn.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/dart_fn.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';

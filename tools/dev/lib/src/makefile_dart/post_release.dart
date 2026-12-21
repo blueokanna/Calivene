@@ -191,7 +191,7 @@ Future<void> quickstartStepInstall(
       );
     case CodegenInstallMode.scoop:
       await exec(
-        'scoop bucket add frb https://github.com/Desdaemon/scoop-repo',
+        'scoop bucket add calivene https://github.com/Desdaemon/scoop-repo',
       );
       await exec('scoop install calivene_codegen');
     case CodegenInstallMode.homebrew:

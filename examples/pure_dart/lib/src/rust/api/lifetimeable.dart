@@ -5,12 +5,12 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 import 'misc_no_twin_example_a.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `drop`, `drop`, `drop`, `drop`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `drop`, `drop`, `drop`, `drop`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Functions (other tests are mainly methods)
 Future<LtTypeWithLifetimeTwinNormal> ltComputeWithLifetimeFunctionTwinNormal({

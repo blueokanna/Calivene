@@ -1,11 +1,11 @@
 {
-  "name": "rust_lib_frb_example_rust_ui_todo_list",
+  "name": "rust_lib_calivene_example_rust_ui_todo_list",
   "version": "1.0.0",
-  "description": "Calivene FFI module for rust_lib_frb_example_rust_ui_todo_list.",
+  "description": "Calivene FFI module for rust_lib_calivene_example_rust_ui_todo_list.",
   "main": "Index.ets",
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "librust_lib_frb_example_rust_ui_todo_list.so": "file:./src/main/cpp/types/librust_lib_frb_example_rust_ui_todo_list"
+    "librust_lib_calivene_example_rust_ui_todo_list.so": "file:./src/main/cpp/types/librust_lib_calivene_example_rust_ui_todo_list"
   }
 }

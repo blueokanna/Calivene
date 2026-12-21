@@ -4,7 +4,7 @@ library;
 import 'dart:js_interop';
 import 'dart:typed_data';
 
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart'
     as bridge;
 import 'package:calivene/src/generalized_uint8list/adapted_uint8list.dart';
@@ -61,6 +61,6 @@ void main() {
   });
 }
 
-GeneralizedFrbRustBinding _binding() => _Binding();
+GeneralizedCaliveneRustBinding _binding() => _Binding();
 
-class _Binding extends Mock implements GeneralizedFrbRustBinding {}
+class _Binding extends Mock implements GeneralizedCaliveneRustBinding {}

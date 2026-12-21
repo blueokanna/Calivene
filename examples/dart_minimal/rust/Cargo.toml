@@ -1,5 +1,5 @@
 [package]
-name = "frb_example_dart_minimal"
+name = "calivene_example_dart_minimal"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.88"
@@ -12,4 +12,4 @@ crate-type = ["cdylib"]
 calivene = { path = "../../.." }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }

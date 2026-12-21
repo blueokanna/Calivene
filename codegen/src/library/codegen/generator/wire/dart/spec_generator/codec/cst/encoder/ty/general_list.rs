@@ -13,7 +13,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for GeneralListWireDartCodecCstGenera
         // Reject invalid handles before allocating the native buffer or moving
         // an earlier handle. Rust never receives the buffer if encoding throws.
         let validate = if matches!(*self.mir.inner, MirType::RustOpaque(_)) {
-            "RustOpaque.frbInternalValidateCstHandles(raw);\n"
+            "RustOpaque.caliveneInternalValidateCstHandles(raw);\n"
         } else {
             ""
         };

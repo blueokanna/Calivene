@@ -3,7 +3,7 @@ use crate::codegen::generator::wire::dart::spec_generator::codec::dco::decoder::
 
 impl WireDartCodecDcoGeneratorDecoderTrait for DartOpaqueWireDartCodecDcoGenerator<'_> {
     fn generate_impl_decode_body(&self) -> String {
-        "return decodeDartOpaque(raw, generalizedFrbRustBinding);".into()
+        "return decodeDartOpaque(raw, generalizedCaliveneRustBinding);".into()
     }
 }
 
@@ -25,7 +25,7 @@ mod tests {
 
         assert_eq!(
             generator.generate_impl_decode_body(),
-            "return decodeDartOpaque(raw, generalizedFrbRustBinding);"
+            "return decodeDartOpaque(raw, generalizedCaliveneRustBinding);"
         );
     }
 }

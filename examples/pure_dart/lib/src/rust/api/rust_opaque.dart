@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:collection/collection.dart';
@@ -74,16 +74,16 @@ Future<String> unwrapRustOpaqueTwinNormal({
 );
 
 /// Function to check the code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-Future<FrbOpaqueReturnTwinNormal> frbGeneratorTestTwinNormal() =>
-    RustLib.instance.api.crateApiRustOpaqueFrbGeneratorTestTwinNormal();
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+Future<CaliveneOpaqueReturnTwinNormal> caliveneGeneratorTestTwinNormal() =>
+    RustLib.instance.api.crateApiRustOpaqueCaliveneGeneratorTestTwinNormal();
 
 // Rust type: RustOpaqueNom<Box < dyn DartDebugTwinNormal >>
 abstract class BoxDartDebugTwinNormal implements RustOpaqueInterface {}
 
-// Rust type: RustOpaqueNom<FrbOpaqueReturnTwinNormal>
-abstract class FrbOpaqueReturnTwinNormal implements RustOpaqueInterface {}
+// Rust type: RustOpaqueNom<CaliveneOpaqueReturnTwinNormal>
+abstract class CaliveneOpaqueReturnTwinNormal implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueNom<HideDataTwinNormal>
 abstract class HideDataTwinNormal implements RustOpaqueInterface {}

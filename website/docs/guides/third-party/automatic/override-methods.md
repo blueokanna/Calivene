@@ -11,7 +11,7 @@ How is the example below implemented?
 Shortly speaking,
 the `#[ext]` macro (which implements the "extension trait pattern") automatically generates a trait and an implementation,
 which `calivene` picks up.
-Then, the [`frb_override_` prefix](../../misc-features/override-prefix) is recognized to automatically rename and override the original function.
+Then, the [`calivene_override_` prefix](../../misc-features/override-prefix) is recognized to automatically rename and override the original function.
 
 ## Example
 
@@ -34,7 +34,7 @@ use the_external_crate::path::to::S;
 
 #[ext]
 pub impl S {
-    pub fn frb_override_greet(&self, age: i32, first_name: String, last_name: Vec<u8>) {
+    pub fn calivene_override_greet(&self, age: i32, first_name: String, last_name: Vec<u8>) {
         // We can have arbitrary implementation.
         // Here, we demonstrate how to call the original implementation with modified arguments.
         self.greet(format!("{age}-{first_name}-{last_name:?}"))
@@ -44,4 +44,4 @@ pub impl S {
 
 ### Add new methods
 
-It is very similar to the approach above, except that we do not need to prefix with `frb_override_`.
+It is very similar to the approach above, except that we do not need to prefix with `calivene_override_`.

@@ -1,5 +1,5 @@
-import 'package:frb_example_dart_build_rs/src/rust/api/minimal.dart';
-import 'package:frb_example_dart_build_rs/src/rust/frb_generated.dart';
+import 'package:calivene_example_dart_build_rs/src/rust/api/minimal.dart';
+import 'package:calivene_example_dart_build_rs/src/rust/calivene_generated.dart';
 import 'package:logging/logging.dart';
 import 'package:test/test.dart';
 
@@ -33,7 +33,7 @@ Future<void> main() async {
 
       expect(record.message, message);
       expect(record.level, Level.WARNING);
-      expect(record.loggerName, 'frb_build_rs_test');
+      expect(record.loggerName, 'calivene_build_rs_test');
     },
   );
 }

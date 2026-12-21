@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `mirror.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `mirror.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
@@ -10,8 +10,8 @@
 
 // To use an external type with mirroring, it MUST be imported publicly (aka. re-export)
 use crate::auxiliary::sample_types::{MyEnum, MyStruct};
-use crate::frb_generated::StreamSink;
-pub use frb_example_pure_dart_example_external_lib::{
+use crate::calivene_generated::StreamSink;
+pub use calivene_example_pure_dart_example_external_lib::{
     ApplicationEnv, ApplicationEnvVar, ApplicationMessage, ApplicationMode, ApplicationSettings,
     HashMapValue, ListOfNestedRawStringMirrored, NestedRawStringMirrored, Numbers,
     RawStringEnumMirrored, RawStringMirrored, Sequences, StructWithHashMap,
@@ -19,7 +19,10 @@ pub use frb_example_pure_dart_example_external_lib::{
 use std::collections::{HashMap, HashSet};
 
 // To mirror an external struct, you need to define a placeholder type with the same definition
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationSettings)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(ApplicationSettings)")
+)]
 pub struct _ApplicationSettingsTwinRustAsync {
     pub name: String,
     pub version: String,
@@ -28,38 +31,38 @@ pub struct _ApplicationSettingsTwinRustAsync {
     pub env_optional: Option<ApplicationEnv>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMode)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(ApplicationMode)"))]
 pub enum _ApplicationModeTwinRustAsync {
     Standalone,
     Embedded,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnvVar)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(ApplicationEnvVar)"))]
 pub struct _ApplicationEnvVarTwinRustAsync(pub String, pub bool);
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnv)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(ApplicationEnv)"))]
 pub struct _ApplicationEnvTwinRustAsync {
     pub vars: Vec<ApplicationEnvVar>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(HashMapValue)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(HashMapValue)"))]
 pub struct _HashMapValue {
     pub inner: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(StructWithHashMap)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(StructWithHashMap)"))]
 pub struct _StructWithHashMap {
     pub map: HashMap<String, HashMapValue>,
 }
 
 // This function can directly return an object of the external type ApplicationSettings because it has a mirror
 pub async fn get_app_settings_twin_rust_async() -> ApplicationSettings {
-    frb_example_pure_dart_example_external_lib::get_app_settings()
+    calivene_example_pure_dart_example_external_lib::get_app_settings()
 }
 
 // This function can return a Result, that includes an object of the external type ApplicationSettings because it has a mirror
 pub async fn get_fallible_app_settings_twin_rust_async() -> anyhow::Result<ApplicationSettings> {
-    Ok(frb_example_pure_dart_example_external_lib::get_app_settings())
+    Ok(calivene_example_pure_dart_example_external_lib::get_app_settings())
 }
 
 // Similarly, receiving an object from Dart works. Please note that the mirror definition must match entirely and the original struct must have all its fields public.
@@ -70,15 +73,15 @@ pub async fn is_app_embedded_twin_rust_async(app_settings: ApplicationSettings) 
 
 // use a stream of a mirrored type
 pub async fn app_settings_stream_twin_rust_async(sink: StreamSink<ApplicationSettings>) {
-    let app_settings = frb_example_pure_dart_example_external_lib::get_app_settings();
+    let app_settings = calivene_example_pure_dart_example_external_lib::get_app_settings();
     sink.add(app_settings).unwrap();
 }
 
 // use a stream of a vec of mirrored type
 pub async fn app_settings_vec_stream_twin_rust_async(sink: StreamSink<Vec<ApplicationSettings>>) {
     let app_settings = vec![
-        frb_example_pure_dart_example_external_lib::get_app_settings(),
-        frb_example_pure_dart_example_external_lib::get_app_settings(),
+        calivene_example_pure_dart_example_external_lib::get_app_settings(),
+        calivene_example_pure_dart_example_external_lib::get_app_settings(),
     ];
     sink.add(app_settings).unwrap();
 }
@@ -93,12 +96,12 @@ pub struct MirrorStructTwinRustAsync {
 // use a Struct consisting of mirror types as argument to a Stream
 pub async fn mirror_struct_stream_twin_rust_async(sink: StreamSink<MirrorStructTwinRustAsync>) {
     let val = MirrorStructTwinRustAsync {
-        a: frb_example_pure_dart_example_external_lib::get_app_settings(),
+        a: calivene_example_pure_dart_example_external_lib::get_app_settings(),
         b: MyStruct { content: true },
         c: vec![MyEnum::True, MyEnum::False],
         d: vec![
-            frb_example_pure_dart_example_external_lib::get_app_settings(),
-            frb_example_pure_dart_example_external_lib::get_app_settings(),
+            calivene_example_pure_dart_example_external_lib::get_app_settings(),
+            calivene_example_pure_dart_example_external_lib::get_app_settings(),
         ],
     };
     sink.add(val).unwrap();
@@ -109,7 +112,7 @@ pub async fn mirror_tuple_stream_twin_rust_async(
     sink: StreamSink<(ApplicationSettings, RawStringEnumMirrored)>,
 ) {
     let tuple = (
-        frb_example_pure_dart_example_external_lib::get_app_settings(),
+        calivene_example_pure_dart_example_external_lib::get_app_settings(),
         RawStringEnumMirrored::Raw(RawStringMirrored {
             value: String::from("test"),
             r#type: "".to_string(),
@@ -118,7 +121,10 @@ pub async fn mirror_tuple_stream_twin_rust_async(
     sink.add(tuple).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMessage)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(ApplicationMessage)")
+)]
 pub enum _ApplicationMessageTwinRustAsync {
     DisplayMessage(String),
     RenderPixel { x: i32, y: i32 },
@@ -126,18 +132,21 @@ pub enum _ApplicationMessageTwinRustAsync {
 }
 
 pub async fn get_message_twin_rust_async() -> ApplicationMessage {
-    frb_example_pure_dart_example_external_lib::poll_messages()[1].clone()
+    calivene_example_pure_dart_example_external_lib::poll_messages()[1].clone()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(Numbers, Sequences)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(Numbers, Sequences)")
+)]
 pub struct _NumbersTwinRustAsync(pub Vec<i32>);
 
 pub async fn repeat_number_twin_rust_async(num: i32, times: usize) -> Numbers {
-    frb_example_pure_dart_example_external_lib::repeat_number(num, times)
+    calivene_example_pure_dart_example_external_lib::repeat_number(num, times)
 }
 
 pub async fn repeat_sequence_twin_rust_async(seq: i32, times: usize) -> Sequences {
-    frb_example_pure_dart_example_external_lib::repeat_sequences(seq, times)
+    calivene_example_pure_dart_example_external_lib::repeat_sequences(seq, times)
 }
 
 pub async fn first_number_twin_rust_async(nums: Numbers) -> Option<i32> {
@@ -148,18 +157,24 @@ pub async fn first_sequence_twin_rust_async(seqs: Sequences) -> Option<i32> {
     seqs.0.first().copied()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(RawStringMirrored)"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: mirror(RawStringMirrored)"))]
 pub struct _RawStringMirroredTwinRustAsync {
     pub r#value: String,
     pub r#type: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(NestedRawStringMirrored)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(NestedRawStringMirrored)")
+)]
 pub struct _NestedRawStringMirroredTwinRustAsync {
     pub raw: RawStringMirrored,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: mirror(RawStringEnumMirrored)"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: mirror(RawStringEnumMirrored)")
+)]
 pub enum _RawStringEnumMirroredTwinRustAsync {
     Raw(RawStringMirrored),
     Nested(NestedRawStringMirrored),
@@ -167,8 +182,8 @@ pub enum _RawStringEnumMirroredTwinRustAsync {
 }
 
 #[cfg_attr(
-    frb_expand,
-    allow(reason = "frb: mirror(ListOfNestedRawStringMirrored)")
+    calivene_expand,
+    allow(reason = "calivene: mirror(ListOfNestedRawStringMirrored)")
 )]
 pub struct _ListOfRawNestedStringMirroredTwinRustAsync {
     pub raw: Vec<NestedRawStringMirrored>,
@@ -243,7 +258,7 @@ pub async fn test_list_of_nested_enums_mirrored_twin_rust_async() -> Vec<RawStri
 
 // TODO rm (use the auto-generated sync code)
 // pub async fn sync_return_mirror_twin_rust_async() -> SyncReturn<ApplicationSettings> {
-//     SyncReturn(frb_example_pure_dart_example_external_lib::get_app_settings())
+//     SyncReturn(calivene_example_pure_dart_example_external_lib::get_app_settings())
 // }
 
 pub struct AnotherTwinRustAsync {

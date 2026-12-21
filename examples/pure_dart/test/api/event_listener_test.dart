@@ -1,9 +1,9 @@
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
 import 'dart:async';
 
-import 'package:frb_example_pure_dart/src/rust/api/event_listener.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/event_listener.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';
@@ -44,7 +44,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(logs, ['one', 'two']);
   });
 
-  // FRB_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_START
+  // CALIVENE_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_START
   // #1836
   test('when Rust send event after Dart close stream', () async {
     final stream = await registerEventListenerTwinNormal();
@@ -57,7 +57,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
     // Rust sending after the Dart side already cancelled must not crash.
     createEventSyncTwinNormal(address: '1', payload: '');
   });
-  // FRB_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_END
+  // CALIVENE_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_END
 
   test('idle event listener subscription cancels immediately', () async {
     final stream = await registerEventListenerTwinNormal();

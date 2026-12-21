@@ -1,7 +1,7 @@
 import 'dart:ffi' show Abi;
 import 'dart:io';
 
-import 'package:calivene_internal/src/frb_example_pure_dart_generator/generator.dart';
+import 'package:calivene_internal/src/calivene_example_pure_dart_generator/generator.dart';
 import 'package:calivene_internal/src/makefile_dart/build.dart';
 import 'package:calivene_internal/src/makefile_dart/build_cli.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
@@ -73,7 +73,7 @@ void main() {
 
   test('CST leak suppression rejects unknown rules and excess leaks', () {
     const rule =
-        '^frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi\$';
+        '^calivene_gen_calivene_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi\$';
     const report =
         '-----------------------------------------------------\n'
         'Suppressions used:\n'
@@ -93,7 +93,7 @@ void main() {
       multiple.replaceAll('16 256', '16 257'),
       report.replaceAll('36   576', '37   576'),
       report.replaceAll('36   576', '36   577'),
-      report.replaceAll(rule, 'frb_rust_vec_u8_new'),
+      report.replaceAll(rule, 'calivene_rust_vec_u8_new'),
       report.replaceAll(rule, '*'),
       report.replaceAll('36   576 $rule', '36   576 $rule\n1 16 $rule'),
       '$report$report',
@@ -107,7 +107,7 @@ void main() {
     expect(
       () => checkSanitizerResultForTesting(
         exitCode: 23,
-        stdout: 'FRB_DART_TEST_RESULT: success',
+        stdout: 'CALIVENE_DART_TEST_RESULT: success',
         stderr: '$report\nERROR: LeakSanitizer: detected memory leaks',
         expectSucceed: true,
       ),
@@ -133,7 +133,7 @@ void main() {
           'sync',
           'sync_moi',
         ])
-          'leak:^frbgen_frb_example_pure_dart_cst_new_box_autoadd_${kind}_twin_$variant\$',
+          'leak:^calivene_gen_calivene_example_pure_dart_cst_new_box_autoadd_${kind}_twin_$variant\$',
       for (final variant in [
         'Moi',
         'Normal',
@@ -142,7 +142,7 @@ void main() {
         'Sync',
         'SyncMoi',
       ])
-        'leak:^frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwin$variant\$',
+        'leak:^calivene_gen_calivene_example_pure_dart_cst_new_list_RustOpaque_HideDataTwin$variant\$',
     };
     expect(rules.toSet(), expected);
     expect(rules.length, expected.length);
@@ -150,7 +150,7 @@ void main() {
 
   test('PDE thread suppression accepts only one known creation path', () {
     const rule =
-        'thread:frb_example_pure_dart_pde::api::async_spawn::'
+        'thread:calivene_example_pure_dart_pde::api::async_spawn::'
         'simple_use_async_spawn_blocking::';
     expect(
       File('../../tools/dart_tsan_pde.supp')
@@ -183,7 +183,7 @@ void main() {
 
   test('pure thread suppression accepts only its one known creation path', () {
     const rule =
-        'thread:frb_example_pure_dart::api::async_spawn::'
+        'thread:calivene_example_pure_dart::api::async_spawn::'
         'simple_use_async_spawn_blocking::';
     expect(
       File('../../tools/dart_tsan_pure.supp')
@@ -239,15 +239,17 @@ void main() {
     final suppressions = File('../../tools/dart_valgrind.supp')
         .readAsStringSync();
     expect(
-      RegExp(r'fun:(frbgen_\S+)').allMatches(suppressions).map((m) => m[1]),
+      RegExp(r'fun:(calivene_gen_\S+)')
+          .allMatches(suppressions)
+          .map((m) => m[1]),
       [
-        'frbgen_frb_example_pure_dart_cst_new_box_speed_twin_sync',
-        'frbgen_frb_example_pure_dart_cst_new_box_autoadd_note_twin_sync',
-        'frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi',
-        'frbgen_frb_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi',
+        'calivene_gen_calivene_example_pure_dart_cst_new_box_speed_twin_sync',
+        'calivene_gen_calivene_example_pure_dart_cst_new_box_autoadd_note_twin_sync',
+        'calivene_gen_calivene_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi',
+        'calivene_gen_calivene_example_pure_dart_cst_new_list_RustOpaque_HideDataTwinMoi',
       ],
     );
-    expect(suppressions, isNot(contains('frb_rust_vec_u8_new')));
+    expect(suppressions, isNot(contains('calivene_rust_vec_u8_new')));
   });
 
   test('dart valgrind compile command uses dart build output directory', () {
@@ -281,7 +283,7 @@ void main() {
   test('sanitized Dart release can be overridden by environment', () {
     expect(
       sanitizedDartReleaseName(
-        environment: {'FRB_SANITIZED_DART_RELEASE_NAME': ' Build_test '},
+        environment: {'CALIVENE_SANITIZED_DART_RELEASE_NAME': ' Build_test '},
       ),
       'Build_test',
     );
@@ -297,7 +299,11 @@ void main() {
           'calivene',
           'calivene',
         ),
-        cacheRootPath: path.absolute('tmp', 'frb_sanitized_dart', 'release'),
+        cacheRootPath: path.absolute(
+          'tmp',
+          'calivene_sanitized_dart',
+          'release',
+        ),
       ),
       path.join(
         '..',
@@ -306,7 +312,7 @@ void main() {
         '..',
         '..',
         'tmp',
-        'frb_sanitized_dart',
+        'calivene_sanitized_dart',
         'release',
       ),
     );
@@ -322,7 +328,7 @@ void main() {
   test('sanitized Dart version check accepts matching main Dart env', () {
     checkSanitizedDartVersionForTesting(
       versionOutput: 'Dart SDK version: 3.11.0 (stable)',
-      environment: {'FRB_MAIN_DART_VERSION': '3.11.0'},
+      environment: {'CALIVENE_MAIN_DART_VERSION': '3.11.0'},
     );
   });
 
@@ -330,7 +336,7 @@ void main() {
     expect(
       () => checkSanitizedDartVersionForTesting(
         versionOutput: 'Dart SDK version: 3.10.0 (stable)',
-        environment: {'FRB_MAIN_DART_VERSION': '3.11.0'},
+        environment: {'CALIVENE_MAIN_DART_VERSION': '3.11.0'},
       ),
       throwsA(
         isA<Exception>().having(
@@ -379,7 +385,7 @@ void main() {
           '    #0 0x1234  (/tmp/sdk/out/dartvm+0x217a63f) '
           '(BuildId: abcdef)\n'
           '    #1 0xabcd known_runtime_function '
-          '(libfrb_example_pure_dart.so+0x11f0446) (BuildId: 012345)\n'
+          '(libcalivene_example_pure_dart.so+0x11f0446) (BuildId: 012345)\n'
           'SUMMARY: LeakSanitizer: 16 byte(s) leaked in 1 allocation(s).\n';
       final unrelatedStackReport = knownReport.replaceFirst(
         'known_runtime_function',
@@ -406,10 +412,10 @@ void main() {
           expect(
             () => checkSanitizerResultForTesting(
               exitCode: exitCode,
-              stdout: 'FRB_DART_TEST_RESULT: success',
+              stdout: 'CALIVENE_DART_TEST_RESULT: success',
               stderr: report,
               expectSucceed: true,
-              expectStdoutContains: 'FRB_DART_TEST_RESULT: success',
+              expectStdoutContains: 'CALIVENE_DART_TEST_RESULT: success',
             ),
             throwsException,
             reason: 'Nonzero exit $exitCode must not be forgiven by a report',
@@ -420,8 +426,8 @@ void main() {
   );
 
   test('sanitizer entrypoints require their success marker on stdout', () {
-    const marker = 'FRB_DART_TEST_RESULT: success';
-    for (final stdout in ['', 'FRB_DART_TEST_RESULT: failure', marker]) {
+    const marker = 'CALIVENE_DART_TEST_RESULT: success';
+    for (final stdout in ['', 'CALIVENE_DART_TEST_RESULT: failure', marker]) {
       expect(
         () => checkSanitizerResultForTesting(
           exitCode: 0,
@@ -640,11 +646,11 @@ late final callback = ptr.asFunction<voidFunction(ffi.Pointer<ffi.Void>)>();
       ]) {
         final content = File('../../$package').readAsStringSync();
         final localCrateIndex = content.indexOf('name = "$crateName"');
-        final frbIndex = content.indexOf('name = "calivene"');
+        final caliveneIndex = content.indexOf('name = "calivene"');
 
         expect(localCrateIndex, greaterThanOrEqualTo(0), reason: package);
-        expect(frbIndex, greaterThanOrEqualTo(0), reason: package);
-        expect(localCrateIndex, greaterThan(frbIndex), reason: package);
+        expect(caliveneIndex, greaterThanOrEqualTo(0), reason: package);
+        expect(localCrateIndex, greaterThan(caliveneIndex), reason: package);
       }
     },
   );
@@ -685,7 +691,9 @@ plain
   );
 
   test('build_cli state is restored when internal generation fails', () async {
-    final tempDir = await Directory.systemTemp.createTemp('frb_build_cli_');
+    final tempDir = await Directory.systemTemp.createTemp(
+      'calivene_build_cli_',
+    );
     addTearDown(() => tempDir.delete(recursive: true));
     final pubspec = File('${tempDir.path}/dart/pubspec.yaml');
     const disabledContents =
@@ -711,7 +719,9 @@ plain
   });
 
   test('build_cli requires a disabled entry before generation', () async {
-    final tempDir = await Directory.systemTemp.createTemp('frb_build_cli_');
+    final tempDir = await Directory.systemTemp.createTemp(
+      'calivene_build_cli_',
+    );
     addTearDown(() => tempDir.delete(recursive: true));
     final pubspec = File('${tempDir.path}/dart/pubspec.yaml');
     const original = 'dev_dependencies:\n';
@@ -731,28 +741,28 @@ plain
   test('from-scratch selection keeps every tracked generated output', () {
     expect(
       selectTrackedGeneratedFilesForFromScratchForTesting([
-        'examples/example/frb_generated.h',
-        'examples/example/lib/src/rust/frb_generated.dart',
+        'examples/example/calivene_generated.h',
+        'examples/example/lib/src/rust/calivene_generated.dart',
         'examples/example/lib/src/rust/api/model.dart',
         'examples/example/lib/src/rust/api/model.freezed.dart',
         'examples/example/lib/src/rust/third_party/binding.dart',
         'examples/example/lib/unrelated_model.g.dart',
-        'examples/rust_ui/src/frb_generated.rs',
+        'examples/rust_ui/src/calivene_generated.rs',
         'runtime/src/internal_generated/mod.rs',
         'dart/lib/src/ffigen_generated/multi_package.dart',
         'dart/lib/src/cli/build_web/entrypoint.g.dart',
-        'codegen/assets/integration_template/shared/lib/src/rust/frb_generated.dart',
+        'codegen/assets/integration_template/shared/lib/src/rust/calivene_generated.dart',
         'codegen/assets/integration_template/shared/lib/model.g.dart',
         'examples/example/lib/model.dart',
       ]),
       [
-        'examples/example/frb_generated.h',
-        'examples/example/lib/src/rust/frb_generated.dart',
+        'examples/example/calivene_generated.h',
+        'examples/example/lib/src/rust/calivene_generated.dart',
         'examples/example/lib/src/rust/api/model.dart',
         'examples/example/lib/src/rust/api/model.freezed.dart',
         'examples/example/lib/src/rust/third_party/binding.dart',
         'examples/example/lib/unrelated_model.g.dart',
-        'examples/rust_ui/src/frb_generated.rs',
+        'examples/rust_ui/src/calivene_generated.rs',
         'runtime/src/internal_generated/mod.rs',
         'dart/lib/src/ffigen_generated/multi_package.dart',
         'dart/lib/src/cli/build_web/entrypoint.g.dart',
@@ -762,7 +772,7 @@ plain
 
   test('from-scratch restoration check reports every missing output', () async {
     final tempDir = await Directory.systemTemp.createTemp(
-      'frb_generated_restore_',
+      'calivene_generated_restore_',
     );
     try {
       final restoredFile = File('${tempDir.path}/restored.g.dart');
@@ -774,7 +784,7 @@ plain
           expectedGeneratedFiles: [
             'restored.g.dart',
             'missing.freezed.dart',
-            'rust/src/frb_generated.rs',
+            'rust/src/calivene_generated.rs',
           ],
         ),
         throwsA(
@@ -787,7 +797,7 @@ plain
               .having(
                 (error) => error.message,
                 'message',
-                contains('rust/src/frb_generated.rs'),
+                contains('rust/src/calivene_generated.rs'),
               ),
         ),
       );
@@ -797,7 +807,9 @@ plain
   });
 
   test('pub get guard refreshes stale package config roots', () async {
-    final tempDir = await Directory.systemTemp.createTemp('frb_pub_get_guard_');
+    final tempDir = await Directory.systemTemp.createTemp(
+      'calivene_pub_get_guard_',
+    );
     try {
       final packageConfig = File(
         '${tempDir.path}/package/.dart_tool/package_config.json',

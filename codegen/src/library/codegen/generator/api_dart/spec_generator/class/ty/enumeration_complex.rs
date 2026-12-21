@@ -143,7 +143,7 @@ impl EnumRefApiDartGenerator<'_> {
         let has_backtrace = matches!(&variant.kind,
             MirVariantKind::Struct(MirStruct {is_fields_named: true, fields, ..}) if fields.iter().any(|field| field.name.rust_style(true) == BACKTRACE_IDENT));
         if self.mir.is_exception && has_backtrace {
-            "@Implements<FrbBacktracedException>()"
+            "@Implements<CaliveneBacktracedException>()"
         } else {
             ""
         }

@@ -1,13 +1,13 @@
 # Customize handler
 
 By default, a `CALIVENE_HANDLER` instance is automatically generated
-(by the auto-generated `calivene::frb_generated_default_handler!()` macro),
-and you can see it at `frb_generated.rs`.
+(by the auto-generated `calivene::calivene_generated_default_handler!()` macro),
+and you can see it at `calivene_generated.rs`.
 However, you can provide your own `CALIVENE_HANDLER` instance.
 If your instance is detected, the generator will not generate one, but will use your version.
 
 As for how to write a custom handler, often copy-paste-modify the code
-in `calivene::frb_generated_default_handler!()` is a good idea.
+in `calivene::calivene_generated_default_handler!()` is a good idea.
 You may need to import types from `calivene::` as well as `calivene::handler::`.
 
 The handler is the central entrypoint to handle calls between Rust and Dart,

@@ -6,7 +6,7 @@ import 'dart:io';
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../auxiliary/sample_types.dart';
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 import 'misc_no_twin_example_b.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
@@ -16,8 +16,8 @@ part 'misc_no_twin_example_a.freezed.dart';
 part 'misc_no_twin_example_a.g.dart';
 
 // These functions are ignored because they are not marked as `pub`: `CONST_PRIVATE_SHOULD_IGNORE`, `CONST_PUB_CRATE_SHOULD_IGNORE`, `log`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Issue2170Struct`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `Issue2170Struct`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `CONST_WITH_EXPLICIT_IGNORE_SHOULD_IGNORE`
 
 Future<void> sameFunctionNameInDifferentFiles() => RustLib.instance.api
@@ -155,7 +155,7 @@ abstract class TypeForIgnore implements RustOpaqueInterface {
 
   Future<int> field1();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
   static Future<TypeForIgnore> newInstance() =>
       RustLib.instance.api.crateApiMiscNoTwinExampleATypeForIgnoreNew();
 }
@@ -171,7 +171,7 @@ abstract class TypeForIgnoreAll implements RustOpaqueInterface {
 
   Future<int> field1();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
   static Future<TypeForIgnoreAll> newInstance() =>
       RustLib.instance.api.crateApiMiscNoTwinExampleATypeForIgnoreAllNew();
 }

@@ -21,7 +21,7 @@ flutter test integration_test/simple_test.dart -d windows
 
 ## 构建 Rust 库
 
-Flutter 在构建时执行 `hook/build.dart`。该钩子调用 `package:calivene/native_assets.dart` 中的 `CaliveneNativeAssetsBuilder`，将 `cratePath` 设为 `REPLACE_ME_RUST_CRATE_DIR`。构建器默认以 release 模式编译 `REPLACE_ME_RUST_CRATE_NAME`，并将原生库作为代码资源打包。默认资源名 `src/rust/frb_generated.io.dart` 相对于 `lib/` 目录。
+Flutter 在构建时执行 `hook/build.dart`。该钩子调用 `package:calivene/native_assets.dart` 中的 `CaliveneNativeAssetsBuilder`，将 `cratePath` 设为 `REPLACE_ME_RUST_CRATE_DIR`。构建器默认以 release 模式编译 `REPLACE_ME_RUST_CRATE_NAME`，并将原生库作为代码资源打包。默认资源名 `src/rust/calivene_generated.io.dart` 相对于 `lib/` 目录。
 
 ## 修改 API
 
@@ -31,4 +31,4 @@ Flutter 在构建时执行 `hook/build.dart`。该钩子调用 `package:calivene
 calivene_codegen generate
 ```
 
-配置以 `crate::api` 为输入，将绑定写入 `lib/src/rust/` 和 `REPLACE_ME_RUST_CRATE_DIR/src/frb_generated.rs`。如有新增的公开模块，请在 `lib/REPLACE_ME_DART_PACKAGE_NAME.dart` 中导出。重新构建示例应用以加载新编译的原生库。
+配置以 `crate::api` 为输入，将绑定写入 `lib/src/rust/` 和 `REPLACE_ME_RUST_CRATE_DIR/src/calivene_generated.rs`。如有新增的公开模块，请在 `lib/REPLACE_ME_DART_PACKAGE_NAME.dart` 中导出。重新构建示例应用以加载新编译的原生库。

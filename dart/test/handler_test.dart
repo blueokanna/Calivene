@@ -1,6 +1,6 @@
 import 'package:calivene/src/codec/base.dart';
 import 'package:calivene/src/exceptions.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/main_components/api_impl.dart';
 import 'package:calivene/src/main_components/handler.dart';
 import 'package:calivene/src/task.dart';
@@ -9,11 +9,11 @@ import 'package:test/test.dart';
 
 class _MockApiImpl extends Mock implements BaseApiImpl {}
 
-class _MockBinding extends Mock implements GeneralizedFrbRustBinding {}
+class _MockBinding extends Mock implements GeneralizedCaliveneRustBinding {}
 
-class _TrackingCodec extends BaseCodec<int, FrbException, int> {
+class _TrackingCodec extends BaseCodec<int, CaliveneException, int> {
   int? freedValue;
-  GeneralizedFrbRustBinding? freedBinding;
+  GeneralizedCaliveneRustBinding? freedBinding;
 
   @override
   int decodeObject(dynamic raw) => raw as int;
@@ -24,10 +24,10 @@ class _TrackingCodec extends BaseCodec<int, FrbException, int> {
   @override
   void freeWireSyncRust2Dart(
     int raw,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
   ) {
     freedValue = raw;
-    freedBinding = generalizedFrbRustBinding;
+    freedBinding = generalizedCaliveneRustBinding;
   }
 }
 
@@ -36,8 +36,8 @@ void main() {
     final binding = _MockBinding();
     final apiImpl = _MockApiImpl();
     final codec = _TrackingCodec();
-    when(() => apiImpl.generalizedFrbRustBinding).thenReturn(binding);
-    final task = SyncTask<int, FrbException, int>(
+    when(() => apiImpl.generalizedCaliveneRustBinding).thenReturn(binding);
+    final task = SyncTask<int, CaliveneException, int>(
       callFfi: () => 21,
       codec: codec,
       constMeta: const TaskConstMeta(debugName: 'sync', argNames: []),
@@ -50,18 +50,21 @@ void main() {
     expect(codec.freedBinding, same(binding));
   });
 
-  test('executeSync preserves FRB exceptions without translating them', () {
-    final expected = PanicException('rust panic');
-    final task = SyncTask<int, FrbException, int>(
-      callFfi: () => throw expected,
-      codec: _TrackingCodec(),
-      constMeta: const TaskConstMeta(debugName: 'sync', argNames: []),
-      argValues: const [],
-      apiImpl: _MockApiImpl(),
-    );
+  test(
+    'executeSync preserves CALIVENE exceptions without translating them',
+    () {
+      final expected = PanicException('rust panic');
+      final task = SyncTask<int, CaliveneException, int>(
+        callFfi: () => throw expected,
+        codec: _TrackingCodec(),
+        constMeta: const TaskConstMeta(debugName: 'sync', argNames: []),
+        argValues: const [],
+        apiImpl: _MockApiImpl(),
+      );
 
-    expect(() => BaseHandler().executeSync(task), throwsA(same(expected)));
-  });
+      expect(() => BaseHandler().executeSync(task), throwsA(same(expected)));
+    },
+  );
 
   test('dartFnInvoke decodes a closure and forwards every argument', () {
     final binding = _MockBinding();

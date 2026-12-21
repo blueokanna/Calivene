@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
@@ -19,13 +19,15 @@ NonCloneDataTwinSse syncCreateNonCloneTwinSse() => RustLib.instance.api
     .crateApiPseudoManualRustOpaqueSyncTwinSseSyncCreateNonCloneTwinSse();
 
 /// Structure for testing the sync-mode RustOpaque code generator.
-/// FrbOpaqueSyncReturn must be only return type.
-/// FrbOpaqueSyncReturn must be without wrapper like Option<> Vec<> etc.
-FrbOpaqueSyncReturnTwinSse frbSyncGeneratorTestTwinSse() => RustLib.instance.api
-    .crateApiPseudoManualRustOpaqueSyncTwinSseFrbSyncGeneratorTestTwinSse();
+/// CaliveneOpaqueSyncReturn must be only return type.
+/// CaliveneOpaqueSyncReturn must be without wrapper like Option<> Vec<> etc.
+CaliveneOpaqueSyncReturnTwinSse caliveneSyncGeneratorTestTwinSse() => RustLib
+    .instance
+    .api
+    .crateApiPseudoManualRustOpaqueSyncTwinSseCaliveneSyncGeneratorTestTwinSse();
 
-// Rust type: RustOpaqueNom<FrbOpaqueSyncReturnTwinSse>
-abstract class FrbOpaqueSyncReturnTwinSse implements RustOpaqueInterface {}
+// Rust type: RustOpaqueNom<CaliveneOpaqueSyncReturnTwinSse>
+abstract class CaliveneOpaqueSyncReturnTwinSse implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueNom<HideDataAnotherTwinSse>
 abstract class HideDataAnotherTwinSse implements RustOpaqueInterface {}

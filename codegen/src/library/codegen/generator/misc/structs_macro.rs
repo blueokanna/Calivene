@@ -63,20 +63,20 @@ macro_rules! codegen_generator_structs {
                 #[allow(dead_code)]
                 pub(crate) fn new(ty: impl Into<MirType>, context: [<$generator_name Context>]<'a>) -> Self {
                     // This is surely used, seems to be bug of coverage tool
-                    // frb-coverage:ignore-start
+                    // calivene-coverage:ignore-start
                     match ty.into() {
                         $(
                             $name(mir) => Self::$name([<$name $generator_name>]::new(mir, context)),
                         )*
                     }
-                    // frb-coverage:ignore-end
+                    // calivene-coverage:ignore-end
                 }
             }
 
             // This is surely used, seems to be bug of coverage tool
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             #[enum_dispatch]
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
             #[allow(dead_code)]
             pub(crate) trait [<$generator_name ImplTrait>] {
                 fn mir_type(&self) -> MirType;

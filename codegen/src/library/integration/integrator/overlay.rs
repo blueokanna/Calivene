@@ -151,14 +151,17 @@ pub(super) fn compute_replacements<'a>(
     replacements.insert("REPLACE_ME_DART_PACKAGE_NAME", dart_package_name);
     replacements.insert("REPLACE_ME_RUST_CRATE_NAME", rust_crate_name);
     replacements.insert("REPLACE_ME_RUST_CRATE_DIR", config.rust_crate_dir.as_str());
-    replacements.insert("REPLACE_ME_FRB_VERSION", env!("CARGO_PKG_VERSION"));
+    replacements.insert("REPLACE_ME_CALIVENE_VERSION", env!("CARGO_PKG_VERSION"));
 
-    let rust_frb_dependency = if config.enable_local_dependency {
+    let rust_calivene_dependency = if config.enable_local_dependency {
         r#"{ path = "../../.." }"#
     } else {
         concat!(r#""="#, env!("CARGO_PKG_VERSION"), r#"""#)
     };
-    replacements.insert("REPLACE_ME_RUST_FRB_DEPENDENCY", rust_frb_dependency);
+    replacements.insert(
+        "REPLACE_ME_RUST_CALIVENE_DEPENDENCY",
+        rust_calivene_dependency,
+    );
 
     replacements.insert("Cargo.toml.template", "Cargo.toml");
     replacements.insert("Cargo.lock.template", "Cargo.lock");
@@ -196,11 +199,11 @@ fn modify_file(
             );
         }
         // We do not care about this warning
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         let message = compute_existing_file_warning(&target_path, integration_backend);
         warn!("{message}");
         return None;
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 
     if target_path
@@ -322,9 +325,9 @@ fn compute_cargokit_comments(path: &Path) -> Option<String> {
         // Do not add prelude for `sh`, since it can contain things like `#!/bin/bash`
         // which must be at first line
         "lock" | "cmake" | "sh" | "ps1" | "cmd" | "wasm" => return None,
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         ext => unreachable!("unexpected file extension for path={:?} ext={}", path, ext),
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     };
 
     Some(
@@ -449,7 +452,7 @@ mod tests {
         let release = compute_replacements(&release_config, "dart_package", "rust_crate", false);
         assert_eq!(release["REPLACE_ME_RUST_CRATE_DIR"], "native/rust");
         assert_eq!(
-            release["REPLACE_ME_RUST_FRB_DEPENDENCY"],
+            release["REPLACE_ME_RUST_CALIVENE_DEPENDENCY"],
             format!(r#""={}""#, env!("CARGO_PKG_VERSION"))
         );
         assert_eq!(release["REPLACE_ME_OHOS_PLUGIN_PLATFORM_TEXT"], "");
@@ -458,7 +461,7 @@ mod tests {
         local_config.enable_local_dependency = true;
         let local = compute_replacements(&local_config, "dart_package", "rust_crate", true);
         assert_eq!(
-            local["REPLACE_ME_RUST_FRB_DEPENDENCY"],
+            local["REPLACE_ME_RUST_CALIVENE_DEPENDENCY"],
             r#"{ path = "../../.." }"#
         );
         assert_eq!(

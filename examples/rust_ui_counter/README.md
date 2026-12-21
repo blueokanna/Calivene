@@ -2,11 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [Examples](../README.md)
 
-The [Rust model](src/app.rs) declares `RustState` with `frb: ui_state` metadata and defines its `base_state` field and `set_base_state` method. Its constructor sets `count` to `100`. The [Flutter view](ui/lib/main.dart) reads `state.count` and binds **+1** directly to `state.increment`. The `frb: ui_mutation` annotation on `increment` lets the generated adapter notify Flutter after the change.
+The [Rust model](src/app.rs) declares `RustState` with `calivene: ui_state` metadata and defines its `base_state` field and `set_base_state` method. Its constructor sets `count` to `100`. The [Flutter view](ui/lib/main.dart) reads `state.count` and binds **+1** directly to `state.increment`. The `calivene: ui_mutation` annotation on `increment` lets the generated adapter notify Flutter after the change.
 
 ## HarmonyOS
 
-Follow the [app build instructions](../README.md#harmonyos-builds) in `ui/` to create the OHOS runner. The [plugin CMake configuration](ui/rust_builder/ohos/src/main/cpp/CMakeLists.txt) builds the Rust crate one directory above `ui/`. The unsigned ARM64 release HAP contained `librust_lib_frb_example_rust_ui_counter.so` with the same machine code as the Rust 1.88.0 build. Device verification requires signing the app and checking that the button updates the count.
+Follow the [app build instructions](../README.md#harmonyos-builds) in `ui/` to create the OHOS runner. The [plugin CMake configuration](ui/rust_builder/ohos/src/main/cpp/CMakeLists.txt) builds the Rust crate one directory above `ui/`. The unsigned ARM64 release HAP contained `librust_lib_calivene_example_rust_ui_counter.so` with the same machine code as the Rust 1.88.0 build. Device verification requires signing the app and checking that the button updates the count.
 
 ## Run and check the UI
 
@@ -29,6 +29,6 @@ flutter test integration_test/simple_test.dart -d windows
 
 ## Follow a state update
 
-The generated [`runRustApp`](ui/lib/src/rust/frb_generated.dart) initializes Calivene, creates `RustState` and listens for mutation notifications. The mounted widget calls `setState` when a notification arrives. The local [build plugin](ui/rust_builder/README.md) uses CargoKit to compile the crate one level above `ui/`.
+The generated [`runRustApp`](ui/lib/src/rust/calivene_generated.dart) initializes Calivene, creates `RustState` and listens for mutation notifications. The mounted widget calls `setState` when a notification arrives. The local [build plugin](ui/rust_builder/README.md) uses CargoKit to compile the crate one level above `ui/`.
 
-After changing the public model, run `calivene_codegen generate` **inside `ui/`** with the [workspace generator](../README.md) and `cargo-expand` installed. [ui/calivene.yaml](ui/calivene.yaml) selects `crate::app` from `../`, sets `default_dart_async: false` and `type_64bit_int: true`, and writes the [Dart API](ui/lib/src/rust/app.dart) and [Rust bindings](src/frb_generated.rs). Rebuild the app to load the changes.
+After changing the public model, run `calivene_codegen generate` **inside `ui/`** with the [workspace generator](../README.md) and `cargo-expand` installed. [ui/calivene.yaml](ui/calivene.yaml) selects `crate::app` from `../`, sets `default_dart_async: false` and `type_64bit_int: true`, and writes the [Dart API](ui/lib/src/rust/app.dart) and [Rust bindings](src/calivene_generated.rs). Rebuild the app to load the changes.

@@ -1,7 +1,7 @@
-// FRB_INTERNAL_GENERATOR: {"skipPde":true}
+// CALIVENE_INTERNAL_GENERATOR: {"skipPde":true}
 
-import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../benchmark/src/protobuf_for_benchmark/protobuf_for_benchmark.pb.dart';

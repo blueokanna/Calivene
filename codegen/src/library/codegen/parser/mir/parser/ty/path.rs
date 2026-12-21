@@ -13,7 +13,7 @@ impl TypeParserWithContext<'_, '_, '_> {
                 qself: None, path, ..
             } => self.parse_type_path_core(type_path, path),
             // This branch simply halts the generator with an error message, so we do not test it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             TypePath {
                 qself: Some(QSelf { ty, .. }),
                 ..
@@ -22,7 +22,7 @@ impl TypeParserWithContext<'_, '_, '_> {
                 ty.to_token_stream(),
                 type_path.to_token_stream()
             ),
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
@@ -66,9 +66,9 @@ impl TypeParserWithContext<'_, '_, '_> {
             }
 
             // this bracket is weirdly not covered, while everything else is
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
         }
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
 
         self.parse_type_rust_auto_opaque_implicit(
             None,

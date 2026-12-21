@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
@@ -87,15 +87,15 @@ Stream<String> streamSinkThrowAnyhowTwinSyncSse() => RustLib.instance.api
 @freezed
 sealed class CustomEnumErrorTwinSyncSse
     with _$CustomEnumErrorTwinSyncSse
-    implements FrbException {
+    implements CaliveneException {
   const CustomEnumErrorTwinSyncSse._();
 
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomEnumErrorTwinSyncSse.one({
     required String message,
     required String backtrace,
   }) = CustomEnumErrorTwinSyncSse_One;
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomEnumErrorTwinSyncSse.two({
     required int message,
     required String backtrace,
@@ -105,15 +105,15 @@ sealed class CustomEnumErrorTwinSyncSse
 @freezed
 sealed class CustomErrorTwinSyncSse
     with _$CustomErrorTwinSyncSse
-    implements FrbException {
+    implements CaliveneException {
   const CustomErrorTwinSyncSse._();
 
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomErrorTwinSyncSse.error0({
     required String e,
     required String backtrace,
   }) = CustomErrorTwinSyncSse_Error0;
-  @Implements<FrbBacktracedException>()
+  @Implements<CaliveneBacktracedException>()
   const factory CustomErrorTwinSyncSse.error1({
     required int e,
     required String backtrace,
@@ -123,7 +123,7 @@ sealed class CustomErrorTwinSyncSse
 @freezed
 sealed class CustomNestedError1TwinSyncSse
     with _$CustomNestedError1TwinSyncSse
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedError1TwinSyncSse._();
 
   const factory CustomNestedError1TwinSyncSse.customNested1(String field0) =
@@ -136,7 +136,7 @@ sealed class CustomNestedError1TwinSyncSse
 @freezed
 sealed class CustomNestedError2TwinSyncSse
     with _$CustomNestedError2TwinSyncSse
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedError2TwinSyncSse._();
 
   const factory CustomNestedError2TwinSyncSse.customNested2(String field0) =
@@ -159,7 +159,7 @@ sealed class CustomNestedErrorInnerTwinSyncSse
 @freezed
 sealed class CustomNestedErrorOuterTwinSyncSse
     with _$CustomNestedErrorOuterTwinSyncSse
-    implements FrbException {
+    implements CaliveneException {
   const CustomNestedErrorOuterTwinSyncSse._();
 
   const factory CustomNestedErrorOuterTwinSyncSse.one(String field0) =
@@ -169,7 +169,7 @@ sealed class CustomNestedErrorOuterTwinSyncSse
   ) = CustomNestedErrorOuterTwinSyncSse_Two;
 }
 
-class CustomStructErrorAnotherTwinSyncSse implements FrbException {
+class CustomStructErrorAnotherTwinSyncSse implements CaliveneException {
   final String message;
 
   const CustomStructErrorAnotherTwinSyncSse({required this.message});
@@ -188,7 +188,7 @@ class CustomStructErrorAnotherTwinSyncSse implements FrbException {
           message == other.message;
 }
 
-class CustomStructErrorTwinSyncSse implements FrbException {
+class CustomStructErrorTwinSyncSse implements CaliveneException {
   final String a;
 
   const CustomStructErrorTwinSyncSse({required this.a});

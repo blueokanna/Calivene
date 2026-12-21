@@ -83,5 +83,5 @@ LibraryName createLib() =>
 ```
 5. Run `melos bs`
 
-Now, inside your Flutter library, you can call `createLib()` to get an instance of the FRB-generated Dart class!
+Now, inside your Flutter library, you can call `createLib()` to get an instance of the CALIVENE-generated Dart class!
 However, it won't work just yet; we will wire up our Flutter package to use our Rust binaries in the next subsection.

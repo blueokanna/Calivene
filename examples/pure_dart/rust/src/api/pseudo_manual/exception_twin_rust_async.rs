@@ -1,8 +1,8 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `exception.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `exception.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use backtrace::Backtrace;
 
@@ -245,7 +245,7 @@ pub async fn panic_with_custom_result_twin_rust_async() -> Result<(), CustomErro
     panic!("just a panic");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
 pub async fn stream_sink_throw_anyhow_twin_rust_async(_sink: StreamSink<String>) -> Result<()> {
     Err(anyhow!("anyhow error"))
 }

@@ -2,7 +2,7 @@
 library;
 
 import 'package:calivene/src/dart_opaque/dart_opaque.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:test/test.dart';
 import 'package:web/web.dart' as web;
 
@@ -19,7 +19,7 @@ void main() {
   });
 }
 
-class _Binding implements GeneralizedFrbRustBinding {
+class _Binding implements GeneralizedCaliveneRustBinding {
   Object? encodedObject;
 
   @override

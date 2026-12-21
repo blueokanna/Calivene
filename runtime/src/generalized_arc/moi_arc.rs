@@ -1,6 +1,6 @@
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_moi_arc_def {
+macro_rules! calivene_generated_moi_arc_def {
     () => {
         use std::collections::HashMap;
         use std::marker::PhantomData;
@@ -202,7 +202,7 @@ macro_rules! frb_generated_moi_arc_def {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_moi_arc_impl_value {
+macro_rules! calivene_generated_moi_arc_impl_value {
     ($T:ty) => {
         impl MoiArcValue for $T {
             fn get_pool() -> &'static MoiArcPool<Self> {
@@ -217,7 +217,7 @@ macro_rules! frb_generated_moi_arc_impl_value {
 
 #[cfg(test)]
 mod tests {
-    crate::frb_generated_moi_arc_def!();
+    crate::calivene_generated_moi_arc_def!();
 
     /// Wraps generated object identifiers after their maximum value.
     #[test]
@@ -236,7 +236,7 @@ mod tests {
         assert_eq!(pool.id_generator.next_id(), 3);
     }
 
-    frb_generated_moi_arc_impl_value!(DummyType);
+    calivene_generated_moi_arc_impl_value!(DummyType);
 
     crate::base_arc_generate_tests!(MoiArc);
 }

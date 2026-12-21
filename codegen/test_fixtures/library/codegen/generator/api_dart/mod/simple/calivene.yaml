@@ -1,5 +1,5 @@
 rust_input: crate::api
 rust_root: .
 dart_output: .
-c_output: frb_generated.h
+c_output: calivene_generated.h
 dart_preamble: "// test for dart_preamble"

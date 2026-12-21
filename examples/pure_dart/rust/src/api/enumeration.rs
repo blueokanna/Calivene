@@ -56,12 +56,12 @@ pub fn func_enum_with_discriminant_twin_normal(
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub struct NoteTwinNormal {
     #[cfg_attr(
-        frb_expand,
-        allow(reason = r#"frb: default = "WeekdaysTwinNormal.Sunday""#)
+        calivene_expand,
+        allow(reason = r#"calivene: default = "WeekdaysTwinNormal.Sunday""#)
     )]
     pub day: Box<WeekdaysTwinNormal>,
     pub body: String,
@@ -125,15 +125,15 @@ pub fn multiply_by_ten_twin_normal(measure: MeasureTwinNormal) -> Option<Measure
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinNormal {
     /// Comment on variant
     Empty,
-    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
@@ -141,22 +141,22 @@ pub enum KitchenSinkTwinNormal {
     Nested(
         i32,
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "KitchenSinkTwinNormal.empty()""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "KitchenSinkTwinNormal.empty()""#)
         )]
         Box<KitchenSinkTwinNormal>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
     Enums(
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "WeekdaysTwinNormal.Sunday""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "WeekdaysTwinNormal.Sunday""#)
         )]
         WeekdaysTwinNormal,
     ),

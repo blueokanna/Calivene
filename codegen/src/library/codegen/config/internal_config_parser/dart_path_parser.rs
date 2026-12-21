@@ -12,7 +12,7 @@ pub(super) fn compute_dart_output_path_pack(
 ) -> anyhow::Result<DartOutputPathPack> {
     Ok(DartOutputPathPack {
         dart_decl_base_output_path: dart_output_dir.to_owned(),
-        dart_impl_output_path: compute_path_map(&dart_output_dir.join("frb_generated.dart"))
+        dart_impl_output_path: compute_path_map(&dart_output_dir.join("calivene_generated.dart"))
             .context("dart_output: is wrong: ")?,
     })
 }
@@ -107,15 +107,15 @@ mod tests {
         );
         assert_eq!(
             pack.dart_impl_output_path.common,
-            PathBuf::from("project/lib/src/frb_generated.dart")
+            PathBuf::from("project/lib/src/calivene_generated.dart")
         );
         assert_eq!(
             pack.dart_impl_output_path.io,
-            PathBuf::from("project/lib/src/frb_generated.io.dart")
+            PathBuf::from("project/lib/src/calivene_generated.io.dart")
         );
         assert_eq!(
             pack.dart_impl_output_path.web,
-            PathBuf::from("project/lib/src/frb_generated.web.dart")
+            PathBuf::from("project/lib/src/calivene_generated.web.dart")
         );
         Ok(())
     }

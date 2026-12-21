@@ -52,8 +52,8 @@ class ExternalLibrary extends BaseExternalLibrary {
   /// (see https://github.com/flutter/flutter/blob/8b6277e63868c2029f1e2327879b7899be44fbe2/packages/flutter_tools/templates/plugin_ffi/lib/projectName.dart.tmpl#L47-L58),
   /// and calivene's template also uses the `open()`.
   ///
-  /// When linking multiple FRB packages into the process, generate each package
-  /// with a unique `native_symbol_prefix` and share a compatible FRB runtime.
+  /// When linking multiple CALIVENE packages into the process, generate each package
+  /// with a unique `native_symbol_prefix` and share a compatible CALIVENE runtime.
   /// Executables must also export those symbols for dynamic lookup.
   ///
   /// After reading the remarks above, set [iKnowHowToUseIt] to true to use it :)

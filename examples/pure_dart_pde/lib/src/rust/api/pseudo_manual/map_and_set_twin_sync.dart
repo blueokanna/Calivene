@@ -6,13 +6,13 @@ import 'dart:io';
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../auxiliary/sample_types.dart';
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 import 'enumeration_twin_sync.dart';
 import 'misc_example_twin_sync.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `build_hasher`, `clone`, `fmt`, `hash_one`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `build_hasher`, `clone`, `fmt`, `hash_one`
 // These functions are ignored (category: IgnoreBecauseOwnerTyShouldIgnore): `default`
 
 Map<int, int> funcHashMapI32I32TwinSync({required Map<int, int> arg}) => RustLib

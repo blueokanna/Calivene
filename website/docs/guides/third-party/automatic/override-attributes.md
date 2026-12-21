@@ -8,7 +8,7 @@ The rule is that:
 
 * Put the code inside `src/third_party/{third-party-crate-name}/{path-to-the-module}`.
 * For inherent methods, write the function name. The override can omit arguments and the return type.
-* On every metadata-only `impl`, add `#[cfg(frb_expand)]` so Rust includes the declaration during generation and excludes it during ordinary builds.
+* On every metadata-only `impl`, add `#[cfg(calivene_expand)]` so Rust includes the declaration during generation and excludes it during ordinary builds.
 
 ## Examples
 
@@ -33,10 +33,10 @@ Then, we can write down the following lines to make that method has synchronous 
 
 ```rust
 // src/third_party/some_crate/hello/world/mod.rs
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl SomeStruct {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] // <-- This attribute will be auto merged to third-party code
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] // <-- This attribute will be auto merged to third-party code
     pub fn method() {}
 }
 ```
@@ -46,10 +46,10 @@ impl SomeStruct {
 Support `SomeTrait` is a third party trait, then again we can do something like above.
 
 ```rust
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl SomeTrait {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn method() {}
 }
 ```
@@ -60,10 +60,10 @@ Suppose we have third party `SomeTrait` and `SomeStruct` implementing it.
 Then, to override the implementation method, we can do:
 
 ```rust
-#[cfg(frb_expand)]
-#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
+#[cfg(calivene_expand)]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: external"))]
 impl MyTrait for MyStruct {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     fn method(a: i32, b: String) -> Vec<f64> {}
 }
 ```

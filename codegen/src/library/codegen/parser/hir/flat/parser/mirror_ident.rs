@@ -1,4 +1,4 @@
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use anyhow::Context;
 use itertools::Itertools;
 use proc_macro2::Ident;
@@ -14,7 +14,7 @@ pub(crate) fn parse_mirror_ident(
     ident: &Ident,
     attrs: &[Attribute],
 ) -> anyhow::Result<ParseMirrorIdentOutput> {
-    let attributes = FrbAttributes::parse(attrs)
+    let attributes = CaliveneAttributes::parse(attrs)
         .with_context(|| format!("when parsing ident={ident:?} attrs={attrs:?}"))?;
     let mirror_info = attributes.mirror();
 
@@ -55,11 +55,11 @@ mod tests {
         Ok(())
     }
 
-    /// Uses each simple mirror identifier from the FRB attribute.
+    /// Uses each simple mirror identifier from the CALIVENE attribute.
     #[test]
     fn parses_simple_mirror_identifiers() -> anyhow::Result<()> {
         let attrs = vec![syn::parse_quote!(
-            #[calivene::frb(mirror(First, Second))]
+            #[calivene::calivene(mirror(First, Second))]
         )];
         let output = parse_mirror_ident(&format_ident!("Original"), &attrs)?;
 

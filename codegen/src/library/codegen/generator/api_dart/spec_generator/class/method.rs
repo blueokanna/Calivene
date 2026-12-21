@@ -214,7 +214,7 @@ fn generate_comments(
 ) -> String {
     let mut ans = String::new();
     if default_constructor_mode == Some(MirFuncDefaultConstructorMode::StaticMethod) {
-        ans += "  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.\n";
+        ans += "  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.\n";
     }
     ans += &generate_dart_comments(&func.comments);
     ans
@@ -448,7 +448,7 @@ mod tests {
         func.mode = crate::codegen::ir::mir::func::MirFuncMode::Normal;
         let info = method_info(
             MirFuncOwnerInfoMethodMode::Static,
-            "frb_override_new",
+            "calivene_override_new",
             Some("new"),
         );
         func.owner = MirFuncOwnerInfo::Method(info.clone());

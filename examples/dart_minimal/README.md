@@ -20,7 +20,7 @@ The program prints `Call Rust and get: 100+200 = 300`. The [test](test/minimal_t
 
 The bindings are checked in. The [Dart build hook](hook/build.dart) calls [`simpleBuild`](../../tools/dev/lib/build.dart) to run a release build of the Rust `cdylib`. To reproduce that build manually, run `cargo build --release --manifest-path rust/Cargo.toml`.
 
-The [desktop loader](../../dart/lib/src/loader/_io.dart) tries the packaged library first, then resolves `rust/target/release/` from the working directory. Look for `frb_example_dart_minimal.dll` on Windows, `libfrb_example_dart_minimal.so` on Linux or `libfrb_example_dart_minimal.dylib` on macOS. For a custom target directory, set `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` to the directory containing the library. This override takes priority.
+The [desktop loader](../../dart/lib/src/loader/_io.dart) tries the packaged library first, then resolves `rust/target/release/` from the working directory. Look for `calivene_example_dart_minimal.dll` on Windows, `libcalivene_example_dart_minimal.so` on Linux or `libcalivene_example_dart_minimal.dylib` on macOS. For a custom target directory, set `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` to the directory containing the library. This override takes priority.
 
 ## Change the API
 
@@ -30,7 +30,7 @@ After changing a Rust signature, use `cargo-expand` and the [local generator](..
 cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
-[calivene.yaml](calivene.yaml) selects `rust/src/api/**/*.rs` and writes bindings to [lib/src/rust](lib/src/rust) and [rust/src/frb_generated.rs](rust/src/frb_generated.rs). With the default dispatch mode, [frb_generated.h](frb_generated.h) is a placeholder. `dump_all` writes diagnostics under `rust/target/frb_dump/`.
+[calivene.yaml](calivene.yaml) selects `rust/src/api/**/*.rs` and writes bindings to [lib/src/rust](lib/src/rust) and [rust/src/calivene_generated.rs](rust/src/calivene_generated.rs). With the default dispatch mode, [calivene_generated.h](calivene_generated.h) is a placeholder. `dump_all` writes diagnostics under `rust/target/calivene_dump/`.
 
 ## Browser tests
 

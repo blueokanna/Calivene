@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `enumeration.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `enumeration.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_rust_async::WeekdaysTwinRustAsync;
 use log::info;
@@ -62,12 +62,12 @@ pub async fn func_enum_with_discriminant_twin_rust_async(
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub struct NoteTwinRustAsync {
     #[cfg_attr(
-        frb_expand,
-        allow(reason = r#"frb: default = "WeekdaysTwinRustAsync.Sunday""#)
+        calivene_expand,
+        allow(reason = r#"calivene: default = "WeekdaysTwinRustAsync.Sunday""#)
     )]
     pub day: Box<WeekdaysTwinRustAsync>,
     pub body: String,
@@ -135,15 +135,15 @@ pub async fn multiply_by_ten_twin_rust_async(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinRustAsync {
     /// Comment on variant
     Empty,
-    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
@@ -151,22 +151,22 @@ pub enum KitchenSinkTwinRustAsync {
     Nested(
         i32,
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "KitchenSinkTwinRustAsync.empty()""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "KitchenSinkTwinRustAsync.empty()""#)
         )]
         Box<KitchenSinkTwinRustAsync>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
     Enums(
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "WeekdaysTwinRustAsync.Sunday""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "WeekdaysTwinRustAsync.Sunday""#)
         )]
         WeekdaysTwinRustAsync,
     ),

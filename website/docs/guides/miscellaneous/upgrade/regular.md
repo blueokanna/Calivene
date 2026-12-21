@@ -7,4 +7,4 @@ cargo install calivene --locked --no-default-features --features codegen --bin c
 calivene_codegen generate
 ```
 
-If your project uses separate Rust packages or the old `#[frb(...)]` macro, follow the [single-crate migration guide](single-crate.md) before regenerating.
+If your project uses separate Rust packages or the old `#[calivene(...)]` macro, follow the [single-crate migration guide](single-crate.md) before regenerating.

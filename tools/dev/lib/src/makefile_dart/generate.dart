@@ -7,8 +7,8 @@ import 'package:build_cli_annotations/build_cli_annotations.dart';
 
 // ignore: implementation_imports
 import 'package:calivene/src/cli/run_command.dart';
-import 'package:calivene_internal/src/frb_example_pure_dart_generator/generator.dart'
-    as frb_example_pure_dart_generator;
+import 'package:calivene_internal/src/calivene_example_pure_dart_generator/generator.dart'
+    as calivene_example_pure_dart_generator;
 import 'package:calivene_internal/src/makefile_dart/build_cli.dart';
 import 'package:calivene_internal/src/makefile_dart/cargokit_sync.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
@@ -23,11 +23,12 @@ import 'package:calivene_internal/src/makefile_dart/test.dart';
 import 'package:calivene_internal/src/utils/codecov_transformer.dart';
 import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
+import 'package:io/io.dart';
 import 'package:path/path.dart' as path;
 
 part 'generate.g.dart';
 
-const _kRefreshCargoLockOrderingEnv = 'FRB_REFRESH_CARGO_LOCK_ORDERING';
+const _kRefreshCargoLockOrderingEnv = 'CALIVENE_REFRESH_CARGO_LOCK_ORDERING';
 
 // `flutter create` does not include the OHOS platform when no `--platforms`
 // argument is passed, even when the active Flutter fork supports OHOS. Keep
@@ -45,25 +46,25 @@ List<Command<void>> createCommands() {
       _$parseGenerateConfigResult,
     ),
     SimpleConfigCommand(
-      'generate-run-frb-codegen-command-generate',
-      generateRunFrbCodegenCommandGenerate,
+      'generate-run-calivene-codegen-command-generate',
+      generateRunCaliveneCodegenCommandGenerate,
       _$populateGeneratePackageConfigParser,
       _$parseGeneratePackageConfigResult,
     ),
     SimpleCommand(
-      'generate-run-frb-codegen-command-generate-from-scratch',
-      generateRunFrbCodegenCommandGenerateFromScratch,
+      'generate-run-calivene-codegen-command-generate-from-scratch',
+      generateRunCaliveneCodegenCommandGenerateFromScratch,
     ),
     SimpleConfigCommand(
-      'generate-run-frb-codegen-command-integrate',
-      generateRunFrbCodegenCommandIntegrate,
+      'generate-run-calivene-codegen-command-integrate',
+      generateRunCaliveneCodegenCommandIntegrate,
       _$populateGenerateIntegratePackageConfigParser,
       _$parseGenerateIntegratePackageConfigResult,
     ),
     // more detailed command, can be used to execute just a portion of the main command
     SimpleConfigCommand(
-      'generate-internal-frb-example-pure-dart',
-      generateInternalFrbExamplePureDart,
+      'generate-internal-calivene-example-pure-dart',
+      generateInternalCaliveneExamplePureDart,
       _$populateGenerateConfigParser,
       _$parseGenerateConfigResult,
     ),
@@ -175,7 +176,7 @@ abstract interface class _GenerateCommonConfig {
 }
 
 Future<void> generateInternal(GenerateConfig config) async {
-  await generateInternalFrbExamplePureDart(config);
+  await generateInternalCaliveneExamplePureDart(config);
   await generateInternalRust(config);
   await generateInternalBookHelp(config);
   await generateInternalDartSource(config);
@@ -188,25 +189,60 @@ Future<void> generateInternalCargokitCopies(GenerateConfig config) async {
   await _wrapMaybeSetExitIfChanged(config, syncCargokitCopies);
 }
 
-Future<void> generateInternalFrbExamplePureDart(GenerateConfig config) async {
+Future<void> generateInternalCaliveneExamplePureDart(
+  GenerateConfig config,
+) async {
   await _wrapMaybeSetExitIfChanged(config, () async {
-    await frb_example_pure_dart_generator.generate();
+    await calivene_example_pure_dart_generator.generate();
   });
 }
 
 Future<void> generateInternalDartSource(GenerateConfig config) async {
   await _wrapMaybeSetExitIfChanged(config, () async {
-    final path = randomTempDir();
-    await exec('''
-    #!/usr/bin/env bash
-    set -eux
-    mkdir -p $path && cd $path
-
-    git clone --depth 1 --filter=blob:none --sparse --branch 3.14.0 https://github.com/dart-lang/sdk.git
-    (cd sdk && git sparse-checkout set runtime/include)
-    cp -rf ./sdk/runtime/include/* ${exec.pwd}runtime/src/dart_api/
-    rm -rf sdk
-  ''');
+    final temporaryDirectory = await Directory.systemTemp.createTemp(
+      'calivene_dart_sdk_',
+    );
+    try {
+      final sdk = path.join(temporaryDirectory.path, 'sdk');
+      final localGitEnvironment = await runCommand(
+        'git',
+        ['rev-parse', '--local-env-vars'],
+        shell: false,
+        silent: true,
+      );
+      final localGitKeys = localGitEnvironment.stdout.trim().split(
+        RegExp(r'\s+'),
+      );
+      await runCommand(
+        'git',
+        [
+          'clone',
+          '--depth',
+          '1',
+          '--filter=blob:none',
+          '--sparse',
+          '--branch',
+          '3.14.0',
+          'https://github.com/dart-lang/sdk.git',
+          sdk,
+        ],
+        shell: false,
+        removedParentEnvKeys: localGitKeys,
+      );
+      await runCommand(
+        'git',
+        ['sparse-checkout', 'set', 'runtime/include'],
+        pwd: sdk,
+        shell: false,
+        removedParentEnvKeys: localGitKeys,
+      );
+      await copyPath(
+        path.join(sdk, 'runtime', 'include'),
+        path.join(exec.pwd!, 'runtime', 'src', 'dart_api'),
+      );
+    } finally {
+      await temporaryDirectory.delete(recursive: true);
+    }
   });
 }
 
@@ -216,7 +252,7 @@ Future<void> generateInternalRust(GenerateConfig config) async {
       await runPubGetIfNotRunYet(package);
     }
 
-    await executeFrbCodegen(
+    await executeCaliveneCodegen(
       'internal-generate',
       relativePwd: kRustRootPackage,
       coverage: config.coverage,
@@ -236,7 +272,7 @@ Future<void> generateInternalBookHelp(GenerateConfig config) async {
       ('integrate', ''),
       ('build-web', '--dart-root ${exec.pwd}examples/pure_dart'),
     ]) {
-      final resp = await executeFrbCodegen(
+      final resp = await executeCaliveneCodegen(
         '$cmd $extraArgs --help',
         relativePwd: kRustRootPackage,
         coverage: config.coverage,
@@ -244,7 +280,7 @@ Future<void> generateInternalBookHelp(GenerateConfig config) async {
         extraEnv: {'RUST_LOG': 'error'},
       );
       File(
-        '${exec.pwd}website/docs/generated/_frb-codegen-command-${cmd.isEmpty ? "main" : cmd}.mdx',
+        '${exec.pwd}website/docs/generated/_calivene-codegen-command-${cmd.isEmpty ? "main" : cmd}.mdx',
       ).writeAsStringSync(
         '```\n${normalizeBookHelpForTesting(resp.stdout)}```\n',
       );
@@ -343,17 +379,17 @@ Future<void> generateInternalBuildRunner(GenerateConfig config) async {
   });
 }
 
-Future<void> generateRunFrbCodegenCommandGenerate(
+Future<void> generateRunCaliveneCodegenCommandGenerate(
   GeneratePackageConfig config,
 ) async {
   await _wrapMaybeSetExitIfChanged(config, () async {
     await runPubGetIfNotRunYet(config.package);
     print("generating with ${config.package}");
-    await executeFrbCodegen(
+    await executeCaliveneCodegen(
       'generate',
       relativePwd: config.package,
       coverage: config.coverage,
-      coverageName: 'GenerateRunFrbCodegenCommandGenerate',
+      coverageName: 'GenerateRunCaliveneCodegenCommandGenerate',
     );
     await _formatPackageAfterGenerate(config.package);
   });
@@ -381,7 +417,7 @@ Future<void> generateAppleScaffold() async {
 
   await wrapMaybeSetExitIfChangedRaw(true, () async {
     for (final package in integrateAppleScaffoldSourceOfTruthPackages()) {
-      await generateRunFrbCodegenCommandIntegrate(
+      await generateRunCaliveneCodegenCommandIntegrate(
         generateAppleScaffoldPackageConfig(package),
       );
     }
@@ -398,7 +434,7 @@ GenerateIntegratePackageConfig generateAppleScaffoldPackageConfig(
   skipCheckedInAppleScaffold: true,
 );
 
-Future<void> generateRunFrbCodegenCommandIntegrate(
+Future<void> generateRunCaliveneCodegenCommandIntegrate(
   GenerateIntegratePackageConfig config,
 ) async {
   await _wrapMaybeSetExitIfChanged(
@@ -416,7 +452,7 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
       final dirTemp = path.join(
         exec.pwd!,
         'target',
-        'GenerateRunFrbCodegenCommandIntegrate',
+        'GenerateRunCaliveneCodegenCommandIntegrate',
         randomTempDirName(),
       );
       print('Pick temporary directory: $dirTemp');
@@ -435,11 +471,11 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
       try {
         switch (recipe.recipe) {
           case IntegrateExampleRecipe.createApp:
-            await executeFrbCodegen(
+            await executeCaliveneCodegen(
               'create $packageName --local$backendArgs',
               relativePwd: 'examples',
               coverage: config.coverage,
-              coverageName: 'GenerateRunFrbCodegenCommandIntegrate',
+              coverageName: 'GenerateRunCaliveneCodegenCommandIntegrate',
               extraEnv: {_kRefreshCargoLockOrderingEnv: '1'},
             );
 
@@ -451,19 +487,19 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
               ),
               relativePwd: 'examples',
             );
-            await executeFrbCodegen(
+            await executeCaliveneCodegen(
               'integrate --local$backendArgs',
               relativePwd: config.package,
               coverage: config.coverage,
-              coverageName: 'GenerateRunFrbCodegenCommandIntegrate',
+              coverageName: 'GenerateRunCaliveneCodegenCommandIntegrate',
               extraEnv: {_kRefreshCargoLockOrderingEnv: '1'},
             );
           case IntegrateExampleRecipe.createPlugin:
-            await executeFrbCodegen(
+            await executeCaliveneCodegen(
               'create --local --template plugin $packageName$backendArgs',
               relativePwd: 'examples',
               coverage: config.coverage,
-              coverageName: 'GenerateRunFrbCodegenCommandIntegrate',
+              coverageName: 'GenerateRunCaliveneCodegenCommandIntegrate',
               extraEnv: {_kRefreshCargoLockOrderingEnv: '1'},
             );
         }
@@ -518,11 +554,11 @@ Future<void> generateRunFrbCodegenCommandIntegrate(
             DartMode.flutter,
           );
         }
-        await executeFrbCodegen(
+        await executeCaliveneCodegen(
           'generate',
           relativePwd: config.package,
           coverage: false,
-          coverageName: 'GenerateRunFrbCodegenCommandIntegrateFinal',
+          coverageName: 'GenerateRunCaliveneCodegenCommandIntegrateFinal',
         );
         await _formatPackageAfterGenerate(config.package);
         if (config.includeOhos) {
@@ -576,7 +612,7 @@ String _integrateBackendArgs(IntegrateExampleBackend backend) {
   };
 }
 
-Future<RunCommandOutput> executeFrbCodegen(
+Future<RunCommandOutput> executeCaliveneCodegen(
   String cmd, {
   required String relativePwd,
   required bool coverage,
@@ -747,7 +783,7 @@ Future<void> generateWebsiteBuild(GenerateWebsiteConfig config) async {
   await exec('yarn install --frozen-lockfile', relativePwd: 'website');
   await exec('yarn build', relativePwd: 'website');
 
-  await executeFrbCodegen(
+  await executeCaliveneCodegen(
     'build-web --release',
     relativePwd: 'examples/gallery',
     coverage: config.coverage,

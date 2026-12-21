@@ -10,7 +10,7 @@ void main() {
   late String generated;
 
   setUp(() {
-    temp = Directory.systemTemp.createTempSync('frb-integrate-locks-');
+    temp = Directory.systemTemp.createTempSync('calivene-integrate-locks-');
     original = path.join(temp.path, 'original');
     generated = path.join(temp.path, 'generated');
   });

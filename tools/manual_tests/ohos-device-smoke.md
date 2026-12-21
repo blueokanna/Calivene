@@ -11,7 +11,7 @@ the test application.
 
 - Context: upstream PR #3352
 - Related docs or skills: `website/docs/guides/miscellaneous/harmony-os.md`,
-  `.claude/skills/frb-manual-test/SKILL.md`
+  `.claude/skills/calivene-manual-test/SKILL.md`
 
 ## When To Run
 
@@ -96,7 +96,7 @@ export PATH="$HVIGOR_HOME/bin:$NODE_HOME/bin:$PATH"
    ```bash
    ./calivene_dev ohos-device-smoke \
      --hap /absolute/path/to/entry-default-signed.hap \
-     --bundle com.example.frb_ohos_smoke \
+     --bundle com.example.calivene_ohos_smoke \
      --ability EntryAbility
    ```
 
@@ -104,7 +104,7 @@ export PATH="$HVIGOR_HOME/bin:$NODE_HOME/bin:$PATH"
 
    ```bash
    bundles="$(hdc shell bm dump -a)" || exit 1
-   if printf '%s\n' "$bundles" | grep -Fq 'com.example.frb_ohos_smoke'; then
+   if printf '%s\n' "$bundles" | grep -Fq 'com.example.calivene_ohos_smoke'; then
      echo 'bundle still installed' >&2
      exit 1
    fi
@@ -117,7 +117,7 @@ library, the device log contains the exact current-launch marker, and cleanup
 removes the dedicated bundle.
 
 ```text
-OHOS device smoke passed: ... marker=FRB_OHOS_SMOKE_RESULT=PASS ...
+OHOS device smoke passed: ... marker=CALIVENE_OHOS_SMOKE_RESULT=PASS ...
 ```
 
 ## Failure Criteria

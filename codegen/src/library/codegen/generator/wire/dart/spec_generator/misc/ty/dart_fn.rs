@@ -58,7 +58,7 @@ impl WireDartGeneratorMiscTrait for DartFnWireDartGenerator<'_> {
                     rawError = Box(AnyhowException("$e\n\n$s"));
                 }}
 
-                final serializer = SseSerializer(generalizedFrbRustBinding);
+                final serializer = SseSerializer(generalizedCaliveneRustBinding);
                 try {{
                 assert((rawOutput != null) ^ (rawError != null));
                 if (rawOutput != null) {{
@@ -74,7 +74,7 @@ impl WireDartGeneratorMiscTrait for DartFnWireDartGenerator<'_> {
                 }}
                 final output = serializer.intoRaw();
 
-                generalizedFrbRustBinding.dartFnDeliverOutput(
+                generalizedCaliveneRustBinding.dartFnDeliverOutput(
                   callId: dcoDecodePrimitiveInt(callId), ptr: output.ptr, rustVecLen: output.rustVecLen, dataLen: output.dataLen);
               }};
             }}
@@ -138,12 +138,12 @@ mod tests {
             "serializer.buffer.putUint8({});",
             DartFnOutputAction::Error as i32
         )));
-        assert!(body.contains("generalizedFrbRustBinding.dartFnDeliverOutput("));
+        assert!(body.contains("generalizedCaliveneRustBinding.dartFnDeliverOutput("));
         assert!(body.contains("callId: dcoDecodePrimitiveInt(callId)"));
         let cleanup = body.find("serializer.dispose();").unwrap();
         let transfer = body.find("final output = serializer.intoRaw();").unwrap();
         let delivery = body
-            .find("generalizedFrbRustBinding.dartFnDeliverOutput(")
+            .find("generalizedCaliveneRustBinding.dartFnDeliverOutput(")
             .unwrap();
         assert!(cleanup < transfer);
         assert!(transfer < delivery);

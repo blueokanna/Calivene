@@ -21,6 +21,6 @@ flutter test integration_test/simple_test.dart -d windows
 
 Flutter 从 `rust_builder/` 加载本地插件 [`rust_lib_flutter_via_create`](rust_builder/README.zh-CN.md)。插件通过各平台的构建脚本调用 CargoKit，编译并打包 [Rust crate](rust/Cargo.toml)。
 
-仓库已包含生成的绑定。修改公开的 Rust API 后，安装[本仓库的生成器](../README.zh-CN.md)和 `cargo-expand`，在当前目录运行 `calivene_codegen generate`。[calivene.yaml](calivene.yaml) 指定 `rust/` 下的 `crate::api` 为输入，生成 [Dart 绑定](lib/src/rust)和 [Rust 桥接代码](rust/src/frb_generated.rs)。重新启动应用以加载新编译的原生库。
+仓库已包含生成的绑定。修改公开的 Rust API 后，安装[本仓库的生成器](../README.zh-CN.md)和 `cargo-expand`，在当前目录运行 `calivene_codegen generate`。[calivene.yaml](calivene.yaml) 指定 `rust/` 下的 `crate::api` 为输入，生成 [Dart 绑定](lib/src/rust)和 [Rust 桥接代码](rust/src/calivene_generated.rs)。重新启动应用以加载新编译的原生库。
 
-如需在 HarmonyOS 上运行，请使用支持 OHOS 的 Flutter SDK，并按[平台指南](../../website/docs/guides/miscellaneous/harmony-os.md)配置环境。[真机冒烟测试入口](ohos/ohos_device_smoke_main.dart) 在问候语符合预期时输出 `FRB_OHOS_SMOKE_RESULT=PASS`。
+如需在 HarmonyOS 上运行，请使用支持 OHOS 的 Flutter SDK，并按[平台指南](../../website/docs/guides/miscellaneous/harmony-os.md)配置环境。[真机冒烟测试入口](ohos/ohos_device_smoke_main.dart) 在问候语符合预期时输出 `CALIVENE_OHOS_SMOKE_RESULT=PASS`。

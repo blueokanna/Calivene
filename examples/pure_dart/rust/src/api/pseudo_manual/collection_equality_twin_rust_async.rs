@@ -1,10 +1,13 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `collection_equality.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `collection_equality.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use std::collections::{HashMap, HashSet};
 
-#[cfg_attr(frb_expand, allow(reason = "frb: dart_collection_deep_equality"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: dart_collection_deep_equality")
+)]
 pub struct StructWithDeepCollectionEqualityTwinRustAsync {
     pub list: Vec<String>,
     pub map: HashMap<String, String>,

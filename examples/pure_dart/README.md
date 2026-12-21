@@ -29,13 +29,13 @@ The [Dart hook](hook/build.dart) builds the release `cdylib` with `internal_feat
 cargo build --release --manifest-path rust/Cargo.toml --features internal_feature_for_testing
 ```
 
-The [desktop loader](../../dart/lib/src/loader/_io.dart) tries a packaged `frb_example_pure_dart` library first, then `rust/target/release/` relative to the working directory. Set `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` to the directory containing a custom build to prefer it. If the content hash differs, check that directory and rebuild with the current bindings.
+The [desktop loader](../../dart/lib/src/loader/_io.dart) tries a packaged `calivene_example_pure_dart` library first, then `rust/target/release/` relative to the working directory. Set `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` to the directory containing a custom build to prefer it. If the content hash differs, check that directory and rebuild with the current bindings.
 
 ## Change the API or test cases
 
-[calivene.yaml](calivene.yaml) enables `full_dep`, constant parsing and lifetime support. For the adder, [generated Dart code](lib/src/rust/frb_generated.dart) encodes arguments with CST, calls a dedicated FFI function and decodes the result with DCO. Compare the same call in [pure_dart_pde](../pure_dart_pde/README.md).
+[calivene.yaml](calivene.yaml) enables `full_dep`, constant parsing and lifetime support. For the adder, [generated Dart code](lib/src/rust/calivene_generated.dart) encodes arguments with CST, calls a dedicated FFI function and decodes the result with DCO. Compare the same call in [pure_dart_pde](../pure_dart_pde/README.md).
 
-1. Edit the source cases in [rust/src/api](rust/src/api) or [test/api](test/api). For changes that affect generated variants, run `bash ./calivene_dev generate-internal-frb-example-pure-dart` from the **repository root** in Bash. The [fixture generator](../../tools/dev/lib/src/frb_example_pure_dart_generator/generator.dart) refreshes both packages and their test entry points. It needs Dart 3.13 or later in the 3.x series and rustfmt for `nightly-2025-02-01`.
+1. Edit the source cases in [rust/src/api](rust/src/api) or [test/api](test/api). For changes that affect generated variants, run `bash ./calivene_dev generate-internal-calivene-example-pure-dart` from the **repository root** in Bash. The [fixture generator](../../tools/dev/lib/src/calivene_example_pure_dart_generator/generator.dart) refreshes both packages and their test entry points. It needs Dart 3.13 or later in the 3.x series and rustfmt for `nightly-2025-02-01`.
 2. When starting without bindings, generate [native_symbol_prefix](../native_symbol_prefix/README.md) first. Return here and run the commands below with `cargo-expand`, rustfmt and LLVM/libclang available. The local generator uses `ffigen` and runs `build_runner` for Freezed and JSON models. The example uses Freezed 4 so its generated constructors compile on Dart 3.13 and later.
 
 ```sh
@@ -43,7 +43,7 @@ dart pub get
 cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
-Rerun the tests. Regenerate the [PDE bindings](../pure_dart_pde/README.md) separately if the PDE API changed. The generator writes [lib/src/rust](lib/src/rust), [rust/src/frb_generated.rs](rust/src/frb_generated.rs) and [frb_generated.h](frb_generated.h).
+Rerun the tests. Regenerate the [PDE bindings](../pure_dart_pde/README.md) separately if the PDE API changed. The generator writes [lib/src/rust](lib/src/rust), [rust/src/calivene_generated.rs](rust/src/calivene_generated.rs) and [calivene_generated.h](calivene_generated.h).
 
 ## Benchmarks and browser tests
 
@@ -56,5 +56,5 @@ Run `dart run bin/simple_benchmark.dart benchmark results.json PrimeNumber` here
 From the repository root in Bash, `bash ./calivene_dev test-dart-web --package examples/pure_dart` runs the [browser entry point](test/dart_web_test_entrypoint.dart). Add `--wasm` to compile Dart to Wasm. The [web runner](../../tools/dev/lib/src/dart_web_test_utils/run_test.dart) builds Rust with `wasm-pack` and a nightly toolchain with `rust-src` and the `wasm32-unknown-unknown` target. Set `CALIVENE_WASM_TOOLCHAIN` to select the compiler. [CI](../../.github/workflows/ci.yaml) matches `wasm-bindgen-cli` to the version in the [Rust lockfile](rust/Cargo.lock).
 
 <!--
-// FRB_INTERNAL_GENERATOR: {"skipPde":true}
+// CALIVENE_INTERNAL_GENERATOR: {"skipPde":true}
 -->

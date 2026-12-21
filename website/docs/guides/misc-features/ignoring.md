@@ -1,6 +1,6 @@
 # Ignoring things
 
-The `frb: ignore` (or equivalently, `/// calivene:ignore`) can be put on things to ignore them.
+The `calivene: ignore` (or equivalently, `/// calivene:ignore`) can be put on things to ignore them.
 
 To ignore a `mod` (module), we can only use the latter syntax because Rust grammar does not support the former yet.
 
@@ -9,10 +9,10 @@ To see extra approaches to ignore functions, please refer to [this page](../func
 ## Example
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
 pub struct ThisStructWillBeIgnore;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
 pub fn this_function_will_be_ignored() {}
 
 /// calivene:ignore

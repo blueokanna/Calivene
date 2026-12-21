@@ -31,9 +31,9 @@ impl TypeParserWithContext<'_, '_, '_> {
             //      but in the future we can optimize this because we no longer need Arc or Clone for this case.
             "FnOnce" | "Fn" => {} // Ok
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             _ => bail!("Unknown ident: {segment_ident}"),
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
 
         if let PathArguments::Parenthesized(arguments) = &segment.arguments {
@@ -53,17 +53,17 @@ impl TypeParserWithContext<'_, '_, '_> {
             }));
 
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
         }
 
         bail!("Fail to parse DartFn")
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn parse_dart_fn_output(&mut self, return_type: &ReturnType) -> anyhow::Result<ResultTypeInfo> {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         if let ReturnType::Type(_, ret_ty) = return_type
             && let Type::Path(TypePath { ref path, .. }) = **ret_ty
             && let Some(PathSegment {
@@ -80,11 +80,11 @@ impl TypeParserWithContext<'_, '_, '_> {
             return parse_type_maybe_result(&mir, self.inner, self.context);
 
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
         }
 
         bail!("DartFn does not support return types except `DartFnFuture<T>` yet")
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 

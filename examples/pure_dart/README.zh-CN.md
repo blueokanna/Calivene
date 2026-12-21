@@ -29,13 +29,13 @@ dart --enable-vm-service=0 --no-dds run test
 cargo build --release --manifest-path rust/Cargo.toml --features internal_feature_for_testing
 ```
 
-[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的 `frb_example_pure_dart` 库，失败后再从当前工作目录下的 `rust/target/release/` 查找。如需优先使用自定义构建产物，可将 `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为动态库所在目录。如果内容哈希不匹配，请检查该目录，并使用当前绑定重新构建。
+[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的 `calivene_example_pure_dart` 库，失败后再从当前工作目录下的 `rust/target/release/` 查找。如需优先使用自定义构建产物，可将 `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为动态库所在目录。如果内容哈希不匹配，请检查该目录，并使用当前绑定重新构建。
 
 ## 修改 API 或测试用例
 
-[calivene.yaml](calivene.yaml) 启用了 `full_dep`、常量解析和生命周期支持。以加法函数为例，[生成的 Dart 代码](lib/src/rust/frb_generated.dart) 使用 CST 编码参数，调用专用的 FFI 函数，再用 DCO 解码结果。可与 [pure_dart_pde](../pure_dart_pde/README.zh-CN.md) 中的同一调用对照。
+[calivene.yaml](calivene.yaml) 启用了 `full_dep`、常量解析和生命周期支持。以加法函数为例，[生成的 Dart 代码](lib/src/rust/calivene_generated.dart) 使用 CST 编码参数，调用专用的 FFI 函数，再用 DCO 解码结果。可与 [pure_dart_pde](../pure_dart_pde/README.zh-CN.md) 中的同一调用对照。
 
-1. 在 [rust/src/api](rust/src/api) 或 [test/api](test/api) 中修改原始用例。如果改动影响自动生成的变体，请在**仓库根目录**通过 Bash 运行 `bash ./calivene_dev generate-internal-frb-example-pure-dart`。[用例生成器](../../tools/dev/lib/src/frb_example_pure_dart_generator/generator.dart) 会更新两个包和各自的测试入口。它需要 Dart 3.13 或更高的 3.x 版本，以及 `nightly-2025-02-01` 工具链的 rustfmt。
+1. 在 [rust/src/api](rust/src/api) 或 [test/api](test/api) 中修改原始用例。如果改动影响自动生成的变体，请在**仓库根目录**通过 Bash 运行 `bash ./calivene_dev generate-internal-calivene-example-pure-dart`。[用例生成器](../../tools/dev/lib/src/calivene_example_pure_dart_generator/generator.dart) 会更新两个包和各自的测试入口。它需要 Dart 3.13 或更高的 3.x 版本，以及 `nightly-2025-02-01` 工具链的 rustfmt。
 2. 如果从头生成绑定，请先生成 [native_symbol_prefix](../native_symbol_prefix/README.zh-CN.md) 的绑定。准备好 `cargo-expand`、rustfmt 和 LLVM/libclang 后，回到当前目录执行以下命令。仓库内的生成器会调用 `ffigen`，并通过 `build_runner` 生成 Freezed 和 JSON 模型代码。示例使用 Freezed 4，确保生成的构造器能在 Dart 3.13 及更高版本编译。
 
 ```sh
@@ -43,7 +43,7 @@ dart pub get
 cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
-重新运行测试。如果 PDE 包的 API 也有变化，请单独更新 [PDE 绑定](../pure_dart_pde/README.zh-CN.md)。[lib/src/rust](lib/src/rust)、[rust/src/frb_generated.rs](rust/src/frb_generated.rs) 和 [frb_generated.h](frb_generated.h) 由生成器维护。
+重新运行测试。如果 PDE 包的 API 也有变化，请单独更新 [PDE 绑定](../pure_dart_pde/README.zh-CN.md)。[lib/src/rust](lib/src/rust)、[rust/src/calivene_generated.rs](rust/src/calivene_generated.rs) 和 [calivene_generated.h](calivene_generated.h) 由生成器维护。
 
 ## 基准测试和浏览器测试
 
@@ -56,5 +56,5 @@ cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --feat
 在仓库根目录通过 Bash 执行 `bash ./calivene_dev test-dart-web --package examples/pure_dart`，即可运行[浏览器测试入口](test/dart_web_test_entrypoint.dart)。加上 `--wasm` 可将 Dart 编译为 Wasm。[Web 测试工具](../../tools/dev/lib/src/dart_web_test_utils/run_test.dart) 使用 `wasm-pack` 和安装了 `rust-src`、`wasm32-unknown-unknown` 目标的 Rust nightly 编译原生代码。可通过 `CALIVENE_WASM_TOOLCHAIN` 选择编译器。[CI](../../.github/workflows/ci.yaml) 根据 [Rust 锁文件](rust/Cargo.lock) 中的 `wasm-bindgen` 版本安装匹配的 `wasm-bindgen-cli`。
 
 <!--
-// FRB_INTERNAL_GENERATOR: {"skipPde":true}
+// CALIVENE_INTERNAL_GENERATOR: {"skipPde":true}
 -->

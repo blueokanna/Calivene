@@ -10,13 +10,13 @@ This include private functions, functions with `pub(crate)`, `pub(super)`, etc.
 ## Explicit ignore
 
 If it is public but still needs to be ignored,
-you can use the attribute `frb: ignore` to ignore it.
+you can use the attribute `calivene: ignore` to ignore it.
 For example:
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
-pub fn ignored_in_frb() {
-    println!("you should not see ignoredInFrb in dart side.");
+#[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
+pub fn ignored_in_calivene() {
+    println!("you should not see ignoredInCalivene in dart side.");
 }
 ```
 
@@ -26,11 +26,11 @@ This feature also supports methods. For example:
 struct RandomStruct;
 
 impl RandomStruct {
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
-    pub fn ignored_in_frb() {
-        println!("you should not see ignoredInFrb within RandomStruct in dart side.");
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
+    pub fn ignored_in_calivene() {
+        println!("you should not see ignoredInCalivene within RandomStruct in dart side.");
     }
 }
 ```
 
-Currently `frb: ignore` doesn't support enums yet - feel free to open an issue if your scenario needs it.
+Currently `calivene: ignore` doesn't support enums yet - feel free to open an issue if your scenario needs it.

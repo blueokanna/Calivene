@@ -1,6 +1,6 @@
 {
-    "name": "frb_example_rust_ui_counter",
-    "short_name": "frb_example_rust_ui_counter",
+    "name": "calivene_example_rust_ui_counter",
+    "short_name": "calivene_example_rust_ui_counter",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

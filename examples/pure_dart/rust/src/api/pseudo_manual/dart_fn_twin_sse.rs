@@ -1,8 +1,8 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `dart_fn.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `dart_fn.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
 use calivene::{DartFnFuture, DartOpaque};
 use std::net::Ipv4Addr;
@@ -11,19 +11,19 @@ pub struct DemoStructForRustCallDartTwinSse {
     pub name: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_simple_twin_sse(callback: impl Fn() -> DartFnFuture<()>) {
     println!("rust_call_dart_simple before");
     callback().await;
     println!("rust_call_dart_simple after");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_one_arg_twin_sse(callback: impl Fn(String) -> DartFnFuture<()>) {
     callback("a".to_owned()).await;
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_two_args_twin_sse(
     callback: impl Fn(String, DemoStructForRustCallDartTwinSse) -> DartFnFuture<()>,
 ) {
@@ -36,13 +36,13 @@ pub async fn rust_call_dart_two_args_twin_sse(
     .await;
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_return_twin_sse(callback: impl Fn() -> DartFnFuture<String>) {
     let result = callback().await;
     assert_eq!(&result, "a");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_loopback_twin_sse(
     callback: impl Fn(
         DemoStructForRustCallDartTwinSse,
@@ -52,7 +52,7 @@ pub async fn rust_call_dart_loopback_twin_sse(
     assert_eq!(&result.name, "a");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_with_dart_opaque_arg_twin_sse(
     input: DartOpaque,
     callback: impl Fn(DartOpaque) -> DartFnFuture<()>,
@@ -60,14 +60,14 @@ pub async fn rust_call_dart_with_dart_opaque_arg_twin_sse(
     callback(input).await
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_with_dart_opaque_result_twin_sse(
     callback: impl Fn() -> DartFnFuture<DartOpaque>,
 ) -> DartOpaque {
     callback().await
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_multi_times_twin_sse(
     callback: impl Fn() -> DartFnFuture<()>,
     num_times: i32,
@@ -77,7 +77,7 @@ pub async fn rust_call_dart_multi_times_twin_sse(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_return_result_twin_sse(
     callback: impl Fn(String) -> DartFnFuture<anyhow::Result<String>>,
     expect_output: Option<String>,
@@ -85,7 +85,7 @@ pub async fn rust_call_dart_return_result_twin_sse(
     assert_eq!(callback("hi".to_owned()).await.ok(), expect_output);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn rust_call_dart_using_ipv4_addr_twin_sse(
     callback: impl Fn(Ipv4Addr) -> DartFnFuture<Ipv4Addr>,
 ) {

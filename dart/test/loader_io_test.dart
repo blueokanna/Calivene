@@ -28,7 +28,7 @@ void main() {
 
   setUp(() {
     attempts.clear();
-    dir = Directory.systemTemp.createTempSync('frb_loader_test');
+    dir = Directory.systemTemp.createTempSync('calivene_loader_test');
     libPath = dir.uri.resolve('libfoo.so').toFilePath();
     File(libPath).createSync();
   });

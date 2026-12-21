@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `primitive_list_misc.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `primitive_list_misc.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
@@ -18,7 +18,7 @@ pub struct VecOfPrimitivePackTwinSync {
     pub bool_list: Vec<bool>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_vec_of_primitive_twin_sync(n: i32) -> VecOfPrimitivePackTwinSync {
     VecOfPrimitivePackTwinSync {
         int8list: vec![42i8; n as usize],
@@ -49,7 +49,7 @@ pub fn handle_vec_of_primitive_twin_sync(n: i32) -> VecOfPrimitivePackTwinSync {
 //     pub float64list: ZeroCopyBuffer<Vec<f64>>,
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn handle_zero_copy_vec_of_primitive_twin_sync(
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn handle_zero_copy_vec_of_primitive_twin_sync(
 //     n: i32,
 // ) -> ZeroCopyVecOfPrimitivePackTwinSync {
 //     ZeroCopyVecOfPrimitivePackTwinSync {

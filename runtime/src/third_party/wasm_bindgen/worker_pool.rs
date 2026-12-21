@@ -101,7 +101,7 @@ impl WorkerPool {
         let script = format!(
             "{worker_js_preamble}
             importScripts('{script_src}');
-            const FRB_ACTION_PANIC = 3;
+            const CALIVENE_ACTION_PANIC = 3;
             onmessage = event => {{
                 const [module, memory] = event.data;
                 const init = {wasm_bindgen_name}({{ module_or_path: module, memory }}).catch(err => {{
@@ -116,7 +116,7 @@ impl WorkerPool {
                     }} catch (err) {{
                         if (transfer[0] && typeof transfer[0].postMessage === 'function') {{
                             // panic
-                            transfer[0].postMessage([FRB_ACTION_PANIC, err.toString()])
+                            transfer[0].postMessage([CALIVENE_ACTION_PANIC, err.toString()])
                         }}
                         setTimeout(() => {{ throw err }})
                         postMessage(null)

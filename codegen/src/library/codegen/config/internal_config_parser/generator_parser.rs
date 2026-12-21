@@ -137,7 +137,7 @@ fn fallback_llvm_path() -> Vec<String> {
 
 fn compute_c_symbol_prefix(dart_root: &Path) -> anyhow::Result<String> {
     let package_name = get_dart_package_name(dart_root)?;
-    Ok(format!("frbgen_{package_name}_"))
+    Ok(format!("calivene_gen_{package_name}_"))
 }
 
 fn compute_default_external_library_loader(
@@ -260,7 +260,7 @@ mod tests {
 
         assert_eq!(
             compute_c_symbol_prefix(temp_dir.path())?,
-            "frbgen_bridge_package_"
+            "calivene_gen_bridge_package_"
         );
         Ok(())
     }

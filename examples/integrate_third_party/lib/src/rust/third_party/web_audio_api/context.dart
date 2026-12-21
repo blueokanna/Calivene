@@ -5,7 +5,7 @@
 
 import '../../api/media_element.dart';
 import '../../api/override_web_audio_api.dart';
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 import '../web_audio_api.dart';
 import 'media_streams.dart';
 import 'node.dart';
@@ -14,8 +14,8 @@ import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'context.freezed.dart';
 
 // These functions are ignored because they have generic arguments: `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data`, `decode_audio_data`, `decode_audio_data`, `decode_audio_data`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `AudioNodeId`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `assert_receiver_is_total_eq`, `clone`, `clone`, `drop`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `hash`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `AudioNodeId`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `drop`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `hash`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `base`
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<AudioContext>>
@@ -25,6 +25,15 @@ abstract class AudioContext
   /// the `AudioContext` passing the audio from the `AudioDestinationNode`
   /// to the audio subsystem.
   Future<double> baseLatency();
+
+  Future<MediaElementAudioSourceNode> createMediaElementSource(
+      {required MediaElement mediaElement});
+
+  Future<AudioBuffer> decodeAudioDataSync({required String inputPath});
+
+  static Future<AudioContext> tryNew({required AudioContextOptions options}) =>
+      RustLib.instance.api.webAudioApiContextAudioContextCaliveneOverrideTryNew(
+          options: options);
 
   /// Unset the callback to run when the audio sink has changed
   Future<void> clearOnsinkchange();
@@ -169,15 +178,6 @@ abstract class AudioContext
   /// Returns an `AudioDestinationNode` representing the final destination of all audio in the
   /// context. It can be thought of as the audio-rendering device.
   Future<AudioDestinationNode> destination();
-
-  Future<MediaElementAudioSourceNode> createMediaElementSource(
-      {required MediaElement mediaElement});
-
-  Future<AudioBuffer> decodeAudioDataSync({required String inputPath});
-
-  static Future<AudioContext> tryNew({required AudioContextOptions options}) =>
-      RustLib.instance.api
-          .webAudioApiContextAudioContextFrbOverrideTryNew(options: options);
 
   /// Returns the `AudioListener` which is used for 3D spatialization
   Future<AudioListener> listener();
@@ -525,7 +525,7 @@ abstract class OfflineAudioContext
   /// Returns the `AudioListener` which is used for 3D spatialization
   Future<AudioListener> listener();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
   /// Creates an `OfflineAudioContext` instance
   ///
   /// # Arguments

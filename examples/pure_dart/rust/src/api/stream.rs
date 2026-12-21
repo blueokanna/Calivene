@@ -1,17 +1,17 @@
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
-use crate::frb_generated::StreamSink;
-use crate::frb_generated::CALIVENE_HANDLER;
+use crate::calivene_generated::StreamSink;
+use crate::calivene_generated::CALIVENE_HANDLER;
 use anyhow::anyhow;
 use calivene::for_generated::BaseThreadPool;
 use calivene::transfer;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
 pub fn func_stream_return_error_twin_normal(_sink: StreamSink<String>) -> anyhow::Result<()> {
     Err(anyhow!("deliberate error"))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
 pub fn func_stream_return_panic_twin_normal(_sink: StreamSink<String>) -> anyhow::Result<()> {
     panic!("deliberate panic")
 }

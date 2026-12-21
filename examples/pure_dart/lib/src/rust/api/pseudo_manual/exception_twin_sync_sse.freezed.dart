@@ -211,7 +211,7 @@ return two(_that.message,_that.backtrace);case _:
 /// @nodoc
 
 
-class CustomEnumErrorTwinSyncSse_One extends CustomEnumErrorTwinSyncSse implements FrbBacktracedException {
+class CustomEnumErrorTwinSyncSse_One extends CustomEnumErrorTwinSyncSse implements CaliveneBacktracedException {
   const CustomEnumErrorTwinSyncSse_One({required this.message, required this.backtrace}): super._();
   
 
@@ -281,7 +281,7 @@ as String,
 /// @nodoc
 
 
-class CustomEnumErrorTwinSyncSse_Two extends CustomEnumErrorTwinSyncSse implements FrbBacktracedException {
+class CustomEnumErrorTwinSyncSse_Two extends CustomEnumErrorTwinSyncSse implements CaliveneBacktracedException {
   const CustomEnumErrorTwinSyncSse_Two({required this.message, required this.backtrace}): super._();
   
 
@@ -547,7 +547,7 @@ return error1(_that.e,_that.backtrace);case _:
 /// @nodoc
 
 
-class CustomErrorTwinSyncSse_Error0 extends CustomErrorTwinSyncSse implements FrbBacktracedException {
+class CustomErrorTwinSyncSse_Error0 extends CustomErrorTwinSyncSse implements CaliveneBacktracedException {
   const CustomErrorTwinSyncSse_Error0({required this.e, required this.backtrace}): super._();
   
 
@@ -617,7 +617,7 @@ as String,
 /// @nodoc
 
 
-class CustomErrorTwinSyncSse_Error1 extends CustomErrorTwinSyncSse implements FrbBacktracedException {
+class CustomErrorTwinSyncSse_Error1 extends CustomErrorTwinSyncSse implements CaliveneBacktracedException {
   const CustomErrorTwinSyncSse_Error1({required this.e, required this.backtrace}): super._();
   
 

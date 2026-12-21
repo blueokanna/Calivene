@@ -9,7 +9,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-Write-Information "[frb-windows-upload] Expanding uploaded worktree" -InformationAction Continue
+Write-Information "[calivene-windows-upload] Expanding uploaded worktree" -InformationAction Continue
 
 if (-not (Test-Path -LiteralPath $ZipPath)) {
     throw "Upload archive does not exist: $ZipPath"
@@ -28,4 +28,4 @@ New-Item -ItemType Directory -Path $Destination -Force | Out-Null
 Expand-Archive -LiteralPath $ZipPath -DestinationPath $Destination -Force
 Remove-Item -LiteralPath $ZipPath -Force
 
-Write-Information "[frb-windows-upload] Worktree ready at $Destination" -InformationAction Continue
+Write-Information "[calivene-windows-upload] Worktree ready at $Destination" -InformationAction Continue

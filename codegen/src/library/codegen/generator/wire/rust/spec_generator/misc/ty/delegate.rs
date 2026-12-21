@@ -20,15 +20,15 @@ impl WireRustGeneratorMiscTrait for DelegateWireRustGenerator<'_> {
     }
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn wrapper_struct_name(&self) -> Option<String> {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         match &self.mir {
             MirTypeDelegate::PrimitiveEnum(enu) => {
                 WireRustGenerator::new(enu.mir.clone(), self.context).wrapper_struct_name()
             }
             MirTypeDelegate::CustomSerDes(inner) => Some(format!(
-                "FrbWrapper<{}>",
+                "CaliveneWrapper<{}>",
                 inner.info.cleared_rust_api_type()
             )),
             _ => None,

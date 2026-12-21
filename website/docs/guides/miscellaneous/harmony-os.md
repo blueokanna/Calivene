@@ -235,9 +235,9 @@ If your fork supplies neither target information nor the OHOS compiler, or
 cannot package bundled code assets, use CargoKit.
 
 For a hook with an explicit `ohos` target and no compiler metadata, set
-`NIX_FRB_OHOS_SDK_HOME` to the native SDK directory. The Flutter hook runner
+`NIX_CALIVENE_OHOS_SDK_HOME` to the native SDK directory. The Flutter hook runner
 filters ordinary environment variables. To override the Rust version pinned
-in `rust-toolchain.toml`, set `NIX_FRB_RUSTUP_TOOLCHAIN` to an installed
+in `rust-toolchain.toml`, set `NIX_CALIVENE_RUSTUP_TOOLCHAIN` to an installed
 toolchain such as `stable` with the selected OHOS targets installed.
 
 ## Building and inspecting an unsigned HAP
@@ -287,7 +287,7 @@ mkdir -p build/ohos/inspect
   cd build/ohos/inspect || exit 1
   jar xf "$hap" "$lib" &&
     "$OHOS_SDK_HOME/llvm/bin/llvm-readelf" -h --dyn-syms --wide "$lib" |
-    grep -E 'Machine:|frb_get_rust_content_hash|frb_pde_ffi_dispatcher_primary'
+    grep -E 'Machine:|calivene_get_rust_content_hash|calivene_pde_ffi_dispatcher_primary'
 )
 ```
 
@@ -333,7 +333,7 @@ When more than one device is connected, select one explicitly:
   --device-id DEVICE_UDID
 ```
 
-The dedicated entrypoint emits `FRB_OHOS_SMOKE_RESULT=PASS` after completing a
+The dedicated entrypoint emits `CALIVENE_OHOS_SMOKE_RESULT=PASS` after completing a
 synchronous Dart-to-Rust string call. For a broader device test fixture, pass
 its deterministic marker with `--expected-log`. The command also checks that
 `--bundle` matches the HAP metadata before installation. Logs are saved under
@@ -350,10 +350,10 @@ or generated signing configuration.
 
 The build gate defaults to `ohos-arm64` and checks the matching `arm64-v8a`
 Rust library. To build another supported target, set
-`FRB_OHOS_TARGET_PLATFORM` before running the repository build command:
+`CALIVENE_OHOS_TARGET_PLATFORM` before running the repository build command:
 
 ```shell
-FRB_OHOS_TARGET_PLATFORM=ohos-x64 ./calivene_dev build-flutter \
+CALIVENE_OHOS_TARGET_PLATFORM=ohos-x64 ./calivene_dev build-flutter \
   --package examples/flutter_via_create \
   --target ohos
 ```
@@ -361,11 +361,11 @@ FRB_OHOS_TARGET_PLATFORM=ohos-x64 ./calivene_dev build-flutter \
 The gate checks the selected ABI and rejects `ohos-arm` before Flutter starts.
 
 The build gate uses release mode by default. To validate the same packaging
-checks against a different Flutter mode, set `FRB_OHOS_BUILD_MODE` to `debug`,
+checks against a different Flutter mode, set `CALIVENE_OHOS_BUILD_MODE` to `debug`,
 `profile`, or `release`:
 
 ```shell
-FRB_OHOS_BUILD_MODE=profile ./calivene_dev build-flutter \
+CALIVENE_OHOS_BUILD_MODE=profile ./calivene_dev build-flutter \
   --package examples/flutter_via_create \
   --target ohos
 ```

@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 
@@ -21,13 +21,15 @@ NonCloneDataTwinNormal syncCreateNonCloneTwinNormal() =>
     RustLib.instance.api.crateApiRustOpaqueSyncSyncCreateNonCloneTwinNormal();
 
 /// Structure for testing the sync-mode RustOpaque code generator.
-/// FrbOpaqueSyncReturn must be only return type.
-/// FrbOpaqueSyncReturn must be without wrapper like Option<> Vec<> etc.
-FrbOpaqueSyncReturnTwinNormal frbSyncGeneratorTestTwinNormal() =>
-    RustLib.instance.api.crateApiRustOpaqueSyncFrbSyncGeneratorTestTwinNormal();
+/// CaliveneOpaqueSyncReturn must be only return type.
+/// CaliveneOpaqueSyncReturn must be without wrapper like Option<> Vec<> etc.
+CaliveneOpaqueSyncReturnTwinNormal caliveneSyncGeneratorTestTwinNormal() =>
+    RustLib.instance.api
+        .crateApiRustOpaqueSyncCaliveneSyncGeneratorTestTwinNormal();
 
-// Rust type: RustOpaqueMoi<FrbOpaqueSyncReturnTwinNormal>
-abstract class FrbOpaqueSyncReturnTwinNormal implements RustOpaqueInterface {}
+// Rust type: RustOpaqueMoi<CaliveneOpaqueSyncReturnTwinNormal>
+abstract class CaliveneOpaqueSyncReturnTwinNormal
+    implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueMoi<HideDataAnotherTwinNormal>
 abstract class HideDataAnotherTwinNormal implements RustOpaqueInterface {}

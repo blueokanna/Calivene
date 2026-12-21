@@ -28,11 +28,11 @@ impl BaseCodecEntrypointTrait<WireDartGeneratorContext<'_>, WireDartCodecOutputS
 }
 
 impl WireDartCodecEntrypointTrait<'_> for DcoWireDartCodecEntrypoint {
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn generate_dart2rust_inner_func_stmt(&self, _func: &MirFunc, _wire_func_name: &str) -> String {
         unreachable!()
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 }
 
 #[cfg(test)]

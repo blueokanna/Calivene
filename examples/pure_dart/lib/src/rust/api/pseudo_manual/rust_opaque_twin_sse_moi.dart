@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:collection/collection.dart';
@@ -95,18 +95,17 @@ Future<String> unwrapRustOpaqueTwinSseMoi({
     );
 
 /// Function to check the code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-Future<FrbOpaqueReturnTwinSseMoi> frbGeneratorTestTwinSseMoi() => RustLib
-    .instance
-    .api
-    .crateApiPseudoManualRustOpaqueTwinSseMoiFrbGeneratorTestTwinSseMoi();
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+Future<CaliveneOpaqueReturnTwinSseMoi>
+caliveneGeneratorTestTwinSseMoi() => RustLib.instance.api
+    .crateApiPseudoManualRustOpaqueTwinSseMoiCaliveneGeneratorTestTwinSseMoi();
 
 // Rust type: RustOpaqueMoi<Box < dyn DartDebugTwinSseMoi >>
 abstract class BoxDartDebugTwinSseMoi implements RustOpaqueInterface {}
 
-// Rust type: RustOpaqueMoi<FrbOpaqueReturnTwinSseMoi>
-abstract class FrbOpaqueReturnTwinSseMoi implements RustOpaqueInterface {}
+// Rust type: RustOpaqueMoi<CaliveneOpaqueReturnTwinSseMoi>
+abstract class CaliveneOpaqueReturnTwinSseMoi implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueMoi<HideDataTwinSseMoi>
 abstract class HideDataTwinSseMoi implements RustOpaqueInterface {}

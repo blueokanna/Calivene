@@ -125,9 +125,9 @@ impl WireDartCodecCstGeneratorEncoderTrait for BoxedWireDartCodecCstGenerator<'_
 }
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 fn is_empty_struct(ty: &BoxedWireDartCodecCstGenerator) -> bool {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     if let StructRef(s) = ty.mir.inner.as_ref() {
         s.get(ty.context.mir_pack).fields.is_empty()
     } else {

@@ -41,7 +41,7 @@ void main() {
 
   test('OHOS HAP output is normalized for artifact copying', () {
     final temporaryDirectory = Directory.systemTemp.createTempSync(
-      'frb_ohos_hap_normalize_test_',
+      'calivene_ohos_hap_normalize_test_',
     );
     try {
       final entryBuild = Directory(
@@ -122,7 +122,7 @@ crate-type = ["cdylib"]
 
   test('OHOS HAP backup restores the previous output after failure', () {
     final temporaryDirectory = Directory.systemTemp.createTempSync(
-      'frb_ohos_hap_backup_test_',
+      'calivene_ohos_hap_backup_test_',
     );
     try {
       final output = Directory('${temporaryDirectory.path}/hap')..createSync();
@@ -149,7 +149,7 @@ crate-type = ["cdylib"]
 
   test('OHOS HAP backup removes failed first-build output', () {
     final temporaryDirectory = Directory.systemTemp.createTempSync(
-      'frb_ohos_hap_first_build_test_',
+      'calivene_ohos_hap_first_build_test_',
     );
     try {
       final output = Directory('${temporaryDirectory.path}/hap');
@@ -168,7 +168,7 @@ crate-type = ["cdylib"]
 
   test('OHOS HAP backup covers all supported output locations', () {
     final temporaryDirectory = Directory.systemTemp.createTempSync(
-      'frb_ohos_hap_multi_backup_test_',
+      'calivene_ohos_hap_multi_backup_test_',
     );
     try {
       final firstOutput = Directory('${temporaryDirectory.path}/flutter/hap')

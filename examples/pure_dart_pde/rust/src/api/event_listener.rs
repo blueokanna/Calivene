@@ -1,10 +1,10 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
 // event listener test
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use lazy_static::lazy_static;
 use std::sync::Mutex;
@@ -13,7 +13,10 @@ lazy_static! {
     static ref EVENTS: Mutex<Option<StreamSink<EventTwinNormal>>> = Default::default();
 }
 
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = r#"calivene: dart_metadata = ("freezed")"#)
+)]
 #[derive(Clone)]
 pub struct EventTwinNormal {
     pub address: String,
@@ -26,7 +29,7 @@ impl EventTwinNormal {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
 pub fn register_event_listener_twin_normal(listener: StreamSink<EventTwinNormal>) -> Result<()> {
     match EVENTS.lock() {
         Ok(mut guard) => {
@@ -61,9 +64,9 @@ pub fn try_create_event_twin_normal(address: String, payload: String) -> Result<
     Ok(sink.add(EventTwinNormal { address, payload }).is_ok())
 }
 
-// FRB_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_START
+// CALIVENE_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_START
 // #1836
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn create_event_sync_twin_normal(address: String, payload: String) {
     if let Ok(mut guard) = EVENTS.lock() {
         if let Some(sink) = guard.as_mut() {
@@ -73,4 +76,4 @@ pub fn create_event_sync_twin_normal(address: String, payload: String) {
         }
     }
 }
-// FRB_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_END
+// CALIVENE_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_END

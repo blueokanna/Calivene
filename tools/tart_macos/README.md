@@ -16,15 +16,15 @@ packer fmt -check .
 packer init .
 ```
 
-The [template](packer/frb-tart-base.pkr.hcl) requires the Tart plugin `>= 1.20.0` and requests 4 CPUs, 16 GB of memory and a 140 GB virtual disk. `packer init` downloads plugins. Check free space on the actual Tart storage volume. APFS clones share blocks initially, but caches, simulator data and builds grow independently. Use `df` to check available space because `du` can count shared data repeatedly.
+The [template](packer/calivene-tart-base.pkr.hcl) requires the Tart plugin `>= 1.20.0` and requests 4 CPUs, 16 GB of memory and a 140 GB virtual disk. `packer init` downloads plugins. Check free space on the actual Tart storage volume. APFS clones share blocks initially, but caches, simulator data and builds grow independently. Use `df` to check available space because `du` can count shared data repeatedly.
 
 - Use a trusted, versioned OCI image and record its digest and the provisioning revision. A tag can move. The examples use `ghcr.io/cirruslabs/macos-sonoma-xcode:16.1`.
-- The template uses the image's default `admin` SSH credentials. Keep guests on an isolated network. The [provision script](packer/scripts/provision-frb-tart-base.sh) needs sudo, Xcode, `xcrun`, Git, curl, Python 3, an existing Flutter Git checkout at `~/flutter` and Homebrew if CocoaPods is missing. It accepts the Xcode license and runs first-launch setup.
+- The template uses the image's default `admin` SSH credentials. Keep guests on an isolated network. The [provision script](packer/scripts/provision-calivene-tart-base.sh) needs sudo, Xcode, `xcrun`, Git, curl, Python 3, an existing Flutter Git checkout at `~/flutter` and Homebrew if CocoaPods is missing. It accepts the Xcode license and runs first-launch setup.
 - Provisioning selects Flutter 3.50.0, installs Rust 1.93.1, adds both iOS simulator targets to the pinned and stable toolchains, caches iOS and macOS artifacts and disables Spotlight indexing. Compare version changes with [CI](../../.github/workflows/ci.yaml) and the [devcontainer](../../.devcontainer/Dockerfile). The script expects `stable-aarch64-apple-darwin` to be available when adding targets.
 
 ## Build one candidate
 
-Check `tart list` for name conflicts first. The default `target_vm` is `frb-tart-base-candidate`. Choose an unused name with `-var 'target_vm=…'` if necessary and substitute it below. Choose **one** source path.
+Check `tart list` for name conflicts first. The default `target_vm` is `calivene-tart-base-candidate`. Choose an unused name with `-var 'target_vm=…'` if necessary and substitute it below. Choose **one** source path.
 
 ### Direct download from GHCR
 
@@ -74,7 +74,7 @@ On the host, confirm that the candidate is stopped and the probe name is free. `
 
 ```bash
 tart list
-tart clone frb-tart-base-candidate frb-tart-probe && tart run frb-tart-probe
+tart clone calivene-tart-base-candidate calivene-tart-probe && tart run calivene-tart-probe
 ```
 
 Open Terminal **inside the probe**. Check the versions against the build settings. Both target lists should include `aarch64-apple-ios-sim` and `x86_64-apple-ios`.
@@ -96,20 +96,20 @@ Provisioning does not install a specific simulator runtime. Confirm the Xcode ve
 
 ## Promote and use the base
 
-Shut down the probe, or run `tart stop frb-tart-probe` from another host terminal. Only delete the probe with `tart delete frb-tart-probe` after confirming its name and saving any results.
+Shut down the probe, or run `tart stop calivene-tart-probe` from another host terminal. Only delete the probe with `tart delete calivene-tart-probe` after confirming its name and saving any results.
 
-After verification, clone the stopped candidate under the base name on the host. If `frb-tart-base` already exists, keep it for rollback and set `base` to a new versioned name.
+After verification, clone the stopped candidate under the base name on the host. If `calivene-tart-base` already exists, keep it for rollback and set `base` to a new versioned name.
 
 ```bash
-base=frb-tart-base
-tart clone frb-tart-base-candidate "$base"
+base=calivene-tart-base
+tart clone calivene-tart-base-candidate "$base"
 ```
 
 For each worktree, use the verified base name and an unused VM name. If you already have a prepared base, start here and set `base` to its name.
 
 ```bash
-tart clone "${base:-frb-tart-base}" frb-tart-worktree-1 &&
-  tart run frb-tart-worktree-1
+tart clone "${base:-calivene-tart-base}" calivene-tart-worktree-1 &&
+  tart run calivene-tart-worktree-1
 ```
 
 Create a separate Calivene checkout in the worktree VM. Packer does not transfer source files. From that checkout's root, run a [macOS integration test](../../examples/flutter_via_create/integration_test/simple_test.dart) or use the [simulator lookup script](../find_ios_simulator_udid.py) to select an installed device for iOS.
@@ -126,4 +126,4 @@ udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 16 Pro Simulator (18.1)'
   bash ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args "--device-id $udid"
 ```
 
-Use the [manual test plan](../manual_tests/frb-local-tart-apple-dev-env.md) for expected results and evidence. Its separate VM management helper is outside this checkout. The commands here use Tart directly.
+Use the [manual test plan](../manual_tests/calivene-local-tart-apple-dev-env.md) for expected results and evidence. Its separate VM management helper is outside this checkout. The commands here use Tart directly.

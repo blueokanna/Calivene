@@ -5,8 +5,8 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
+import '../calivene_generated.dart';
 import '../deliberate_name_conflict.dart';
-import '../frb_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 

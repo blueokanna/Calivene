@@ -23,10 +23,10 @@ impl Config {
         if let Some(config) = Self::from_pubspec_yaml(PUBSPEC_LOCATION)? {
             return Ok(Some(config));
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
         }
         Ok(None)
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 
     fn from_config_files() -> anyhow::Result<Option<Self>> {

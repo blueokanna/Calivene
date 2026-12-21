@@ -4,15 +4,15 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../api/override_web_audio_api.dart';
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 import '../web_audio_api.dart';
 import 'media_streams.dart';
 import 'package:calivene/calivene_for_generated.dart';
 import 'worklet.dart';
 
 // These functions are ignored because they have generic arguments: `connect`, `connect`, `connect`, `set_onended`, `set_onended`, `set_onended`, `set_onended`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `IIRFilterOptions`, `MediaElementAudioSourceOptions`, `MediaStreamAudioSourceOptions`, `MediaStreamRenderer`, `MediaStreamTrackAudioSourceOptions`, `ScriptProcessorOptions`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `process`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `IIRFilterOptions`, `MediaElementAudioSourceOptions`, `MediaStreamAudioSourceOptions`, `MediaStreamRenderer`, `MediaStreamTrackAudioSourceOptions`, `ScriptProcessorOptions`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `process`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `connect_from_output_to_input`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `context`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output_to_input`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest_from_output`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `disconnect_dest`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count_mode`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_count`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_channel_interpretation`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`, `set_onprocessorerror`
 // These functions are ignored (category: IgnoreBecauseNotAllowedOwner): `channel_count_mode`, `channel_count`, `channel_interpretation`, `clear_onprocessorerror`, `disconnect_output`, `disconnect`
 
@@ -23,6 +23,12 @@ abstract class AnalyserNode
         AnalyserNodeExt,
         AnalyserNodeMiscExt,
         AudioNode {
+  Future<void> connect({required AudioNode dest});
+
+  Future<Uint8List> getByteTimeDomainData({required int len});
+
+  Future<Float32List> getFloatTimeDomainData({required int len});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -57,12 +63,6 @@ abstract class AnalyserNode
   ///
   /// This method may panic if the lock to the inner analyser is poisoned
   Future<int> fftSize();
-
-  Future<void> connect({required AudioNode dest});
-
-  Future<Uint8List> getByteTimeDomainData({required int len});
-
-  Future<Float32List> getFloatTimeDomainData({required int len});
 
   /// Number of bins in the FFT results, is half the FFT size
   ///
@@ -145,6 +145,10 @@ abstract class AudioBufferSourceNode
         AudioBufferSourceNodeScheduledSourceNodeMiscExt,
         AudioNode,
         AudioScheduledSourceNode {
+  Future<void> connect({required AudioNode dest});
+
+  Future<void> setBuffer({required AudioBuffer audioBuffer});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -187,10 +191,6 @@ abstract class AudioBufferSourceNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
-
-  Future<void> setBuffer({required AudioBuffer audioBuffer});
 
   /// Defines if the playback the [`AudioBuffer`] should be looped
   Future<bool> loop();
@@ -264,6 +264,8 @@ abstract class AudioBufferSourceNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<AudioDestinationNode>>
 abstract class AudioDestinationNode
     implements RustOpaqueInterface, AudioDestinationNodeExt, AudioNode {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -292,8 +294,6 @@ abstract class AudioDestinationNode
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
 
-  Future<void> connect({required AudioNode dest});
-
   /// The maximum number of channels that the channelCount attribute can be set to (the max
   /// number of channels that the hardware is capable of supporting).
   /// <https://www.w3.org/TR/webaudio/#dom-audiodestinationnode-maxchannelcount>
@@ -312,6 +312,8 @@ abstract class AudioDestinationNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<BiquadFilterNode>>
 abstract class BiquadFilterNode
     implements RustOpaqueInterface, AudioNode, BiquadFilterNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -342,8 +344,6 @@ abstract class BiquadFilterNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   /// Returns the frequency audio parameter
   AudioParam get frequency;
@@ -383,6 +383,8 @@ abstract class ChannelConfig implements RustOpaqueInterface {
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<ChannelMergerNode>>
 abstract class ChannelMergerNode
     implements RustOpaqueInterface, AudioNode, ChannelMergerNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -410,8 +412,6 @@ abstract class ChannelMergerNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -426,6 +426,8 @@ abstract class ChannelMergerNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<ChannelSplitterNode>>
 abstract class ChannelSplitterNode
     implements RustOpaqueInterface, AudioNode, ChannelSplitterNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -453,8 +455,6 @@ abstract class ChannelSplitterNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -474,6 +474,8 @@ abstract class ConstantSourceNode
         AudioScheduledSourceNode,
         ConstantSourceNodeExt,
         ConstantSourceNodeScheduledSourceNodeMiscExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -505,8 +507,6 @@ abstract class ConstantSourceNode
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
 
-  Future<void> connect({required AudioNode dest});
-
   Future<int> numberOfInputs();
 
   Future<int> numberOfOutputs();
@@ -536,6 +536,8 @@ abstract class ConstantSourceNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<ConvolverNode>>
 abstract class ConvolverNode
     implements RustOpaqueInterface, AudioNode, ConvolverNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -568,8 +570,6 @@ abstract class ConvolverNode
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
 
-  Future<void> connect({required AudioNode dest});
-
   /// Denotes if the response buffer will be scaled with an equal-power normalization
   Future<bool> normalize();
 
@@ -597,6 +597,8 @@ abstract class ConvolverNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<DelayNode>>
 abstract class DelayNode
     implements RustOpaqueInterface, AudioNode, DelayNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -628,8 +630,6 @@ abstract class DelayNode
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
 
-  Future<void> connect({required AudioNode dest});
-
   Future<int> numberOfInputs();
 
   Future<int> numberOfOutputs();
@@ -644,6 +644,8 @@ abstract class DelayNode
 abstract class DynamicsCompressorNode
     implements RustOpaqueInterface, AudioNode, DynamicsCompressorNodeExt {
   AudioParam get attack;
+
+  Future<void> connect({required AudioNode dest});
 
   Future<void> channelConfig();
 
@@ -672,8 +674,6 @@ abstract class DynamicsCompressorNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   AudioParam get knee;
 
@@ -697,6 +697,8 @@ abstract class DynamicsCompressorNode
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<GainNode>>
 abstract class GainNode implements RustOpaqueInterface, AudioNode, GainNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -724,8 +726,6 @@ abstract class GainNode implements RustOpaqueInterface, AudioNode, GainNodeExt {
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   /// Returns the gain `AudioParam`.
   ///
@@ -749,6 +749,8 @@ abstract class GainNode implements RustOpaqueInterface, AudioNode, GainNodeExt {
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<IIRFilterNode>>
 abstract class IirFilterNode
     implements RustOpaqueInterface, AudioNode, IIRFilterNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -776,8 +778,6 @@ abstract class IirFilterNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -792,6 +792,8 @@ abstract class IirFilterNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<MediaElementAudioSourceNode>>
 abstract class MediaElementAudioSourceNode
     implements RustOpaqueInterface, AudioNode, MediaElementAudioSourceNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -819,8 +821,6 @@ abstract class MediaElementAudioSourceNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -839,6 +839,10 @@ abstract class MediaStreamAudioDestinationNode
         AudioNode,
         MediaStreamAudioDestinationNodeExt,
         MediaStreamAudioDestinationNodeMiscExt {
+  Future<void> connect({required AudioNode dest});
+
+  Future<MediaStream> stream();
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -866,10 +870,6 @@ abstract class MediaStreamAudioDestinationNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
-
-  Future<MediaStream> stream();
 
   Future<int> numberOfInputs();
 
@@ -884,6 +884,8 @@ abstract class MediaStreamAudioDestinationNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<MediaStreamAudioSourceNode>>
 abstract class MediaStreamAudioSourceNode
     implements RustOpaqueInterface, AudioNode, MediaStreamAudioSourceNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -911,8 +913,6 @@ abstract class MediaStreamAudioSourceNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -930,6 +930,8 @@ abstract class MediaStreamTrackAudioSourceNode
         RustOpaqueInterface,
         AudioNode,
         MediaStreamTrackAudioSourceNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -957,8 +959,6 @@ abstract class MediaStreamTrackAudioSourceNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -978,6 +978,8 @@ abstract class OscillatorNode
         AudioScheduledSourceNode,
         OscillatorNodeExt,
         OscillatorNodeScheduledSourceNodeMiscExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -1016,8 +1018,6 @@ abstract class OscillatorNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   /// A-rate [`AudioParam`] that defines the fundamental frequency of the
   /// oscillator, expressed in Hz
@@ -1070,6 +1070,8 @@ abstract class OscillatorNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<PannerNode>>
 abstract class PannerNode
     implements RustOpaqueInterface, AudioNode, PannerNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -1105,8 +1107,6 @@ abstract class PannerNode
   Future<void> disconnectOutput({required int output});
 
   Future<DistanceModelType> distanceModel();
-
-  Future<void> connect({required AudioNode dest});
 
   Future<double> maxDistance();
 
@@ -1189,6 +1189,11 @@ abstract class ScriptProcessorNode
         ScriptProcessorNodeMiscExt {
   Future<int> bufferSize();
 
+  Future<void> connect({required AudioNode dest});
+
+  Future<void> setOnaudioprocess(
+      {required FutureOr<void> Function(AudioProcessingEvent) callback});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -1220,11 +1225,6 @@ abstract class ScriptProcessorNode
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
 
-  Future<void> connect({required AudioNode dest});
-
-  Future<void> setOnaudioprocess(
-      {required FutureOr<void> Function(AudioProcessingEvent) callback});
-
   Future<int> numberOfInputs();
 
   Future<int> numberOfOutputs();
@@ -1238,6 +1238,8 @@ abstract class ScriptProcessorNode
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<StereoPannerNode>>
 abstract class StereoPannerNode
     implements RustOpaqueInterface, AudioNode, StereoPannerNodeExt {
+  Future<void> connect({required AudioNode dest});
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -1265,8 +1267,6 @@ abstract class StereoPannerNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
 
   Future<int> numberOfInputs();
 
@@ -1288,6 +1288,10 @@ abstract class WaveShaperNode
         AudioNode,
         WaveShaperNodeExt,
         WaveShaperNodeMiscExt {
+  Future<void> connect({required AudioNode dest});
+
+  Future<Float32List?> curve();
+
   Future<void> channelConfig();
 
   /// Represents an integer used to determine how many channels are used when up-mixing and
@@ -1315,10 +1319,6 @@ abstract class WaveShaperNode
   /// This function will panic when
   /// - if the output port is out of bounds for this node
   Future<void> disconnectOutput({required int output});
-
-  Future<void> connect({required AudioNode dest});
-
-  Future<Float32List?> curve();
 
   Future<int> numberOfInputs();
 

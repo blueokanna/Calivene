@@ -9,12 +9,12 @@ import 'dart:typed_data';
 
 import 'package:benchmark_harness/benchmark_harness.dart';
 import 'package:calivene/calivene.dart';
-import 'package:frb_example_pure_dart/src/rust/api/benchmark_misc.dart';
-import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api.dart';
-import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api_twin_sync.dart';
-import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api_twin_sync_sse.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.io.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/benchmark_misc.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api_twin_sync.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/pseudo_manual/benchmark_api_twin_sync_sse.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.io.dart';
 
 import 'benchmark_utils.dart';
 import 'protobuf_for_benchmark/protobuf_for_benchmark.pb.dart';
@@ -33,42 +33,42 @@ List<MaybeAsyncBenchmarkBase> createBenchmarks({
     Base64Encode_Na_Sync_Benchmark(len: 0, emitter: emitter),
     Base64Encode_Na_Sync_Benchmark(len: 10, emitter: emitter),
     Base64Encode_Na_Sync_Benchmark(len: 100, emitter: emitter),
-    VoidFunction_Frb_Async_Benchmark(emitter: emitter),
-    VoidFunction_Frb_Sync_Benchmark(emitter: emitter),
-    VoidFunction_FrbSse_Sync_Benchmark(emitter: emitter),
-    VoidFunction_FrbCstSse_Sync_Benchmark(emitter: emitter),
+    VoidFunction_Calivene_Async_Benchmark(emitter: emitter),
+    VoidFunction_Calivene_Sync_Benchmark(emitter: emitter),
+    VoidFunction_CaliveneSse_Sync_Benchmark(emitter: emitter),
+    VoidFunction_CaliveneCstSse_Sync_Benchmark(emitter: emitter),
     VoidFunction_Raw_Sync_Benchmark(emitter: emitter),
     VoidFunction_Raw_Async_Benchmark(emitter: emitter),
-    Bytes_Frb_Input_Async_Benchmark(len: 0, emitter: emitter),
-    Bytes_Frb_Input_Async_Benchmark(len: 10000, emitter: emitter),
-    Bytes_Frb_Input_Async_Benchmark(len: 1000000, emitter: emitter),
-    Bytes_Frb_Input_Sync_Benchmark(len: 0, emitter: emitter),
-    Bytes_Frb_Input_Sync_Benchmark(len: 10000, emitter: emitter),
-    Bytes_Frb_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
+    Bytes_Calivene_Input_Async_Benchmark(len: 0, emitter: emitter),
+    Bytes_Calivene_Input_Async_Benchmark(len: 10000, emitter: emitter),
+    Bytes_Calivene_Input_Async_Benchmark(len: 1000000, emitter: emitter),
+    Bytes_Calivene_Input_Sync_Benchmark(len: 0, emitter: emitter),
+    Bytes_Calivene_Input_Sync_Benchmark(len: 10000, emitter: emitter),
+    Bytes_Calivene_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
     Bytes_Raw_Input_Sync_Benchmark(len: 0, emitter: emitter),
     Bytes_Raw_Input_Sync_Benchmark(len: 10000, emitter: emitter),
     Bytes_Raw_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
-    Bytes_Frb_Output_Async_Benchmark(len: 0, emitter: emitter),
-    Bytes_Frb_Output_Async_Benchmark(len: 10000, emitter: emitter),
-    Bytes_Frb_Output_Async_Benchmark(len: 1000000, emitter: emitter),
-    Bytes_Frb_Output_Sync_Benchmark(len: 0, emitter: emitter),
-    Bytes_Frb_Output_Sync_Benchmark(len: 10000, emitter: emitter),
-    Bytes_Frb_Output_Sync_Benchmark(len: 1000000, emitter: emitter),
+    Bytes_Calivene_Output_Async_Benchmark(len: 0, emitter: emitter),
+    Bytes_Calivene_Output_Async_Benchmark(len: 10000, emitter: emitter),
+    Bytes_Calivene_Output_Async_Benchmark(len: 1000000, emitter: emitter),
+    Bytes_Calivene_Output_Sync_Benchmark(len: 0, emitter: emitter),
+    Bytes_Calivene_Output_Sync_Benchmark(len: 10000, emitter: emitter),
+    Bytes_Calivene_Output_Sync_Benchmark(len: 1000000, emitter: emitter),
     Bytes_Raw_Output_Async_Benchmark(len: 0, emitter: emitter),
     Bytes_Raw_Output_Async_Benchmark(len: 10000, emitter: emitter),
     Bytes_Raw_Output_Async_Benchmark(len: 1000000, emitter: emitter),
-    BinaryTree_Frb_Input_Sync_Benchmark(depth: 0, emitter: emitter),
-    BinaryTree_Frb_Input_Sync_Benchmark(depth: 5, emitter: emitter),
-    BinaryTree_Frb_Input_Sync_Benchmark(depth: 10, emitter: emitter),
-    BinaryTree_Frb_Output_Sync_Benchmark(depth: 0, emitter: emitter),
-    BinaryTree_Frb_Output_Sync_Benchmark(depth: 5, emitter: emitter),
-    BinaryTree_Frb_Output_Sync_Benchmark(depth: 10, emitter: emitter),
-    BinaryTree_FrbSse_Input_Sync_Benchmark(depth: 0, emitter: emitter),
-    BinaryTree_FrbSse_Input_Sync_Benchmark(depth: 5, emitter: emitter),
-    BinaryTree_FrbSse_Input_Sync_Benchmark(depth: 10, emitter: emitter),
-    BinaryTree_FrbSse_Output_Sync_Benchmark(depth: 0, emitter: emitter),
-    BinaryTree_FrbSse_Output_Sync_Benchmark(depth: 5, emitter: emitter),
-    BinaryTree_FrbSse_Output_Sync_Benchmark(depth: 10, emitter: emitter),
+    BinaryTree_Calivene_Input_Sync_Benchmark(depth: 0, emitter: emitter),
+    BinaryTree_Calivene_Input_Sync_Benchmark(depth: 5, emitter: emitter),
+    BinaryTree_Calivene_Input_Sync_Benchmark(depth: 10, emitter: emitter),
+    BinaryTree_Calivene_Output_Sync_Benchmark(depth: 0, emitter: emitter),
+    BinaryTree_Calivene_Output_Sync_Benchmark(depth: 5, emitter: emitter),
+    BinaryTree_Calivene_Output_Sync_Benchmark(depth: 10, emitter: emitter),
+    BinaryTree_CaliveneSse_Input_Sync_Benchmark(depth: 0, emitter: emitter),
+    BinaryTree_CaliveneSse_Input_Sync_Benchmark(depth: 5, emitter: emitter),
+    BinaryTree_CaliveneSse_Input_Sync_Benchmark(depth: 10, emitter: emitter),
+    BinaryTree_CaliveneSse_Output_Sync_Benchmark(depth: 0, emitter: emitter),
+    BinaryTree_CaliveneSse_Output_Sync_Benchmark(depth: 5, emitter: emitter),
+    BinaryTree_CaliveneSse_Output_Sync_Benchmark(depth: 10, emitter: emitter),
     BinaryTree_Protobuf_Input_Sync_Benchmark(depth: 0, emitter: emitter),
     BinaryTree_Protobuf_Input_Sync_Benchmark(depth: 5, emitter: emitter),
     BinaryTree_Protobuf_Input_Sync_Benchmark(depth: 10, emitter: emitter),
@@ -81,18 +81,18 @@ List<MaybeAsyncBenchmarkBase> createBenchmarks({
     BinaryTree_Json_Output_Sync_Benchmark(depth: 0, emitter: emitter),
     BinaryTree_Json_Output_Sync_Benchmark(depth: 5, emitter: emitter),
     BinaryTree_Json_Output_Sync_Benchmark(depth: 10, emitter: emitter),
-    Blob_Frb_Input_Sync_Benchmark(len: 0, emitter: emitter),
-    Blob_Frb_Input_Sync_Benchmark(len: 10000, emitter: emitter),
-    Blob_Frb_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
-    Blob_Frb_Output_Sync_Benchmark(len: 0, emitter: emitter),
-    Blob_Frb_Output_Sync_Benchmark(len: 10000, emitter: emitter),
-    Blob_Frb_Output_Sync_Benchmark(len: 1000000, emitter: emitter),
-    Blob_FrbSse_Input_Sync_Benchmark(len: 0, emitter: emitter),
-    Blob_FrbSse_Input_Sync_Benchmark(len: 10000, emitter: emitter),
-    Blob_FrbSse_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
-    Blob_FrbSse_Output_Sync_Benchmark(len: 0, emitter: emitter),
-    Blob_FrbSse_Output_Sync_Benchmark(len: 10000, emitter: emitter),
-    Blob_FrbSse_Output_Sync_Benchmark(len: 1000000, emitter: emitter),
+    Blob_Calivene_Input_Sync_Benchmark(len: 0, emitter: emitter),
+    Blob_Calivene_Input_Sync_Benchmark(len: 10000, emitter: emitter),
+    Blob_Calivene_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
+    Blob_Calivene_Output_Sync_Benchmark(len: 0, emitter: emitter),
+    Blob_Calivene_Output_Sync_Benchmark(len: 10000, emitter: emitter),
+    Blob_Calivene_Output_Sync_Benchmark(len: 1000000, emitter: emitter),
+    Blob_CaliveneSse_Input_Sync_Benchmark(len: 0, emitter: emitter),
+    Blob_CaliveneSse_Input_Sync_Benchmark(len: 10000, emitter: emitter),
+    Blob_CaliveneSse_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
+    Blob_CaliveneSse_Output_Sync_Benchmark(len: 0, emitter: emitter),
+    Blob_CaliveneSse_Output_Sync_Benchmark(len: 10000, emitter: emitter),
+    Blob_CaliveneSse_Output_Sync_Benchmark(len: 1000000, emitter: emitter),
     Blob_Protobuf_Input_Sync_Benchmark(len: 0, emitter: emitter),
     Blob_Protobuf_Input_Sync_Benchmark(len: 10000, emitter: emitter),
     Blob_Protobuf_Input_Sync_Benchmark(len: 1000000, emitter: emitter),
@@ -173,10 +173,10 @@ class Base64Encode_Na_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class VoidFunction_Frb_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
-  VoidFunction_Frb_Async_Benchmark({super.emitter})
+class VoidFunction_Calivene_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
+  VoidFunction_Calivene_Async_Benchmark({super.emitter})
     : super(
-        '{"area":"PureDart","task":"VoidFunction","approach":"Frb","direction":null,"asynchronous":true,"platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"VoidFunction","approach":"Calivene","direction":null,"asynchronous":true,"platform":"$currentPlatformName"}',
       );
 
   @override
@@ -188,10 +188,10 @@ class VoidFunction_Frb_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   }
 }
 
-class VoidFunction_Frb_Sync_Benchmark extends EnhancedBenchmarkBase {
-  VoidFunction_Frb_Sync_Benchmark({super.emitter})
+class VoidFunction_Calivene_Sync_Benchmark extends EnhancedBenchmarkBase {
+  VoidFunction_Calivene_Sync_Benchmark({super.emitter})
     : super(
-        '{"area":"PureDart","task":"VoidFunction","approach":"Frb","direction":null,"asynchronous":false,"platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"VoidFunction","approach":"Calivene","direction":null,"asynchronous":false,"platform":"$currentPlatformName"}',
       );
 
   @override
@@ -203,10 +203,10 @@ class VoidFunction_Frb_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class VoidFunction_FrbSse_Sync_Benchmark extends EnhancedBenchmarkBase {
-  VoidFunction_FrbSse_Sync_Benchmark({super.emitter})
+class VoidFunction_CaliveneSse_Sync_Benchmark extends EnhancedBenchmarkBase {
+  VoidFunction_CaliveneSse_Sync_Benchmark({super.emitter})
     : super(
-        '{"area":"PureDart","task":"VoidFunction","approach":"FrbSse","direction":null,"asynchronous":false,"platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"VoidFunction","approach":"CaliveneSse","direction":null,"asynchronous":false,"platform":"$currentPlatformName"}',
       );
 
   @override
@@ -218,10 +218,10 @@ class VoidFunction_FrbSse_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class VoidFunction_FrbCstSse_Sync_Benchmark extends EnhancedBenchmarkBase {
-  VoidFunction_FrbCstSse_Sync_Benchmark({super.emitter})
+class VoidFunction_CaliveneCstSse_Sync_Benchmark extends EnhancedBenchmarkBase {
+  VoidFunction_CaliveneCstSse_Sync_Benchmark({super.emitter})
     : super(
-        '{"area":"PureDart","task":"VoidFunction","approach":"FrbCstSse","direction":null,"asynchronous":false,"platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"VoidFunction","approach":"CaliveneCstSse","direction":null,"asynchronous":false,"platform":"$currentPlatformName"}',
       );
 
   @override
@@ -269,13 +269,13 @@ class VoidFunction_Raw_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   }
 }
 
-class Bytes_Frb_Input_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
+class Bytes_Calivene_Input_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   late final Uint8List setupData;
   final int len;
 
-  Bytes_Frb_Input_Async_Benchmark({required this.len, super.emitter})
+  Bytes_Calivene_Input_Async_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Bytes","approach":"Frb","direction":"Input","asynchronous":true,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Bytes","approach":"Calivene","direction":"Input","asynchronous":true,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -289,13 +289,13 @@ class Bytes_Frb_Input_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   }
 }
 
-class Bytes_Frb_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
+class Bytes_Calivene_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   late final Uint8List setupData;
   final int len;
 
-  Bytes_Frb_Input_Sync_Benchmark({required this.len, super.emitter})
+  Bytes_Calivene_Input_Sync_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Bytes","approach":"Frb","direction":"Input","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Bytes","approach":"Calivene","direction":"Input","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -332,12 +332,12 @@ class Bytes_Raw_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class Bytes_Frb_Output_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
+class Bytes_Calivene_Output_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   final int len;
 
-  Bytes_Frb_Output_Async_Benchmark({required this.len, super.emitter})
+  Bytes_Calivene_Output_Async_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Bytes","approach":"Frb","direction":"Output","asynchronous":true,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Bytes","approach":"Calivene","direction":"Output","asynchronous":true,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -349,12 +349,12 @@ class Bytes_Frb_Output_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   }
 }
 
-class Bytes_Frb_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
+class Bytes_Calivene_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   final int len;
 
-  Bytes_Frb_Output_Sync_Benchmark({required this.len, super.emitter})
+  Bytes_Calivene_Output_Sync_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Bytes","approach":"Frb","direction":"Output","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Bytes","approach":"Calivene","direction":"Output","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -404,13 +404,13 @@ class Bytes_Raw_Output_Async_Benchmark extends EnhancedAsyncBenchmarkBase {
   }
 }
 
-class BinaryTree_Frb_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
+class BinaryTree_Calivene_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   late final BenchmarkBinaryTreeTwinSync setupData;
   final int depth;
 
-  BinaryTree_Frb_Input_Sync_Benchmark({required this.depth, super.emitter})
+  BinaryTree_Calivene_Input_Sync_Benchmark({required this.depth, super.emitter})
     : super(
-        '{"area":"PureDart","task":"BinaryTree","approach":"Frb","direction":"Input","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"BinaryTree","approach":"Calivene","direction":"Input","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -439,12 +439,12 @@ class BinaryTree_Frb_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class BinaryTree_Frb_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
+class BinaryTree_Calivene_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   final int depth;
 
-  BinaryTree_Frb_Output_Sync_Benchmark({required this.depth, super.emitter})
+  BinaryTree_Calivene_Output_Sync_Benchmark({required this.depth, super.emitter})
     : super(
-        '{"area":"PureDart","task":"BinaryTree","approach":"Frb","direction":"Output","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"BinaryTree","approach":"Calivene","direction":"Output","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -456,14 +456,18 @@ class BinaryTree_Frb_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class BinaryTree_FrbSse_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
+class BinaryTree_CaliveneSse_Input_Sync_Benchmark
+    extends EnhancedBenchmarkBase {
   late final BenchmarkBinaryTreeTwinSyncSse setupData;
   final int depth;
 
-  BinaryTree_FrbSse_Input_Sync_Benchmark({required this.depth, super.emitter})
-    : super(
-        '{"area":"PureDart","task":"BinaryTree","approach":"FrbSse","direction":"Input","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
-      );
+  BinaryTree_CaliveneSse_Input_Sync_Benchmark({
+    required this.depth,
+
+    super.emitter,
+  }) : super(
+         '{"area":"PureDart","task":"BinaryTree","approach":"CaliveneSse","direction":"Input","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
+       );
 
   @override
   void setup() {
@@ -491,13 +495,17 @@ class BinaryTree_FrbSse_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class BinaryTree_FrbSse_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
+class BinaryTree_CaliveneSse_Output_Sync_Benchmark
+    extends EnhancedBenchmarkBase {
   final int depth;
 
-  BinaryTree_FrbSse_Output_Sync_Benchmark({required this.depth, super.emitter})
-    : super(
-        '{"area":"PureDart","task":"BinaryTree","approach":"FrbSse","direction":"Output","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
-      );
+  BinaryTree_CaliveneSse_Output_Sync_Benchmark({
+    required this.depth,
+
+    super.emitter,
+  }) : super(
+         '{"area":"PureDart","task":"BinaryTree","approach":"CaliveneSse","direction":"Output","asynchronous":false,"arg":"$depth","platform":"$currentPlatformName"}',
+       );
 
   @override
   void setup() {}
@@ -573,7 +581,7 @@ class BinaryTree_Json_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
 
   @override
   void setup() {
-    setupData = BinaryTree_Frb_Input_Sync_Benchmark._createTree(depth);
+    setupData = BinaryTree_Calivene_Input_Sync_Benchmark._createTree(depth);
   }
 
   @override
@@ -612,13 +620,13 @@ class BinaryTree_Json_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class Blob_Frb_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
+class Blob_Calivene_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   late final BenchmarkBlobTwinSync setupData;
   final int len;
 
-  Blob_Frb_Input_Sync_Benchmark({required this.len, super.emitter})
+  Blob_Calivene_Input_Sync_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Blob","approach":"Frb","direction":"Input","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Blob","approach":"Calivene","direction":"Input","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -636,12 +644,12 @@ class Blob_Frb_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class Blob_Frb_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
+class Blob_Calivene_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   final int len;
 
-  Blob_Frb_Output_Sync_Benchmark({required this.len, super.emitter})
+  Blob_Calivene_Output_Sync_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Blob","approach":"Frb","direction":"Output","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Blob","approach":"Calivene","direction":"Output","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -653,13 +661,13 @@ class Blob_Frb_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class Blob_FrbSse_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
+class Blob_CaliveneSse_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   late final BenchmarkBlobTwinSyncSse setupData;
   final int len;
 
-  Blob_FrbSse_Input_Sync_Benchmark({required this.len, super.emitter})
+  Blob_CaliveneSse_Input_Sync_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Blob","approach":"FrbSse","direction":"Input","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Blob","approach":"CaliveneSse","direction":"Input","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override
@@ -677,12 +685,12 @@ class Blob_FrbSse_Input_Sync_Benchmark extends EnhancedBenchmarkBase {
   }
 }
 
-class Blob_FrbSse_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
+class Blob_CaliveneSse_Output_Sync_Benchmark extends EnhancedBenchmarkBase {
   final int len;
 
-  Blob_FrbSse_Output_Sync_Benchmark({required this.len, super.emitter})
+  Blob_CaliveneSse_Output_Sync_Benchmark({required this.len, super.emitter})
     : super(
-        '{"area":"PureDart","task":"Blob","approach":"FrbSse","direction":"Output","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
+        '{"area":"PureDart","task":"Blob","approach":"CaliveneSse","direction":"Output","asynchronous":false,"arg":"$len","platform":"$currentPlatformName"}',
       );
 
   @override

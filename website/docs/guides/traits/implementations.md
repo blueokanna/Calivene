@@ -6,7 +6,7 @@ In addition, the methods inside this `impl` block will also be converted automat
 ## Unignore a function
 
 Some trait implementations are ignored by default to avoid generating meaningless things to Dart side such as `clone` and `deref`.
-To include an ignored method, annotate it with `#[cfg_attr(frb_expand, allow(reason = "frb: unignore"))]`. Other Calivene metadata, such as `frb: sync`, also marks the method for generation.
+To include an ignored method, annotate it with `#[cfg_attr(calivene_expand, allow(reason = "calivene: unignore"))]`. Other Calivene metadata, such as `calivene: sync`, also marks the method for generation.
 
 ## Example
 

@@ -14,81 +14,115 @@ hide_title: true
 
 [简体中文](https://github.com/blueokanna/Calivene/blob/main/README.zh-CN.md)
 
-Calivene 1.0.0 generates Dart bindings for Rust libraries. It provides synchronous calls, asynchronous tasks and streams, and typed data across the Dart–Rust boundary. Flutter applications can package their Rust library through CargoKit or Native Assets.
+Calivene generates Dart bindings for Rust libraries used by Dart and Flutter applications. Generated APIs support synchronous calls, asynchronous calls, streams, and typed values across the Dart–Rust boundary. Native builds use FFI. Browser builds load Rust as threaded WebAssembly.
 
-## Build from source
+## Packages
 
-The root `calivene` crate uses Edition 2024 and requires Rust 1.88 or later. The `calivene` Dart package, including its Native Assets build hook, requires Dart 3.10.0 or later. Install `cargo-expand` for binding generation. Projects using `full_dep: true` also require the `cbindgen` executable and a Clang installation usable by Dart's `ffigen`.
+| Package | Role | Minimum SDK |
+| --- | --- | --- |
+| [`calivene` Rust crate](https://github.com/blueokanna/Calivene/blob/main/Cargo.toml) | The single production Rust crate. Default features include the `runtime` feature for FFI, task execution, streams, and platform transport. Enable `codegen` for the `calivene::codegen` API and `calivene_codegen` CLI. | Rust 1.88, Edition 2024 |
+| [`calivene` Dart package](https://github.com/blueokanna/Calivene/blob/main/dart/README.md) | Runtime for generated Dart bindings and the Native Assets builder at `package:calivene/native_assets.dart`. | Dart 3.10 |
 
-CargoKit requires Dart 3.11 or later on the build host. The generator uses NextJson for JSON, YAML and TOML. CargoKit bundles [NextJson as WebAssembly](https://github.com/blueokanna/Calivene/blob/main/tools/README.md#configuration-codec) to read configuration and select precompiled libraries without installing Rust or Node.js. Building native libraries from source requires Rust.
+Use the generator and both runtimes from the same Calivene release. The [examples](https://github.com/blueokanna/Calivene/blob/main/examples/README.md) are separate projects with local dependencies on this checkout.
+
+Projects using the previous bridge symbol and file names must regenerate both bindings, update their imports and output paths, and rebuild the native and WebAssembly libraries with the Dart application. [Migration guide](./guides/miscellaneous/upgrade/single-crate.md)
+
+## Install from source
+
+From the repository root, build the CLI and check its version.
 
 ```sh
 cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 
-Run `calivene_codegen create my_app --local` from `examples` to scaffold an application against this checkout. The generated app and its integration backend may require a newer Dart SDK. `calivene_codegen generate` reads `calivene.yaml` and emits the Rust and Dart bindings.
+Install `cargo-expand` and `rustfmt` to generate bindings. Projects with `full_dep: true` also need the `cbindgen` executable and Clang available to Dart's `ffigen`. From the Flutter or Dart project root, run `calivene_codegen generate` to read `calivene.yaml` and update the Rust and Dart bindings after changing the Rust API. [Quickstart](./quickstart.md)
 
-For dependency and `frb: ...` updates, see the [single-crate migration guide](guides/miscellaneous/upgrade/single-crate.md).
+## Native integration
 
-## HarmonyOS
+- **Dart VM** uses the generated bindings to load a native Rust library. The minimal example builds the library with a Dart build hook, and its test calls Rust through the same bindings. [Minimal Dart example](https://github.com/blueokanna/Calivene/blob/main/examples/dart_minimal/README.md)
+- **Flutter with CargoKit** uses platform build scripts to compile and bundle the Rust library. CargoKit is the default backend and needs Dart 3.11 or later on the build host. Its bundled NextJson WebAssembly module reads build configuration and selects precompiled libraries. Builds from Rust source require Cargo and the target platform toolchain. [CargoKit guide](./manual/integrate/04-cargokit.md)
+- **Flutter with Native Assets** uses `hook/build.dart` to compile the Rust crate with Cargo and register the library as a code asset. Use a Flutter SDK with build-hook and code-asset support that meets the app's SDK constraint, and pin the Rust toolchain in the crate's `rust-toolchain.toml`. [Native Assets guide](./manual/integrate/03-native-assets.md)
 
-Use an OHOS-enabled Flutter distribution, DevEco Studio, and the OpenHarmony native SDK. Set `OHOS_SDK_HOME` to the SDK directory that contains `llvm` and `sysroot`. The CargoKit integration maps `arm64-v8a` and `x86_64` to their Rust OHOS targets and stages the corresponding `.so` for HAP packaging.
+With Flutter installed, create a sample app from `examples/` so `--local` uses this checkout. Add `--integration-backend native-assets` to `create` to select Native Assets. For an existing Flutter app, use `calivene_codegen integrate` from its root and pass the same backend option if needed.
 
 ```sh
-export RUSTUP_TOOLCHAIN=1.88.0
+cd examples
+calivene_codegen create my_app --local --skip-fvm-install
+cd my_app
+flutter run
+```
+
+### HarmonyOS / OpenHarmony
+
+Both Flutter backends support ARM64 (`ohos-arm64`, `aarch64-unknown-linux-ohos`) and x86-64 (`ohos-x64`, `x86_64-unknown-linux-ohos`). Use an OHOS-enabled Flutter SDK, DevEco Studio, and the OpenHarmony native SDK. Set `OHOS_SDK_HOME` to the SDK directory containing `llvm` and `sysroot`. Native Assets also requires the Flutter SDK to pass OHOS target and compiler information to build hooks. [HarmonyOS setup](./guides/miscellaneous/harmony-os.md)
+
+From the repository root, build an unsigned ARM64 release HAP using the CargoKit example. Use `ohos-x64` for an x86-64 build.
+
+```sh
 rustup target add aarch64-unknown-linux-ohos x86_64-unknown-linux-ohos
 cd examples/flutter_via_create
 flutter pub get
 flutter build hap --release --target-platform ohos-arm64 --no-codesign --target ohos/ohos_device_smoke_main.dart
 ```
 
-For x86-64, use `ohos-x64`. Build each architecture in a clean output directory and save each HAP separately. Projects using Native Assets require a Flutter SDK that exposes OHOS target information to build hooks. The hook builds and registers the Rust shared library for either ABI.
+The setup guide records unsigned HAP packaging checks for both backends. To run the device smoke test, sign the HAP and use a target visible to `hdc`. [Device smoke test](https://github.com/blueokanna/Calivene/blob/main/tools/manual_tests/ohos-device-smoke.md)
 
-CargoKit and Native Assets both produced unsigned ARM64 and x86-64 release HAPs with Flutter `3.41.9+ohos-1.0.4`. For each HAP, the selected ABI's packaged Rust machine code matched the Rust 1.88.0 build. Running on a device requires signing and a target visible to `hdc`. [HarmonyOS setup](./guides/miscellaneous/harmony-os.md) · [Device smoke test](https://github.com/blueokanna/Calivene/blob/main/tools/manual_tests/ohos-device-smoke.md)
+## Threaded WebAssembly
 
-The tested Native Assets configuration resolves `code_assets` 1.2.1, `hooks` 2.0.2, and `native_toolchain_rust` 1.0.4+0 with the OHOS Flutter SDK's `meta` 1.17.0 pin. Each Native Assets HAP contains the Rust library for its selected ABI. Both CargoKit HAPs also contain the other ABI's Rust library.
+Dart can compile to JavaScript or WebAssembly. Both modes load the threaded Rust WebAssembly module. Install `wasm-pack` and a Rust nightly toolchain with `rust-src` and the `wasm32-unknown-unknown` target. The build uses `nightly` by default. Set `CALIVENE_WASM_TOOLCHAIN` to select a specific nightly.
 
-The [Rust UI counter](https://github.com/blueokanna/Calivene/blob/main/examples/rust_ui_counter/README.md) also has a verified unsigned ARM64 release build. Its integration test checks state updates and disposal. Packaging checks alone cannot establish device behavior.
-
-## WebAssembly
-
-Rust runs as a threaded WebAssembly module with either JavaScript or WebAssembly output from Dart. Install `wasm-pack` and a Rust nightly with `rust-src` and the `wasm32-unknown-unknown` target. Select the compiler with `CALIVENE_WASM_TOOLCHAIN`. Serve the app with cross-origin isolation enabled so the browser can share WebAssembly memory.
-
-The [minimal browser test](https://github.com/blueokanna/Calivene/blob/main/examples/dart_minimal/README.md#browser-tests) covers initialization and a Rust call. The [full FFI](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/README.md) and [PDE](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart_pde/README.md) suites cover both time and JSON conversions.
-
-## Runtime and data contracts
-
-| Component | Responsibility |
-| --- | --- |
-| `calivene` Rust crate | The default `runtime` feature provides FFI, task execution, streams, and platform transport. Enable `codegen` for the `calivene::codegen` API and the `calivene_codegen` binary. |
-| [`calivene::wire`](https://github.com/blueokanna/Calivene/blob/main/runtime/WIRE.md) | Portable Tzcraft time conversions and bounded NextJson and RustBinary payload codecs for `no_std` and `alloc`, available with default features disabled. |
-| [`calivene` Dart package](https://github.com/blueokanna/Calivene/blob/main/dart/README.md) | Dart runtime for generated bindings and Native Assets build hooks through `package:calivene/native_assets.dart`. |
-
-Use `calivene::tzcraft::{Ticks, Date, CivilDateTime, Duration}` for time and `calivene::nextjson::Value` for JSON. Regenerate bindings after updating the package names and Rust signatures. Dart timestamps use UTC. Apply `toLocal()` at the point of presentation.
-
-Calivene's Cargo workspace has no Chrono or Serde dependencies. The optional C header workflow invokes cbindgen as a separate tool.
-
-`calivene::wire::BinaryCodec` writes into caller-owned storage and supports borrowed decoding. Its limits cover bytes, collection length, nesting, value count, and decode work. `JsonCodec` bounds JSON input size and decode depth. In Dart, asynchronous SSE byte lists and aligned typed lists can share the message buffer. Synchronous results copy list data before Rust frees the FFI buffer. Unaligned typed lists use a copy where required by Dart's typed data API. SSE writes byte-backed 64-bit lists into the outgoing buffer in one bulk copy.
-
-A synchronous SSE benchmark on Windows with Dart 3.14.2 AOT and Rust 1.88.0 sent 128 signed and 128 unsigned lists of 1 MiB each through the bridge and back. Median time fell from 4.12 s to 0.90 s, and median peak process RSS fell from 54.0 MiB to 50.5 MiB. The comparison used three processes per implementation and seven timed samples per process.
-
-## Structured diagnostics
-
-Run `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary` from a configured project to write binary diagnostics. In `calivene.yaml`, set `dump: [mir, generator_spec]` and `dump_format: rustbinary` for the same selection. Structured diagnostics default to JSON, and source artifacts use plain text. Diagnostic files can contain source code and local paths.
-
-The portable data APIs use `core` and `alloc`. The generator requires a host filesystem and subprocesses. The Rust runtime uses `std` for task scheduling and platform integration. Native timestamps and SSE use microseconds. Web CST and DCO use milliseconds. [Time conversion](./guides/types/translatable/detailed/tzcraft.md) · [JSON values](./guides/types/translatable/detailed/nextjson.md)
-
-## Verification
+From the repository root, build the Rust web module and launch the Flutter example in Chrome. Add `--wasm` to `flutter run` to compile Dart to WebAssembly.
 
 ```sh
-cargo +1.88.0 install cbindgen --version 0.29.4 --locked
+cd examples/flutter_via_create
+flutter pub get
+calivene_codegen build-web
+flutter run -d chrome --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
+```
+
+Serve deployed builds with cross-origin isolation so workers can share WebAssembly memory. [Server headers](./manual/miscellaneous/02-web-cross-origin.md) · [Browser tests](https://github.com/blueokanna/Calivene/blob/main/examples/dart_minimal/README.md#browser-tests)
+
+## Data contracts
+
+- **Time.** `calivene::tzcraft::{Ticks, Date, CivilDateTime}` map to Dart `DateTime` in UTC. `Date` maps to midnight UTC and `Duration` maps to Dart `Duration`. Use `toLocal()` for display. Native codecs and SSE use microseconds, while web CST and DCO use milliseconds. [Time conversions](./guides/types/translatable/detailed/tzcraft.md)
+- **JSON.** `calivene::nextjson::Value` maps to Dart `Object?`. The bridge transfers JSON text, and numbers are subject to Dart's JSON number representation. [JSON values](./guides/types/translatable/detailed/nextjson.md)
+- **Portable codecs.** With default features disabled, `calivene::wire` provides time conversions and bounded codecs for `no_std` targets with `alloc`. `BinaryCodec` supports caller-owned buffers and borrowed decoding, with limits on bytes, collections, nesting, value count, and decode work. `JsonCodec` limits document size and decode depth. [Wire contracts](https://github.com/blueokanna/Calivene/blob/main/runtime/WIRE.md)
+
+For binary generator diagnostics, run `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary` in a configured project. Structured dumps default to JSON and source artifacts use plain text. Dumps can include source code and local paths.
+
+## Verify a checkout
+
+Run the Rust library tests and check the portable API on a bare-metal target from the repository root. The first command installs the `cbindgen` version used by CI for generator tests.
+
+```sh
+cargo install cbindgen --version 0.29.4 --locked
 cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
 cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+```
+
+From the repository root, run the Dart runtime tests with a Dart SDK that meets the test dependencies' constraints.
+
+```sh
 cd dart
 dart pub get
 dart test
 ```
 
-Calivene is distributed under Apache-2.0. The repository includes the license notices for inherited code. [Apache-2.0 license](https://github.com/blueokanna/Calivene/blob/main/LICENSE)
+For an end-to-end native check, start at the repository root with Dart 3.13 or later in the 3.x series and a native linker. The example prints `Call Rust and get: 100+200 = 300`.
+
+```sh
+cd examples/dart_minimal
+dart pub get
+dart run lib/main.dart
+dart test test/minimal_test.dart
+```
+
+## License
+
+Calivene is distributed under [Apache-2.0](https://github.com/blueokanna/Calivene/blob/main/LICENSE). Inherited code retains its license notices, including the MIT notices for [generator code](https://github.com/blueokanna/Calivene/blob/main/codegen/LICENSE-MIT) and [Dart runtime code](https://github.com/blueokanna/Calivene/blob/main/dart/LICENSE-MIT), the [Dart SDK notice](https://github.com/blueokanna/Calivene/blob/main/runtime/src/dart_api/LICENSE), and the [CargoKit notice](https://github.com/blueokanna/Calivene/blob/main/codegen/assets/integration_template/cargokit/app/rust_builder/cargokit/LICENSE).
+
+## Acknowledgements
+
+Calivene builds on [flutter_rust_bridge](https://github.com/fzyzcjy/flutter_rust_bridge). Thank you to its maintainers and contributors.

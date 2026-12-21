@@ -39,7 +39,7 @@ pub(super) fn generate_generalized_rust_opaque_decode(
     match lang {
         Lang::DartLang(_) => {
             format!(
-                "return {}Impl.frbInternalSseDecode({}, {});",
+                "return {}Impl.caliveneInternalSseDecode({}, {});",
                 ApiDartGenerator::new(mir, context.as_api_dart_context()).dart_api_type(),
                 lang.call_decode(&MirTypeRustOpaque::DELEGATE_TYPE),
                 lang.call_decode(&EXTERNAL_SIZE_TYPE),
@@ -83,7 +83,7 @@ pub(super) fn generate_generalized_rust_opaque_encode(
             lang,
             &MirTypeRustOpaque::DELEGATE_TYPE,
             &format!(
-                "(self as {}Impl).frbInternalSseEncode(move: {needs_move})",
+                "(self as {}Impl).caliveneInternalSseEncode(move: {needs_move})",
                 ApiDartGenerator::new(mir, context.as_api_dart_context()).dart_api_type()
             ),
         ),

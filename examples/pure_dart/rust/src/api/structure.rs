@@ -43,9 +43,9 @@ pub fn func_tuple_struct_with_two_field_twin_normal(
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 pub struct StructWithFieldRenameTwinNormal {
-    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
+    #[cfg_attr(calivene_expand, allow(reason = r#"calivene: name = "renamed_field""#))]
     pub class: i32,
 }
 

@@ -7,11 +7,11 @@ use tokio::sync::RwLock;
 // only through `for_generated::...` and do not expose to end users.
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 pub fn rust_auto_opaque_decode_owned<T, A: BaseArc<RustAutoOpaqueInner<T>>>(
     opaque: RustOpaqueBase<RustAutoOpaqueInner<T>, A>,
 ) -> T {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     opaque.into_inner()
             .expect("Cannot convert RustOpaque to inner value. This is probably because you are having more than one references to it.")
             .data

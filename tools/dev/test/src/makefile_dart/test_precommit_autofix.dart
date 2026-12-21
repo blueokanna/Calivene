@@ -255,7 +255,9 @@ Future<Directory> _createCommittedRepo({
   required String fileName,
   required String fileContents,
 }) async {
-  final repo = Directory.systemTemp.createTempSync('frb-precommit-autofix-');
+  final repo = Directory.systemTemp.createTempSync(
+    'calivene-precommit-autofix-',
+  );
 
   await runCommand('git', ['init'], pwd: repo.path);
   await runCommand('git', [

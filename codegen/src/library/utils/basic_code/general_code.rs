@@ -48,9 +48,9 @@ impl GeneralCode {
         if let Self::Dart(inner) = self {
             inner
         } else {
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!()
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
@@ -58,9 +58,9 @@ impl GeneralCode {
         if let Self::Rust(inner) = self {
             inner
         } else {
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!()
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
@@ -68,9 +68,9 @@ impl GeneralCode {
         if let Self::C(inner) = self {
             inner
         } else {
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!()
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 }

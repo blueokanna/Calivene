@@ -1,6 +1,6 @@
 import 'package:calivene/calivene.dart';
-import 'package:frb_example_pure_dart/src/rust/api/exception.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/exception.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';
@@ -67,13 +67,13 @@ Future<void> main({bool skipRustLibInit = false}) async {
       const CustomNestedErrorOuterTwinNormal.two(
         CustomNestedErrorInnerTwinNormal.four(42),
       ),
-    ], (value) => allOf(isA<FrbException>(), equals(value)));
+    ], (value) => allOf(isA<CaliveneException>(), equals(value)));
 
     addTestsErrorFunctionCall(
       customStructErrorReturnErrorTwinNormal,
       [const CustomStructErrorTwinNormal(a: 'hello')],
       (value) => allOf(
-        isA<FrbException>(),
+        isA<CaliveneException>(),
         equals(value),
         predicate(
           (e) => e.toString() == 'CustomStructErrorTwinNormal(a: hello)',
@@ -194,12 +194,12 @@ Future<void> main({bool skipRustLibInit = false}) async {
       });
 
       test(
-        'Throw CustomError static method, verifies implements Frb',
+        'Throw CustomError static method, verifies implements Calivene',
         () async {
           await expectLater(
             () async =>
                 SomeStructTwinNormal.staticReturnErrCustomErrorTwinNormal(),
-            throwsA(isA<FrbException>()),
+            throwsA(isA<CaliveneException>()),
           );
         },
       );
@@ -227,7 +227,8 @@ Future<void> main({bool skipRustLibInit = false}) async {
           await SomeStructTwinNormal(value: 7)
               .nonStaticReturnErrCustomErrorTwinNormal();
         } catch (e) {
-          final FrbBacktracedException ex = e as FrbBacktracedException;
+          final CaliveneBacktracedException ex =
+              e as CaliveneBacktracedException;
           print("backtrace: ${ex.backtrace}");
           if (!kIsWeb) expect(ex.backtrace, isNotEmpty);
           didCatch = true;
@@ -246,7 +247,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       test('Throw anyhow error', () async {
         await expectLater(
           () async => throwAnyhowTwinNormal(),
-          throwsA(isA<FrbException>()),
+          throwsA(isA<CaliveneException>()),
         );
       });
 
@@ -254,7 +255,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
         await expectRustPanicRaw(
           () async => panicWithCustomResultTwinNormal(),
           'TwinNormal',
-          throwsA(isA<FrbException>()),
+          throwsA(isA<CaliveneException>()),
         );
       });
 

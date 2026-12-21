@@ -211,7 +211,7 @@ return two(_that.message,_that.backtrace);case _:
 /// @nodoc
 
 
-class CustomEnumErrorTwinSse_One extends CustomEnumErrorTwinSse implements FrbBacktracedException {
+class CustomEnumErrorTwinSse_One extends CustomEnumErrorTwinSse implements CaliveneBacktracedException {
   const CustomEnumErrorTwinSse_One({required this.message, required this.backtrace}): super._();
   
 
@@ -281,7 +281,7 @@ as String,
 /// @nodoc
 
 
-class CustomEnumErrorTwinSse_Two extends CustomEnumErrorTwinSse implements FrbBacktracedException {
+class CustomEnumErrorTwinSse_Two extends CustomEnumErrorTwinSse implements CaliveneBacktracedException {
   const CustomEnumErrorTwinSse_Two({required this.message, required this.backtrace}): super._();
   
 
@@ -547,7 +547,7 @@ return error1(_that.e,_that.backtrace);case _:
 /// @nodoc
 
 
-class CustomErrorTwinSse_Error0 extends CustomErrorTwinSse implements FrbBacktracedException {
+class CustomErrorTwinSse_Error0 extends CustomErrorTwinSse implements CaliveneBacktracedException {
   const CustomErrorTwinSse_Error0({required this.e, required this.backtrace}): super._();
   
 
@@ -617,7 +617,7 @@ as String,
 /// @nodoc
 
 
-class CustomErrorTwinSse_Error1 extends CustomErrorTwinSse implements FrbBacktracedException {
+class CustomErrorTwinSse_Error1 extends CustomErrorTwinSse implements CaliveneBacktracedException {
   const CustomErrorTwinSse_Error1({required this.e, required this.backtrace}): super._();
   
 

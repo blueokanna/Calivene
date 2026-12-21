@@ -59,9 +59,9 @@ fn println_over_progress_inner(
         fallback(line);
     } else {
         // CI draw targets are hidden; llvm-cov never observes a real TTY.
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         let _ = multi_progress.println(line);
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 

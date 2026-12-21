@@ -18,17 +18,19 @@ impl DartOpaque {
 
 #[cfg(target_family = "wasm")]
 #[wasm_bindgen]
-pub unsafe fn frb_dart_opaque_rust2dart_decode(ptr: usize) -> GeneralizedDartHandle {
-    unsafe { frb_dart_opaque_rust2dart_decode_inner(ptr) }
+pub unsafe fn calivene_dart_opaque_rust2dart_decode(ptr: usize) -> GeneralizedDartHandle {
+    unsafe { calivene_dart_opaque_rust2dart_decode_inner(ptr) }
 }
 
 #[cfg(not(target_family = "wasm"))]
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_dart_opaque_rust2dart_decode(ptr: usize) -> GeneralizedDartHandle {
-    unsafe { frb_dart_opaque_rust2dart_decode_inner(ptr) }
+pub unsafe extern "C" fn calivene_dart_opaque_rust2dart_decode(
+    ptr: usize,
+) -> GeneralizedDartHandle {
+    unsafe { calivene_dart_opaque_rust2dart_decode_inner(ptr) }
 }
 
-unsafe fn frb_dart_opaque_rust2dart_decode_inner(ptr: usize) -> GeneralizedDartHandle {
+unsafe fn calivene_dart_opaque_rust2dart_decode_inner(ptr: usize) -> GeneralizedDartHandle {
     let opaque = unsafe { DartOpaque::from_raw(ptr as _) };
     opaque.create_dart_handle()
 }

@@ -228,7 +228,7 @@ String normalizeCodecovFilename(String filename) {
     'codegen/',
     'dart/',
     'examples/',
-    'frb_macros/',
+    'calivene_macros/',
     'runtime/',
     'tools/',
     'website/',

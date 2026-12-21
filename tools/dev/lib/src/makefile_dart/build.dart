@@ -74,7 +74,7 @@ Future<void> buildFlutter(BuildFlutterConfig config) async {
       path.join(config.package, 'web'),
       from: rustPackage,
     );
-    await executeFrbCodegen(
+    await executeCaliveneCodegen(
       'build-web --release --output "$webOutput"',
       relativePwd: rustPackage,
       coverage: false,

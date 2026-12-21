@@ -11,7 +11,7 @@ use crate::codegen::ir::mir::ty::enumeration::{
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::rust_auto_opaque_implicit::MirTypeRustAutoOpaqueImplicitReason;
 use crate::codegen::ir::mir::ty::structure::MirStruct;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::ty::enum_or_struct::{
     EnumOrStructParser, EnumOrStructParserInfo, parse_struct_or_enum_should_ignore,
 };
@@ -60,7 +60,7 @@ impl TypeParserWithContext<'_, '_, '_> {
             self.context,
         );
 
-        let attributes = FrbAttributes::parse(&src_enum.src.attrs)?;
+        let attributes = CaliveneAttributes::parse(&src_enum.src.attrs)?;
 
         Ok(MirEnum {
             name,
@@ -108,7 +108,7 @@ impl TypeParserWithContext<'_, '_, '_> {
         field_ident: &Option<Ident>,
         variant_name: &MirIdent,
     ) -> anyhow::Result<MirVariantKind> {
-        let attributes = FrbAttributes::parse(attrs)?;
+        let attributes = CaliveneAttributes::parse(attrs)?;
         Ok(MirVariantKind::Struct(MirStruct {
             name: compute_enum_variant_kind_struct_name(&src_enum.name, variant_name),
             wrapper_name: None,
@@ -142,7 +142,7 @@ impl TypeParserWithContext<'_, '_, '_> {
                         is_final: true,
                         is_rust_public: Some(matches!(field.vis, Visibility::Public(_))),
                         comments: parse_comments(&field.attrs),
-                        default: FrbAttributes::parse(&field.attrs)?.default_value(),
+                        default: CaliveneAttributes::parse(&field.attrs)?.default_value(),
                         settings: MirFieldSettings {
                             is_in_mirrored_enum: src_enum.mirror,
                             ..Default::default()

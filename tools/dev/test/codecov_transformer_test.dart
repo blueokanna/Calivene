@@ -402,10 +402,10 @@ void main() {
 
   test('transformCodecovFileCoverageForTest keeps uncovered semantic bool argument from cargo_expand real code', () {
     _expectFixtureTransformation([
-      '[0,0]     Ok(decode_macro_frb_encoded_comments(&run_raw(',
+      '[0,0]     Ok(decode_macro_calivene_encoded_comments(&run_raw(',
       '[0,0]         rust_crate_dir,',
       '[0,0]         interest_crate_name,',
-      '[0,null]         "--cfg frb_expand",',
+      '[0,null]         "--cfg calivene_expand",',
       '[0,null]         true,',
       '[0,0]         features,',
       '[0,null]     )?)',

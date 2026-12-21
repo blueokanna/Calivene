@@ -30,7 +30,7 @@ final kCiJobs = [
   const CiJob('lint_dart_primary'),
   const CiJob('lint_rust_feature_flag'),
   CiJob(
-    'generate_run_frb_codegen_command_generate',
+    'generate_run_calivene_codegen_command_generate',
     matrix: CiMatrix([
       for (final image in _githubHostedDesktopImages)
         for (final package in [
@@ -56,9 +56,9 @@ final kCiJobs = [
             {'image': image, 'package': package},
     ]),
   ),
-  const CiJob('generate_run_frb_codegen_command_generate_from_scratch'),
+  const CiJob('generate_run_calivene_codegen_command_generate_from_scratch'),
   CiJob(
-    'generate_run_frb_codegen_command_integrate',
+    'generate_run_calivene_codegen_command_integrate',
     matrix: CiMatrix([
       for (final image in ['macos-15-intel', 'windows-2025', 'ubuntu-24.04'])
         for (final package in [

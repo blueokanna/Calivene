@@ -6,7 +6,7 @@ import 'package:calivene_internal/src/makefile_dart/misc.dart';
 import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:path/path.dart' as path;
 
-Future<void> generateRunFrbCodegenCommandGenerateFromScratch() async {
+Future<void> generateRunCaliveneCodegenCommandGenerateFromScratch() async {
   await wrapMaybeSetExitIfChangedRaw(true, () async {
     final expectedGeneratedFiles =
         await deleteTrackedGeneratedFilesForFromScratch();
@@ -24,7 +24,7 @@ Future<void> generateRunFrbCodegenCommandGenerateFromScratch() async {
       'examples/pure_dart',
       'examples/pure_dart_pde',
     ]) {
-      await generateRunFrbCodegenCommandGenerate(
+      await generateRunCaliveneCodegenCommandGenerate(
         GeneratePackageConfig(
           setExitIfChanged: false,
           package: package,
@@ -97,14 +97,14 @@ List<String> _selectTrackedGeneratedFilesForFromScratch(
   for (final file in trackedFiles)
     if (!file.startsWith('codegen/assets/integration_template/') &&
         (_isDartBuilderOutput(file) ||
-            _isFrbGeneratedFile(file) ||
+            _isCaliveneGeneratedFile(file) ||
             file.startsWith('runtime/src/internal_generated/') ||
             file.startsWith('dart/lib/src/ffigen_generated/')))
       file,
 ];
 
-bool _isFrbGeneratedFile(String file) =>
-    _fileName(file).startsWith('frb_generated.') ||
+bool _isCaliveneGeneratedFile(String file) =>
+    _fileName(file).startsWith('calivene_generated.') ||
     (file.startsWith('examples/') &&
         file.contains('/lib/src/rust/') &&
         file.endsWith('.dart'));

@@ -25,14 +25,14 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && format('CI ({0})', inp
 
 env:
   CARGO_TERM_COLOR: always
-  FRB_MAIN_RUST_VERSION: 1.93.1
-  FRB_MAIN_DART_VERSION: 3.14.0
-  FRB_MAIN_FLUTTER_VERSION: 3.50.0
-  FRB_RUSTFMT_NIGHTLY_VERSION: nightly-2025-02-01
-  FRB_CODEGEN_NIGHTLY_VERSION: nightly-2026-11-08
-  FRB_WASM_NIGHTLY_VERSION: nightly-2026-11-08
-  FRB_OHOS_FLUTTER_REF: 6d7e5b43fb43bb85ba0a59e3469299ebcf45a637
-  FRB_OHOS_TOOLCHAIN_VERSION: 6.1.1.280
+  CALIVENE_MAIN_RUST_VERSION: 1.93.1
+  CALIVENE_MAIN_DART_VERSION: 3.14.0
+  CALIVENE_MAIN_FLUTTER_VERSION: 3.50.0
+  CALIVENE_RUSTFMT_NIGHTLY_VERSION: nightly-2025-02-01
+  CALIVENE_CODEGEN_NIGHTLY_VERSION: nightly-2026-11-08
+  CALIVENE_WASM_NIGHTLY_VERSION: nightly-2026-11-08
+  CALIVENE_OHOS_FLUTTER_REF: 6d7e5b43fb43bb85ba0a59e3469299ebcf45a637
+  CALIVENE_OHOS_TOOLCHAIN_VERSION: 6.1.1.280
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || '' }}
@@ -56,7 +56,7 @@ jobs:
           submodules: recursive
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - id: plan
         env:
@@ -171,7 +171,7 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: nightly
@@ -242,21 +242,21 @@ jobs:
           submodules: recursive
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
       - run: |-
-          rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}
-          rustup component add rustfmt --toolchain ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
+          rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }}
+          rustup component add rustfmt --toolchain ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
           rustup target add wasm32-unknown-unknown
 
       # execute
       - run: ./calivene_dev lint-rust
         env:
-          RUSTUP_TOOLCHAIN: ${{ env.FRB_MAIN_RUST_VERSION }}
+          RUSTUP_TOOLCHAIN: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
 
   lint_dart_primary:
     needs: plan_ci
@@ -272,7 +272,7 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
 
       # execute
       - run: ./calivene_dev lint-dart
@@ -290,16 +290,16 @@ jobs:
           submodules: recursive
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
       - uses: taiki-e/install-action@cargo-hack
       - run: |-
-          rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}
-          rustup component add rustfmt --toolchain ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
+          rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }}
+          rustup component add rustfmt --toolchain ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
           rustup target add wasm32-unknown-unknown thumbv6m-none-eabi
 
       # execute
@@ -308,15 +308,15 @@ jobs:
 
   # ----------------------------------- codegen -----------------------------------
 
-  generate_run_frb_codegen_command_generate:
+  generate_run_calivene_codegen_command_generate:
     needs: plan_ci
-    if: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_frb_codegen_command_generate.enable == true }}
-    name: 'Generate :: FRB Codegen :: Command Generate'
+    if: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_calivene_codegen_command_generate.enable == true }}
+    name: 'Generate :: Calivene Codegen :: Command Generate'
     runs-on: ${{ matrix.image }}
 
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_frb_codegen_command_generate.matrix }}
+      matrix: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_calivene_codegen_command_generate.matrix }}
 
     steps:
       # setup
@@ -325,18 +325,18 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
-      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
+      - run: rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - run: cargo install cargo-llvm-cov --version 0.6.24 --locked
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./calivene_dev generate-run-frb-codegen-command-generate --set-exit-if-changed --package ${{ matrix.package }} --coverage
+      - run: ./calivene_dev generate-run-calivene-codegen-command-generate --set-exit-if-changed --package ${{ matrix.package }} --coverage
 
       # report
       - uses: actions/upload-artifact@v4
@@ -345,10 +345,10 @@ jobs:
           name: ${{ github.job }}--${{ matrix.image }}--${{ matrix.package }}--coverage
           path: target/coverage
 
-  generate_run_frb_codegen_command_generate_from_scratch:
+  generate_run_calivene_codegen_command_generate_from_scratch:
     needs: plan_ci
-    if: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_frb_codegen_command_generate_from_scratch.enable == true }}
-    name: 'Generate :: FRB Codegen :: Command Generate From Scratch'
+    if: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_calivene_codegen_command_generate_from_scratch.enable == true }}
+    name: 'Generate :: Calivene Codegen :: Command Generate From Scratch'
     runs-on: ubuntu-24.04
 
     steps:
@@ -357,27 +357,27 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
 
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./calivene_dev generate-run-frb-codegen-command-generate-from-scratch
+      - run: ./calivene_dev generate-run-calivene-codegen-command-generate-from-scratch
 
-  generate_run_frb_codegen_command_integrate:
+  generate_run_calivene_codegen_command_integrate:
     needs: plan_ci
-    if: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_frb_codegen_command_integrate.enable == true }}
-    name: 'Generate :: FRB Codegen :: Command Integrate'
+    if: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_calivene_codegen_command_integrate.enable == true }}
+    name: 'Generate :: Calivene Codegen :: Command Integrate'
     runs-on: ${{ matrix.image }}
     env:
       RUST_LOG: debug
 
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_frb_codegen_command_integrate.matrix }}
+      matrix: ${{ fromJSON(needs.plan_ci.outputs.plan).generate_run_calivene_codegen_command_integrate.matrix }}
 
     steps:
       # setup
@@ -386,19 +386,19 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
-      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
+      - run: rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - if: matrix.platforms != 'ohos'
         uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - if: matrix.platforms == 'ohos'
         name: Setup HarmonyOS toolchain
         uses: ErBWs/setup-ohos@v1
         with:
-          version: ${{ env.FRB_OHOS_TOOLCHAIN_VERSION }}
+          version: ${{ env.CALIVENE_OHOS_TOOLCHAIN_VERSION }}
           cache: true
       - if: matrix.platforms == 'ohos'
         name: Setup JDK17
@@ -410,12 +410,12 @@ jobs:
         name: Setup flutter-ohos
         run: |
           git clone -b oh-3.41.9-dev --single-branch https://gitcode.com/CPF-Flutter/flutter_flutter.git $GITHUB_WORKSPACE/flutter
-          git -C $GITHUB_WORKSPACE/flutter checkout -B oh-3.41.9-dev $FRB_OHOS_FLUTTER_REF
+          git -C $GITHUB_WORKSPACE/flutter checkout -B oh-3.41.9-dev $CALIVENE_OHOS_FLUTTER_REF
           echo "$GITHUB_WORKSPACE/flutter/bin" >> $GITHUB_PATH
       - if: matrix.platforms == 'ohos'
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - if: matrix.platforms == 'ohos'
         name: Export OHOS_SDK_HOME
@@ -426,7 +426,7 @@ jobs:
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./calivene_dev generate-run-frb-codegen-command-integrate --set-exit-if-changed --package ${{ matrix.package }} --coverage ${{ matrix.platforms == 'ohos' && '--include-ohos' || '' }}
+      - run: ./calivene_dev generate-run-calivene-codegen-command-integrate --set-exit-if-changed --package ${{ matrix.package }} --coverage ${{ matrix.platforms == 'ohos' && '--include-ohos' || '' }}
 
       # report
       - uses: actions/upload-artifact@v4
@@ -448,13 +448,13 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
-      - run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
+      - run: rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
 
       # execute
       - run: ./calivene_dev generate-apple-scaffold
@@ -472,15 +472,15 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt, clippy
       - run: |
-          rustup toolchain install "$FRB_RUSTFMT_NIGHTLY_VERSION" --profile minimal --component rustfmt
-          rustup toolchain install "$FRB_CODEGEN_NIGHTLY_VERSION" --profile minimal --component rustfmt --component llvm-tools-preview
+          rustup toolchain install "$CALIVENE_RUSTFMT_NIGHTLY_VERSION" --profile minimal --component rustfmt
+          rustup toolchain install "$CALIVENE_CODEGEN_NIGHTLY_VERSION" --profile minimal --component rustfmt --component llvm-tools-preview
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - run: cargo install cargo-llvm-cov --version 0.6.24 --locked
 
       # execute
@@ -512,11 +512,11 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
 
       # execute
@@ -556,7 +556,7 @@ jobs:
       - uses: dart-lang/setup-dart@v1
         if: steps.results.outputs.available == 'true'
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
 
       - run: ./calivene_dev bench-merge
@@ -592,7 +592,7 @@ jobs:
         shell: pwsh
         # CargoKit sets --target-dir for final artifacts. Move only Cargo's
         # intermediate files so their paths fit within MSVC's linker limit.
-        run: '"CARGO_BUILD_BUILD_DIR=$env:RUNNER_TEMP\frb-cargo\{workspace-path-hash}" >> $env:GITHUB_ENV'
+        run: '"CARGO_BUILD_BUILD_DIR=$env:RUNNER_TEMP\calivene-cargo\{workspace-path-hash}" >> $env:GITHUB_ENV'
       # https://docs.flutter.dev/get-started/install/linux#linux-prerequisites
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install clang cmake git ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
@@ -600,12 +600,12 @@ jobs:
         uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - if: matrix.info.target == 'ohos'
         name: Setup HarmonyOS toolchain
         uses: ErBWs/setup-ohos@v1
         with:
-          version: ${{ env.FRB_OHOS_TOOLCHAIN_VERSION }}
+          version: ${{ env.CALIVENE_OHOS_TOOLCHAIN_VERSION }}
           cache: true
       - if: matrix.info.target == 'ohos'
         name: Setup JDK17
@@ -617,12 +617,12 @@ jobs:
         name: Setup flutter-ohos
         run: |
           git clone -b oh-3.41.9-dev --single-branch https://gitcode.com/CPF-Flutter/flutter_flutter.git $GITHUB_WORKSPACE/flutter
-          git -C $GITHUB_WORKSPACE/flutter checkout -B oh-3.41.9-dev $FRB_OHOS_FLUTTER_REF
+          git -C $GITHUB_WORKSPACE/flutter checkout -B oh-3.41.9-dev $CALIVENE_OHOS_FLUTTER_REF
           echo "$GITHUB_WORKSPACE/flutter/bin" >> $GITHUB_PATH
       - if: matrix.info.target == 'ohos'
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - if: matrix.info.target == 'ohos'
         name: Export OHOS_SDK_HOME
@@ -632,10 +632,10 @@ jobs:
 
       # execute
       - if: matrix.info.prepare_ohos_package != null
-        run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
+        run: rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - if: matrix.info.prepare_ohos_package != null
         name: Generate OHOS scaffold for integration scenario
-        run: ./calivene_dev generate-run-frb-codegen-command-integrate --package ${{ matrix.info.prepare_ohos_package }} --include-ohos
+        run: ./calivene_dev generate-run-calivene-codegen-command-integrate --package ${{ matrix.info.prepare_ohos_package }} --include-ohos
       - if: ${{ !startsWith(matrix.info.target, 'android-') }}
         run: ./calivene_dev build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
       - if: startsWith(matrix.info.target, 'android-')
@@ -664,11 +664,11 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
 
       # execute
@@ -690,12 +690,12 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       # https://docs.flutter.dev/get-started/install/linux#linux-prerequisites
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install clang cmake git ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
@@ -725,12 +725,12 @@ jobs:
   #         submodules: recursive
   #     - uses: dtolnay/rust-toolchain@stable
   #       with:
-  #         toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+  #         toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
   #         components: rustfmt
   #     - uses: flutter-actions/setup-flutter@v4.3
   #       with:
   #         cache: true
-  #         version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+  #         version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
   #     # https://docs.flutter.dev/get-started/install/linux#linux-prerequisites
   #     - if: runner.os == 'Linux'
   #       run: sudo apt-get update && sudo apt-get install clang cmake git ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
@@ -763,12 +763,12 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ matrix.info.version || env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ matrix.info.version || env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       # TODO cache (for rust-toolchain, also for cargo build)
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - if: runner.os == 'Windows'
         name: Increase Rust test thread stack for coverage
@@ -803,11 +803,11 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - run: cargo install cargo-llvm-cov --version 0.6.24 --locked
 
@@ -815,8 +815,8 @@ jobs:
         if: runner.os == 'Windows' && matrix.package == 'examples--dart_build_rs'
         shell: pwsh
         run: |
-          $buildDir = (Join-Path $env:RUNNER_TEMP 'frb-cargo/{workspace-path-hash}').Replace('\', '/')
-          "NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS=--config build.build-dir='$buildDir'" >> $env:GITHUB_ENV
+          $buildDir = (Join-Path $env:RUNNER_TEMP 'calivene-cargo/{workspace-path-hash}').Replace('\', '/')
+          "NIX_CALIVENE_SIMPLE_BUILD_CARGO_EXTRA_ARGS=--config build.build-dir='$buildDir'" >> $env:GITHUB_ENV
 
       - name: Allow Chrome sandbox user namespaces
         if: runner.os == 'Linux' && matrix.package == 'tools--dev'
@@ -872,7 +872,7 @@ jobs:
           version: ${{ matrix.flutter }}
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
       - run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
       - uses: pyvista/setup-headless-display-action@v4
       - name: Resolve and analyze on the minimum Flutter SDK
@@ -903,14 +903,14 @@ jobs:
         run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
       - name: Install threaded WebAssembly toolchain
         if: matrix.package != 'dart'
-        run: rustup toolchain install "$FRB_WASM_NIGHTLY_VERSION" --profile minimal --component rust-src --target wasm32-unknown-unknown
+        run: rustup toolchain install "$CALIVENE_WASM_NIGHTLY_VERSION" --profile minimal --component rust-src --target wasm32-unknown-unknown
       - name: Cache dependencies
         id: test-cache
         uses: actions/cache@v4
@@ -927,24 +927,24 @@ jobs:
       - name: Install web crates
         if: matrix.package != 'dart'
         env:
-          FRB_WEB_PACKAGE: ${{ matrix.package }}
+          CALIVENE_WEB_PACKAGE: ${{ matrix.package }}
         run: |
           set -euo pipefail
-          command -v wasm-pack || cargo "+$FRB_MAIN_RUST_VERSION" install wasm-pack --locked
-          package_dir="${FRB_WEB_PACKAGE//--//}"
+          command -v wasm-pack || cargo "+$CALIVENE_MAIN_RUST_VERSION" install wasm-pack --locked
+          package_dir="${CALIVENE_WEB_PACKAGE//--//}"
           wasm_bindgen_version="$(
-            cargo "+$FRB_MAIN_RUST_VERSION" metadata --locked --format-version 1 --manifest-path "$package_dir/rust/Cargo.toml" |
+            cargo "+$CALIVENE_MAIN_RUST_VERSION" metadata --locked --format-version 1 --manifest-path "$package_dir/rust/Cargo.toml" |
               jq -er '[.packages[] | select(.name == "wasm-bindgen") | .version] | unique | if length == 1 then .[0] else error("Expected one wasm-bindgen version") end'
           )"
           if [[ "$(wasm-bindgen --version 2>/dev/null || true)" != "wasm-bindgen $wasm_bindgen_version" ]]; then
-            cargo "+$FRB_MAIN_RUST_VERSION" install wasm-bindgen-cli --version "=$wasm_bindgen_version" --locked --force
+            cargo "+$CALIVENE_MAIN_RUST_VERSION" install wasm-bindgen-cli --version "=$wasm_bindgen_version" --locked --force
           fi
 
       # execute
       - name: Run Dart browser tests
         shell: bash
         env:
-          CALIVENE_WASM_TOOLCHAIN: ${{ env.FRB_WASM_NIGHTLY_VERSION }}
+          CALIVENE_WASM_TOOLCHAIN: ${{ env.CALIVENE_WASM_NIGHTLY_VERSION }}
           PACKAGE: ${{ matrix.package }}
           WASM: ${{ matrix.wasm }}
         run: |
@@ -981,11 +981,11 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - run: sudo apt-get update
 
@@ -1011,14 +1011,14 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - run: |-
           rustup toolchain install nightly
           rustup component add rust-src --toolchain nightly-x86_64-unknown-linux-gnu
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ env.FRB_MAIN_DART_VERSION }}
+          sdk: ${{ env.CALIVENE_MAIN_DART_VERSION }}
           architecture: x64
       - run: |
           sudo apt-get update
@@ -1052,7 +1052,7 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       # Otherwise it fails and Flutter doctor say "You need Java 11 or higher to build your app with this version of Gradle."
       - uses: actions/setup-java@v4
         with:
@@ -1115,7 +1115,7 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
 
       # execute
       - run: ./calivene_dev test-flutter-native --package ${{ matrix.package }}
@@ -1137,7 +1137,7 @@ jobs:
       - if: runner.os == 'Windows'
         name: Shorten Windows Cargo intermediate paths
         shell: pwsh
-        run: '"CARGO_BUILD_BUILD_DIR=$env:RUNNER_TEMP\frb-cargo\{workspace-path-hash}" >> $env:GITHUB_ENV'
+        run: '"CARGO_BUILD_BUILD_DIR=$env:RUNNER_TEMP\calivene-cargo\{workspace-path-hash}" >> $env:GITHUB_ENV'
       # https://docs.flutter.dev/get-started/install/linux#linux-prerequisites
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install clang cmake git ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
@@ -1146,7 +1146,7 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
 
       # execute
       - run: ./calivene_dev test-flutter-native --flutter-test-args '--device-id ${{ matrix.info.platform }}' --package ${{ matrix.info.package }}
@@ -1170,25 +1170,25 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
       - run: cargo install cargo-llvm-cov --version 0.6.24 --locked
       - name: Install matching wasm-bindgen CLI
         env:
-          FRB_WEB_PACKAGE: ${{ matrix.package }}
+          CALIVENE_WEB_PACKAGE: ${{ matrix.package }}
         run: |
           set -euo pipefail
-          package_dir="${FRB_WEB_PACKAGE//--//}"
+          package_dir="${CALIVENE_WEB_PACKAGE//--//}"
           wasm_bindgen_version="$(
-            cargo "+$FRB_MAIN_RUST_VERSION" metadata --locked --format-version 1 --manifest-path "$package_dir/rust/Cargo.toml" |
+            cargo "+$CALIVENE_MAIN_RUST_VERSION" metadata --locked --format-version 1 --manifest-path "$package_dir/rust/Cargo.toml" |
               jq -er '[.packages[] | select(.name == "wasm-bindgen") | .version] | unique | if length == 1 then .[0] else error("Expected one wasm-bindgen version") end'
           )"
-          cargo "+$FRB_MAIN_RUST_VERSION" install wasm-bindgen-cli --version "=$wasm_bindgen_version" --locked --force
+          cargo "+$CALIVENE_MAIN_RUST_VERSION" install wasm-bindgen-cli --version "=$wasm_bindgen_version" --locked --force
           wasm-bindgen --version
       - name: Install threaded WebAssembly toolchain
-        run: rustup toolchain install "$FRB_WASM_NIGHTLY_VERSION" --profile minimal --component rust-src --target wasm32-unknown-unknown
+        run: rustup toolchain install "$CALIVENE_WASM_NIGHTLY_VERSION" --profile minimal --component rust-src --target wasm32-unknown-unknown
       - uses: nanasess/setup-chromedriver@v2
       # ref https://github.com/dewbambs/flutter_github_actions/blob/dev/.github/workflows/e2e_test.yml
       - run: |-
@@ -1203,7 +1203,7 @@ jobs:
       # execute
       - run: ./calivene_dev test-flutter-web --package ${{ matrix.package }} --coverage ${{ matrix.wasm && '--wasm' || '' }}
         env:
-          CALIVENE_WASM_TOOLCHAIN: ${{ env.FRB_WASM_NIGHTLY_VERSION }}
+          CALIVENE_WASM_TOOLCHAIN: ${{ env.CALIVENE_WASM_NIGHTLY_VERSION }}
 
       # report
       - uses: actions/upload-artifact@v4
@@ -1229,7 +1229,7 @@ jobs:
       - if: runner.os == 'Windows'
         name: Shorten Windows Cargo intermediate paths
         shell: pwsh
-        run: '"CARGO_BUILD_BUILD_DIR=$env:RUNNER_TEMP\frb-cargo\{workspace-path-hash}" >> $env:GITHUB_ENV'
+        run: '"CARGO_BUILD_BUILD_DIR=$env:RUNNER_TEMP\calivene-cargo\{workspace-path-hash}" >> $env:GITHUB_ENV'
       - if: ${{ matrix.info.platform == 'nixos' }}
         uses: cachix/install-nix-action@v31
         with:
@@ -1241,11 +1241,11 @@ jobs:
         uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - if: ${{ matrix.info.platform != 'nixos' }}
         uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
       - if: ${{ matrix.info.target == 'web' }}
         run: rustup target add wasm32-unknown-unknown
       - if: ${{ matrix.info.target == 'web' }}
@@ -1354,8 +1354,8 @@ jobs:
     # NOTE need to depend on *all* jobs that may generate codecov artifacts
     needs:
       - plan_ci
-      - generate_run_frb_codegen_command_generate
-      - generate_run_frb_codegen_command_integrate
+      - generate_run_calivene_codegen_command_generate
+      - generate_run_calivene_codegen_command_integrate
       - generate_apple_scaffold
       - generate_internal
       # - test_upgrade
@@ -1370,7 +1370,7 @@ jobs:
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - name: Download artifacts
         uses: actions/download-artifact@v5
         with:

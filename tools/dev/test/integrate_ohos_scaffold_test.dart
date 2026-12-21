@@ -13,7 +13,7 @@ void main() {
     'examples/flutter_via_integrate_native_assets',
   ]) {
     test('design dependencies respect OHOS compatibility for $package', () {
-      final temp = Directory.systemTemp.createTempSync('frb-ohos-design-');
+      final temp = Directory.systemTemp.createTempSync('calivene-ohos-design-');
       addTearDown(() => temp.deleteSync(recursive: true));
       final pubspec = File('${temp.path}/pubspec.yaml')
         ..writeAsStringSync('''
@@ -78,7 +78,7 @@ import 'package:flutter/material.dart';
     test(
       'OHOS compatibility normalizes CRLF (annotated: $alreadyCompatible)',
       () {
-        final temp = Directory.systemTemp.createTempSync('frb-ohos-crlf-');
+        final temp = Directory.systemTemp.createTempSync('calivene-ohos-crlf-');
         addTearDown(() => temp.deleteSync(recursive: true));
         const expected =
             '// Keep the legacy Material API for the older OHOS Flutter fork.\n'
@@ -127,7 +127,9 @@ import 'package:flutter/material.dart';
     'missing import',
   ]) {
     test('OHOS design rejects $invalid before changing files', () {
-      final temp = Directory.systemTemp.createTempSync('frb-ohos-invalid-');
+      final temp = Directory.systemTemp.createTempSync(
+        'calivene-ohos-invalid-',
+      );
       addTearDown(() => temp.deleteSync(recursive: true));
       final dependency = switch (invalid) {
         'missing dependency' => '',
@@ -169,7 +171,7 @@ import 'package:flutter/material.dart';
   }
 
   test('OHOS fork without standalone design dependencies stays compatible', () {
-    final temp = Directory.systemTemp.createTempSync('frb-ohos-legacy-');
+    final temp = Directory.systemTemp.createTempSync('calivene-ohos-legacy-');
     addTearDown(() => temp.deleteSync(recursive: true));
     final pubspec = File('${temp.path}/pubspec.yaml')
       ..writeAsStringSync('dependencies:\n  flutter:\n    sdk: flutter\n');
@@ -246,7 +248,9 @@ import 'package:flutter/material.dart';
   test(
     'preserveCheckedInOhosScaffold restores files and directories',
     () async {
-      final tempDir = Directory.systemTemp.createTempSync('frb-preserve-ohos-');
+      final tempDir = Directory.systemTemp.createTempSync(
+        'calivene-preserve-ohos-',
+      );
       addTearDown(() => tempDir.deleteSync(recursive: true));
 
       final original = Directory('${tempDir.path}/original');
@@ -285,7 +289,7 @@ import 'package:flutter/material.dart';
 
   test('preserveCheckedInOhosScaffold restores integrate OHOS files', () async {
     final tempDir = Directory.systemTemp.createTempSync(
-      'frb-preserve-integrate-ohos-',
+      'calivene-preserve-integrate-ohos-',
     );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 
@@ -315,7 +319,7 @@ import 'package:flutter/material.dart';
       if (Platform.isWindows) return;
 
       final tempDir = Directory.systemTemp.createTempSync(
-        'frb-preserve-ohos-symlink-',
+        'calivene-preserve-ohos-symlink-',
       );
       addTearDown(() => tempDir.deleteSync(recursive: true));
 
@@ -346,7 +350,9 @@ import 'package:flutter/material.dart';
   );
 
   test('OHOS composition keeps generated OHOS files', () async {
-    final tempDir = Directory.systemTemp.createTempSync('frb-retain-ohos-');
+    final tempDir = Directory.systemTemp.createTempSync(
+      'calivene-retain-ohos-',
+    );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 
     final original = Directory('${tempDir.path}/original');
@@ -414,7 +420,7 @@ import 'package:flutter/material.dart';
   for (final app in ['create', 'integrate']) {
     test('Native Assets $app keeps OHOS sources and drops node modules', () async {
       final tempDir = Directory.systemTemp.createTempSync(
-        'frb-retain-ohos-node-modules-',
+        'calivene-retain-ohos-node-modules-',
       );
       addTearDown(() => tempDir.deleteSync(recursive: true));
 
@@ -450,7 +456,7 @@ import 'package:flutter/material.dart';
 
   test('OHOS composition rejects missing source before package swap', () async {
     final tempDir = Directory.systemTemp.createTempSync(
-      'frb-retain-ohos-missing-source-',
+      'calivene-retain-ohos-missing-source-',
     );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 
@@ -494,7 +500,7 @@ import 'package:flutter/material.dart';
     if (Platform.isWindows) return;
 
     final tempDir = Directory.systemTemp.createTempSync(
-      'frb-retain-ohos-nested-symlink-',
+      'calivene-retain-ohos-nested-symlink-',
     );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 
@@ -528,7 +534,7 @@ import 'package:flutter/material.dart';
 
   test('restoreOriginalPackageWithGeneratedOhosScaffold rejects invalid destination before overlay', () async {
     final tempDir = Directory.systemTemp.createTempSync(
-      'frb-retain-ohos-rollback-',
+      'calivene-retain-ohos-rollback-',
     );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 
@@ -577,7 +583,7 @@ import 'package:flutter/material.dart';
 
   test('failed OHOS generation restores the original package', () async {
     final tempDir = Directory.systemTemp.createTempSync(
-      'frb-restore-failed-ohos-generation-',
+      'calivene-restore-failed-ohos-generation-',
     );
     addTearDown(() => tempDir.deleteSync(recursive: true));
 

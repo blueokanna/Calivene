@@ -110,9 +110,13 @@ impl Dart2RustMessageSse {
         let vec = unsafe { crate::for_generated::vec_from_leak_ptr(ptr, rust_vec_len) };
         #[cfg(target_family = "wasm")]
         let vec = {
-            // A subarray is a view. Copy just the payload into Wasm, leaving
-            // length validation in SseDeserializer alongside the native path.
-            web_bytes(ptr).subarray(0, data_len.max(0) as u32).to_vec()
+            let bytes = web_bytes(ptr);
+            let payload_len = data_len.max(0) as u32;
+            if payload_len == bytes.length() {
+                bytes.to_vec()
+            } else {
+                bytes.subarray(0, payload_len).to_vec()
+            }
         };
 
         Self { vec, data_len }

@@ -6,7 +6,7 @@ macro_rules! bridge {
         mod $module {
             use calivene::for_generated::{Dart2RustMessageSse, WireSyncRust2DartSse};
             const CALIVENE_CODEGEN_CONTENT_HASH: i32 = $hash;
-            calivene::frb_generated_boilerplate_io!($prefix);
+            calivene::calivene_generated_boilerplate_io!($prefix);
             static CALIVENE_HANDLER: Handler = Handler;
             struct Handler;
             impl Handler {
@@ -41,11 +41,11 @@ bridge!(package_b, "package_b_", 22);
 bridge!(legacy, "", 33);
 
 unsafe extern "C" {
-    #[link_name = "package_a_frb_get_rust_content_hash"]
+    #[link_name = "package_a_calivene_get_rust_content_hash"]
     fn hash_a() -> i32;
-    #[link_name = "package_b_frb_get_rust_content_hash"]
+    #[link_name = "package_b_calivene_get_rust_content_hash"]
     fn hash_b() -> i32;
-    #[link_name = "frb_get_rust_content_hash"]
+    #[link_name = "calivene_get_rust_content_hash"]
     fn hash_legacy() -> i32;
 }
 
@@ -59,27 +59,27 @@ fn bridges_export_independent_hashes_in_one_binary() {
 }
 
 unsafe extern "C" {
-    #[link_name = "package_a_frb_pde_ffi_dispatcher_primary"]
+    #[link_name = "package_a_calivene_pde_ffi_dispatcher_primary"]
     fn primary_a(id: i32, port: i64, ptr: *mut u8, len: i32, data_len: i32);
-    #[link_name = "package_b_frb_pde_ffi_dispatcher_primary"]
+    #[link_name = "package_b_calivene_pde_ffi_dispatcher_primary"]
     fn primary_b(id: i32, port: i64, ptr: *mut u8, len: i32, data_len: i32);
-    #[link_name = "package_a_frb_pde_ffi_dispatcher_sync"]
+    #[link_name = "package_a_calivene_pde_ffi_dispatcher_sync"]
     fn sync_a(
         id: i32,
         ptr: *mut u8,
         len: i32,
         data_len: i32,
     ) -> calivene::for_generated::WireSyncRust2DartSse;
-    #[link_name = "package_b_frb_pde_ffi_dispatcher_sync"]
+    #[link_name = "package_b_calivene_pde_ffi_dispatcher_sync"]
     fn sync_b(
         id: i32,
         ptr: *mut u8,
         len: i32,
         data_len: i32,
     ) -> calivene::for_generated::WireSyncRust2DartSse;
-    #[link_name = "package_a_frb_dart_fn_deliver_output"]
+    #[link_name = "package_a_calivene_dart_fn_deliver_output"]
     fn callback_a(id: i32, ptr: *mut u8, len: i32, data_len: i32);
-    #[link_name = "package_b_frb_dart_fn_deliver_output"]
+    #[link_name = "package_b_calivene_dart_fn_deliver_output"]
     fn callback_b(id: i32, ptr: *mut u8, len: i32, data_len: i32);
 }
 

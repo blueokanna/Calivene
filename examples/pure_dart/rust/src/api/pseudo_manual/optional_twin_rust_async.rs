@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `optional.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `optional.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_rust_async::WeekdaysTwinRustAsync;
 use crate::api::pseudo_manual::newtype_pattern_twin_rust_async::NewTypeIntTwinRustAsync;
@@ -160,12 +160,12 @@ pub async fn handle_option_box_arguments_twin_rust_async(
 }
 
 // TODO move it to a non-auto-generated test
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 // pub async fn sync_option_twin_rust_async() -> anyhow::Result<Option<String>> {
 //     Ok(Some("42".to_owned()))
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 // pub async fn sync_option_null_twin_rust_async() -> anyhow::Result<Option<String>> {
 //     Ok(None)
 // }

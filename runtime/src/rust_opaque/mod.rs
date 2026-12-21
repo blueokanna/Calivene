@@ -15,12 +15,12 @@ pub struct RustOpaqueBase<T: ?Sized + 'static, A: BaseArc<T>> {
 
 /// Please refer to `RustOpaque` for doc.
 ///
-/// For readers migrating from old versions: The new `RustOpaque` is at `crate::frb_generated::RustOpaque`.
+/// For readers migrating from old versions: The new `RustOpaque` is at `crate::calivene_generated::RustOpaque`.
 pub type RustOpaqueNom<T> = RustOpaqueBase<T, StdArc<T>>;
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_rust_opaque_def {
+macro_rules! calivene_generated_rust_opaque_def {
     (default_rust_opaque = $default_rust_opaque:ident) => {
         use $crate::RustOpaqueNom;
         use $crate::for_generated::StdArc;

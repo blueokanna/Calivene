@@ -48,9 +48,12 @@ mod tests {
     #[test]
     /// Parses a single outer attribute while preserving its tokens.
     fn parses_attribute() -> anyhow::Result<()> {
-        let attribute = parse_attribute("#[frb(sync)]")?;
+        let attribute = parse_attribute("#[calivene(sync)]")?;
 
-        assert_eq!(attribute.to_token_stream().to_string(), "# [frb (sync)]");
+        assert_eq!(
+            attribute.to_token_stream().to_string(),
+            "# [calivene (sync)]"
+        );
 
         Ok(())
     }

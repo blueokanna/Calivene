@@ -34,15 +34,17 @@ void main() {
   });
 }
 
-class _TestDecoder extends SimpleDecoder<String, _DecodedError> {
-  @override
-  _DecodedError decodeError() => _DecodedError();
+class _TestDecoder with MessageDecoder<String, _DecodedError, String> {
+  String decode(int action) => decodeMessage(action, 'success');
 
   @override
-  Object decodePanic() => 'panic';
+  _DecodedError decodeError(String payload) => _DecodedError();
 
   @override
-  String decodeSuccess() => 'success';
+  Object decodePanic(String payload) => 'panic';
+
+  @override
+  String decodeSuccess(String payload) => payload;
 }
 
 class _DecodedError implements Exception {}

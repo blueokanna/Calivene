@@ -1,6 +1,6 @@
 rust_input: rust/src/api/**/*.rs
 dart_output: lib/src/rust
-c_output: frb_generated.h
+c_output: calivene_generated.h
 parse_const: true
 
 # this config, together with usage of that type, tests the feature of type rename

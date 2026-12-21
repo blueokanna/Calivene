@@ -2,10 +2,10 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frb_example_gallery/main.dart';
-import 'package:frb_example_gallery/src/ignore_me/mandelbrot_related.dart';
-import 'package:frb_example_gallery/src/rust/api/mandelbrot.dart' as api;
-import 'package:frb_example_gallery/src/rust/frb_generated.dart';
+import 'package:calivene_example_gallery/main.dart';
+import 'package:calivene_example_gallery/src/ignore_me/mandelbrot_related.dart';
+import 'package:calivene_example_gallery/src/rust/api/mandelbrot.dart' as api;
+import 'package:calivene_example_gallery/src/rust/calivene_generated.dart';
 import 'package:integration_test/integration_test.dart';
 
 Future<void> main() async {

@@ -3,7 +3,7 @@ use crate::codegen::ir::hir::flat::trait_impl::HirFlatTraitImpl;
 use crate::codegen::ir::mir::trait_impl::MirTraitImpl;
 use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::codegen::parser::mir::ParseMode;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::real::is_struct_or_enum_or_opaque_from_them;
 use crate::codegen::parser::mir::parser::ty::trait_def::parse_type_trait;
 use crate::codegen::parser::mir::parser::ty::{TypeParser, TypeParserParsingContext};
@@ -25,7 +25,7 @@ pub(crate) fn parse(
 ) -> anyhow::Result<Vec<MirTraitImpl>> {
     let context = TypeParserParsingContext {
         initiated_namespace: CrateName::self_crate().namespace(), // just a dummy value
-        func_attributes: FrbAttributes::parse(&[])?,
+        func_attributes: CaliveneAttributes::parse(&[])?,
         struct_or_enum_attributes: None,
         rust_output_path_namespace,
         default_stream_sink_codec,

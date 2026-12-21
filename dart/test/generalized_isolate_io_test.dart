@@ -8,7 +8,7 @@ void main() {
   test(
     'broadcastPort receives messages and serializes its native port',
     () async {
-      final receivePort = broadcastPort('frb generalized isolate test');
+      final receivePort = broadcastPort('calivene generalized isolate test');
       addTearDown(receivePort.close);
 
       final received = receivePort.first;

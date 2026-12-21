@@ -46,12 +46,12 @@ pub(super) fn compute_rust_path_info(
 fn sanity_check_rust_input_namespace_prefixes(rust_input_namespace_prefixes_raw: &[Namespace]) {
     if !(rust_input_namespace_prefixes_raw.iter()).any(|x| x.joined_path.contains("crate")) {
         // We do not care about codecov for this, since it is just a sanity check warning
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         log::warn!(
             "Reminder: `rust_input` field usually looks like `crate::api`, but no `crate` word is detected. \
             This is not a problem if the first-party crate is really not scanned."
         );
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 
@@ -85,18 +85,18 @@ fn compute_rust_output_path(
     );
 
     // We do not care about codecov for this, since it is just a sanity check warning
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     ensure!(
         ans.extension().is_some(),
         "Rust output path needs to include the file name."
     );
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 
     Ok(ans)
 }
 
 fn fallback_rust_output_path(rust_crate_dir: &Path) -> PathBuf {
-    rust_crate_dir.join("src").join("frb_generated.rs")
+    rust_crate_dir.join("src").join("calivene_generated.rs")
 }
 
 fn compute_third_party_crate_names(
@@ -200,7 +200,7 @@ mod tests {
     fn builds_fallback_rust_output_path() {
         assert_eq!(
             fallback_rust_output_path(Path::new("native")),
-            PathBuf::from("native/src/frb_generated.rs")
+            PathBuf::from("native/src/calivene_generated.rs")
         );
     }
 
@@ -251,7 +251,7 @@ mod tests {
         assert_eq!(result.rust_crate_dir, canonical_crate_dir);
         assert_eq!(
             result.rust_output_path,
-            result.rust_crate_dir.join("src/frb_generated.rs")
+            result.rust_crate_dir.join("src/calivene_generated.rs")
         );
         assert_eq!(
             result.third_party_crate_names,
@@ -268,7 +268,7 @@ mod tests {
         );
         assert_eq!(
             result.rust_input_namespace_pack.rust_output_path_namespace,
-            Namespace::new_raw("crate::frb_generated".to_owned())
+            Namespace::new_raw("crate::calivene_generated".to_owned())
         );
         Ok(())
     }

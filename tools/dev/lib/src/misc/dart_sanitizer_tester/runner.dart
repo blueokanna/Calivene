@@ -122,7 +122,7 @@ void checkPdeThreadLeakSuppressionForTesting(String stderr) {
   _checkThreadLeakSuppression(
     stderr,
     expectedRule:
-        'thread:frb_example_pure_dart_pde::api::async_spawn::'
+        'thread:calivene_example_pure_dart_pde::api::async_spawn::'
         'simple_use_async_spawn_blocking::',
   );
 }
@@ -131,7 +131,7 @@ void checkPureThreadLeakSuppressionForTesting(String stderr) {
   _checkThreadLeakSuppression(
     stderr,
     expectedRule:
-        'thread:frb_example_pure_dart::api::async_spawn::'
+        'thread:calivene_example_pure_dart::api::async_spawn::'
         'simple_use_async_spawn_blocking::',
   );
 }
@@ -155,7 +155,7 @@ void _checkThreadLeakSuppression(
 String _expectedTestResultMarker(String package) {
   return switch (package) {
     'examples/pure_dart' ||
-    'examples/pure_dart_pde' => 'FRB_DART_TEST_RESULT: success',
+    'examples/pure_dart_pde' => 'CALIVENE_DART_TEST_RESULT: success',
     _ => '',
   };
 }
@@ -170,7 +170,7 @@ Future<void> _buildPackageNativeLibraryForDart(
   TestDartSanitizerConfig config,
 ) async {
   final crateName = path.basename(config.package);
-  final libraryName = 'libfrb_example_$crateName.so';
+  final libraryName = 'libcalivene_example_$crateName.so';
   final featureArgs = _cargoFeatureArgs(config);
   await _execAndCheckWithSanitizerEnvVar(
     'cargo +nightly build --release $_cargoBuildExtraArgs$featureArgs'
@@ -331,7 +331,7 @@ Future<void> _runPackageDeliberateBadWithDart(
   for (final info in kDartOnlyInfos + kDartCallRustInfos) {
     await _execAndCheckWithSanitizerEnvVar(
       '$sanitizedDart run '
-      'frb_example_deliberate_bad ${info.name}',
+      'calivene_example_deliberate_bad ${info.name}',
       info,
       config.sanitizer,
       relativePwd: config.package,
@@ -366,10 +366,10 @@ Future<void> _execAndCheckWithSanitizerEnvVar(
   final rustSanitizerEnv = rustflags == null
       ? <String, String>{}
       : {
-          'NIX_FRB_RUSTFLAGS': rustflags,
+          'NIX_CALIVENE_RUSTFLAGS': rustflags,
           'RUSTFLAGS': rustflags,
-          'NIX_FRB_SIMPLE_BUILD_CARGO_NIGHTLY': '1',
-          'NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS': _cargoBuildExtraArgs,
+          'NIX_CALIVENE_SIMPLE_BUILD_CARGO_NIGHTLY': '1',
+          'NIX_CALIVENE_SIMPLE_BUILD_CARGO_EXTRA_ARGS': _cargoBuildExtraArgs,
         };
 
   final output = await exec(
@@ -378,7 +378,8 @@ Future<void> _execAndCheckWithSanitizerEnvVar(
     extraEnv: {
       ...rustSanitizerEnv,
       // because we unconventionally specified the `--target` in cargo build
-      'FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR': 'rust/target/release/',
+      'CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR':
+          'rust/target/release/',
       ...kEnvEnableRustBacktrace,
       ...sanitizerEnvironment,
     },

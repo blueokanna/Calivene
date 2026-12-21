@@ -1,7 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:frb_example_gallery/src/examples/mandelbrot.dart';
-import 'package:frb_example_gallery/src/rust/frb_generated.dart';
+import 'package:calivene_example_gallery/src/examples/mandelbrot.dart';
+import 'package:calivene_example_gallery/src/rust/calivene_generated.dart';
 
 Future<void> main() async {
   await RustLib.init();

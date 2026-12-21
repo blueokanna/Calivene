@@ -1,6 +1,6 @@
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use crate::frb_generated::{StreamSink, CALIVENE_HANDLER};
+use crate::calivene_generated::{StreamSink, CALIVENE_HANDLER};
 
 pub async fn simple_use_async_spawn(arg: String) -> String {
     // ref demo in https://docs.rs/tokio/latest/tokio/task/fn.spawn.html

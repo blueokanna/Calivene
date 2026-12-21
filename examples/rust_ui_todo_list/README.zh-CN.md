@@ -2,7 +2,7 @@
 
 [English](README.md) · [示例目录](../README.zh-CN.md)
 
-[Rust 模型](src/app.rs) 在 `RustState` 中保存待办事项、下一个 ID、输入内容和当前筛选条件。[Flutter 界面](ui/lib/main.dart) 通过 `SyncTextField` 同步输入框，显示 `filteredItems()` 返回的列表。`add`、`toggle` 和 `remove` 位于标有 `frb: ui_mutation` 的实现块中。列表保存在内存中，状态销毁后不会保留。
+[Rust 模型](src/app.rs) 在 `RustState` 中保存待办事项、下一个 ID、输入内容和当前筛选条件。[Flutter 界面](ui/lib/main.dart) 通过 `SyncTextField` 同步输入框，显示 `filteredItems()` 返回的列表。`add`、`toggle` 和 `remove` 位于标有 `calivene: ui_mutation` 的实现块中。列表保存在内存中，状态销毁后不会保留。
 
 ## 运行与界面验证
 
@@ -27,6 +27,6 @@ flutter test integration_test/simple_test.dart -d windows
 
 ## 状态更新与绑定生成
 
-生成的 [`runRustApp`](ui/lib/src/rust/frb_generated.dart) 初始化 Calivene，创建 `RustState` 并监听状态变更通知。收到通知后，仍挂载的组件会调用 `setState`。[本地构建插件](ui/rust_builder/README.zh-CN.md) 通过 CargoKit 编译 `ui/` 上一级的 Rust crate。
+生成的 [`runRustApp`](ui/lib/src/rust/calivene_generated.dart) 初始化 Calivene，创建 `RustState` 并监听状态变更通知。收到通知后，仍挂载的组件会调用 `setState`。[本地构建插件](ui/rust_builder/README.zh-CN.md) 通过 CargoKit 编译 `ui/` 上一级的 Rust crate。
 
-修改公开的模型接口后，安装[本仓库的生成器](../README.zh-CN.md)和 `cargo-expand`，在 **`ui/` 目录内**执行 `calivene_codegen generate`。[ui/calivene.yaml](ui/calivene.yaml) 从 `../` 读取 `crate::app`，设置了 `default_dart_async: false` 和 `type_64bit_int: true`，并生成 [Dart API](ui/lib/src/rust/app.dart) 和 [Rust 绑定](src/frb_generated.rs)。重新构建应用以加载改动。
+修改公开的模型接口后，安装[本仓库的生成器](../README.zh-CN.md)和 `cargo-expand`，在 **`ui/` 目录内**执行 `calivene_codegen generate`。[ui/calivene.yaml](ui/calivene.yaml) 从 `../` 读取 `crate::app`，设置了 `default_dart_async: false` 和 `type_64bit_int: true`，并生成 [Dart API](ui/lib/src/rust/app.dart) 和 [Rust 绑定](src/calivene_generated.rs)。重新构建应用以加载改动。

@@ -152,9 +152,9 @@ impl WireDartCodecCstGeneratorEncoderTrait for DelegateWireDartCodecCstGenerator
     }
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn dart_wire_type(&self, target: Target) -> String {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         match (&self.mir, target) {
             (MirTypeDelegate::String, Target::Web) => "String".into(),
             // (MirTypeDelegate::StringList, Target::Web) => "List<String>".into(),

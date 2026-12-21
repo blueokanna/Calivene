@@ -1,13 +1,13 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `raw_string.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `raw_string.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 pub struct RawStringItemStructTwinSyncSse {
     pub r#type: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_raw_string_item_struct_twin_sync_sse() -> RawStringItemStructTwinSyncSse {
     RawStringItemStructTwinSyncSse {
         r#type: "test".to_owned(),
@@ -19,8 +19,8 @@ pub enum RawStringItemEnumTwinSyncSse {
     Raw { r#type: String },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_raw_string_item_enum_twin_sync_sse() -> RawStringItemEnumTwinSyncSse {
     RawStringItemEnumTwinSyncSse::Raw {
         r#type: "test".to_owned(),
@@ -34,8 +34,8 @@ pub struct MoreThanJustOneRawStringStructTwinSyncSse {
     pub another: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn test_more_than_just_one_raw_string_struct_twin_sync_sse(
 ) -> MoreThanJustOneRawStringStructTwinSyncSse {
     MoreThanJustOneRawStringStructTwinSyncSse {

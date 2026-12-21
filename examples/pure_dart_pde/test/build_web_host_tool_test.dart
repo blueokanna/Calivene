@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
 @TestOn('vm')
 import 'dart:io';
@@ -11,13 +11,13 @@ void main() {
   test(
     'build-web permits installing a host tool in the wasm-pack environment',
     () async {
-      final temp = await Directory.systemTemp.createTemp('frb_host_tool_');
+      final temp = await Directory.systemTemp.createTemp('calivene_host_tool_');
       addTearDown(() => temp.delete(recursive: true));
       final source = Directory('${temp.path}/source');
       await Directory('${source.path}/src').create(recursive: true);
       await File('${source.path}/Cargo.toml').writeAsString('''
 [package]
-name = "frb-host-tool"
+name = "calivene-host-tool"
 version = "0.1.0"
 edition = "2021"
 
@@ -88,8 +88,8 @@ edition = "2021"
 
       expect(installed, isTrue);
       final executable = Platform.isWindows
-          ? 'frb-host-tool.exe'
-          : 'frb-host-tool';
+          ? 'calivene-host-tool.exe'
+          : 'calivene-host-tool';
       final output = await runCommand('${temp.path}/bin/$executable', []);
       expect(output.stdout.trim(), 'host-tool-ready');
     },

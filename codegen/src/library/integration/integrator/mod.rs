@@ -20,7 +20,7 @@ use log::{debug, info};
 use std::env;
 use std::path::Path;
 
-const REFRESH_CARGO_LOCK_ORDERING_ENV_VAR: &str = "FRB_REFRESH_CARGO_LOCK_ORDERING";
+const REFRESH_CARGO_LOCK_ORDERING_ENV_VAR: &str = "CALIVENE_REFRESH_CARGO_LOCK_ORDERING";
 
 pub struct IntegrateConfig {
     pub enable_write_lib: bool,

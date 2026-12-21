@@ -18,7 +18,7 @@ pub(crate) trait ApiDartGeneratorClassTrait {
         None
     }
 
-    /// The code will not be put in dart api files, but instead be in `frb_generated.dart`
+    /// The code will not be put in dart api files, but instead be in `calivene_generated.dart`
     fn generate_extra_impl_code(&self) -> Option<String> {
         None
     }

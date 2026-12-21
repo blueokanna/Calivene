@@ -4,7 +4,7 @@ use anyhow::Result;
 use std::path::Path;
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 pub(super) fn pub_add_dependencies(
     enable_integration_test: bool,
     enable_local_dependency: bool,
@@ -13,7 +13,7 @@ pub(super) fn pub_add_dependencies(
     integration_backend: IntegrationBackend,
     fvm_install_mode: FvmInstallMode,
 ) -> Result<()> {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     if integration_backend == IntegrationBackend::Cargokit {
         match template {
             Template::App => flutter_pub_add(
@@ -45,9 +45,9 @@ pub(super) fn pub_add_dependencies(
             fvm_install_mode,
         )?;
         // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 
     Ok(())
 }

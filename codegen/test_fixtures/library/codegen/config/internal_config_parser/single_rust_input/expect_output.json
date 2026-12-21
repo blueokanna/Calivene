@@ -5,7 +5,7 @@
       "{the-working-directory}/src"
     ],
     "exclude_paths": [
-      "{the-working-directory}/src/frb_generated.rs"
+      "{the-working-directory}/src/calivene_generated.rs"
     ],
     "max_count": null
   },
@@ -20,7 +20,7 @@
         "rust_input_namespace_prefixes": [
           "crate::api"
         ],
-        "rust_output_path_namespace": "crate::frb_generated"
+        "rust_output_path_namespace": "crate::calivene_generated"
       },
       "rust_crate_dir": "{the-working-directory}",
       "third_party_crate_names": [
@@ -35,7 +35,7 @@
         "rust_input_namespace_prefixes": [
           "crate::api"
         ],
-        "rust_output_path_namespace": "crate::frb_generated"
+        "rust_output_path_namespace": "crate::calivene_generated"
       },
       "force_codec_mode_pack": {
         "dart2rust": "Pde",
@@ -56,9 +56,9 @@
       "dart3": true,
       "dart_decl_base_output_path": "{the-working-directory}/my_dart_folder",
       "dart_impl_output_path": {
-        "common": "{the-working-directory}/my_dart_folder/frb_generated.dart",
-        "io": "{the-working-directory}/my_dart_folder/frb_generated.io.dart",
-        "web": "{the-working-directory}/my_dart_folder/frb_generated.web.dart"
+        "common": "{the-working-directory}/my_dart_folder/calivene_generated.dart",
+        "io": "{the-working-directory}/my_dart_folder/calivene_generated.io.dart",
+        "web": "{the-working-directory}/my_dart_folder/calivene_generated.web.dart"
       },
       "dart_entrypoint_class_name": "RustLib",
       "dart_preamble": "",
@@ -88,9 +88,9 @@
         "dart_root": "{the-working-directory}",
         "extra_headers": "",
         "dart_impl_output_path": {
-          "common": "{the-working-directory}/my_dart_folder/frb_generated.dart",
-          "io": "{the-working-directory}/my_dart_folder/frb_generated.io.dart",
-          "web": "{the-working-directory}/my_dart_folder/frb_generated.web.dart"
+          "common": "{the-working-directory}/my_dart_folder/calivene_generated.dart",
+          "io": "{the-working-directory}/my_dart_folder/calivene_generated.io.dart",
+          "web": "{the-working-directory}/my_dart_folder/calivene_generated.web.dart"
         },
         "dart_output_class_name_pack": {
           "entrypoint_class_name": "RustLib",
@@ -106,13 +106,13 @@
           "web_prefix": "pkg/",
           "wasm_bindgen_name": "wasm_bindgen"
         },
-        "c_symbol_prefix": "frbgen_fake_dart_package_"
+        "c_symbol_prefix": "calivene_gen_fake_dart_package_"
       },
       "rust": {
         "rust_crate_dir": "{the-working-directory}",
         "web_enabled": true,
-        "rust_output_path": "{the-working-directory}/src/frb_generated.rs",
-        "c_symbol_prefix": "frbgen_fake_dart_package_",
+        "rust_output_path": "{the-working-directory}/src/calivene_generated.rs",
+        "c_symbol_prefix": "calivene_gen_fake_dart_package_",
         "has_ffigen": false,
         "default_stream_sink_codec": "Sse",
         "default_rust_opaque_codec": "Moi",
@@ -121,9 +121,9 @@
       "c": {
         "enable": false,
         "rust_crate_dir": "{the-working-directory}",
-        "rust_output_path": "{the-working-directory}/src/frb_generated.rs",
-        "c_output_path": "{the-working-directory}/frb_generated.h",
-        "c_symbol_prefix": "frbgen_fake_dart_package_"
+        "rust_output_path": "{the-working-directory}/src/calivene_generated.rs",
+        "c_output_path": "{the-working-directory}/calivene_generated.h",
+        "c_symbol_prefix": "calivene_gen_fake_dart_package_"
       }
     }
   },
@@ -142,8 +142,8 @@
     "dart_output": "{the-working-directory}/my_dart_folder",
     "dart_root": "{the-working-directory}",
     "rust_crate_dir": "{the-working-directory}",
-    "rust_output_path": "{the-working-directory}/src/frb_generated.rs",
-    "c_output_path": "{the-working-directory}/frb_generated.h",
+    "rust_output_path": "{the-working-directory}/src/calivene_generated.rs",
+    "c_output_path": "{the-working-directory}/calivene_generated.h",
     "enable_auto_upgrade": true,
     "fvm_install_mode": "Normal"
   },
@@ -151,6 +151,6 @@
     "dump_contents": [
 
     ],
-    "dump_directory": "{the-working-directory}/target/frb_dump"
+    "dump_directory": "{the-working-directory}/target/calivene_dump"
   }
 }

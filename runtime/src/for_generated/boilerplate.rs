@@ -1,65 +1,67 @@
-// Why put these code as boilerplate instead of putting in frb_rust crate directly?
+// Why put these code as boilerplate instead of putting in calivene_rust crate directly?
 // Because we need to avoid the Rust's `orphan rule`.
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_boilerplate {
+macro_rules! calivene_generated_boilerplate {
     (
         default_stream_sink_codec = $default_stream_sink_codec:ident,
         default_rust_opaque = $default_rust_opaque:ident,
         default_rust_auto_opaque = $default_rust_auto_opaque:ident,
     ) => {
-        $crate::frb_generated_wrapper_types!();
-        $crate::frb_generated_moi_arc_def!();
-        $crate::frb_generated_rust_opaque_dart2rust!();
-        $crate::frb_generated_rust_opaque_def!(default_rust_opaque = $default_rust_opaque);
-        $crate::frb_generated_rust_auto_opaque_def!(
+        $crate::calivene_generated_wrapper_types!();
+        $crate::calivene_generated_moi_arc_def!();
+        $crate::calivene_generated_rust_opaque_dart2rust!();
+        $crate::calivene_generated_rust_opaque_def!(default_rust_opaque = $default_rust_opaque);
+        $crate::calivene_generated_rust_auto_opaque_def!(
             default_rust_auto_opaque = $default_rust_auto_opaque
         );
-        $crate::frb_generated_cst_codec!();
-        $crate::frb_generated_sse_codec!();
-        $crate::frb_generated_stream_sink!(default_stream_sink_codec = $default_stream_sink_codec);
+        $crate::calivene_generated_cst_codec!();
+        $crate::calivene_generated_sse_codec!();
+        $crate::calivene_generated_stream_sink!(
+            default_stream_sink_codec = $default_stream_sink_codec
+        );
     };
 }
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_wrapper_types {
+macro_rules! calivene_generated_wrapper_types {
     () => {
         #[doc(hidden)]
-        pub(crate) struct FrbWrapper<T>(T);
+        pub(crate) struct CaliveneWrapper<T>(T);
 
         // This is a blanket implementation to match previous behavior
         // where codegen is putting #[derive(Clone)] on all concrete wrapper types
         // this is surely used in the same way previous #[derive(Clone)] was used
-        // frb-coverage:ignore-start
-        impl<T: Clone> Clone for FrbWrapper<T> {
+        // calivene-coverage:ignore-start
+        impl<T: Clone> Clone for CaliveneWrapper<T> {
             fn clone(&self) -> Self {
-                FrbWrapper(self.0.clone())
+                CaliveneWrapper(self.0.clone())
             }
         }
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
 
         // PartialEq is required to implement Eq, and HashSet requires both Eq and Hash
         // It looks like HashSet is not calling Eq during the test suite
-        // frb-coverage:ignore-start
-        impl<T: PartialEq> PartialEq for FrbWrapper<T> {
+        // calivene-coverage:ignore-start
+        impl<T: PartialEq> PartialEq for CaliveneWrapper<T> {
             fn eq(&self, other: &Self) -> bool {
                 self.0.eq(&other.0)
             }
         }
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
 
-        impl<T: Eq> Eq for FrbWrapper<T> {}
+        impl<T: Eq> Eq for CaliveneWrapper<T> {}
 
-        impl<T: std::hash::Hash> std::hash::Hash for FrbWrapper<T> {
+        impl<T: std::hash::Hash> std::hash::Hash for CaliveneWrapper<T> {
             fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
                 self.0.hash(state)
             }
         }
 
-        impl<T> From<T> for FrbWrapper<T> {
+        impl<T> From<T> for CaliveneWrapper<T> {
             fn from(t: T) -> Self {
-                FrbWrapper(t)
+                CaliveneWrapper(t)
             }
         }
     };
@@ -67,7 +69,7 @@ macro_rules! frb_generated_wrapper_types {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_cst_codec {
+macro_rules! calivene_generated_cst_codec {
     () => {
         pub trait CstDecode<T> {
             fn cst_decode(self) -> T;
@@ -86,7 +88,7 @@ macro_rules! frb_generated_cst_codec {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_sse_codec {
+macro_rules! calivene_generated_sse_codec {
     () => {
         pub trait SseDecode {
             fn sse_decode(deserializer: &mut $crate::for_generated::SseDeserializer) -> Self;
@@ -122,7 +124,7 @@ macro_rules! frb_generated_sse_codec {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_stream_sink {
+macro_rules! calivene_generated_stream_sink {
     (default_stream_sink_codec = $default_stream_sink_codec:ident) => {
         #[derive(Clone)]
         pub struct StreamSink<
@@ -188,7 +190,7 @@ macro_rules! frb_generated_stream_sink {
         }
 
         // Ignore coverage since unreachable
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         impl<T, Rust2DartCodec: $crate::for_generated::BaseCodec> $crate::IntoIntoDart<StreamSink<T, Rust2DartCodec>> for StreamSink<T, Rust2DartCodec> {
             fn into_into_dart(self) -> StreamSink<T, Rust2DartCodec> {
                 unreachable!()
@@ -200,13 +202,13 @@ macro_rules! frb_generated_stream_sink {
                 unreachable!()
             }
         }
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     };
 }
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_default_handler {
+macro_rules! calivene_generated_default_handler {
     () => {
         #[cfg(not(target_family = "wasm"))]
         $crate::for_generated::lazy_static! {

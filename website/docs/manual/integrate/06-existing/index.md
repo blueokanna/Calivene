@@ -18,7 +18,7 @@ as straightforward as possible.
 ## Using the `calivene` brick
 
 The following sections cover how to set up Rust support from scratch for completeness' sake,
-however for your convenience you can also use the [`fluttter_rust_bridge` brick](https://brickhub.dev/bricks/calivene/)
+however for your convenience you can also use the [`flutter_rust_bridge` brick](https://brickhub.dev/bricks/flutter_rust_bridge/)
 to scaffold most of[^1] the code written here.
 
 [^1]: Some setup steps are still required even with the brick, which we will go into more detail in the later sections.

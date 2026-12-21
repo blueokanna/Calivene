@@ -1,9 +1,9 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `method.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `method.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-use crate::frb_generated::StreamSink;
-use crate::frb_generated::CALIVENE_HANDLER;
+use crate::calivene_generated::StreamSink;
+use crate::calivene_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
 use calivene::transfer;
 
@@ -30,7 +30,7 @@ impl ConcatenateWithTwinRustAsync {
         format!("{a}{b}")
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
     pub async fn simple_getter_twin_rust_async(&self) -> String {
         self.a.clone()
     }
@@ -190,11 +190,11 @@ impl StaticOnlyTwinRustAsync {
 }
 
 // #1838
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StaticGetterOnlyTwinRustAsync {}
 
 impl StaticGetterOnlyTwinRustAsync {
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
     pub async fn static_getter_twin_rust_async() -> i32 {
         42
     }

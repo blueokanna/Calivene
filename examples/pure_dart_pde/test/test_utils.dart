@@ -1,10 +1,10 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
 import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:calivene/calivene.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:meta/meta.dart';
 import 'package:test/test.dart';
 

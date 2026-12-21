@@ -356,7 +356,7 @@ String buildPrecommitAutofixContainerCommand({
 }) {
   return [
     'set -euo pipefail',
-    'temp_workspace="\$(mktemp -d /tmp/frb-precommit-workspace.XXXXXX)"',
+    'temp_workspace="\$(mktemp -d /tmp/calivene-precommit-workspace.XXXXXX)"',
     'log_path="/artifacts/precommit-autofix.log"',
     'cp -a /source/. "\${temp_workspace}/"',
     'cd "\${temp_workspace}"',

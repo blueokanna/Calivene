@@ -11,7 +11,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for RustAutoOpaqueImplicitWireDartCod
         let needs_move = self.mir.needs_move();
         Acc::new_common(Some(format!(
             "// ignore: invalid_use_of_internal_member
-            return (raw as {}Impl).frbInternalCstEncode(move: {needs_move});",
+            return (raw as {}Impl).caliveneInternalCstEncode(move: {needs_move});",
             ApiDartGenerator::new(self.mir.clone(), self.context.as_api_dart_context())
                 .dart_api_type(),
         )))
@@ -72,7 +72,7 @@ mod tests {
         assert_eq!(
             generator.generate_encode_func_body().common.as_deref(),
             Some(
-                "// ignore: invalid_use_of_internal_member\n            return (raw as HandleImpl).frbInternalCstEncode(move: true);"
+                "// ignore: invalid_use_of_internal_member\n            return (raw as HandleImpl).caliveneInternalCstEncode(move: true);"
             )
         );
     }

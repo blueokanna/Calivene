@@ -12,12 +12,12 @@ use syn::parse::{Lookahead1, Parse, ParseStream, Peek};
 use syn::punctuated::Punctuated;
 use syn::*;
 
-const METADATA_IDENT: &str = "frb";
+const METADATA_IDENT: &str = "calivene";
 
 #[derive(PartialEq, Eq, Debug, Clone)]
-pub(crate) struct FrbAttributes(Vec<FrbAttribute>);
+pub(crate) struct CaliveneAttributes(Vec<CaliveneAttribute>);
 
-impl FrbAttributes {
+impl CaliveneAttributes {
     pub(crate) fn parse(attrs: &[Attribute]) -> anyhow::Result<Self> {
         let mut parsed = Vec::new();
         for attr in attrs {
@@ -32,9 +32,9 @@ impl FrbAttributes {
                 continue;
             }
             if matches!(attr.meta, Meta::Path(_)) {
-                parsed.push(FrbAttribute::Noop);
+                parsed.push(CaliveneAttribute::Noop);
             } else {
-                let FrbAttributesInner(args) = attr
+                let CaliveneAttributesInner(args) = attr
                     .parse_args()
                     .with_context(|| format!("attr={:?}", quote::quote!(#attr).to_string()))?;
                 parsed.extend(args);
@@ -48,14 +48,14 @@ impl FrbAttributes {
             .0
             .iter()
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::Default(default) = item, default.clone()),
+                |item| if_then_some!(let CaliveneAttribute::Default(default) = item, default.clone()),
             )
             .collect_vec();
         if candidates.len() > 1 {
             // We do not care about details of this warning message
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             log::warn!("Only one `default = ..` attribute is expected; taking the last one");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
         candidates.last().map(|item| item.to_mir_default_value())
     }
@@ -65,13 +65,13 @@ impl FrbAttributes {
     }
 
     pub(crate) fn non_final(&self) -> bool {
-        self.any_eq(&FrbAttribute::NonFinal)
+        self.any_eq(&CaliveneAttribute::NonFinal)
     }
 
     pub(crate) fn dart_async(&self) -> Option<bool> {
-        if self.any_eq(&FrbAttribute::Sync) {
+        if self.any_eq(&CaliveneAttribute::Sync) {
             Some(false)
-        } else if self.any_eq(&FrbAttribute::DartAsync) {
+        } else if self.any_eq(&CaliveneAttribute::DartAsync) {
             Some(true)
         } else {
             None
@@ -79,13 +79,13 @@ impl FrbAttributes {
     }
 
     pub(crate) fn stream_dart_await(&self) -> bool {
-        self.any_eq(&FrbAttribute::StreamDartAwait)
+        self.any_eq(&CaliveneAttribute::StreamDartAwait)
     }
 
     pub(crate) fn accessor(&self) -> Option<MirFuncAccessorMode> {
-        if self.any_eq(&FrbAttribute::Getter) {
+        if self.any_eq(&CaliveneAttribute::Getter) {
             Some(MirFuncAccessorMode::Getter)
-        } else if self.any_eq(&FrbAttribute::Setter) {
+        } else if self.any_eq(&CaliveneAttribute::Setter) {
             Some(MirFuncAccessorMode::Setter)
         } else {
             None
@@ -93,7 +93,7 @@ impl FrbAttributes {
     }
 
     pub(crate) fn init(&self) -> bool {
-        self.any_eq(&FrbAttribute::Init)
+        self.any_eq(&CaliveneAttribute::Init)
     }
 
     pub(crate) fn init_dart_code(&self) -> Option<String> {
@@ -101,7 +101,7 @@ impl FrbAttributes {
             .0
             .iter()
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::InitDartCode(inner) = item, inner.0.clone()),
+                |item| if_then_some!(let CaliveneAttribute::InitDartCode(inner) = item, inner.0.clone()),
             )
             .join("\n\n");
 
@@ -109,24 +109,24 @@ impl FrbAttributes {
     }
 
     pub(crate) fn ignore(&self) -> bool {
-        self.any_eq(&FrbAttribute::Ignore)
+        self.any_eq(&CaliveneAttribute::Ignore)
     }
 
     pub(crate) fn ignore_all(&self) -> bool {
-        self.any_eq(&FrbAttribute::IgnoreAll)
+        self.any_eq(&CaliveneAttribute::IgnoreAll)
     }
 
     pub(crate) fn unignore(&self) -> bool {
-        self.any_eq(&FrbAttribute::Unignore)
+        self.any_eq(&CaliveneAttribute::Unignore)
     }
 
     pub(crate) fn opaque(&self) -> Option<bool> {
-        if self.any_eq(&FrbAttribute::Opaque) {
+        if self.any_eq(&CaliveneAttribute::Opaque) {
             Some(true)
-        } else if self.any_eq(&FrbAttribute::NonOpaque) {
+        } else if self.any_eq(&CaliveneAttribute::NonOpaque) {
             Some(false)
         } else if self.ui_state() {
-            // When `#[frb(ui_state)]`, auto infer `#[frb(opaque)]`
+            // When `#[calivene(ui_state)]`, auto infer `#[calivene(opaque)]`
             Some(true)
         } else {
             None
@@ -134,47 +134,47 @@ impl FrbAttributes {
     }
 
     pub(crate) fn generate_hash(&self) -> bool {
-        !self.any_eq(&FrbAttribute::NonHash)
+        !self.any_eq(&CaliveneAttribute::NonHash)
     }
 
     pub(crate) fn generate_eq(&self) -> bool {
-        !self.any_eq(&FrbAttribute::NonEq)
+        !self.any_eq(&CaliveneAttribute::NonEq)
     }
 
     pub(crate) fn generate_to_string(&self) -> bool {
-        !self.any_eq(&FrbAttribute::NonToString)
+        !self.any_eq(&CaliveneAttribute::NonToString)
     }
 
     pub(crate) fn dart_collection_deep_equality(&self) -> bool {
-        self.any_eq(&FrbAttribute::DartCollectionDeepEquality)
+        self.any_eq(&CaliveneAttribute::DartCollectionDeepEquality)
     }
 
     pub(crate) fn positional(&self) -> bool {
-        self.any_eq(&FrbAttribute::Positional)
+        self.any_eq(&CaliveneAttribute::Positional)
     }
 
     pub(crate) fn proxy(&self) -> bool {
-        self.any_eq(&FrbAttribute::Proxy)
+        self.any_eq(&CaliveneAttribute::Proxy)
     }
 
     pub(crate) fn json_serializable(&self) -> bool {
-        self.any_eq(&FrbAttribute::JsonSerializable)
+        self.any_eq(&CaliveneAttribute::JsonSerializable)
     }
 
     pub(crate) fn external(&self) -> bool {
-        self.any_eq(&FrbAttribute::External)
+        self.any_eq(&CaliveneAttribute::External)
     }
 
     pub(crate) fn type_64bit_int(&self) -> bool {
-        self.any_eq(&FrbAttribute::Type64bitInt)
+        self.any_eq(&CaliveneAttribute::Type64bitInt)
     }
 
     // pub(crate) fn generate_implementor_enum(&self) -> bool {
-    //     self.any_eq(&FrbAttribute::GenerateImplEnum)
+    //     self.any_eq(&CaliveneAttribute::GenerateImplEnum)
     // }
 
     pub(crate) fn rust_opaque_codec(&self) -> Option<RustOpaqueCodecMode> {
-        if self.any_eq(&FrbAttribute::RustOpaqueCodecMoi) {
+        if self.any_eq(&CaliveneAttribute::RustOpaqueCodecMoi) {
             Some(RustOpaqueCodecMode::Moi)
         } else {
             None
@@ -182,12 +182,12 @@ impl FrbAttributes {
     }
 
     pub(crate) fn codec_mode_pack(&self) -> Option<CodecModePack> {
-        if self.any_eq(&FrbAttribute::Serialize) {
+        if self.any_eq(&CaliveneAttribute::Serialize) {
             Some(CodecModePack {
                 dart2rust: CodecMode::Sse,
                 rust2dart: CodecMode::Sse,
             })
-        } else if self.any_eq(&FrbAttribute::SemiSerialize) {
+        } else if self.any_eq(&CaliveneAttribute::SemiSerialize) {
             Some(CodecModePack {
                 dart2rust: CodecMode::Cst,
                 rust2dart: CodecMode::Sse,
@@ -197,7 +197,7 @@ impl FrbAttributes {
         }
     }
 
-    fn any_eq(&self, target: &FrbAttribute) -> bool {
+    fn any_eq(&self, target: &CaliveneAttribute) -> bool {
         self.0.iter().any(|item| item == target)
     }
 
@@ -205,7 +205,7 @@ impl FrbAttributes {
         self.0
             .iter()
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::Mirror(mirror) = item, mirror.0.clone()),
+                |item| if_then_some!(let CaliveneAttribute::Mirror(mirror) = item, mirror.0.clone()),
             )
             .flatten()
             .collect()
@@ -215,7 +215,7 @@ impl FrbAttributes {
         self.0
             .iter()
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::DartMetadata(metadata) = item, metadata.value.0.clone()),
+                |item| if_then_some!(let CaliveneAttribute::DartMetadata(metadata) = item, metadata.value.0.clone()),
             )
             .flatten()
             .collect()
@@ -225,7 +225,7 @@ impl FrbAttributes {
         self.0
             .iter()
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::DartCode(inner) = item, inner.0.clone()),
+                |item| if_then_some!(let CaliveneAttribute::DartCode(inner) = item, inner.0.clone()),
             )
             .join("\n\n")
     }
@@ -233,32 +233,34 @@ impl FrbAttributes {
     pub(crate) fn name(&self) -> Option<String> {
         self.0
             .iter()
-            .filter_map(|item| if_then_some!(let FrbAttribute::Name(inner) = item, inner.0.clone()))
-            .next()
-    }
-
-    pub(crate) fn dart2rust(&self) -> Option<FrbAttributeSerDes> {
-        (self.0.iter())
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::Dart2Rust(inner) = item, inner.clone()),
+                |item| if_then_some!(let CaliveneAttribute::Name(inner) = item, inner.0.clone()),
             )
             .next()
     }
 
-    pub(crate) fn rust2dart(&self) -> Option<FrbAttributeSerDes> {
+    pub(crate) fn dart2rust(&self) -> Option<CaliveneAttributeSerDes> {
         (self.0.iter())
             .filter_map(
-                |item| if_then_some!(let FrbAttribute::Rust2Dart(inner) = item, inner.clone()),
+                |item| if_then_some!(let CaliveneAttribute::Dart2Rust(inner) = item, inner.clone()),
+            )
+            .next()
+    }
+
+    pub(crate) fn rust2dart(&self) -> Option<CaliveneAttributeSerDes> {
+        (self.0.iter())
+            .filter_map(
+                |item| if_then_some!(let CaliveneAttribute::Rust2Dart(inner) = item, inner.clone()),
             )
             .next()
     }
 
     pub(crate) fn ui_state(&self) -> bool {
-        self.any_eq(&FrbAttribute::UiState)
+        self.any_eq(&CaliveneAttribute::UiState)
     }
 
     pub(crate) fn ui_mutation(&self) -> bool {
-        self.any_eq(&FrbAttribute::UiMutation)
+        self.any_eq(&CaliveneAttribute::UiMutation)
     }
 }
 
@@ -269,7 +271,7 @@ fn parse_doc_metadata(attr: &Attribute) -> anyhow::Result<Option<Attribute>> {
     doc_comment
         .trim()
         .strip_prefix("calivene:")
-        .map(|inner| parse_syn_attribute(&format!("#[frb({inner})]")))
+        .map(|inner| parse_syn_attribute(&format!("#[calivene({inner})]")))
         .transpose()
 }
 
@@ -296,7 +298,7 @@ fn parse_syn_attribute(raw: &str) -> anyhow::Result<Attribute> {
     Ok(fn_ast.attrs[0].to_owned())
 }
 
-mod frb_keyword {
+mod calivene_keyword {
     syn::custom_keyword!(dart_collection_deep_equality);
     syn::custom_keyword!(mirror);
     syn::custom_keyword!(non_final);
@@ -336,15 +338,15 @@ mod frb_keyword {
     syn::custom_keyword!(ui_mutation);
 }
 
-struct FrbAttributesInner(Vec<FrbAttribute>);
+struct CaliveneAttributesInner(Vec<CaliveneAttribute>);
 
-impl Parse for FrbAttributesInner {
+impl Parse for CaliveneAttributesInner {
     fn parse(input: ParseStream) -> Result<Self> {
-        let mut items = Punctuated::<FrbAttribute, Token![,]>::parse_terminated(input)?
+        let mut items = Punctuated::<CaliveneAttribute, Token![,]>::parse_terminated(input)?
             .into_iter()
             .collect_vec();
         if items.is_empty() {
-            items = vec![FrbAttribute::Noop];
+            items = vec![CaliveneAttribute::Noop];
         }
         Ok(Self(items))
     }
@@ -352,20 +354,20 @@ impl Parse for FrbAttributesInner {
 
 // Alphabetical order
 #[derive(Eq, PartialEq, Debug, Clone)]
-enum FrbAttribute {
+enum CaliveneAttribute {
     DartCollectionDeepEquality,
-    Dart2Rust(FrbAttributeSerDes),
-    DartCode(FrbAttributeDartCode),
-    Default(FrbAttributeDefaultValue),
+    Dart2Rust(CaliveneAttributeSerDes),
+    DartCode(CaliveneAttributeDartCode),
+    Default(CaliveneAttributeDefaultValue),
     External,
     Getter,
     Ignore,
     IgnoreAll,
-    InitDartCode(FrbAttributeInitDartCode),
+    InitDartCode(CaliveneAttributeInitDartCode),
     Unignore,
     Init,
-    Mirror(FrbAttributeMirror),
-    Name(FrbAttributeName),
+    Mirror(CaliveneAttributeMirror),
+    Name(CaliveneAttributeName),
     NonEq,
     NonFinal,
     NonHash,
@@ -375,7 +377,7 @@ enum FrbAttribute {
     Positional,
     Proxy,
     JsonSerializable,
-    Rust2Dart(FrbAttributeSerDes),
+    Rust2Dart(CaliveneAttributeSerDes),
     Setter,
     Serialize,
     StreamDartAwait,
@@ -386,7 +388,7 @@ enum FrbAttribute {
     // === Mainly undocumented since may subject to change ===
 
     // Maybe we can unify this with `DartCode`
-    DartMetadata(NamedOption<frb_keyword::dart_metadata, FrbAttributeDartMetadata>),
+    DartMetadata(NamedOption<calivene_keyword::dart_metadata, CaliveneAttributeDartMetadata>),
     Noop,
     RustOpaqueCodecMoi,
     // NOTE: Undocumented, since this name may be suboptimal and is subject to change
@@ -395,10 +397,10 @@ enum FrbAttribute {
     UiMutation,
 }
 
-impl Parse for FrbAttribute {
+impl Parse for CaliveneAttribute {
     fn parse(input: ParseStream<'_>) -> Result<Self> {
-        use FrbAttribute::*;
-        use frb_keyword::*;
+        use CaliveneAttribute::*;
+        use calivene_keyword::*;
 
         let lookahead = input.lookahead1();
 
@@ -476,10 +478,10 @@ impl Parse for FrbAttribute {
             return keyword_output;
         }
 
-        Ok(if lookahead.peek(frb_keyword::mirror) {
-            input.parse::<frb_keyword::mirror>()?;
+        Ok(if lookahead.peek(calivene_keyword::mirror) {
+            input.parse::<calivene_keyword::mirror>()?;
             input.parse().map(Mirror)?
-        } else if lookahead.peek(frb_keyword::dart_metadata) {
+        } else if lookahead.peek(calivene_keyword::dart_metadata) {
             input.parse().map(DartMetadata)?
         } else if lookahead.peek(default) {
             input.parse::<default>()?;
@@ -497,11 +499,11 @@ impl Parse for FrbAttribute {
             input.parse::<name>()?;
             input.parse::<Token![=]>()?;
             input.parse().map(Name)?
-        } else if lookahead.peek(frb_keyword::dart2rust) {
-            input.parse::<frb_keyword::dart2rust>()?;
+        } else if lookahead.peek(calivene_keyword::dart2rust) {
+            input.parse::<calivene_keyword::dart2rust>()?;
             input.parse().map(Dart2Rust)?
-        } else if lookahead.peek(frb_keyword::rust2dart) {
-            input.parse::<frb_keyword::rust2dart>()?;
+        } else if lookahead.peek(calivene_keyword::rust2dart) {
+            input.parse::<calivene_keyword::rust2dart>()?;
             input.parse().map(Rust2Dart)?
         } else {
             return Err(lookahead.error());
@@ -513,8 +515,8 @@ fn parse_keyword<T: Parse, S: Peek>(
     input: ParseStream,
     lookahead: &Lookahead1,
     token: S,
-    attribute: FrbAttribute,
-) -> Option<Result<FrbAttribute>> {
+    attribute: CaliveneAttribute,
+) -> Option<Result<CaliveneAttribute>> {
     lookahead
         .peek(token)
         .then(|| input.parse::<T>().map(|_| attribute))
@@ -536,9 +538,9 @@ impl<K: Parse + std::fmt::Debug, V: Parse> Parse for NamedOption<K, V> {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-struct FrbAttributeMirror(Vec<Path>);
+struct CaliveneAttributeMirror(Vec<Path>);
 
-impl Parse for FrbAttributeMirror {
+impl Parse for CaliveneAttributeMirror {
     fn parse(input: ParseStream<'_>) -> Result<Self> {
         let content;
         parenthesized!(content in input);
@@ -550,9 +552,9 @@ impl Parse for FrbAttributeMirror {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-struct FrbAttributeDartMetadata(Vec<MirDartAnnotation>);
+struct CaliveneAttributeDartMetadata(Vec<MirDartAnnotation>);
 
-impl Parse for FrbAttributeDartMetadata {
+impl Parse for CaliveneAttributeDartMetadata {
     fn parse(input: ParseStream<'_>) -> Result<Self> {
         let content;
         parenthesized!(content in input);
@@ -598,8 +600,8 @@ impl Parse for MirDartImport {
 impl Parse for MirDartAnnotation {
     fn parse(input: ParseStream<'_>) -> Result<Self> {
         let annotation: LitStr = input.parse()?;
-        let library = if input.peek(frb_keyword::import) {
-            let _ = input.parse::<frb_keyword::import>()?;
+        let library = if input.peek(calivene_keyword::import) {
+            let _ = input.parse::<calivene_keyword::import>()?;
             let library: MirDartImport = input.parse()?;
             Some(library)
         } else {
@@ -613,7 +615,7 @@ impl Parse for MirDartAnnotation {
 }
 
 #[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
-enum FrbAttributeDefaultValue {
+enum CaliveneAttributeDefaultValue {
     #[njson(serialize_with = "serialize_litstr")]
     Str(syn::LitStr),
     #[njson(serialize_with = "serialize_litbool")]
@@ -623,10 +625,10 @@ enum FrbAttributeDefaultValue {
     #[njson(serialize_with = "serialize_litfloat")]
     Float(syn::LitFloat),
     #[njson(serialize_with = "serialize_punctuated")]
-    Vec(Punctuated<FrbAttributeDefaultValue, Token![,]>),
+    Vec(Punctuated<CaliveneAttributeDefaultValue, Token![,]>),
 }
 
-impl Parse for FrbAttributeDefaultValue {
+impl Parse for CaliveneAttributeDefaultValue {
     fn parse(input: ParseStream) -> Result<Self> {
         let lh = input.lookahead1();
         if lh.peek(token::Bracket) {
@@ -643,14 +645,14 @@ impl Parse for FrbAttributeDefaultValue {
             input.parse().map(Self::Int)
         } else {
             // This will stop the whole generator and tell the users, so we do not care about testing it
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             Err(lh.error())
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 }
 
-impl FrbAttributeDefaultValue {
+impl CaliveneAttributeDefaultValue {
     fn to_mir_default_value(&self) -> MirDefaultValue {
         match self {
             Self::Str(lit) => MirDefaultValue::String {
@@ -715,7 +717,7 @@ fn serialize_litfloat<S: FormatEncoder>(
 }
 
 fn serialize_punctuated<S: FormatEncoder>(
-    lit: &Punctuated<FrbAttributeDefaultValue, Token![,]>,
+    lit: &Punctuated<CaliveneAttributeDefaultValue, Token![,]>,
     s: &mut S,
 ) -> std::result::Result<(), S::Error> {
     s.begin_array_len(lit.len())?;
@@ -727,50 +729,50 @@ fn serialize_punctuated<S: FormatEncoder>(
 }
 
 #[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
-struct FrbAttributeDartCode(String);
+struct CaliveneAttributeDartCode(String);
 
-impl Parse for FrbAttributeDartCode {
+impl Parse for CaliveneAttributeDartCode {
     fn parse(input: ParseStream) -> Result<Self> {
         input.parse::<syn::LitStr>().map(|x| Self(x.value()))
     }
 }
 
 #[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
-struct FrbAttributeInitDartCode(String);
+struct CaliveneAttributeInitDartCode(String);
 
-impl Parse for FrbAttributeInitDartCode {
+impl Parse for CaliveneAttributeInitDartCode {
     fn parse(input: ParseStream) -> Result<Self> {
         input.parse::<syn::LitStr>().map(|x| Self(x.value()))
     }
 }
 
 #[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
-struct FrbAttributeName(String);
+struct CaliveneAttributeName(String);
 
-impl Parse for FrbAttributeName {
+impl Parse for CaliveneAttributeName {
     fn parse(input: ParseStream) -> Result<Self> {
         input.parse::<syn::LitStr>().map(|x| Self(x.value()))
     }
 }
 
 #[derive(Clone, NsonSerialize, Eq, PartialEq, Debug)]
-pub(crate) struct FrbAttributeSerDes {
+pub(crate) struct CaliveneAttributeSerDes {
     pub dart_type: String,
     pub dart_code: String,
 }
 
-impl Parse for FrbAttributeSerDes {
+impl Parse for CaliveneAttributeSerDes {
     fn parse(input: ParseStream) -> Result<Self> {
         let content;
         parenthesized!(content in input);
 
-        content.parse::<frb_keyword::dart_type>()?;
+        content.parse::<calivene_keyword::dart_type>()?;
         content.parse::<Token![=]>()?;
         let dart_type = content.parse::<syn::LitStr>()?.value();
 
         content.parse::<Token![,]>()?;
 
-        content.parse::<frb_keyword::dart_code>()?;
+        content.parse::<calivene_keyword::dart_code>()?;
         content.parse::<Token![=]>()?;
         let dart_code = content.parse::<syn::LitStr>()?.value();
 
@@ -785,8 +787,9 @@ impl Parse for FrbAttributeSerDes {
 mod tests {
     use crate::codegen::ir::mir::default::MirDefaultValue;
     use crate::codegen::parser::mir::parser::attribute::{
-        FrbAttribute, FrbAttributeDartCode, FrbAttributeDefaultValue, FrbAttributeInitDartCode,
-        FrbAttributeMirror, FrbAttributeName, FrbAttributeSerDes, FrbAttributes, NamedOption,
+        CaliveneAttribute, CaliveneAttributeDartCode, CaliveneAttributeDefaultValue,
+        CaliveneAttributeInitDartCode, CaliveneAttributeMirror, CaliveneAttributeName,
+        CaliveneAttributeSerDes, CaliveneAttributes, NamedOption,
     };
     use crate::if_then_some;
     use quote::quote;
@@ -794,212 +797,221 @@ mod tests {
 
     #[test]
     fn test_error() -> anyhow::Result<()> {
-        let result = parse("#[frb(what_is_this)]");
+        let result = parse("#[calivene(what_is_this)]");
         assert!(result.err().is_some());
         Ok(())
     }
 
     #[test]
     fn test_double_colon() -> anyhow::Result<()> {
-        let parsed = parse("#[calivene::frb(sync)]")?;
-        assert_eq!(parsed.0, vec![FrbAttribute::Sync]);
+        let parsed = parse("#[calivene::calivene(sync)]")?;
+        assert_eq!(parsed.0, vec![CaliveneAttribute::Sync]);
         Ok(())
     }
 
     #[test]
     fn test_multiple_via_comma() -> anyhow::Result<()> {
-        let parsed = parse("#[frb(sync, non_final)]")?;
-        assert_eq!(parsed.0, vec![FrbAttribute::Sync, FrbAttribute::NonFinal]);
+        let parsed = parse("#[calivene(sync, non_final)]")?;
+        assert_eq!(
+            parsed.0,
+            vec![CaliveneAttribute::Sync, CaliveneAttribute::NonFinal]
+        );
         Ok(())
     }
 
     #[test]
     fn test_multiple_via_hash() -> anyhow::Result<()> {
-        let parsed = parse("#[frb(sync)]\n#[frb(non_final)]")?;
-        assert_eq!(parsed.0, vec![FrbAttribute::Sync, FrbAttribute::NonFinal]);
+        let parsed = parse("#[calivene(sync)]\n#[calivene(non_final)]")?;
+        assert_eq!(
+            parsed.0,
+            vec![CaliveneAttribute::Sync, CaliveneAttribute::NonFinal]
+        );
         Ok(())
     }
 
     #[test]
     fn test_empty() -> anyhow::Result<()> {
-        let parsed = parse("#[frb]")?;
-        assert_eq!(parsed.0, vec![FrbAttribute::Noop]);
+        let parsed = parse("#[calivene]")?;
+        assert_eq!(parsed.0, vec![CaliveneAttribute::Noop]);
         Ok(())
     }
 
     #[test]
     fn test_empty_bracket() -> anyhow::Result<()> {
-        let parsed = parse("#[frb()]")?;
-        assert_eq!(parsed.0, vec![FrbAttribute::Noop]);
+        let parsed = parse("#[calivene()]")?;
+        assert_eq!(parsed.0, vec![CaliveneAttribute::Noop]);
         Ok(())
     }
 
     #[test]
     fn test_comments() -> anyhow::Result<()> {
         let actual = parse("/// calivene:ignore\n")?;
-        assert_eq!(actual, FrbAttributes(vec![FrbAttribute::Ignore]));
+        assert_eq!(actual, CaliveneAttributes(vec![CaliveneAttribute::Ignore]));
         Ok(())
     }
 
     #[test]
     fn test_unrelated_comments() -> anyhow::Result<()> {
         let actual = parse("/// whatever_comment\n")?;
-        assert_eq!(actual, FrbAttributes(vec![]));
+        assert_eq!(actual, CaliveneAttributes(vec![]));
         Ok(())
     }
 
     #[test]
     fn test_mirror() -> anyhow::Result<()> {
-        let parsed = parse("#[frb(mirror(Apple, Orange))]")?;
-        let paths = if_then_some!(let FrbAttribute::Mirror(FrbAttributeMirror(paths)) = &parsed.0[0], paths);
+        let parsed = parse("#[calivene(mirror(Apple, Orange))]")?;
+        let paths = if_then_some!(let CaliveneAttribute::Mirror(CaliveneAttributeMirror(paths)) = &parsed.0[0], paths);
         let path = &paths.unwrap()[0];
         assert_eq!(quote!(#path).to_string(), "Apple");
         Ok(())
     }
 
-    fn simple_keyword_tester(keyword_name: &str, attribute: FrbAttribute) {
-        let parsed = parse(&format!("#[frb({keyword_name})]")).unwrap();
-        assert_eq!(parsed, FrbAttributes(vec![attribute]));
+    fn simple_keyword_tester(keyword_name: &str, attribute: CaliveneAttribute) {
+        let parsed = parse(&format!("#[calivene({keyword_name})]")).unwrap();
+        assert_eq!(parsed, CaliveneAttributes(vec![attribute]));
     }
 
     #[test]
     fn test_non_final() {
-        simple_keyword_tester("non_final", FrbAttribute::NonFinal);
+        simple_keyword_tester("non_final", CaliveneAttribute::NonFinal);
     }
 
     #[test]
     fn test_sync() {
-        simple_keyword_tester("sync", FrbAttribute::Sync);
+        simple_keyword_tester("sync", CaliveneAttribute::Sync);
     }
 
     #[test]
     fn test_dart_async() {
-        simple_keyword_tester("dart_async", FrbAttribute::DartAsync);
+        simple_keyword_tester("dart_async", CaliveneAttribute::DartAsync);
     }
 
     #[test]
     fn test_stream_dart_await() {
-        simple_keyword_tester("stream_dart_await", FrbAttribute::StreamDartAwait);
+        simple_keyword_tester("stream_dart_await", CaliveneAttribute::StreamDartAwait);
     }
 
     #[test]
     fn test_getter() {
-        simple_keyword_tester("getter", FrbAttribute::Getter);
+        simple_keyword_tester("getter", CaliveneAttribute::Getter);
     }
 
     #[test]
     fn test_setter() {
-        simple_keyword_tester("setter", FrbAttribute::Setter);
+        simple_keyword_tester("setter", CaliveneAttribute::Setter);
     }
 
     #[test]
     fn test_init() {
-        simple_keyword_tester("init", FrbAttribute::Init);
+        simple_keyword_tester("init", CaliveneAttribute::Init);
     }
 
     #[test]
     fn test_dart_collection_deep_equality() {
         simple_keyword_tester(
             "dart_collection_deep_equality",
-            FrbAttribute::DartCollectionDeepEquality,
+            CaliveneAttribute::DartCollectionDeepEquality,
         );
     }
 
     #[test]
     fn test_ignore() {
-        simple_keyword_tester("ignore", FrbAttribute::Ignore);
+        simple_keyword_tester("ignore", CaliveneAttribute::Ignore);
     }
 
     #[test]
     fn test_ignore_all() {
-        simple_keyword_tester("ignore_all", FrbAttribute::IgnoreAll);
+        simple_keyword_tester("ignore_all", CaliveneAttribute::IgnoreAll);
     }
 
     #[test]
     fn test_unignore() {
-        simple_keyword_tester("unignore", FrbAttribute::Unignore);
+        simple_keyword_tester("unignore", CaliveneAttribute::Unignore);
     }
 
     #[test]
     fn test_opaque() {
-        simple_keyword_tester("opaque", FrbAttribute::Opaque);
+        simple_keyword_tester("opaque", CaliveneAttribute::Opaque);
     }
 
     #[test]
     fn test_non_opaque() {
-        simple_keyword_tester("non_opaque", FrbAttribute::NonOpaque);
+        simple_keyword_tester("non_opaque", CaliveneAttribute::NonOpaque);
     }
 
     #[test]
     fn test_non_hash() {
-        simple_keyword_tester("non_hash", FrbAttribute::NonHash);
+        simple_keyword_tester("non_hash", CaliveneAttribute::NonHash);
     }
 
     #[test]
     fn test_non_eq() {
-        simple_keyword_tester("non_eq", FrbAttribute::NonEq);
+        simple_keyword_tester("non_eq", CaliveneAttribute::NonEq);
     }
 
     #[test]
     fn test_non_to_string() {
-        simple_keyword_tester("non_to_string", FrbAttribute::NonToString);
+        simple_keyword_tester("non_to_string", CaliveneAttribute::NonToString);
     }
 
     #[test]
     fn test_positional() {
-        simple_keyword_tester("positional", FrbAttribute::Positional);
+        simple_keyword_tester("positional", CaliveneAttribute::Positional);
     }
 
     #[test]
     fn test_proxy() {
-        simple_keyword_tester("proxy", FrbAttribute::Proxy);
+        simple_keyword_tester("proxy", CaliveneAttribute::Proxy);
     }
 
     #[test]
     fn test_json_serializable() {
-        simple_keyword_tester("json_serializable", FrbAttribute::JsonSerializable);
+        simple_keyword_tester("json_serializable", CaliveneAttribute::JsonSerializable);
     }
 
     #[test]
     fn test_external() {
-        simple_keyword_tester("external", FrbAttribute::External);
+        simple_keyword_tester("external", CaliveneAttribute::External);
     }
 
     #[test]
     fn test_type_64bit_int() {
-        simple_keyword_tester("type_64bit_int", FrbAttribute::Type64bitInt);
+        simple_keyword_tester("type_64bit_int", CaliveneAttribute::Type64bitInt);
     }
 
     // #[test]
     // fn test_generate_implementor_enum() {
-    //     simple_keyword_tester("generate_implementor_enum", FrbAttribute::GenerateImplEnum);
+    //     simple_keyword_tester("generate_implementor_enum", CaliveneAttribute::GenerateImplEnum);
     // }
 
     #[test]
     fn test_rust_opaque_codec_moi() {
-        simple_keyword_tester("rust_opaque_codec_moi", FrbAttribute::RustOpaqueCodecMoi);
+        simple_keyword_tester(
+            "rust_opaque_codec_moi",
+            CaliveneAttribute::RustOpaqueCodecMoi,
+        );
     }
 
     #[test]
     fn test_dart_code() -> anyhow::Result<()> {
-        let parsed = parse(r###"#[frb(dart_code="a\nb\nc")]"###)?;
+        let parsed = parse(r###"#[calivene(dart_code="a\nb\nc")]"###)?;
         assert_eq!(
             parsed,
-            FrbAttributes(vec![FrbAttribute::DartCode(FrbAttributeDartCode(
-                "a\nb\nc".to_owned()
-            ))])
+            CaliveneAttributes(vec![CaliveneAttribute::DartCode(
+                CaliveneAttributeDartCode("a\nb\nc".to_owned())
+            )])
         );
         Ok(())
     }
 
     #[test]
     fn test_init_dart_code() -> anyhow::Result<()> {
-        let parsed = parse(r###"#[frb(init_dart_code="a\nb\nc")]"###)?;
+        let parsed = parse(r###"#[calivene(init_dart_code="a\nb\nc")]"###)?;
         assert_eq!(
             parsed,
-            FrbAttributes(vec![FrbAttribute::InitDartCode(FrbAttributeInitDartCode(
-                "a\nb\nc".to_owned()
-            ))])
+            CaliveneAttributes(vec![CaliveneAttribute::InitDartCode(
+                CaliveneAttributeInitDartCode("a\nb\nc".to_owned())
+            )])
         );
         assert_eq!(parsed.init_dart_code(), Some("a\nb\nc".to_owned()));
         Ok(())
@@ -1007,17 +1019,17 @@ mod tests {
 
     #[test]
     fn test_multiple_init_dart_code() -> anyhow::Result<()> {
-        let parsed = parse("#[frb(init_dart_code=\"a\")]\n#[frb(init_dart_code=\"b\")]")?;
+        let parsed = parse("#[calivene(init_dart_code=\"a\")]\n#[calivene(init_dart_code=\"b\")]")?;
         assert_eq!(parsed.init_dart_code(), Some("a\n\nb".to_owned()));
         Ok(())
     }
 
     #[test]
     fn test_name() -> anyhow::Result<()> {
-        let parsed = parse(r###"#[frb(name="operator <")]"###)?;
+        let parsed = parse(r###"#[calivene(name="operator <")]"###)?;
         assert_eq!(
             parsed,
-            FrbAttributes(vec![FrbAttribute::Name(FrbAttributeName(
+            CaliveneAttributes(vec![CaliveneAttribute::Name(CaliveneAttributeName(
                 "operator <".to_owned()
             ))])
         );
@@ -1027,13 +1039,15 @@ mod tests {
     #[test]
     fn test_rust2dart() -> anyhow::Result<()> {
         let parsed =
-            parse(r###"#[frb(rust2dart(dart_type = "my_type", dart_code = "my_code"))]"###)?;
+            parse(r###"#[calivene(rust2dart(dart_type = "my_type", dart_code = "my_code"))]"###)?;
         assert_eq!(
             parsed,
-            FrbAttributes(vec![FrbAttribute::Rust2Dart(FrbAttributeSerDes {
-                dart_type: "my_type".to_owned(),
-                dart_code: "my_code".to_owned(),
-            })])
+            CaliveneAttributes(vec![CaliveneAttribute::Rust2Dart(
+                CaliveneAttributeSerDes {
+                    dart_type: "my_type".to_owned(),
+                    dart_code: "my_code".to_owned(),
+                }
+            )])
         );
         Ok(())
     }
@@ -1041,13 +1055,15 @@ mod tests {
     #[test]
     fn test_dart2rust() -> anyhow::Result<()> {
         let parsed =
-            parse(r###"#[frb(dart2rust(dart_type = "my_type", dart_code = "my_code"))]"###)?;
+            parse(r###"#[calivene(dart2rust(dart_type = "my_type", dart_code = "my_code"))]"###)?;
         assert_eq!(
             parsed,
-            FrbAttributes(vec![FrbAttribute::Dart2Rust(FrbAttributeSerDes {
-                dart_type: "my_type".to_owned(),
-                dart_code: "my_code".to_owned(),
-            })])
+            CaliveneAttributes(vec![CaliveneAttribute::Dart2Rust(
+                CaliveneAttributeSerDes {
+                    dart_type: "my_type".to_owned(),
+                    dart_code: "my_code".to_owned(),
+                }
+            )])
         );
         Ok(())
     }
@@ -1055,9 +1071,9 @@ mod tests {
     #[test]
     fn test_metadata() -> anyhow::Result<()> {
         let parsed = parse(
-            r#"#[frb(dart_metadata=("freezed", "immutable" import "package:meta/meta.dart" as meta))]"#,
+            r#"#[calivene(dart_metadata=("freezed", "immutable" import "package:meta/meta.dart" as meta))]"#,
         )?;
-        let value = if_then_some!(let FrbAttribute::DartMetadata(NamedOption { value, .. }) = &parsed.0[0], value).unwrap();
+        let value = if_then_some!(let CaliveneAttribute::DartMetadata(NamedOption { value, .. }) = &parsed.0[0], value).unwrap();
         assert_eq!(value.0[0].content, "freezed");
         assert_eq!(value.0[1].content, "immutable");
         Ok(())
@@ -1065,45 +1081,46 @@ mod tests {
 
     #[test]
     fn test_default() -> anyhow::Result<()> {
-        let parsed = parse(r#"#[frb(default = "Weekdays.Sunday")]"#)?;
-        let value = if_then_some!(let FrbAttribute::Default(value) = &parsed.0[0], value).unwrap();
-        assert!(matches!(value, FrbAttributeDefaultValue::Str(_)));
+        let parsed = parse(r#"#[calivene(default = "Weekdays.Sunday")]"#)?;
+        let value =
+            if_then_some!(let CaliveneAttribute::Default(value) = &parsed.0[0], value).unwrap();
+        assert!(matches!(value, CaliveneAttributeDefaultValue::Str(_)));
         Ok(())
     }
 
     #[test]
     fn test_ui_state() {
-        simple_keyword_tester("ui_state", FrbAttribute::UiState);
+        simple_keyword_tester("ui_state", CaliveneAttribute::UiState);
     }
 
     #[test]
     fn test_ui_mutation() {
-        simple_keyword_tester("ui_mutation", FrbAttribute::UiMutation);
+        simple_keyword_tester("ui_mutation", CaliveneAttribute::UiMutation);
     }
 
-    // Mirror(FrbAttributeMirror),
+    // Mirror(CaliveneAttributeMirror),
     // NonFinal,
     // Sync,
-    // Metadata(NamedOption<frb_keyword::dart_metadata, FrbAttributeDartMetadata>),
-    // Default(FrbAttributeDefaultValue),
+    // Metadata(NamedOption<calivene_keyword::dart_metadata, CaliveneAttributeDartMetadata>),
+    // Default(CaliveneAttributeDefaultValue),
 
-    fn parse(raw: &str) -> anyhow::Result<FrbAttributes> {
+    fn parse(raw: &str) -> anyhow::Result<CaliveneAttributes> {
         let code = raw.to_owned() + " fn f() {}";
         let fn_ast: ItemFn = syn::parse_str(&code)?;
-        FrbAttributes::parse(&fn_ast.attrs)
+        CaliveneAttributes::parse(&fn_ast.attrs)
     }
 
     #[test]
     fn default_value_dumps_preserve_out_of_range_literals() {
         for raw in ["18446744073709551615", "1e400"] {
-            let value: FrbAttributeDefaultValue = syn::parse_str(raw).unwrap();
+            let value: CaliveneAttributeDefaultValue = syn::parse_str(raw).unwrap();
             let encoded = nextjson::to_string(&value).unwrap();
             assert!(encoded.contains(&format!("\"{raw}\"")));
         }
     }
 
     #[test]
-    fn test_frb_attribute_default_value() -> anyhow::Result<()> {
+    fn test_calivene_attribute_default_value() -> anyhow::Result<()> {
         for (text, expect_mir_default_value) in [
             (
                 "\"Hello\"",
@@ -1136,7 +1153,7 @@ mod tests {
                 },
             ),
         ] {
-            let value: FrbAttributeDefaultValue = syn::parse_str(text)?;
+            let value: CaliveneAttributeDefaultValue = syn::parse_str(text)?;
             assert_eq!(value.to_mir_default_value(), expect_mir_default_value);
             assert!(
                 !nextjson::to_string(&value)

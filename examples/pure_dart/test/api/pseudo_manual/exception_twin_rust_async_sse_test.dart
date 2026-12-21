@@ -1,10 +1,10 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `exception_test.dart` by frb_internal
-// Please do not modify manually, but modify the origin and re-run frb_internal generator
+// and is auto-generated from `exception_test.dart` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 import 'package:calivene/calivene.dart';
-import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/exception_twin_rust_async_sse.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/pseudo_manual/exception_twin_rust_async_sse.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../../test_utils.dart';
@@ -73,13 +73,13 @@ Future<void> main({bool skipRustLibInit = false}) async {
       const CustomNestedErrorOuterTwinRustAsyncSse.two(
         CustomNestedErrorInnerTwinRustAsyncSse.four(42),
       ),
-    ], (value) => allOf(isA<FrbException>(), equals(value)));
+    ], (value) => allOf(isA<CaliveneException>(), equals(value)));
 
     addTestsErrorFunctionCall(
       customStructErrorReturnErrorTwinRustAsyncSse,
       [const CustomStructErrorTwinRustAsyncSse(a: 'hello')],
       (value) => allOf(
-        isA<FrbException>(),
+        isA<CaliveneException>(),
         equals(value),
         predicate(
           (e) => e.toString() == 'CustomStructErrorTwinRustAsyncSse(a: hello)',
@@ -202,11 +202,11 @@ Future<void> main({bool skipRustLibInit = false}) async {
         );
       });
 
-      test('Throw CustomError static method, verifies implements Frb', () async {
+      test('Throw CustomError static method, verifies implements Calivene', () async {
         await expectLater(
           () async =>
               SomeStructTwinRustAsyncSse.staticReturnErrCustomErrorTwinRustAsyncSse(),
-          throwsA(isA<FrbException>()),
+          throwsA(isA<CaliveneException>()),
         );
       });
 
@@ -233,7 +233,8 @@ Future<void> main({bool skipRustLibInit = false}) async {
           await SomeStructTwinRustAsyncSse(value: 7)
               .nonStaticReturnErrCustomErrorTwinRustAsyncSse();
         } catch (e) {
-          final FrbBacktracedException ex = e as FrbBacktracedException;
+          final CaliveneBacktracedException ex =
+              e as CaliveneBacktracedException;
           print("backtrace: ${ex.backtrace}");
           if (!kIsWeb) expect(ex.backtrace, isNotEmpty);
           didCatch = true;
@@ -252,7 +253,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
       test('Throw anyhow error', () async {
         await expectLater(
           () async => throwAnyhowTwinRustAsyncSse(),
-          throwsA(isA<FrbException>()),
+          throwsA(isA<CaliveneException>()),
         );
       });
 
@@ -260,7 +261,7 @@ Future<void> main({bool skipRustLibInit = false}) async {
         await expectRustPanicRaw(
           () async => panicWithCustomResultTwinRustAsyncSse(),
           'TwinRustAsyncSse',
-          throwsA(isA<FrbException>()),
+          throwsA(isA<CaliveneException>()),
         );
       });
 

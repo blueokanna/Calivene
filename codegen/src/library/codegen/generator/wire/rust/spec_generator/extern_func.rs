@@ -121,13 +121,13 @@ mod tests {
             ..io.clone()
         };
 
-        assert_eq!(io.func_name("frb_"), "frb_work");
-        assert!(io.generate("frb_").contains(
-            "#[unsafe(no_mangle)]\n                pub extern \"C\" fn frb_work(value: i32) -> i64"
+        assert_eq!(io.func_name("calivene_"), "calivene_work");
+        assert!(io.generate("calivene_").contains(
+            "#[unsafe(no_mangle)]\n                pub extern \"C\" fn calivene_work(value: i32) -> i64"
         ));
-        assert_eq!(web.func_name("frb_"), "work");
+        assert_eq!(web.func_name("calivene_"), "work");
         assert!(
-            web.generate("frb_")
+            web.generate("calivene_")
                 .contains("#[wasm_bindgen]\n                pub  fn work(value: i32) -> i64")
         );
     }

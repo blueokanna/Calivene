@@ -49,9 +49,9 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     let postfix = match mir.inner {
                         MirTypePrimitive::Isize | MirTypePrimitive::I64 => "I64",
                         MirTypePrimitive::Usize | MirTypePrimitive::U64 => "U64",
-                        // frb-coverage:ignore-start
+                        // calivene-coverage:ignore-start
                         _ => unreachable!(),
-                        // frb-coverage:ignore-end
+                        // calivene-coverage:ignore-end
                     };
                     format!("sseEncodeCastedPrimitive{postfix}(self)")
                 }

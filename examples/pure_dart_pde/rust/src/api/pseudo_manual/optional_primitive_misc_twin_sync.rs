@@ -1,12 +1,12 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `optional_primitive_misc.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `optional_primitive_misc.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
 use log::info;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn primitive_optional_types_twin_sync(
     my_i32: Option<i32>,
     my_i64: Option<i64>,

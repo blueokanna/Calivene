@@ -30,7 +30,7 @@ pub(crate) fn execute(
     result
 }
 
-// Please keep in sync with frb_rust and allo-isolate
+// Please keep in sync with calivene_rust and allo-isolate
 const EXTRA_CODE: &str = "// EXTRA BEGIN
 typedef struct DartCObject *WireSyncRust2DartDco;
 typedef struct WireSyncRust2DartSse {

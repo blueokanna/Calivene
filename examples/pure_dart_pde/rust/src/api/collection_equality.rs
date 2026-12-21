@@ -2,7 +2,10 @@
 
 use std::collections::{HashMap, HashSet};
 
-#[cfg_attr(frb_expand, allow(reason = "frb: dart_collection_deep_equality"))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = "calivene: dart_collection_deep_equality")
+)]
 pub struct StructWithDeepCollectionEqualityTwinNormal {
     pub list: Vec<String>,
     pub map: HashMap<String, String>,

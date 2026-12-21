@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:calivene/src/dart_opaque/dart_opaque.dart';
 import 'package:calivene/src/exceptions.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/generalized_isolate/generalized_isolate.dart';
 import 'package:calivene/src/task.dart';
 import 'package:calivene/src/utils/single_complete_port.dart';
@@ -30,7 +30,7 @@ class BaseHandler {
     try {
       syncReturn = task.callFfi();
     } catch (e, s) {
-      if (e is FrbException) rethrow;
+      if (e is CaliveneException) rethrow;
       // When in Web, because Rust only support `abort` (and not `unwind`)
       // we will get `JSObject0:<RuntimeError: unreachable>`.
       // Here we translate the exception.
@@ -41,7 +41,7 @@ class BaseHandler {
     } finally {
       task.codec.freeWireSyncRust2Dart(
         syncReturn,
-        task.apiImpl.generalizedFrbRustBinding,
+        task.apiImpl.generalizedCaliveneRustBinding,
       );
     }
   }
@@ -49,11 +49,11 @@ class BaseHandler {
   /// When Rust invokes a Dart function
   void dartFnInvoke(
     List<dynamic> message,
-    GeneralizedFrbRustBinding generalizedFrbRustBinding,
+    GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
   ) {
     final [closureDartOpaque, ...args] = message;
     final closureDartObject =
-        decodeDartOpaque(closureDartOpaque, generalizedFrbRustBinding)
+        decodeDartOpaque(closureDartOpaque, generalizedCaliveneRustBinding)
             as Function;
     Function.apply(closureDartObject, args);
   }

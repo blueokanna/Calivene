@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `enumeration.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `enumeration.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_rust_async_sse::WeekdaysTwinRustAsyncSse;
 use log::info;
@@ -10,7 +10,7 @@ pub enum EnumSimpleTwinRustAsyncSse {
     B,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_enum_simple_twin_rust_async_sse(
     arg: EnumSimpleTwinRustAsyncSse,
 ) -> EnumSimpleTwinRustAsyncSse {
@@ -23,7 +23,7 @@ pub enum EnumWithItemMixedTwinRustAsyncSse {
     C { c_field: String },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_enum_with_item_mixed_twin_rust_async_sse(
     arg: EnumWithItemMixedTwinRustAsyncSse,
 ) -> EnumWithItemMixedTwinRustAsyncSse {
@@ -35,7 +35,7 @@ pub enum EnumWithItemTupleTwinRustAsyncSse {
     B(i32),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_enum_with_item_tuple_twin_rust_async_sse(
     arg: EnumWithItemTupleTwinRustAsyncSse,
 ) -> EnumWithItemTupleTwinRustAsyncSse {
@@ -47,7 +47,7 @@ pub enum EnumWithItemStructTwinRustAsyncSse {
     B { b_field: Vec<i32> },
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_enum_with_item_struct_twin_rust_async_sse(
     arg: EnumWithItemStructTwinRustAsyncSse,
 ) -> EnumWithItemStructTwinRustAsyncSse {
@@ -60,31 +60,31 @@ pub enum EnumWithDiscriminantTwinRustAsyncSse {
     Fifty = 50,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_enum_with_discriminant_twin_rust_async_sse(
     arg: EnumWithDiscriminantTwinRustAsyncSse,
 ) -> EnumWithDiscriminantTwinRustAsyncSse {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub struct NoteTwinRustAsyncSse {
     #[cfg_attr(
-        frb_expand,
-        allow(reason = r#"frb: default = "WeekdaysTwinRustAsyncSse.Sunday""#)
+        calivene_expand,
+        allow(reason = r#"calivene: default = "WeekdaysTwinRustAsyncSse.Sunday""#)
     )]
     pub day: Box<WeekdaysTwinRustAsyncSse>,
     pub body: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn print_note_twin_rust_async_sse(note: NoteTwinRustAsyncSse) -> Vec<u8> {
     info!("{:#?}", note);
     vec![1, 2, 3]
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_return_enum_twin_rust_async_sse(
     input: String,
 ) -> Option<WeekdaysTwinRustAsyncSse> {
@@ -100,7 +100,7 @@ pub async fn handle_return_enum_twin_rust_async_sse(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_enum_parameter_twin_rust_async_sse(
     weekday: WeekdaysTwinRustAsyncSse,
 ) -> WeekdaysTwinRustAsyncSse {
@@ -126,7 +126,7 @@ pub enum MeasureTwinRustAsyncSse {
     Distance(Box<DistanceTwinRustAsyncSse>),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn multiply_by_ten_twin_rust_async_sse(
     measure: MeasureTwinRustAsyncSse,
 ) -> Option<MeasureTwinRustAsyncSse> {
@@ -146,15 +146,15 @@ pub async fn multiply_by_ten_twin_rust_async_sse(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinRustAsyncSse {
     /// Comment on variant
     Empty,
-    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
@@ -162,28 +162,28 @@ pub enum KitchenSinkTwinRustAsyncSse {
     Nested(
         i32,
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "KitchenSinkTwinRustAsyncSse.empty()""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "KitchenSinkTwinRustAsyncSse.empty()""#)
         )]
         Box<KitchenSinkTwinRustAsyncSse>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
+        #[cfg_attr(calivene_expand, allow(reason = "calivene: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
     Enums(
         #[cfg_attr(
-            frb_expand,
-            allow(reason = r#"frb: default = "WeekdaysTwinRustAsyncSse.Sunday""#)
+            calivene_expand,
+            allow(reason = r#"calivene: default = "WeekdaysTwinRustAsyncSse.Sunday""#)
         )]
         WeekdaysTwinRustAsyncSse,
     ),
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn handle_enum_struct_twin_rust_async_sse(
     val: KitchenSinkTwinRustAsyncSse,
 ) -> KitchenSinkTwinRustAsyncSse {

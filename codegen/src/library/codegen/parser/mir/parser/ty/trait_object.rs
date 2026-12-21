@@ -29,12 +29,12 @@ impl TypeParserWithContext<'_, '_, '_> {
     }
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn parse_type_trait_object_inner(
         &mut self,
         type_trait_object: &TypeTraitObject,
     ) -> anyhow::Result<Option<MirType>> {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         if let Some(trait_name_path) = extract_trait_name_path(type_trait_object) {
             let trait_name = ty_to_string(&trait_name_path.segments.last().unwrap());
             if let Some(trait_ty) = parse_type_trait(&trait_name, self.inner) {

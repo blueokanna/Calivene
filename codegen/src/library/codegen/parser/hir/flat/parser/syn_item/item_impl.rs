@@ -78,7 +78,7 @@ mod tests {
         parse_syn_item_impl(
             &mut pack,
             parse_quote!(
-                #[frb(opaque)]
+                #[calivene(opaque)]
                 impl Service for Widget {
                     fn run(&self) {}
                     const ID: u8 = 1;
@@ -100,7 +100,7 @@ mod tests {
             pack.functions[0].item_fn.attrs()[0]
                 .to_token_stream()
                 .to_string(),
-            "# [frb (opaque)]"
+            "# [calivene (opaque)]"
         );
     }
 

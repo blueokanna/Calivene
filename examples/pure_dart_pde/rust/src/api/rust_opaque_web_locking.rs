@@ -1,13 +1,13 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
-use crate::frb_generated::RustAutoOpaque;
+use crate::calivene_generated::RustAutoOpaque;
 use std::future::poll_fn;
 use std::task::Poll;
 use std::time::Duration;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct RustOpaqueWebLockingDataTwinNormal {
     value: i32,
 }
@@ -26,7 +26,7 @@ pub fn rust_opaque_web_locking_get_twin_normal(arg: &RustOpaqueWebLockingDataTwi
     arg.value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn rust_opaque_web_locking_sync_add_twin_normal(
     arg: &mut RustOpaqueWebLockingDataTwinNormal,
     adder: i32,
@@ -72,7 +72,7 @@ pub fn rust_auto_opaque_web_locking_get_twin_normal(
     arg.blocking_read().value
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn rust_auto_opaque_web_locking_sync_add_twin_normal(
     arg: RustAutoOpaque<RustAutoOpaqueWebLockingDataTwinNormal>,
     adder: i32,

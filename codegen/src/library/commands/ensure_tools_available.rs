@@ -16,17 +16,17 @@ pub fn ensure_tools_available(
     let repo = DartRepository::from_path(dart_root)?;
     if !repo.toolchain_available() {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         bail!("Dart/Flutter toolchain not available");
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 
     if enable_deps_check && needs_ffigen {
         repo.has_specified_and_installed("ffigen", DartDependencyMode::Dev, &FFIGEN_REQUIREMENT)?;
         // This empty bracket ("}") is weirdly not covered, while lines above and below it are
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 
     Ok(())
 }

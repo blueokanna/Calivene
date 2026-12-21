@@ -4,7 +4,7 @@ use crate::codegen::ir::mir::custom_ser_des::{MirCustomSerDes, MirCustomSerDesHa
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::codegen::parser::mir::ParseMode;
-use crate::codegen::parser::mir::parser::attribute::{FrbAttributeSerDes, FrbAttributes};
+use crate::codegen::parser::mir::parser::attribute::{CaliveneAttributeSerDes, CaliveneAttributes};
 use crate::codegen::parser::mir::parser::ty::{TypeParser, TypeParserParsingContext};
 use crate::if_then_some;
 use crate::utils::namespace::{Namespace, NamespacedName};
@@ -46,7 +46,7 @@ fn parse_function(
     type_parser: &mut TypeParser,
     partial_context: &PartialContext,
 ) -> anyhow::Result<Option<Info>> {
-    let attrs = FrbAttributes::parse(func.item_fn.attrs())?;
+    let attrs = CaliveneAttributes::parse(func.item_fn.attrs())?;
 
     if let Some(info) = attrs.dart2rust() {
         return Ok(Some(parse_function_inner(
@@ -72,7 +72,7 @@ fn parse_function(
 
 fn parse_function_inner(
     func: &HirFlatFunction,
-    attr_ser_des: FrbAttributeSerDes,
+    attr_ser_des: CaliveneAttributeSerDes,
     direction: Direction,
     type_parser: &mut TypeParser,
     partial_context: &PartialContext,
@@ -85,7 +85,7 @@ fn parse_function_inner(
 
     let context = TypeParserParsingContext {
         initiated_namespace: func.namespace.clone(),
-        func_attributes: FrbAttributes::parse(&[])?,
+        func_attributes: CaliveneAttributes::parse(&[])?,
         struct_or_enum_attributes: None,
         owner: None,
         rust_output_path_namespace: partial_context.rust_output_path_namespace.clone(),

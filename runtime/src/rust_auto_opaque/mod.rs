@@ -49,7 +49,7 @@ pub type RustAutoOpaqueNom<T> = RustAutoOpaqueBase<T, StdArc<inner::RustAutoOpaq
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_rust_auto_opaque_def {
+macro_rules! calivene_generated_rust_auto_opaque_def {
     (default_rust_auto_opaque = $default_rust_auto_opaque:ident) => {
         use $crate::RustAutoOpaqueNom;
 

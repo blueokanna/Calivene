@@ -9,7 +9,7 @@ impl CodecSseTyTrait for DartOpaqueCodecSseTy<'_> {
             Lang::DartLang(_) => simple_delegate_encode(
                 lang,
                 &self.mir.get_delegate_dart(),
-                "PlatformPointerUtil.ptrToPlatformInt64(encodeDartOpaque(self, portManager.dartHandlerPort, generalizedFrbRustBinding))",
+                "PlatformPointerUtil.ptrToPlatformInt64(encodeDartOpaque(self, portManager.dartHandlerPort, generalizedCaliveneRustBinding))",
             ),
             Lang::RustLang(_) => {
                 simple_delegate_encode(lang, &self.mir.get_delegate_rust(), "self.encode()")
@@ -22,7 +22,7 @@ impl CodecSseTyTrait for DartOpaqueCodecSseTy<'_> {
             Lang::DartLang(_) => simple_delegate_decode(
                 lang,
                 &self.mir.get_delegate_dart(),
-                "decodeDartOpaque(inner, generalizedFrbRustBinding)",
+                "decodeDartOpaque(inner, generalizedCaliveneRustBinding)",
             ),
             Lang::RustLang(_) => simple_delegate_decode(
                 lang,

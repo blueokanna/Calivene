@@ -13,7 +13,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 ///
 /// This function should never be called manually.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_init_frb_dart_api_dl(data: *mut std::ffi::c_void) -> isize {
+pub unsafe extern "C" fn calivene_init_calivene_dart_api_dl(data: *mut std::ffi::c_void) -> isize {
     #[cfg(feature = "dart-opaque")]
     return unsafe { dart_sys::Dart_InitializeApiDL(data) };
     #[cfg(not(feature = "dart-opaque"))]
@@ -24,7 +24,7 @@ pub unsafe extern "C" fn frb_init_frb_dart_api_dl(data: *mut std::ffi::c_void) -
 ///
 /// This function should never be called manually.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_free_wire_sync_rust2dart_dco(value: WireSyncRust2DartDco) {
+pub unsafe extern "C" fn calivene_free_wire_sync_rust2dart_dco(value: WireSyncRust2DartDco) {
     let _ = unsafe { Rust2DartMessageDco::from_raw_wire_sync(value) };
 }
 
@@ -32,7 +32,7 @@ pub unsafe extern "C" fn frb_free_wire_sync_rust2dart_dco(value: WireSyncRust2Da
 ///
 /// This function should never be called manually.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_free_wire_sync_rust2dart_sse(value: WireSyncRust2DartSse) {
+pub unsafe extern "C" fn calivene_free_wire_sync_rust2dart_sse(value: WireSyncRust2DartSse) {
     let _ = unsafe { Rust2DartMessageSse::from_raw_wire_sync(value) };
 }
 
@@ -69,17 +69,17 @@ impl IsolateCount {
 ///
 /// This function should never be called manually.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_create_shutdown_callback() -> unsafe extern "C" fn(*mut c_void) {
+pub unsafe extern "C" fn calivene_create_shutdown_callback() -> unsafe extern "C" fn(*mut c_void) {
     /// Counter for how many active shutdown callbacks there are.
     ///
-    /// It is incremented when `frb_shutdown_callback` is returned and
+    /// It is incremented when `calivene_shutdown_callback` is returned and
     /// decremented when it is called.
     static ISOLATES_NUM: IsolateCount = IsolateCount::new();
 
     ISOLATES_NUM.increment();
 
     /// Called by Dart's `NativeFinalizer` when its isolate shuts down.
-    unsafe extern "C" fn frb_shutdown_callback(_: *mut c_void) {
+    unsafe extern "C" fn calivene_shutdown_callback(_: *mut c_void) {
         unsafe extern "C" fn devnull(_: DartPort, _: *mut DartCObject) -> bool {
             // Returning true is wrong since message is not enqueued and this
             // might cause memory leaks. But since application is shutting down
@@ -101,7 +101,7 @@ pub unsafe extern "C" fn frb_create_shutdown_callback() -> unsafe extern "C" fn(
         });
     }
 
-    frb_shutdown_callback
+    calivene_shutdown_callback
 }
 
 #[cfg(test)]

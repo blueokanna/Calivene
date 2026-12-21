@@ -1,3 +1,6 @@
+@TestOn('vm')
+library;
+
 import 'dart:io';
 
 import 'package:calivene/native_assets.dart';
@@ -104,7 +107,7 @@ pub extern "C" fn probe() -> u32 { 42 }
         ).run(input: input, output: output);
         final result = output.build();
         final asset = result.assets.code.single;
-        expect(asset.id, 'package:frb_package/binding.dart');
+        expect(asset.id, 'package:calivene_package/binding.dart');
         expect(asset.linkMode, isA<DynamicLoadingBundled>());
         expect(asset.file!.path, endsWith('/debug/libprobe_crate.so'));
         expect(result.dependencies, containsAll([crate.uri, asset.file]));
@@ -123,7 +126,7 @@ pub extern "C" fn probe() -> u32 { 42 }
     () {
       const builder = CaliveneNativeAssetsBuilder();
 
-      expect(builder.assetName, 'src/rust/frb_generated.io.dart');
+      expect(builder.assetName, 'src/rust/calivene_generated.io.dart');
       expect(builder.cratePath, 'rust');
       expect(builder.buildMode, native_toolchain_rust.BuildMode.release);
     },
@@ -149,7 +152,7 @@ pub extern "C" fn probe() -> u32 { 42 }
       shortOutputDirectorySharedPath,
       startsWith(
         '${Directory.systemTemp.path}${Platform.pathSeparator}'
-        'frb_native_assets_',
+        'calivene_native_assets_',
       ),
     );
     expect(shortOutputDirectoryShared, isNot(input.outputDirectoryShared));
@@ -183,8 +186,8 @@ BuildInput _createBuildInput(
   final builder = BuildInputBuilder()
     ..setupShared(
       packageRoot: fixture.uri,
-      packageName: 'frb_package',
-      outputDirectoryShared: fixture.uri.resolve('frb-long/'),
+      packageName: 'calivene_package',
+      outputDirectoryShared: fixture.uri.resolve('calivene-long/'),
       outputFile: fixture.uri.resolve('output.json'),
     )
     ..setupBuildInput();

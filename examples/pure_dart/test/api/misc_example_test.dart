@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:frb_example_pure_dart/src/rust/api/misc_example.dart';
-import 'package:frb_example_pure_dart/src/rust/auxiliary/sample_types.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/misc_example.dart';
+import 'package:calivene_example_pure_dart/src/rust/auxiliary/sample_types.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';

@@ -5,7 +5,7 @@ void main() {
   test('PanicException preserves its message in the diagnostic text', () {
     final exception = PanicException('rust panic details');
 
-    expect(exception, isA<FrbException>());
+    expect(exception, isA<CaliveneException>());
     expect(exception.message, 'rust panic details');
     expect(exception.toString(), 'PanicException(rust panic details)');
   });
@@ -13,7 +13,7 @@ void main() {
   test('AnyhowException preserves its message in the diagnostic text', () {
     final exception = AnyhowException('anyhow details');
 
-    expect(exception, isA<FrbException>());
+    expect(exception, isA<CaliveneException>());
     expect(exception.message, 'anyhow details');
     expect(exception.toString(), 'AnyhowException(anyhow details)');
   });
@@ -21,14 +21,14 @@ void main() {
   test('PlatformMismatchException has a stable platform diagnostic', () {
     const exception = PlatformMismatchException();
 
-    expect(exception, isA<FrbException>());
+    expect(exception, isA<CaliveneException>());
     expect(exception.toString(), 'Not implemented on non-WASM platforms');
   });
 
   test('UnmodifiableTypedListException has a stable mutation diagnostic', () {
     const exception = UnmodifiableTypedListException();
 
-    expect(exception, isA<FrbException>());
+    expect(exception, isA<CaliveneException>());
     expect(exception.toString(), 'Cannot modify the length of typed lists.');
   });
 }

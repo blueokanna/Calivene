@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Calivene](../README.md)
 
-Start at the repository root. The published Dart/Flutter runtime and Native Assets hooks live in [`dart/`](../dart/). The former `frb_utils` build and browser test commands live in [`tools/dev/`](dev/). The source of the CargoKit configuration parser lives in [`tools/calivene_config/`](calivene_config/).
+Start at the repository root. The published Dart/Flutter runtime and Native Assets hooks live in [`dart/`](../dart/). The former `calivene_utils` build and browser test commands live in [`tools/dev/`](dev/). The source of the CargoKit configuration parser lives in [`tools/calivene_config/`](calivene_config/).
 
 ## Run the internal CLI
 
@@ -72,8 +72,8 @@ Run each example from the repository root on the indicated host.
 | Task | Command and prerequisites |
 | --- | --- |
 | Find an [iOS simulator UDID](find_ios_simulator_udid.py) | On macOS with Xcode and Python 3.9+, run `python3 tools/find_ios_simulator_udid.py 'iPhone 17 Pro Max Simulator (26.5)'`. Substitute an installed device name. |
-| Check the [Tart macOS template](tart_macos/README.md) | On an Apple silicon Mac with Packer, run `packer fmt -check tools/tart_macos/packer` to check formatting. The [provision script](tart_macos/packer/scripts/provision-frb-tart-base.sh) runs inside the guest. |
-| Check the [VMware Windows host](vmware_windows/README.md) | On macOS, run `python3 tools/vmware_windows/frb_vmware_windows_env.py check-host` to locate Fusion's `vmrun`, Vagrant and Packer. The [build wrapper](vmware_windows/run_packer_build.zsh) has additional prerequisites. |
+| Check the [Tart macOS template](tart_macos/README.md) | On an Apple silicon Mac with Packer, run `packer fmt -check tools/tart_macos/packer` to check formatting. The [provision script](tart_macos/packer/scripts/provision-calivene-tart-base.sh) runs inside the guest. |
+| Check the [VMware Windows host](vmware_windows/README.md) | On macOS, run `python3 tools/vmware_windows/calivene_vmware_windows_env.py check-host` to locate Fusion's `vmrun`, Vagrant and Packer. The [build wrapper](vmware_windows/run_packer_build.zsh) has additional prerequisites. |
 | Run the [NixOS smoke test](nixos/flutter_quickstart_smoke.nix) | On x86-64 Linux with Nix, `<nixpkgs>` and KVM, run `nix-build tools/nixos/flutter_quickstart_smoke.nix --no-out-link` after building the [example](../examples/flutter_via_create/) with `flutter build linux --debug` in its directory. The VM checks the displayed greeting with OCR. |
 
 The simulator script also accepts `--simctl-json PATH` after the label for saved `xcrun simctl list devices available -j` output. If the requested runtime is missing, it warns and tries the newest runtime with that device name. It requires exactly one match and prints only the UDID to stdout.

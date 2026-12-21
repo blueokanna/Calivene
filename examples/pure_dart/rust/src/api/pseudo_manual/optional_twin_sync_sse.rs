@@ -1,12 +1,12 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `optional.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `optional.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_sync_sse::WeekdaysTwinSyncSse;
 use crate::api::pseudo_manual::newtype_pattern_twin_sync_sse::NewTypeIntTwinSyncSse;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_optional_return_twin_sync_sse(left: f64, right: f64) -> Option<f64> {
     if right == 0. {
         None
@@ -29,8 +29,8 @@ pub struct AttributeTwinSyncSse {
     pub value: String,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_optional_struct_twin_sync_sse(
     document: Option<String>,
 ) -> Option<ElementTwinSyncSse> {
@@ -70,8 +70,8 @@ pub struct ExoticOptionalsTwinSyncSse {
     pub newtypeint: Option<NewTypeIntTwinSyncSse>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_optional_increment_twin_sync_sse(
     opt: Option<ExoticOptionalsTwinSyncSse>,
 ) -> Option<ExoticOptionalsTwinSyncSse> {
@@ -121,8 +121,8 @@ pub fn handle_optional_increment_twin_sync_sse(
     })
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_increment_boxed_optional_twin_sync_sse(opt: Option<Box<f64>>) -> f64 {
     match opt {
         Some(e) => *e + 1.,
@@ -137,8 +137,8 @@ pub struct OptVecsTwinSyncSse {
     pub buffers: Vec<Option<Vec<i32>>>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_vec_of_opts_twin_sync_sse(opt: OptVecsTwinSyncSse) -> OptVecsTwinSyncSse {
     fn handle<T>(mut opts: Vec<Option<T>>) -> Vec<Option<T>> {
         opts.push(None);
@@ -154,8 +154,8 @@ pub fn handle_vec_of_opts_twin_sync_sse(opt: OptVecsTwinSyncSse) -> OptVecsTwinS
 
 // Option<Box<T>> can't be sent to Dart,
 // but instead can be received by Rust.
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn handle_option_box_arguments_twin_sync_sse(
     i8box: Option<Box<i8>>,
     u8box: Option<Box<u8>>,
@@ -172,12 +172,12 @@ pub fn handle_option_box_arguments_twin_sync_sse(
 }
 
 // TODO move it to a non-auto-generated test
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
-// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_option_twin_sync_sse() -> anyhow::Result<Option<String>> {
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))] #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn sync_option_twin_sync_sse() -> anyhow::Result<Option<String>> {
 //     Ok(Some("42".to_owned()))
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
-// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_option_null_twin_sync_sse() -> anyhow::Result<Option<String>> {
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))] #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))] pub fn sync_option_null_twin_sync_sse() -> anyhow::Result<Option<String>> {
 //     Ok(None)
 // }

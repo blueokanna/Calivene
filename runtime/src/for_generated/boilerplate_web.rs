@@ -1,16 +1,16 @@
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_boilerplate_web {
+macro_rules! calivene_generated_boilerplate_web {
     () => {
-        $crate::frb_generated_web_cst_codec!();
-        $crate::frb_generated_web_content_hash!();
-        $crate::frb_generated_web_extern_func!();
+        $crate::calivene_generated_web_cst_codec!();
+        $crate::calivene_generated_web_content_hash!();
+        $crate::calivene_generated_web_extern_func!();
     };
 }
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_web_cst_codec {
+macro_rules! calivene_generated_web_cst_codec {
     () => {
         impl<T> CstDecode<Option<T>> for calivene::for_generated::wasm_bindgen::JsValue
         where
@@ -25,10 +25,10 @@ macro_rules! frb_generated_web_cst_codec {
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_web_content_hash {
+macro_rules! calivene_generated_web_content_hash {
     () => {
         #[wasm_bindgen]
-        pub extern "C" fn frb_get_rust_content_hash() -> i32 {
+        pub extern "C" fn calivene_get_rust_content_hash() -> i32 {
             CALIVENE_CODEGEN_CONTENT_HASH
         }
     };

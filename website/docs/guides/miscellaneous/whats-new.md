@@ -44,12 +44,12 @@ where there are lists of features (advantages) and a quick show-me-the-code.
     * Add sanitizers (ASAN, LSAN, ...) in addition to existing Valgrind into CI.
     * Automatically triple the tests, e.g. can auto ensure Rust-async works well since it has the same number of tests as the Rust non-async mode.
     * Automatically generate some e2e exhaustive test cases.
-    * Add some unit tests for `frb_codegen`.
+    * Add some unit tests for `calivene_codegen`.
 * Details of out-of-the-box usage
   * Add scaffolding commands (apply to existing project or create new project in one command).
   * Integrate with Cargokit (setup the build environment and hooks automatically).
   * Provide defaults, while keeping customizability (e.g. auto find and load the dynamic libraries by default, while allowing full manual control).
-* Improve error stack trace of `frb_codegen` (replace `thiserror` with `anyhow`).
+* Improve error stack trace of `calivene_codegen` (replace `thiserror` with `anyhow`).
 * Generate hashCode/equals for non-freezed structs.
 * Remove global internal thread pool, thus users can arbitrarily customize thread pool easily.
 * Refactor the scripts for repository contributors and the CI.

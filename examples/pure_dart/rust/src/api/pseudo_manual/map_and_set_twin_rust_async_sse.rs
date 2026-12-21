@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `map_and_set.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `map_and_set.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 use crate::api::pseudo_manual::enumeration_twin_rust_async_sse::{
     EnumSimpleTwinRustAsyncSse, KitchenSinkTwinRustAsyncSse,
@@ -29,66 +29,66 @@ impl std::hash::BuildHasher for CustomHasherTwinRustAsyncSse {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_i32_i32_twin_rust_async_sse(
     arg: HashMap<i32, i32>,
 ) -> HashMap<i32, i32> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_set_i32_twin_rust_async_sse(arg: HashSet<i32>) -> HashSet<i32> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_string_string_twin_rust_async_sse(
     arg: HashMap<String, String>,
 ) -> HashMap<String, String> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_string_string_hasher_twin_rust_async_sse(
     arg: HashMap<String, String, CustomHasherTwinRustAsyncSse>,
 ) -> HashMap<String, String, CustomHasherTwinRustAsyncSse> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_set_string_twin_rust_async_sse(arg: HashSet<String>) -> HashSet<String> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_set_string_hasher_twin_rust_async_sse(
     arg: HashSet<String, CustomHasherTwinRustAsyncSse>,
 ) -> HashSet<String, CustomHasherTwinRustAsyncSse> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_string_bytes_twin_rust_async_sse(
     arg: HashMap<String, Vec<u8>>,
 ) -> HashMap<String, Vec<u8>> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_string_struct_twin_rust_async_sse(
     arg: HashMap<String, MySize>,
 ) -> HashMap<String, MySize> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_string_simple_enum_twin_rust_async_sse(
     arg: HashMap<String, EnumSimpleTwinRustAsyncSse>,
 ) -> HashMap<String, EnumSimpleTwinRustAsyncSse> {
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub async fn func_hash_map_string_complex_enum_twin_rust_async_sse(
     arg: HashMap<String, KitchenSinkTwinRustAsyncSse>,
 ) -> HashMap<String, KitchenSinkTwinRustAsyncSse> {

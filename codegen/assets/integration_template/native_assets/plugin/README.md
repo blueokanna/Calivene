@@ -21,7 +21,7 @@ The example depends on the parent package by path. Its integration test loads th
 
 ## Build the Rust library
 
-Flutter runs `hook/build.dart` as part of the build. The hook calls `CaliveneNativeAssetsBuilder` from `package:calivene/native_assets.dart` with `cratePath: 'REPLACE_ME_RUST_CRATE_DIR'`. It compiles `REPLACE_ME_RUST_CRATE_NAME` in release mode by default and bundles the library as a code asset. Its default asset name, `src/rust/frb_generated.io.dart`, is relative to `lib/`.
+Flutter runs `hook/build.dart` as part of the build. The hook calls `CaliveneNativeAssetsBuilder` from `package:calivene/native_assets.dart` with `cratePath: 'REPLACE_ME_RUST_CRATE_DIR'`. It compiles `REPLACE_ME_RUST_CRATE_NAME` in release mode by default and bundles the library as a code asset. Its default asset name, `src/rust/calivene_generated.io.dart`, is relative to `lib/`.
 
 ## Change the API
 
@@ -31,4 +31,4 @@ Edit `REPLACE_ME_RUST_CRATE_DIR/src/api/simple.rs`. For signature changes, retur
 calivene_codegen generate
 ```
 
-The configuration selects `crate::api` and writes bindings under `lib/src/rust/` and in `REPLACE_ME_RUST_CRATE_DIR/src/frb_generated.rs`. Export any new public modules from `lib/REPLACE_ME_DART_PACKAGE_NAME.dart`. Rebuild the example to pick up native changes.
+The configuration selects `crate::api` and writes bindings under `lib/src/rust/` and in `REPLACE_ME_RUST_CRATE_DIR/src/calivene_generated.rs`. Export any new public modules from `lib/REPLACE_ME_DART_PACKAGE_NAME.dart`. Rebuild the example to pick up native changes.

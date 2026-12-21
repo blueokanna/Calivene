@@ -1,6 +1,6 @@
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use backtrace::Backtrace;
 
@@ -232,7 +232,7 @@ pub fn panic_with_custom_result_twin_normal() -> Result<(), CustomErrorTwinNorma
     panic!("just a panic");
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
 pub fn stream_sink_throw_anyhow_twin_normal(_sink: StreamSink<String>) -> Result<()> {
     Err(anyhow!("anyhow error"))
 }

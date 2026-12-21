@@ -19,17 +19,17 @@ dart test test/native_symbol_prefix_test.dart
 
 The [pure_dart test](../pure_dart/test/native_symbol_prefix_test.dart) and [PDE test](../pure_dart_pde/test/native_symbol_prefix_test.dart) load the host library once and pass the **same** `ExternalLibrary` to both `RustLib.init` calls. They check distinct content hashes, asynchronous addition (`50`), synchronous addition (`90`), and a Dart callback (`123`), then exercise the host again.
 
-The [desktop loader](../../dart/lib/src/loader/_io.dart) tries the packaged host library, then the host’s `rust/target/release/`. For a custom build, point `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` at the directory containing the **host** library. Calling this package’s `RustLib.init()` without the handle would look for a separate `frb_example_native_symbol_prefix` library that the `rlib` build never produces.
+The [desktop loader](../../dart/lib/src/loader/_io.dart) tries the packaged host library, then the host’s `rust/target/release/`. For a custom build, point `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` at the directory containing the **host** library. Calling this package’s `RustLib.init()` without the handle would look for a separate `calivene_example_native_symbol_prefix` library that the `rlib` build never produces.
 
 ## How the bridges coexist
 
-[calivene.yaml](calivene.yaml) selects `crate::api` in `rust/`, disables web output and sets `native_symbol_prefix` to `example_2nd_pkg_`. The [Dart runtime](../../dart/lib/src/generalized_frb_rust_binding/_io.dart) adds that prefix to four package-specific symbols. [link_bridge()](rust/src/lib.rs) keeps references to those exports so the linker retains them.
+[calivene.yaml](calivene.yaml) selects `crate::api` in `rust/`, disables web output and sets `native_symbol_prefix` to `example_2nd_pkg_`. The [Dart runtime](../../dart/lib/src/generalized_calivene_rust_binding/_io.dart) adds that prefix to four package-specific symbols. [link_bridge()](rust/src/lib.rs) keeps references to those exports so the linker retains them.
 
-- `frb_get_rust_content_hash` identifies the generated API.
-- `frb_pde_ffi_dispatcher_primary` and `frb_pde_ffi_dispatcher_sync` dispatch calls.
-- `frb_dart_fn_deliver_output` delivers callback results.
+- `calivene_get_rust_content_hash` identifies the generated API.
+- `calivene_pde_ffi_dispatcher_primary` and `calivene_pde_ffi_dispatcher_sync` dispatch calls.
+- `calivene_dart_fn_deliver_output` delivers callback results.
 
-For example, the second hash lookup uses `example_2nd_pkg_frb_get_rust_content_hash`. Both hosts call `link_bridge()` during initialization, as shown in [pure_dart](../pure_dart/rust/src/api/customization.rs) and [pure_dart_pde](../pure_dart_pde/rust/src/api/customization.rs).
+For example, the second hash lookup uses `example_2nd_pkg_calivene_get_rust_content_hash`. Both hosts call `link_bridge()` during initialization, as shown in [pure_dart](../pure_dart/rust/src/api/customization.rs) and [pure_dart_pde](../pure_dart_pde/rust/src/api/customization.rs).
 
 ## Regenerate after an API or prefix change
 

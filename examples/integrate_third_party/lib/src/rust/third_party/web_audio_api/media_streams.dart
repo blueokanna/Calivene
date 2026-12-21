@@ -4,12 +4,12 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../api/override_web_audio_api.dart';
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 import 'package:calivene/calivene_for_generated.dart';
 
 // These functions are ignored because they have generic arguments: `from_iter`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `MediaStreamTrackInner`, `MediaStreamTrackIter`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_receiver_is_total_eq`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `next`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `MediaStreamTrackInner`, `MediaStreamTrackIter`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `next`
 // These functions have error during generation (see debug logs or enable `stop_on_error: true` for more details): `iter`
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<MediaStream>>

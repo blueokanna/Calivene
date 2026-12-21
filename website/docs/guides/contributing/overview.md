@@ -77,7 +77,7 @@ IR -- Generator --> rust_dart[Rust and Dart output]
 - The generator converts the IR into final outputs.
 - The outputs are written to corresponding files.
 - Remark: There are also `preparer` (to prepare environments) and `polisher` (to do postprocessing).
-- A dedicated Ubuntu Generate CI entry removes all tracked `.g.dart`, `.freezed.dart`, and FRB outputs before running the full codegen workflow. The regenerated files must all reappear with no Git diff, so checked-in outputs cannot hide a generator that exits successfully without producing its required files.
+- A dedicated Ubuntu Generate CI entry removes all tracked `.g.dart`, `.freezed.dart`, and CALIVENE outputs before running the full codegen workflow. The regenerated files must all reappear with no Git diff, so checked-in outputs cannot hide a generator that exits successfully without producing its required files.
 
 The **generator** part is naturally splitted into:
 
@@ -85,7 +85,7 @@ The **generator** part is naturally splitted into:
 like [this one](https://github.com/blueokanna/Calivene/blob/main/examples/flutter_via_create/lib/src/rust/api/simple.dart).
 It is very thin, and forwards all function calls to the wire.
 * `wire/rust`, `wire/dart`, `wire/c`: Generate the actual work to communicate between Rust and Dart,
-i.e. `frb_generated*.dart` and `frb_generated*.rs`.
+i.e. `calivene_generated*.dart` and `calivene_generated*.rs`.
 
 ## The story of a function call
 
@@ -120,9 +120,9 @@ If you want to know more details, here is a table.
 | Name      | Sample Location                                                        | Sample code                                                       | Source        |
 |-----------|------------------------------------------------------------------------|-------------------------------------------------------------------|---------------|
 | User call | `lib/main.dart`                                                        | `print(f('Hello'));`                                              | User provided |
-| Dart API  | `lib/src/rust/api/minimal.dart`,<br/>`lib/src/rust/frb_generated.dart` | `void f(String arg) => wire_f(codec.encode(arg))`                 | Generated     |
-| Dart Wire | `lib/src/rust/frb_generated.dart`                                      | `void wire_f(char* ptr, int len); /* extern function */`          | Generated     |
-| Rust Wire | `rust/src/frb_generated.rs`                                            | `fn wire_f(ptr: *mut u8, len: i32) { f(codec.decode(ptr, len)) }` | Generated     |
+| Dart API  | `lib/src/rust/api/minimal.dart`,<br/>`lib/src/rust/calivene_generated.dart` | `void f(String arg) => wire_f(codec.encode(arg))`                 | Generated     |
+| Dart Wire | `lib/src/rust/calivene_generated.dart`                                      | `void wire_f(char* ptr, int len); /* extern function */`          | Generated     |
+| Rust Wire | `rust/src/calivene_generated.rs`                                            | `fn wire_f(ptr: *mut u8, len: i32) { f(codec.decode(ptr, len)) }` | Generated     |
 | Rust API  | `rust/src/api/minimal.rs`                                              | `fn f(arg: String) { user_code }`                                 | User provided |
 
 More details are discussed in the concrete submodules, [CST codec](submodules/cst-codec) and [DCO codec](submodules/dco-codec).

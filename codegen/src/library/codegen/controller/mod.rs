@@ -34,9 +34,9 @@ fn run_watch(
     for pass in 0..max_count {
         if let Err(e) = run_inner() {
             // We do not care about the warning message
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             warn!("Error when running code generator: {e:?}");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
 
         if pass + 1 == max_count {

@@ -34,8 +34,8 @@ impl WireDartCodecEntrypointTrait<'_> for PdeWireDartCodecEntrypoint {
         let func_id = func.id.unwrap();
         format!(
             "
-            final serializer = SseSerializer(generalizedFrbRustBinding);{serialize_inputs}
-            {maybe_return}pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: {func_id}{maybe_port}){maybe_bang};
+            final serializer = SseSerializer(generalizedCaliveneRustBinding);{serialize_inputs}
+            {maybe_return}pdeCallFfi(generalizedCaliveneRustBinding, serializer, funcId: {func_id}{maybe_port}){maybe_bang};
             "
         )
     }

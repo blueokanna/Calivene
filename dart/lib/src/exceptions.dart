@@ -1,8 +1,8 @@
 /// Base class for exceptions in calivene
-class FrbException implements Exception {}
+class CaliveneException implements Exception {}
 
 /// The rust code is panicked
-class PanicException implements FrbException {
+class PanicException implements CaliveneException {
   /// The error message
   final String message;
 
@@ -14,7 +14,7 @@ class PanicException implements FrbException {
 }
 
 /// The rust code returns `anyhow::Error`
-class AnyhowException implements FrbException {
+class AnyhowException implements CaliveneException {
   /// The error message
   final String message;
 
@@ -26,13 +26,13 @@ class AnyhowException implements FrbException {
 }
 
 /// Interface indicating exceptions that have backtrace (stack trace)
-abstract class FrbBacktracedException extends FrbException {
+abstract class CaliveneBacktracedException extends CaliveneException {
   /// The backtrace (stack trace) of the exception
   String get backtrace;
 }
 
 /// Platform is not matched
-class PlatformMismatchException implements FrbException {
+class PlatformMismatchException implements CaliveneException {
   /// Constructs an exception
   const PlatformMismatchException();
 
@@ -43,7 +43,7 @@ class PlatformMismatchException implements FrbException {
 }
 
 /// Cannot modify a typed list
-class UnmodifiableTypedListException implements FrbException {
+class UnmodifiableTypedListException implements CaliveneException {
   /// Constructs an exception
   const UnmodifiableTypedListException();
 

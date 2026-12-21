@@ -8,7 +8,7 @@ For common development workflows, see the skills in `.claude/skills/`.
 
 ### Docker and devcontainer
 
-Optionally, you can use Docker and/or devcontainer to quickly get a standardized development environment. The related code is in `.devcontainer`. For daily use, manual Docker commands, Apple Silicon notes, and publishing the dev Docker image, see `.claude/skills/frb-docker/SKILL.md`.
+Optionally, you can use Docker and/or devcontainer to quickly get a standardized development environment. The related code is in `.devcontainer`. For daily use, manual Docker commands, Apple Silicon notes, and publishing the dev Docker image, see `.claude/skills/calivene-docker/SKILL.md`.
 
 ### Developer launcher
 
@@ -42,7 +42,7 @@ To execute it:
 
 ```shell
 ./calivene_dev bench-flamegraph-compile
-./calivene_dev bench-flamegraph-run --filter 'VoidFunction.*FrbCstSse.*false' --loop-count 10000000
+./calivene_dev bench-flamegraph-run --filter 'VoidFunction.*CaliveneCstSse.*false' --loop-count 10000000
 ```
 
 ## Debug in Safari (or other browsers)

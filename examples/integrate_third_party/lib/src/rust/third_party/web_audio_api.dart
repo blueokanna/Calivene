@@ -4,13 +4,13 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../api/override_web_audio_api.dart';
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 import 'package:calivene/calivene_for_generated.dart';
 import 'web_audio_api/node.dart';
 import 'web_audio_api/worklet.dart';
 
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `AtomicF32`, `AtomicF64`, `ErrorEvent`, `MediaElement`, `MessagePort`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `fmt`, `fmt`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `AtomicF32`, `AtomicF64`, `ErrorEvent`, `MediaElement`, `MessagePort`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `fmt`, `fmt`
 // These functions are ignored (category: IgnoreBecauseOwnerTyShouldIgnore): `load`, `load`, `new`, `new`, `store`, `store`
 
 int get maxChannels => RustLib.instance.api.webAudioApiMaxChannels();
@@ -55,7 +55,7 @@ abstract class AudioBuffer implements RustOpaqueInterface {
   /// Number of samples per channel in this `AudioBuffer`
   Future<int> length();
 
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
   /// Allocate a silent audiobuffer with [`AudioBufferOptions`]
   ///
   /// # Panics
@@ -101,6 +101,8 @@ abstract class AudioParam
     implements RustOpaqueInterface, AudioNode, AudioParamExt {
   /// Current value of the automation rate of the AudioParam
   Future<AutomationRate> automationRate();
+
+  Future<void> connect({required AudioNode dest});
 
   /// Cancels all scheduled parameter changes with times greater than or equal
   /// to `cancel_time` and the automation value that would have happened at
@@ -159,8 +161,6 @@ abstract class AudioParam
   /// - `end_time` is negative
   Future<void> exponentialRampToValueAtTime(
       {required double value, required double endTime});
-
-  Future<void> connect({required AudioNode dest});
 
   /// Schedules a linear continuous change in parameter value from the
   /// previous scheduled parameter value to the given value.

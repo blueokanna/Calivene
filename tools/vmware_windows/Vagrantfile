@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-vm_root = ENV.fetch("FRB_WINDOWS_VM_ROOT")
-worktree = ENV.fetch("FRB_WINDOWS_HOST_WORKTREE")
-provision_dir = ENV.fetch("FRB_WINDOWS_PROVISION_DIR")
-digest = ENV.fetch("FRB_WINDOWS_WORKTREE_DIGEST")
-box_name = ENV.fetch("FRB_WINDOWS_VAGRANT_BOX", "frb/windows11-arm64")
-username = ENV.fetch("FRB_WINDOWS_VM_USERNAME", "frb")
-password = ENV.fetch("FRB_WINDOWS_VM_PASSWORD", ENV.fetch("FRB_WINDOWS_DEFAULT_VM_PASSWORD"))
+vm_root = ENV.fetch("CALIVENE_WINDOWS_VM_ROOT")
+worktree = ENV.fetch("CALIVENE_WINDOWS_HOST_WORKTREE")
+provision_dir = ENV.fetch("CALIVENE_WINDOWS_PROVISION_DIR")
+digest = ENV.fetch("CALIVENE_WINDOWS_WORKTREE_DIGEST")
+box_name = ENV.fetch("CALIVENE_WINDOWS_VAGRANT_BOX", "calivene/windows11-arm64")
+username = ENV.fetch("CALIVENE_WINDOWS_VM_USERNAME", "calivene")
+password = ENV.fetch("CALIVENE_WINDOWS_VM_PASSWORD", ENV.fetch("CALIVENE_WINDOWS_DEFAULT_VM_PASSWORD"))
 
 Vagrant.configure("2") do |config|
   config.vm.box = box_name
@@ -21,10 +21,10 @@ Vagrant.configure("2") do |config|
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
   config.vm.provider "vmware_desktop" do |vmware|
-    vmware.gui = ENV.fetch("FRB_WINDOWS_VM_GUI", "true") != "false"
-    vmware.vmx["memsize"] = ENV.fetch("FRB_WINDOWS_VM_MEMORY_MB", "16384")
-    vmware.vmx["numvcpus"] = ENV.fetch("FRB_WINDOWS_VM_CPUS", "6")
-    vmware.vmx["displayName"] = "frb-windows-#{digest}"
+    vmware.gui = ENV.fetch("CALIVENE_WINDOWS_VM_GUI", "true") != "false"
+    vmware.vmx["memsize"] = ENV.fetch("CALIVENE_WINDOWS_VM_MEMORY_MB", "16384")
+    vmware.vmx["numvcpus"] = ENV.fetch("CALIVENE_WINDOWS_VM_CPUS", "6")
+    vmware.vmx["displayName"] = "calivene-windows-#{digest}"
     vmware.vmx["ethernet0.virtualDev"] = "vmxnet3"
     vmware.vmx["sharedFolder.maxNum"] = "4"
     vmware.vmx["workingDir"] = File.join(vm_root, "vmware", "worktrees", digest)

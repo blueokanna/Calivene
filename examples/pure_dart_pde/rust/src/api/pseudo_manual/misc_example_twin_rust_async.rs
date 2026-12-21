@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `misc_example.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `misc_example.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 // AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
@@ -132,7 +132,10 @@ pub async fn handle_struct_twin_rust_async(arg: MySize, boxed: Box<MySize>) -> M
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = r#"calivene: dart_metadata = ("freezed")"#)
+)]
 #[derive(Debug, Clone)]
 pub struct MySizeFreezedTwinRustAsync {
     pub width: i32,
@@ -140,7 +143,7 @@ pub struct MySizeFreezedTwinRustAsync {
 }
 
 // TODO move it to a non-auto-generated test
-// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 // pub async fn handle_struct_sync_freezed_twin_rust_async(
 //     arg: MySizeFreezedTwinRustAsync,
 //     boxed: Box<MySizeFreezedTwinRustAsync>,
@@ -156,7 +159,7 @@ pub struct MySizeFreezedTwinRustAsync {
 #[allow(dead_code)]
 pub(super) fn visibility_restricted_func_twin_rust_async() {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: positional"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: positional"))]
 pub async fn positional_arguments_twin_rust_async(a: i32, b: i32) -> i32 {
     a + b
 }

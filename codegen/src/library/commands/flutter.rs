@@ -143,7 +143,7 @@ pub fn is_ohos_flutter() -> anyhow::Result<bool> {
     let out = command_run!(call_shell[None, None], *full_args)?;
     if !out.status.success() {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         let msg = String::from_utf8_lossy(&out.stderr);
         anyhow::bail!("Command execution failed: {msg}");
     }

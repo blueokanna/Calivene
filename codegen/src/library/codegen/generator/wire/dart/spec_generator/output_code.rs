@@ -103,7 +103,7 @@ impl WireDartOutputCode {
                   {api_impl_class_name}({{
                     required super.handler,
                     required super.wire,
-                    required super.generalizedFrbRustBinding,
+                    required super.generalizedCaliveneRustBinding,
                     required super.portManager,
                   }});
 
@@ -120,7 +120,7 @@ impl WireDartOutputCode {
                   {api_impl_platform_class_name}({{
                     required super.handler,
                     required super.wire,
-                    required super.generalizedFrbRustBinding,
+                    required super.generalizedCaliveneRustBinding,
                     required super.portManager,
                   }});
 

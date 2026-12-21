@@ -16,7 +16,7 @@
       "id": "lint_rust_feature_flag"
     },
     {
-      "id": "generate_run_frb_codegen_command_generate",
+      "id": "generate_run_calivene_codegen_command_generate",
       "matrix": [
         {
           "image": "windows-2025",
@@ -157,10 +157,10 @@
       ]
     },
     {
-      "id": "generate_run_frb_codegen_command_generate_from_scratch"
+      "id": "generate_run_calivene_codegen_command_generate_from_scratch"
     },
     {
-      "id": "generate_run_frb_codegen_command_integrate",
+      "id": "generate_run_calivene_codegen_command_integrate",
       "matrix": [
         {
           "image": "macos-15-intel",

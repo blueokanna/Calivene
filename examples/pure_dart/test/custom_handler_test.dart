@@ -1,6 +1,6 @@
 import 'package:calivene/calivene.dart';
-import 'package:frb_example_pure_dart/src/rust/api/simple.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/simple.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 Future<void> main() async {
@@ -12,14 +12,14 @@ Future<void> main() async {
       'executeNormal init_app',
       'executeNormal my_init_one',
       'executeNormal my_init_two',
-      'executeNormal frb_internal_init_logger',
+      'executeNormal calivene_internal_init_logger',
     ]);
     expect(await simpleAdderTwinNormal(a: 1, b: 2), 3);
     expect(customHandler.logs, [
       'executeNormal init_app',
       'executeNormal my_init_one',
       'executeNormal my_init_two',
-      'executeNormal frb_internal_init_logger',
+      'executeNormal calivene_internal_init_logger',
       'executeNormal simple_adder_twin_normal',
     ]);
   });

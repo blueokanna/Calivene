@@ -1,7 +1,7 @@
 # Synchronous Dart
 
 In order to generate synchronous functions in Dart,
-add `frb: sync` metadata to the Rust function.
+add `calivene: sync` metadata to the Rust function.
 As usual, this feature is compatible with other features,
 e.g. you can use arbitrary argument and return types.
 
@@ -20,7 +20,7 @@ because synchronous mode will block the Dart UI.
 ```rust
 fn normal() {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 fn dart_counterpart_is_synchronous() {}
 ```
 

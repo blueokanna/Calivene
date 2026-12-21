@@ -54,7 +54,7 @@ void main() {
     skip: !(Platform.isLinux || Platform.isMacOS),
     () async {
       final tempDir = await Directory.systemTemp.createTemp(
-        'frb_run_command_test_',
+        'calivene_run_command_test_',
       );
       final pidFile = File('${tempDir.path}/child.pid');
 
@@ -86,7 +86,7 @@ void main() {
     skip: !(Platform.isLinux || Platform.isMacOS),
     () async {
       final tempDir = await Directory.systemTemp.createTemp(
-        'frb_run_command_nested_test_',
+        'calivene_run_command_nested_test_',
       );
       final childPidFile = File('${tempDir.path}/child.pid');
       final grandchildPidFile = File('${tempDir.path}/grandchild.pid');

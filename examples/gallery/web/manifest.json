@@ -1,6 +1,6 @@
 {
-    "name": "frb_example_gallery",
-    "short_name": "frb_example_gallery",
+    "name": "calivene_example_gallery",
+    "short_name": "calivene_example_gallery",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

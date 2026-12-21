@@ -2,7 +2,7 @@
 library;
 
 import 'package:calivene/src/dart_opaque/_common.dart';
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/main_components/handler.dart';
 import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:calivene/src/platform_types/platform_types.dart';
@@ -10,7 +10,7 @@ import 'package:test/test.dart';
 
 void main() {
   test('Dart opaque decoder accepts integral JavaScript numbers', () {
-    final binding = _FakeGeneralizedFrbRustBinding(
+    final binding = _FakeGeneralizedCaliveneRustBinding(
       values: {7: 'decoded opaque'},
     );
 
@@ -19,7 +19,7 @@ void main() {
   });
 
   test('Dart opaque decoder reports missing fake pointers in tests', () {
-    final binding = _FakeGeneralizedFrbRustBinding(values: const {});
+    final binding = _FakeGeneralizedCaliveneRustBinding(values: const {});
 
     expect(
       () => decodeDartOpaqueCommon(7.0, binding),
@@ -36,7 +36,7 @@ void main() {
   test('Dart function handler accepts native integer call ids', () {
     var observedCallId = -1;
     var observedArgument = '';
-    final binding = _FakeGeneralizedFrbRustBinding(
+    final binding = _FakeGeneralizedCaliveneRustBinding(
       values: {
         9: (int callId, String argument) {
           observedCallId = callId;
@@ -52,7 +52,9 @@ void main() {
   });
 
   test('Dart function handler rejects non-native call ids', () {
-    final binding = _FakeGeneralizedFrbRustBinding(values: {9: (int _) {}});
+    final binding = _FakeGeneralizedCaliveneRustBinding(
+      values: {9: (int _) {}},
+    );
 
     expect(
       () => BaseHandler().dartFnInvoke([9, 42.5], binding),
@@ -65,7 +67,7 @@ void main() {
   });
 
   test('Fake binding encodes Dart opaque values as null pointers', () {
-    final binding = _FakeGeneralizedFrbRustBinding(values: const {});
+    final binding = _FakeGeneralizedCaliveneRustBinding(values: const {});
 
     final pointer = binding.dartOpaqueDart2RustEncode(Object(), 0);
 
@@ -73,11 +75,12 @@ void main() {
   });
 }
 
-class _FakeGeneralizedFrbRustBinding extends GeneralizedFrbRustBinding {
+class _FakeGeneralizedCaliveneRustBinding
+    extends GeneralizedCaliveneRustBinding {
   final Map<int, Object> values;
   int? lastDecodedPointer;
 
-  _FakeGeneralizedFrbRustBinding({required this.values})
+  _FakeGeneralizedCaliveneRustBinding({required this.values})
     : super(ExternalLibrary.process(iKnowHowToUseIt: true));
 
   @override

@@ -50,7 +50,7 @@ mod tests {
 
         assert_eq!(
             generator.generate_impl_decode_body(),
-            "return HandleImpl.frbInternalDcoDecode(dcoDecodeList(raw));"
+            "return HandleImpl.caliveneInternalDcoDecode(dcoDecodeList(raw));"
         );
     }
 }

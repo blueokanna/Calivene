@@ -1,7 +1,7 @@
 use crate::codegen::ir::hir::flat::function::{HirFlatFunction, HirFlatFunctionOwner};
 use crate::codegen::ir::hir::flat::pack::HirFlatPack;
 use crate::codegen::ir::misc::skip::{IrSkip, IrSkipReason, IrValueOrSkip};
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::utils::namespace::NamespacedName;
 use std::collections::HashSet;
 
@@ -43,7 +43,7 @@ fn should_retain(f: &HirFlatFunction, good_trait_names: &HashSet<String>) -> any
     {
         return Ok(true);
     }
-    Ok(!FrbAttributes::parse(f.item_fn.attrs())?.is_empty())
+    Ok(!CaliveneAttributes::parse(f.item_fn.attrs())?.is_empty())
 }
 
 pub(crate) const WHITELIST_TRAIT_NAMES: [&str; 1] = ["Default"];
@@ -82,7 +82,7 @@ mod tests {
     #[test]
     fn retains_whitelisted_or_annotated_method_without_trait_definition() {
         let whitelisted = trait_function("Default", "");
-        let annotated = trait_function("Missing", "#[frb(ignore)]");
+        let annotated = trait_function("Missing", "#[calivene(ignore)]");
 
         assert!(should_retain(&whitelisted, &HashSet::new()).unwrap());
         assert!(should_retain(&annotated, &HashSet::new()).unwrap());
@@ -98,7 +98,7 @@ mod tests {
 
     #[test]
     fn returns_invalid_trait_metadata_as_an_error() {
-        let function = trait_function("Missing", "#[frb(unknown_option)]");
+        let function = trait_function("Missing", "#[calivene(unknown_option)]");
         assert!(should_retain(&function, &HashSet::new()).is_err());
     }
 }

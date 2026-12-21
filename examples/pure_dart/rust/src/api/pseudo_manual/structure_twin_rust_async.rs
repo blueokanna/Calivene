@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `structure.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `structure.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 pub struct StructWithZeroFieldTwinRustAsync {}
 
@@ -47,9 +47,9 @@ pub async fn func_tuple_struct_with_two_field_twin_rust_async(
     arg
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb:"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene:"))]
 pub struct StructWithFieldRenameTwinRustAsync {
-    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
+    #[cfg_attr(calivene_expand, allow(reason = r#"calivene: name = "renamed_field""#))]
     pub class: i32,
 }
 

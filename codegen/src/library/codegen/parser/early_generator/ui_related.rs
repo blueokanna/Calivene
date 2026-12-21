@@ -3,7 +3,7 @@ use crate::codegen::parser::hir::flat::extra_code_injector::{
     InjectExtraCodeBlock, inject_extra_codes,
 };
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::utils::basic_code::dart_header_code::DartHeaderCode;
 use crate::utils::basic_code::general_code::GeneralDartCode;
 
@@ -32,7 +32,7 @@ pub(crate) fn generate(
 
 fn should_enable_ui(pack: &mut IrEarlyGeneratorPack) -> anyhow::Result<bool> {
     for ty in &pack.hir_flat_pack.structs {
-        let attr = FrbAttributes::parse(&ty.src.attrs)?;
+        let attr = CaliveneAttributes::parse(&ty.src.attrs)?;
         if attr.ui_state() {
             return Ok(true);
         }
@@ -42,8 +42,8 @@ fn should_enable_ui(pack: &mut IrEarlyGeneratorPack) -> anyhow::Result<bool> {
 
 fn generate_rust_boilerplate() -> String {
     r###"
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
-#[cfg_attr(frb_expand, allow(reason = r##"frb: dart_code = r#"
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = r##"calivene: dart_code = r#"
     factory BaseRustState({required void Function() onMutate}) {
         final object = BaseRustState.empty();
         object.createNotifyUiStream().listen((_) => onMutate());
@@ -56,17 +56,17 @@ pub struct BaseRustState {
 }
 
 impl BaseRustState {
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn empty() -> Self {
         Self { notify_ui: None }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
     pub fn create_notify_ui_stream(&mut self, sink: StreamSink<()>) {
         self.notify_ui = Some(sink);
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub(crate) fn on_mutation(&self) {
         // Mutations can precede attachment or race with the UI closing its port.
         if let Some(sink) = &self.notify_ui {

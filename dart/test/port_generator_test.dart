@@ -6,16 +6,16 @@ void main() {
     final first = ExecuteStreamPortGenerator.create('function');
     final second = ExecuteStreamPortGenerator.create('function');
 
-    expect(first, '__frb_streamsink_function_0');
-    expect(second, '__frb_streamsink_function_1');
+    expect(first, '__calivene_streamsink_function_0');
+    expect(second, '__calivene_streamsink_function_1');
   });
 
   test('lazy port generator allocates distinct monotonically named ports', () {
     final first = BaseLazyPortIdGenerator.create();
     final second = BaseLazyPortIdGenerator.create();
 
-    expect(first, startsWith('__frb_lazy_port_'));
-    expect(second, startsWith('__frb_lazy_port_'));
+    expect(first, startsWith('__calivene_lazy_port_'));
+    expect(second, startsWith('__calivene_lazy_port_'));
     expect(first, isNot(second));
   });
 }

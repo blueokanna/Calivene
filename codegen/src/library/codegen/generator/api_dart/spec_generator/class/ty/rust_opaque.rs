@@ -78,12 +78,12 @@ impl ApiDartGeneratorClassTrait for RustOpaqueApiDartGenerator<'_> {
             "
             @sealed class {dart_api_type_impl} extends RustOpaque implements {dart_api_type} {{
                 // Not to be used by end users
-                {dart_api_type_impl}.frbInternalDcoDecode(List<dynamic> wire):
-                    super.frbInternalDcoDecode(wire, _kStaticData);
+                {dart_api_type_impl}.caliveneInternalDcoDecode(List<dynamic> wire):
+                    super.caliveneInternalDcoDecode(wire, _kStaticData);
 
                 // Not to be used by end users
-                {dart_api_type_impl}.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative):
-                    super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+                {dart_api_type_impl}.caliveneInternalSseDecode(BigInt ptr, int externalSizeOnNative):
+                    super.caliveneInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
 
                 static final _kStaticData = RustArcStaticData(
                     rustArcIncrementStrongCount: {dart_api_instance}.rust_arc_increment_strong_count_{dart_api_type},

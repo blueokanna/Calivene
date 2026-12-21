@@ -99,14 +99,14 @@ mod tests {
     /// The generate CLI accepts the dart_minimal fixture configuration.
     #[test]
     #[serial]
-    fn test_execute_generate_on_frb_example_dart_minimal() -> anyhow::Result<()> {
+    fn test_execute_generate_on_calivene_example_dart_minimal() -> anyhow::Result<()> {
         body_execute_generate("dart_minimal")
     }
 
     /// The generate CLI accepts the pure_dart fixture configuration.
     #[test]
     #[serial]
-    fn test_execute_generate_on_frb_example_pure_dart() -> anyhow::Result<()> {
+    fn test_execute_generate_on_calivene_example_pure_dart() -> anyhow::Result<()> {
         body_execute_generate("pure_dart")
     }
 
@@ -125,17 +125,17 @@ mod tests {
     }
 
     // we do not care about coverage of test themselves
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn body_execute_generate(name: &str) -> anyhow::Result<()> {
         // if want verbose log, enable it
         // configure_opinionated_test_logging();
 
-        if env::var("FRB_SKIP_GENERATE_FRB_EXAMPLE_TEST").unwrap_or_default() == "1" {
+        if env::var("CALIVENE_SKIP_GENERATE_CALIVENE_EXAMPLE_TEST").unwrap_or_default() == "1" {
             return Ok(());
         }
 
         set_cwd_test_fixture(&format!("../../examples/{name}"))?;
         main_given_cli(Cli::parse_from(vec!["", "generate"]))
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 }

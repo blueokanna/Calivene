@@ -1,6 +1,6 @@
 {
   "module": {
-    "name": "rust_lib_frb_example_integrate_third_party",
+    "name": "rust_lib_calivene_example_integrate_third_party",
     "type": "har",
     "deviceTypes": [
       "default",

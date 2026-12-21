@@ -1,5 +1,5 @@
 [package]
-name = "rust_lib_frb_example_rust_ui_todo_list"
+name = "rust_lib_calivene_example_rust_ui_todo_list"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.88"
@@ -12,4 +12,4 @@ crate-type = ["cdylib", "staticlib"]
 calivene = { path = "../.." }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }

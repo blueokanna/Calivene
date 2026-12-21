@@ -1,10 +1,10 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `impl_trait.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `impl_trait.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["rustAsync", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["rustAsync", "rustAsync sse"]}
 
-// use crate::frb_generated::SimpleTraitForDynTwinSyncSseImplementor;
+// use crate::calivene_generated::SimpleTraitForDynTwinSyncSseImplementor;
 
 pub trait SimpleTraitTwinSyncSse {
     fn simple_trait_fn_twin_sync_sse(value: i32) -> Self;
@@ -16,7 +16,7 @@ pub trait SimpleTraitTwinSyncSse {
     fn simple_trait_fn_receiver_borrow_twin_sync_sse(&self) -> i32;
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructOneWithTraitTwinSyncSse {
     pub one: i32,
 }
@@ -31,7 +31,7 @@ impl SimpleTraitTwinSyncSse for StructOneWithTraitTwinSyncSse {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructTwoWithTraitTwinSyncSse {
     pub two: i32,
 }
@@ -53,7 +53,7 @@ pub trait MyTraitWithSelfTwinSyncSse {
     fn method_with_good_self_twin_sync_sse(&self) -> Self;
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct MyImplTraitWithSelfTwinSyncSse;
 
 impl MyTraitWithSelfTwinSyncSse for MyImplTraitWithSelfTwinSyncSse {

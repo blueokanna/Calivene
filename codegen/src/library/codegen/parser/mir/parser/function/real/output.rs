@@ -4,7 +4,7 @@ use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegateProx
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::codegen::ir::mir::ty::rust_auto_opaque_implicit::MirTypeRustAutoOpaqueImplicit;
 use crate::codegen::parser::mir::ParseMode;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::real::{FunctionParser, FunctionPartialInfo};
 use crate::codegen::parser::mir::parser::ty::TypeParserParsingContext;
 use crate::codegen::parser::mir::parser::ty::result::parse_type_maybe_result;
@@ -17,7 +17,7 @@ impl FunctionParser<'_, '_> {
         sig: &Signature,
         owner: &MirFuncOwnerInfo,
         context: &TypeParserParsingContext,
-        attributes: &FrbAttributes,
+        attributes: &CaliveneAttributes,
     ) -> anyhow::Result<FunctionPartialInfo> {
         Ok(match &sig.output {
             ReturnType::Type(_, ty) => remove_reference_type(
@@ -35,7 +35,7 @@ impl FunctionParser<'_, '_> {
         ty: &Type,
         owner: &MirFuncOwnerInfo,
         context: &TypeParserParsingContext,
-        attributes: &FrbAttributes,
+        attributes: &CaliveneAttributes,
     ) -> anyhow::Result<FunctionPartialInfo> {
         let mir = self.type_parser.parse_type(ty, context)?;
         let mir = parse_maybe_proxy_return_type(mir, owner, attributes)?;
@@ -87,7 +87,7 @@ fn remove_reference_type(
 fn parse_maybe_proxy_return_type(
     mir: MirType,
     owner: &MirFuncOwnerInfo,
-    attributes: &FrbAttributes,
+    attributes: &CaliveneAttributes,
 ) -> anyhow::Result<MirType> {
     if attributes.proxy() {
         parse_proxy_return_type(mir, owner)
@@ -97,9 +97,9 @@ fn parse_maybe_proxy_return_type(
 }
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 fn parse_proxy_return_type(mir: MirType, owner: &MirFuncOwnerInfo) -> anyhow::Result<MirType> {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     if let MirType::RustAutoOpaqueImplicit(mir_inner) = &mir
         && matches!(
             mir_inner.ownership_mode,
@@ -116,7 +116,7 @@ fn parse_proxy_return_type(mir: MirType, owner: &MirFuncOwnerInfo) -> anyhow::Re
         )));
     }
     // This will stop the whole generator and tell the users, so we do not care about testing it
-    // frb-coverage:ignore-start
-    bail!("This return type is not currently compatible with `#[frb(proxy)]` yet")
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-start
+    bail!("This return type is not currently compatible with `#[calivene(proxy)]` yet")
+    // calivene-coverage:ignore-end
 }

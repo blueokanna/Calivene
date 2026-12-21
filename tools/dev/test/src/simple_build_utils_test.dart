@@ -52,7 +52,9 @@ void main() {
     'library removal',
   ]) {
     test('cached simpleBuild rebuilds after $change', () async {
-      final fixture = await Directory.systemTemp.createTemp('frb_hook_cache_');
+      final fixture = await Directory.systemTemp.createTemp(
+        'calivene_hook_cache_',
+      );
       addTearDown(() => fixture.delete(recursive: true));
       await _prepareFixture(fixture);
       await _run(fixture, Platform.resolvedExecutable, [

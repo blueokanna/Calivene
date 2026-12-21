@@ -4,7 +4,7 @@ import V1Notice from '@site/docs/snippets/_v1-notice.mdx';
 
 <V1Notice />
 Flutter libraries targeting iOS and macOS use cocoapods for dependencies,
-so this page will walk you through setting that up with FRB.
+so this page will walk you through setting that up with CALIVENE.
 
 The simplist way the author of this page found to integrate with cocoapods for all
 Apple platforms (iOS, iOS Simulator, and macOS) is to create an XCFramework.

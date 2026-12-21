@@ -31,9 +31,9 @@ impl VisitMut for BridgeAnnotationErrors {
             Ok(Some(args)) => {
                 let span = syn::spanned::Spanned::span(attribute);
                 attribute.meta = if args.is_empty() {
-                    syn::parse_quote_spanned!(span=> frb)
+                    syn::parse_quote_spanned!(span=> calivene)
                 } else {
-                    syn::parse_quote_spanned!(span=> frb(#args))
+                    syn::parse_quote_spanned!(span=> calivene(#args))
                 };
             }
             Ok(None) => {}
@@ -55,7 +55,7 @@ fn bridge_metadata(attribute: &syn::Attribute) -> syn::Result<Option<proc_macro2
             let cfg: syn::Ident = input.parse()?;
             input.parse::<syn::Token![,]>()?;
             let metadata: syn::MetaList = input.parse()?;
-            if cfg != "frb_expand" {
+            if cfg != "calivene_expand" {
                 return Ok(None);
             }
             Ok(Some(metadata))
@@ -83,7 +83,7 @@ fn bridge_metadata(attribute: &syn::Attribute) -> syn::Result<Option<proc_macro2
         return Ok(None);
     };
     let text = reason.value();
-    let Some(args) = text.strip_prefix("frb:") else {
+    let Some(args) = text.strip_prefix("calivene:") else {
         return Ok(None);
     };
     args.parse().map(Some).map_err(|error| {
@@ -101,10 +101,10 @@ mod tests {
     fn restores_only_bridge_metadata_on_items_and_parameters() -> anyhow::Result<()> {
         let parsed = parse_bridge_source(
             r##"
-                #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
-                #[allow(dead_code, reason = "frb: ignored ordinary lint reason")]
-                #[allow(reason = "frb:")]
-                fn f(#[allow(reason = r#"frb: default = "hi""#)] arg: &str) {}
+                #[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
+                #[allow(dead_code, reason = "calivene: ignored ordinary lint reason")]
+                #[allow(reason = "calivene:")]
+                fn f(#[allow(reason = r#"calivene: default = "hi""#)] arg: &str) {}
             "##,
         )?;
         let Item::Fn(function) = &parsed.items[0] else {
@@ -112,16 +112,18 @@ mod tests {
         };
         assert_eq!(
             function.attrs[0].meta.to_token_stream().to_string(),
-            "frb (sync)"
+            "calivene (sync)"
         );
         assert!(function.attrs[1].path().is_ident("allow"));
-        assert!(matches!(&function.attrs[2].meta, syn::Meta::Path(path) if path.is_ident("frb")));
+        assert!(
+            matches!(&function.attrs[2].meta, syn::Meta::Path(path) if path.is_ident("calivene"))
+        );
         let Some(FnArg::Typed(parameter)) = function.sig.inputs.first() else {
             panic!("expected a function parameter");
         };
         assert_eq!(
             parameter.attrs[0].meta.to_token_stream().to_string(),
-            r#"frb (default = "hi")"#,
+            r#"calivene (default = "hi")"#,
         );
         Ok(())
     }
@@ -130,10 +132,10 @@ mod tests {
     fn does_not_promote_inherited_metadata_on_derived_impls() -> anyhow::Result<()> {
         let parsed = parse_bridge_source(
             r#"
-                #[allow(reason = "frb:")]
+                #[allow(reason = "calivene:")]
                 struct Model;
                 #[automatically_derived]
-                #[allow(reason = "frb:")]
+                #[allow(reason = "calivene:")]
                 impl Clone for Model { fn clone(&self) -> Self { Model } }
             "#,
         )?;
@@ -143,14 +145,14 @@ mod tests {
         let Item::Impl(derived) = &parsed.items[1] else {
             panic!("expected a derived impl");
         };
-        assert!(model.attrs[0].path().is_ident("frb"));
+        assert!(model.attrs[0].path().is_ident("calivene"));
         assert!(derived.attrs[1].path().is_ident("allow"));
         Ok(())
     }
 
     #[test]
     fn reports_invalid_bridge_metadata() {
-        let result = parse_bridge_source(r#"#[allow(reason = "frb: (")] fn f() {}"#);
+        let result = parse_bridge_source(r#"#[allow(reason = "calivene: (")] fn f() {}"#);
         assert!(
             result
                 .unwrap_err()

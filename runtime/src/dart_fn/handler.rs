@@ -61,18 +61,18 @@ impl DartFnHandler {
                     && let Err(err) = completer.send(message)
                 {
                     // We do not care about details of this warning
-                    // frb-coverage:ignore-start
+                    // calivene-coverage:ignore-start
                     log_warn_or_println(&format!(
                         "Error in dart_fn_handle_output when sending message for call_id {call_id}: {err:?}"
                     ));
-                    // frb-coverage:ignore-end
+                    // calivene-coverage:ignore-end
                 }
             });
             if let Err(err) = catch_unwind_result {
                 // We do not care about details of this warning
-                // frb-coverage:ignore-start
+                // calivene-coverage:ignore-start
                 log_warn_or_println(&format!("Error when dart_fn_handle_output: {err:?}"));
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
             }
         });
     }

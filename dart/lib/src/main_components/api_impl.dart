@@ -1,4 +1,4 @@
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:calivene/src/main_components/api.dart';
 import 'package:calivene/src/main_components/handler.dart';
 import 'package:calivene/src/main_components/port_manager.dart';
@@ -16,7 +16,7 @@ abstract class BaseApiImpl<W extends BaseWire> implements BaseApi {
   final W wire;
 
   /// {@macro calivene.only_for_generated_code}
-  final GeneralizedFrbRustBinding generalizedFrbRustBinding;
+  final GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding;
 
   /// {@macro calivene.only_for_generated_code}
   final PortManager portManager;
@@ -25,7 +25,7 @@ abstract class BaseApiImpl<W extends BaseWire> implements BaseApi {
   BaseApiImpl({
     required this.handler,
     required this.wire,
-    required this.generalizedFrbRustBinding,
+    required this.generalizedCaliveneRustBinding,
     required this.portManager,
   });
 }
@@ -35,6 +35,6 @@ typedef ApiImplConstructor<A extends BaseApiImpl, W extends BaseWire> =
     A Function({
       required BaseHandler handler,
       required W wire,
-      required GeneralizedFrbRustBinding generalizedFrbRustBinding,
+      required GeneralizedCaliveneRustBinding generalizedCaliveneRustBinding,
       required PortManager portManager,
     });

@@ -147,7 +147,7 @@ fn generate_boilerplate(
                     "
                     {universal_imports}
                     import 'package:calivene/calivene_for_generated.dart';
-                    import 'frb_generated.io.dart' if (dart.library.js_interop) 'frb_generated.web.dart';
+                    import 'calivene_generated.io.dart' if (dart.library.js_interop) 'calivene_generated.web.dart';
                     "
                 ),
                 ..Default::default()
@@ -241,7 +241,7 @@ fn generate_boilerplate(
                     "
                     {universal_imports}
                     import 'package:calivene/calivene_for_generated_io.dart';
-                    import 'frb_generated.dart';
+                    import 'calivene_generated.dart';
                     "
                 ),
                 ..Default::default()
@@ -255,7 +255,7 @@ fn generate_boilerplate(
                     "
                     {universal_imports}
                     import 'package:calivene/calivene_for_generated_web.dart';
-                    import 'frb_generated.dart';
+                    import 'calivene_generated.dart';
                     "
                 ),
                 ..Default::default()

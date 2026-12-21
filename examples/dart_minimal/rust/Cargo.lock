@@ -103,6 +103,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "calivene_example_dart_minimal"
+version = "0.1.0"
+dependencies = [
+ "calivene",
+]
+
+[[package]]
 name = "cc"
 version = "1.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -176,13 +183,6 @@ name = "find-msvc-tools"
 version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
-
-[[package]]
-name = "frb_example_dart_minimal"
-version = "0.1.0"
-dependencies = [
- "calivene",
-]
 
 [[package]]
 name = "futures"

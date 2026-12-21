@@ -4,7 +4,7 @@
 
 本包由 [pure_dart](../pure_dart/README.zh-CN.md) 生成，用于测试 Calivene 的 PDE 序列化与调用分发。对照[加法测试](test/api/simple_test.dart) 和 [Rust 实现](rust/src/api/simple.rs)，可以看到 Dart 接口保持不变，底层的原生调用方式发生了变化。
 
-[calivene.yaml](calivene.yaml) 省略了 `full_dep`，因此 Calivene 直接生成原生绑定，无需调用 `ffigen`。[Dart 实现](lib/src/rust/frb_generated.dart) 用 `SseSerializer` 序列化两个整数，再将函数 ID 传给 `pdeCallFfi`。[Rust 分发器](rust/src/frb_generated.rs) 根据 ID 调用加法函数。此模式下的 [frb_generated.h](frb_generated.h) 仅作占位。
+[calivene.yaml](calivene.yaml) 省略了 `full_dep`，因此 Calivene 直接生成原生绑定，无需调用 `ffigen`。[Dart 实现](lib/src/rust/calivene_generated.dart) 用 `SseSerializer` 序列化两个整数，再将函数 ID 传给 `pdeCallFfi`。[Rust 分发器](rust/src/calivene_generated.rs) 根据 ID 调用加法函数。此模式下的 [calivene_generated.h](calivene_generated.h) 仅作占位。
 
 ## 在 Dart VM 上运行
 
@@ -31,12 +31,12 @@ dart --enable-vm-service=0 --no-dds run test
 cargo build --release --manifest-path rust/Cargo.toml --features internal_feature_for_testing
 ```
 
-动态库的基本名称为 `frb_example_pure_dart_pde`。[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的库，失败后再从当前工作目录下的 `rust/target/release/` 查找。如需优先使用自定义构建产物，可将 `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为动态库所在目录。相邻的 `pure_dart` 包生成的库具有不同的 API 哈希和导出符号。
+动态库的基本名称为 `calivene_example_pure_dart_pde`。[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的库，失败后再从当前工作目录下的 `rust/target/release/` 查找。如需优先使用自定义构建产物，可将 `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为动态库所在目录。相邻的 `pure_dart` 包生成的库具有不同的 API 哈希和导出符号。
 
 ## 更新自动生成的用例和绑定
 
-1. 在 [pure_dart](../pure_dart/README.zh-CN.md) 中修改共用 API 和测试。[复制脚本](../../tools/dev/lib/src/frb_example_pure_dart_generator/pde_generator.dart) 会改写包名、移除 `full_dep` 并排除基准测试程序。直接修改本包中复制来的文件可能会被覆盖。
-2. 在**仓库根目录**通过 Bash 执行 `bash ./calivene_dev generate-internal-frb-example-pure-dart`，重新生成两个包的用例和测试入口。此步骤需要 Dart 3.13 或更高的 3.x 版本，以及 `nightly-2025-02-01` 工具链的 rustfmt。
+1. 在 [pure_dart](../pure_dart/README.zh-CN.md) 中修改共用 API 和测试。[复制脚本](../../tools/dev/lib/src/calivene_example_pure_dart_generator/pde_generator.dart) 会改写包名、移除 `full_dep` 并排除基准测试程序。直接修改本包中复制来的文件可能会被覆盖。
+2. 在**仓库根目录**通过 Bash 执行 `bash ./calivene_dev generate-internal-calivene-example-pure-dart`，重新生成两个包的用例和测试入口。此步骤需要 Dart 3.13 或更高的 3.x 版本，以及 `nightly-2025-02-01` 工具链的 rustfmt。
 3. 如果绑定缺失，请先生成 [native_symbol_prefix](../native_symbol_prefix/README.zh-CN.md) 的绑定。准备好 `cargo-expand` 和 rustfmt 后，回到当前目录执行以下命令，生成 PDE 绑定。生成器还会通过 `build_runner` 生成 Freezed 和 JSON 模型代码。
 
 ```sh

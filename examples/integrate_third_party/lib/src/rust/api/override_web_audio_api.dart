@@ -3,7 +3,7 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../frb_generated.dart';
+import '../calivene_generated.dart';
 import '../third_party/web_audio_api.dart';
 import '../third_party/web_audio_api/media_recorder.dart';
 import '../third_party/web_audio_api/media_streams.dart';

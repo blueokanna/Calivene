@@ -1,12 +1,12 @@
 # Extra Dart code
 
 Arbitrary extra Dart code can be inserted into auto-generated Dart classes,
-using `frb: dart_code = ...` metadata.
+using `calivene: dart_code = ...` metadata.
 
 ## Example
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = r##"frb: dart_code = r#"
+#[cfg_attr(calivene_expand, allow(reason = r##"calivene: dart_code = r#"
     int extraMethod() => a * 2;
 "#"##))]
 pub struct MyStruct {
@@ -39,10 +39,10 @@ For example, if you annotate a `struct MyStruct` in the rust file `minimal.rs`, 
 
 ## Difference from `init_dart_code`
 
-`frb: dart_code = ...` inserts Dart code into a generated class body, and is
+`calivene: dart_code = ...` inserts Dart code into a generated class body, and is
 therefore only meaningful on Rust structs and enums that become Dart classes.
 
-`frb: init_dart_code = ...` inserts Dart code into the generated
+`calivene: init_dart_code = ...` inserts Dart code into the generated
 `RustLib.init()` startup flow, and is therefore meaningful on generated Rust
 functions. See [Initialization](../how-to/init.md) for details.
 
@@ -67,7 +67,7 @@ This may be improved in the future, i.e. auto detect such scenario and generate 
 You can achieve this in two ways: Having an additional rust function inside your struct:
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_code = "static void dartSay() => print('Dart_code at struct');""#))]
+#[cfg_attr(calivene_expand, allow(reason = r#"calivene: dart_code = "static void dartSay() => print('Dart_code at struct');""#))]
 pub struct DartCodeStruct {}
 
 impl DartCodeStruct {
@@ -78,7 +78,7 @@ impl DartCodeStruct {
 or having another rust function using your rust struct as a parameter:
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_code = "static void dartSay() => print('Dart_code at struct');""#))]
+#[cfg_attr(calivene_expand, allow(reason = r#"calivene: dart_code = "static void dartSay() => print('Dart_code at struct');""#))]
 pub struct DartCodeStruct {}
 
 pub fn noop(dcs: DartCodeStruct) {}

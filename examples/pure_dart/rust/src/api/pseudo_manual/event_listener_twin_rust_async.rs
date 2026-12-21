@@ -1,12 +1,12 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `event_listener.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `event_listener.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
 // event listener test
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use lazy_static::lazy_static;
 use std::sync::Mutex;
@@ -15,7 +15,10 @@ lazy_static! {
     static ref EVENTS: Mutex<Option<StreamSink<EventTwinRustAsync>>> = Default::default();
 }
 
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = r#"calivene: dart_metadata = ("freezed")"#)
+)]
 #[derive(Clone)]
 pub struct EventTwinRustAsync {
     pub address: String,
@@ -28,7 +31,7 @@ impl EventTwinRustAsync {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
 pub async fn register_event_listener_twin_rust_async(
     listener: StreamSink<EventTwinRustAsync>,
 ) -> Result<()> {

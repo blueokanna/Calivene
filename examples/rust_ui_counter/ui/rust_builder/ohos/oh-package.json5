@@ -1,11 +1,11 @@
 {
-  "name": "rust_lib_frb_example_rust_ui_counter",
+  "name": "rust_lib_calivene_example_rust_ui_counter",
   "version": "1.0.0",
-  "description": "Calivene FFI module for rust_lib_frb_example_rust_ui_counter.",
+  "description": "Calivene FFI module for rust_lib_calivene_example_rust_ui_counter.",
   "main": "Index.ets",
   "author": "",
   "license": "Apache-2.0",
   "dependencies": {
-    "librust_lib_frb_example_rust_ui_counter.so": "file:./src/main/cpp/types/librust_lib_frb_example_rust_ui_counter"
+    "librust_lib_calivene_example_rust_ui_counter.so": "file:./src/main/cpp/types/librust_lib_calivene_example_rust_ui_counter"
   }
 }

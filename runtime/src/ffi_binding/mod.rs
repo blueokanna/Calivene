@@ -13,12 +13,12 @@ mod web;
 pub use web::*;
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_rust_vec_u8_new(len: i32) -> *mut u8 {
+pub unsafe extern "C" fn calivene_rust_vec_u8_new(len: i32) -> *mut u8 {
     new_leak_vec_ptr::<u8>(0, len)
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_rust_vec_u8_resize(
+pub unsafe extern "C" fn calivene_rust_vec_u8_resize(
     ptr: *mut u8,
     old_len: i32,
     new_len: i32,
@@ -35,13 +35,13 @@ fn vec_resize(vec: &mut Vec<u8>, new_len: i32) {
     }
     vec.resize(new_len, 0);
     // This will stop the whole generator and tell the users, so we do not care about testing it
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     debug_assert!(vec.len() == new_len);
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn frb_rust_vec_u8_free(ptr: *mut u8, len: i32) {
+pub unsafe extern "C" fn calivene_rust_vec_u8_free(ptr: *mut u8, len: i32) {
     drop(unsafe { vec_from_leak_ptr(ptr, len) });
 }
 

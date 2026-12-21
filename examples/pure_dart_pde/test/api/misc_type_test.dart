@@ -1,10 +1,10 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
-import 'package:frb_example_pure_dart_pde/src/rust/api/misc_example.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/api/misc_type.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/api/optional.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/auxiliary/sample_types.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/misc_example.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/misc_type.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/optional.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/auxiliary/sample_types.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 Future<void> main({bool skipRustLibInit = false}) async {

@@ -12,7 +12,7 @@ pub unsafe fn decode_rust_opaque_nom<T: Send + Sync>(ptr: usize) -> RustOpaqueNo
 
 #[doc(hidden)]
 #[macro_export]
-macro_rules! frb_generated_rust_opaque_dart2rust {
+macro_rules! calivene_generated_rust_opaque_dart2rust {
     () => {
         use $crate::for_generated::decode_rust_opaque_nom;
 

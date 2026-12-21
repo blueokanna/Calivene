@@ -1,8 +1,8 @@
 import 'dart:isolate';
 
-import 'package:frb_example_pure_dart/src/rust/api/pseudo_manual/simple_twin_sync.dart';
-import 'package:frb_example_pure_dart/src/rust/api/simple.dart';
-import 'package:frb_example_pure_dart/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/pseudo_manual/simple_twin_sync.dart';
+import 'package:calivene_example_pure_dart/src/rust/api/simple.dart';
+import 'package:calivene_example_pure_dart/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 Future<void> main() async {

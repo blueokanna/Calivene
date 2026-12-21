@@ -14,4 +14,4 @@ crate-type = ["cdylib", "staticlib"]
 calivene = { path = "../../.." }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }

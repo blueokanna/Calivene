@@ -11,9 +11,9 @@ use itertools::Itertools;
 
 impl WireRustCodecDcoGeneratorEncoderTrait for DelegateWireRustCodecDcoGenerator<'_> {
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn generate_impl_into_dart(&self) -> Option<String> {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         match &self.mir {
             MirTypeDelegate::PrimitiveEnum(MirTypeDelegatePrimitiveEnum { mir, .. }) => {
                 let src = mir.get(self.context.mir_pack);
@@ -46,7 +46,7 @@ impl WireRustCodecDcoGeneratorEncoderTrait for DelegateWireRustCodecDcoGenerator
             }
             MirTypeDelegate::CustomSerDes(inner) => {
                 let name = inner.info.cleared_rust_api_type();
-                let wrapper_name = format!("FrbWrapper<{name}>");
+                let wrapper_name = format!("CaliveneWrapper<{name}>");
                 let body = format!(
                     "{}(self.0).into_dart()",
                     inner.info.rust2dart.rust_function.rust_style()

@@ -1,8 +1,8 @@
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 #[allow(unused_imports)]
-use crate::frb_generated::{RustOpaque, RustOpaqueMoi};
+use crate::calivene_generated::{RustOpaque, RustOpaqueMoi};
 use anyhow::Result;
 #[allow(unused_imports)]
 use calivene::{opaque_dyn, RustOpaqueNom};
@@ -14,9 +14,9 @@ pub struct HideDataTwinNormal(pub HideDataRaw);
 pub struct NonCloneDataTwinNormal(pub NonCloneDataRaw);
 
 /// Structure for testing the RustOpaque code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-pub struct FrbOpaqueReturnTwinNormal;
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+pub struct CaliveneOpaqueReturnTwinNormal;
 
 /// Opaque types
 pub trait DartDebugTwinNormal: Debug + Send + Sync {}
@@ -153,8 +153,8 @@ pub fn unwrap_rust_opaque_twin_normal(opaque: RustOpaque<HideDataTwinNormal>) ->
 }
 
 /// Function to check the code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-pub fn frb_generator_test_twin_normal() -> RustOpaque<FrbOpaqueReturnTwinNormal> {
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+pub fn calivene_generator_test_twin_normal() -> RustOpaque<CaliveneOpaqueReturnTwinNormal> {
     panic!("dummy code");
 }

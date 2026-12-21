@@ -1,9 +1,9 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `method.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `method.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-use crate::frb_generated::StreamSink;
-use crate::frb_generated::CALIVENE_HANDLER;
+use crate::calivene_generated::StreamSink;
+use crate::calivene_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
 use calivene::transfer;
 
@@ -18,28 +18,28 @@ pub struct ConcatenateWithTwinSse {
 }
 
 impl ConcatenateWithTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn new_twin_sse(a: String) -> ConcatenateWithTwinSse {
         ConcatenateWithTwinSse { a }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn concatenate_twin_sse(&self, b: String) -> String {
         format!("{}{b}", self.a)
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn concatenate_static_twin_sse(a: String, b: String) -> String {
         format!("{a}{b}")
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn simple_getter_twin_sse(&self) -> String {
         self.a.clone()
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn handle_some_stream_sink_twin_sse(
         &self,
         key: u32,
@@ -58,7 +58,7 @@ impl ConcatenateWithTwinSse {
         }));
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn handle_some_stream_sink_at_1_twin_sse(&self, sink: StreamSink<u32, calivene::SseCodec>) {
         (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
@@ -67,7 +67,7 @@ impl ConcatenateWithTwinSse {
         }));
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn handle_some_static_stream_sink_twin_sse(
         key: u32,
         max: u32,
@@ -84,7 +84,7 @@ impl ConcatenateWithTwinSse {
         }));
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn handle_some_static_stream_sink_single_arg_twin_sse(
         sink: StreamSink<u32, calivene::SseCodec>,
     ) {
@@ -101,18 +101,18 @@ pub struct SumWithTwinSse {
 }
 
 impl SumWithTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn sum_twin_sse(&self, y: u32, z: u32) -> u32 {
         self.x + y + z
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn get_sum_struct_twin_sse() -> SumWithTwinSse {
     SumWithTwinSse { x: 21 }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn get_sum_array_twin_sse(a: u32, b: u32, c: u32) -> [SumWithTwinSse; 3] {
     [
         SumWithTwinSse { x: a },
@@ -126,7 +126,7 @@ pub struct MyCallableTwinSse {
 }
 
 impl MyCallableTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn call(&self, two: String) -> String {
         self.one.clone() + &two
     }
@@ -137,27 +137,27 @@ pub struct SimpleStructTwinSse {
 }
 
 impl SimpleStructTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn return_self_twin_sse(one: String) -> Self {
         Self { one }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn receiver_borrow_twin_sse(&self) -> String {
         self.one.to_owned()
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn receiver_own_twin_sse(self) -> String {
         self.one.to_owned()
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn arg_self_twin_sse(a: Self, b: Self) -> String {
         a.one + &b.one
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn vec_self_twin_sse(arg: Vec<Self>) -> Vec<String> {
         arg.into_iter().map(|x| x.one).collect()
     }
@@ -170,12 +170,12 @@ pub enum SimpleEnumTwinSse {
 }
 
 impl SimpleEnumTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn return_self_twin_sse(one: String) -> Self {
         Self::Second(one)
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn simple_method_twin_sse(&self) -> String {
         match self {
             SimpleEnumTwinSse::First => "".to_owned(),
@@ -191,7 +191,7 @@ pub enum SimplePrimitiveEnumTwinSse {
 }
 
 impl SimplePrimitiveEnumTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn simple_method_twin_sse(&self) -> i32 {
         match self {
             SimplePrimitiveEnumTwinSse::First => 100,
@@ -206,19 +206,19 @@ pub struct StaticOnlyTwinSse {
 }
 
 impl StaticOnlyTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn static_method_twin_sse(a: i32) -> i32 {
         a
     }
 }
 
 // #1838
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StaticGetterOnlyTwinSse {}
 
 impl StaticGetterOnlyTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn static_getter_twin_sse() -> i32 {
         42
     }

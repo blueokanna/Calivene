@@ -9,8 +9,8 @@ import 'package:calivene_internal/src/misc/dart_sanitizer_tester/sanitizer.dart'
 import 'package:path/path.dart' as path;
 
 const kDefaultSanitizedDartReleaseName = 'Build_2026.11.28_06-10-46';
-const _kSanitizedDartReleaseNameEnv = 'FRB_SANITIZED_DART_RELEASE_NAME';
-const _kMainDartVersionEnv = 'FRB_MAIN_DART_VERSION';
+const _kSanitizedDartReleaseNameEnv = 'CALIVENE_SANITIZED_DART_RELEASE_NAME';
+const _kMainDartVersionEnv = 'CALIVENE_MAIN_DART_VERSION';
 Future<String> getSanitizedDartBinary(TestDartSanitizerConfig config) async {
   if (config.useLocalSanitizedDartBinary) {
     final path =
@@ -22,7 +22,7 @@ Future<String> getSanitizedDartBinary(TestDartSanitizerConfig config) async {
   final releaseName = sanitizedDartReleaseName();
   final pathCacheRoot = path.join(
     Directory.systemTemp.path,
-    'frb_sanitized_dart',
+    'calivene_sanitized_dart',
     releaseName,
   );
   await Directory(pathCacheRoot).create(recursive: true);

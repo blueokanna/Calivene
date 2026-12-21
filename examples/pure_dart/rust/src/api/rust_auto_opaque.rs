@@ -1,18 +1,18 @@
-// FRB_INTERNAL_GENERATOR: {"enableAll": true}
+// CALIVENE_INTERNAL_GENERATOR: {"enableAll": true}
 
 #[allow(unused_imports)]
-use crate::frb_generated::RustAutoOpaque;
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::RustAutoOpaque;
+use crate::calivene_generated::StreamSink;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub struct NonCloneSimpleTwinNormal {
     inner: i32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub enum NonCloneSimpleEnumTwinNormal {
     Apple,
@@ -99,7 +99,7 @@ pub fn rust_auto_opaque_callable_return_twin_normal() -> Box<dyn Fn(String) -> S
 //     fn func_hello(&self) -> &str;
 // }
 //
-// #[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+// #[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 // pub struct HelloOneStructTwinNormal {
 //     inner: String,
 // }
@@ -211,7 +211,7 @@ impl NonCloneSimpleTwinNormal {
         Self { inner: 42 }
     }
 
-    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: getter"))]
     pub fn instance_method_getter_twin_normal(&self) -> i32 {
         self.inner
     }
@@ -219,7 +219,7 @@ impl NonCloneSimpleTwinNormal {
 
 // ================ struct with both encodable and opaque fields ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: non_opaque"))]
 pub struct StructWithGoodAndOpaqueFieldTwinNormal {
     pub good: String,
     pub opaque: NonCloneSimpleTwinNormal,
@@ -246,7 +246,7 @@ pub fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_normal
 
 // ================ enum with both encodable and opaque fields ===================
 
-#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: non_opaque"))]
 pub enum EnumWithGoodAndOpaqueTwinNormal {
     Good(String),
     Opaque(NonCloneSimpleTwinNormal),
@@ -377,10 +377,10 @@ pub fn rust_auto_opaque_sleep_twin_normal(
 
 // #1577 - this should generate valid Dart code without name collisions
 #[allow(dead_code)]
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct OpaqueOneTwinNormal(PathBuf);
 #[allow(dead_code)]
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct OpaqueTwoTwinNormal(PathBuf);
 
 pub fn rust_auto_opaque_return_opaque_one_and_two_twin_normal(

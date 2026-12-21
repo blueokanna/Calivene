@@ -11,9 +11,9 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  FRB_MAIN_RUST_VERSION: 1.93.1
-  FRB_MAIN_DART_VERSION: 3.14.0
-  FRB_MAIN_FLUTTER_VERSION: 3.50.0
+  CALIVENE_MAIN_RUST_VERSION: 1.93.1
+  CALIVENE_MAIN_DART_VERSION: 3.14.0
+  CALIVENE_MAIN_FLUTTER_VERSION: 3.50.0
 
 jobs:
   test_mimic_quickstart:
@@ -51,12 +51,12 @@ jobs:
           submodules: recursive
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
+          toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
-          version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
+          version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - if: matrix.codegen_install_mode == 'cargo-binstall'
         uses: cargo-bins/cargo-binstall@main
       - if: runner.os == 'Windows' && matrix.codegen_install_mode == 'scoop'

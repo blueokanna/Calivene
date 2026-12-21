@@ -4,7 +4,7 @@
 
 This generated variant of [pure_dart](../pure_dart/README.md) runs Dart integration tests through Calivene’s PDE serialization and dispatch path. Compare the [adder test](test/api/simple_test.dart) with its [Rust implementation](rust/src/api/simple.rs). The Dart API stays the same while the native call changes.
 
-[calivene.yaml](calivene.yaml) omits `full_dep`, so Calivene generates the native bindings directly without invoking `ffigen`. The [Dart implementation](lib/src/rust/frb_generated.dart) serializes the two integers with `SseSerializer` and calls `pdeCallFfi` with a function ID. The [Rust dispatcher](rust/src/frb_generated.rs) routes the call to the adder. [frb_generated.h](frb_generated.h) is a placeholder in this mode.
+[calivene.yaml](calivene.yaml) omits `full_dep`, so Calivene generates the native bindings directly without invoking `ffigen`. The [Dart implementation](lib/src/rust/calivene_generated.dart) serializes the two integers with `SseSerializer` and calls `pdeCallFfi` with a function ID. The [Rust dispatcher](rust/src/calivene_generated.rs) routes the call to the adder. [calivene_generated.h](calivene_generated.h) is a placeholder in this mode.
 
 ## Run on the Dart VM
 
@@ -31,12 +31,12 @@ The [Dart hook](hook/build.dart) and generator both enable `internal_feature_for
 cargo build --release --manifest-path rust/Cargo.toml --features internal_feature_for_testing
 ```
 
-The library stem is `frb_example_pure_dart_pde`. The [desktop loader](../../dart/lib/src/loader/_io.dart) tries the packaged library first, then this package’s `rust/target/release/` relative to the current directory. To prefer a custom build, set `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` to its containing directory. The sibling `pure_dart` build has a different API hash and exports.
+The library stem is `calivene_example_pure_dart_pde`. The [desktop loader](../../dart/lib/src/loader/_io.dart) tries the packaged library first, then this package’s `rust/target/release/` relative to the current directory. To prefer a custom build, set `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` to its containing directory. The sibling `pure_dart` build has a different API hash and exports.
 
 ## Refresh the generated cases and bindings
 
-1. Make shared API and test changes in [pure_dart](../pure_dart/README.md). The [copy step](../../tools/dev/lib/src/frb_example_pure_dart_generator/pde_generator.dart) rewrites package names, removes `full_dep` and excludes the benchmark driver. Changes to copied files here can be overwritten.
-2. From the **repository root** in Bash, run `bash ./calivene_dev generate-internal-frb-example-pure-dart` to regenerate the cases and test entry points for both packages. This step uses Dart 3.13 or later in the 3.x series and rustfmt for `nightly-2025-02-01`.
+1. Make shared API and test changes in [pure_dart](../pure_dart/README.md). The [copy step](../../tools/dev/lib/src/calivene_example_pure_dart_generator/pde_generator.dart) rewrites package names, removes `full_dep` and excludes the benchmark driver. Changes to copied files here can be overwritten.
+2. From the **repository root** in Bash, run `bash ./calivene_dev generate-internal-calivene-example-pure-dart` to regenerate the cases and test entry points for both packages. This step uses Dart 3.13 or later in the 3.x series and rustfmt for `nightly-2025-02-01`.
 3. If bindings are missing, generate [native_symbol_prefix](../native_symbol_prefix/README.md) first. For the PDE bindings, return to this directory with `cargo-expand` and rustfmt available. The generator also runs `build_runner` for Freezed and JSON models.
 
 ```sh

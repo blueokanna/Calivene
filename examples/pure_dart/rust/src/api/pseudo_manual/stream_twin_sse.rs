@@ -1,25 +1,25 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `stream.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `stream.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
-use crate::frb_generated::StreamSink;
-use crate::frb_generated::CALIVENE_HANDLER;
+use crate::calivene_generated::StreamSink;
+use crate::calivene_generated::CALIVENE_HANDLER;
 use anyhow::anyhow;
 use calivene::for_generated::BaseThreadPool;
 use calivene::transfer;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_stream_return_error_twin_sse(
     _sink: StreamSink<String, calivene::SseCodec>,
 ) -> anyhow::Result<()> {
     Err(anyhow!("deliberate error"))
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_stream_return_panic_twin_sse(
     _sink: StreamSink<String, calivene::SseCodec>,
 ) -> anyhow::Result<()> {
@@ -27,7 +27,7 @@ pub fn func_stream_return_panic_twin_sse(
 }
 
 #[allow(unused_variables)]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_stream_sink_arg_position_twin_sse(
     a: u32,
     b: u32,
@@ -41,7 +41,7 @@ pub struct MyStreamEntryTwinSse {
 
 // TODO #11193
 // upstream issue #398 reports a compile error like this
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_stream_of_struct_twin_sse(
     _sink: StreamSink<MyStreamEntryTwinSse, calivene::SseCodec>,
 ) {
@@ -54,7 +54,7 @@ pub struct LogTwinSse {
     pub value: u32,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_stream_sink_at_1_twin_sse(
     key: u32,
     max: u32,
@@ -63,7 +63,7 @@ pub fn handle_stream_sink_at_1_twin_sse(
     (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_stream_sink_at_2_twin_sse(
     key: u32,
     sink: StreamSink<LogTwinSse, calivene::SseCodec>,
@@ -72,7 +72,7 @@ pub fn handle_stream_sink_at_2_twin_sse(
     (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| { handle_stream_inner(key, max, sink) }));
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn handle_stream_sink_at_3_twin_sse(
     sink: StreamSink<LogTwinSse, calivene::SseCodec>,
     key: u32,
@@ -87,7 +87,7 @@ fn handle_stream_inner(key: u32, max: u32, sink: StreamSink<LogTwinSse, calivene
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn stream_sink_fixed_sized_primitive_array_twin_sse(
     sink: StreamSink<[u8; 2], calivene::SseCodec>,
 ) {
@@ -95,7 +95,7 @@ pub fn stream_sink_fixed_sized_primitive_array_twin_sse(
     sink.add([3, 4]).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn stream_sink_inside_vec_twin_sse(arg: Vec<StreamSink<i32, calivene::SseCodec>>) {
     for sink in arg {
         sink.add(100).unwrap();
@@ -108,12 +108,12 @@ pub struct MyStructContainingStreamSinkTwinSse {
     pub b: StreamSink<i32, calivene::SseCodec>,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn stream_sink_inside_struct_twin_sse(arg: MyStructContainingStreamSinkTwinSse) {
     arg.b.add(arg.a).unwrap();
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn func_stream_add_value_and_error_twin_sse(sink: StreamSink<i32, calivene::SseCodec>) {
     (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
         sink.add(100).unwrap();

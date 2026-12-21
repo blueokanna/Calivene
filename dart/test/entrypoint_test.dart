@@ -1,7 +1,7 @@
 import 'package:calivene/calivene_for_generated_common.dart';
 import 'package:calivene/src/consts.dart' show kIsWeb;
 import 'package:calivene/src/cli/build_web/entrypoint.dart' as build_web;
-import 'package:calivene/src/generalized_frb_rust_binding/generalized_frb_rust_binding.dart';
+import 'package:calivene/src/generalized_calivene_rust_binding/generalized_calivene_rust_binding.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
@@ -64,7 +64,7 @@ void main() {
       () => binding.initShutdownWatcher(),
       () => binding.storeDartPostCObject(),
     ]);
-    verify(() => binding.initFrbDartApiDl()).called(1);
+    verify(() => binding.initCaliveneDartApiDl()).called(1);
   });
 
   test('build-web parser applies generated defaults', () {
@@ -157,7 +157,7 @@ class _FakeBaseEntrypointWithCodegenVersion extends _FakeBaseEntrypoint {
 
 class _FakeBaseEntrypoint extends BaseEntrypoint {
   // We do not care about these functions in this test (and they should not be called as well)
-  // frb-coverage:ignore-start
+  // calivene-coverage:ignore-start
   @override
   get apiImplConstructor => throw UnimplementedError();
 
@@ -175,9 +175,9 @@ class _FakeBaseEntrypoint extends BaseEntrypoint {
 
   @override
   get wireConstructor => throw UnimplementedError();
-  // frb-coverage:ignore-end
+  // calivene-coverage:ignore-end
 }
 
 class _FakeApi implements BaseApi {}
 
-class _MockBinding extends Mock implements GeneralizedFrbRustBinding {}
+class _MockBinding extends Mock implements GeneralizedCaliveneRustBinding {}

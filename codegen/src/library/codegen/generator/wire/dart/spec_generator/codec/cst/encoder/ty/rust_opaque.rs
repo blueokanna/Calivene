@@ -9,7 +9,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for RustOpaqueWireDartCodecCstGenerat
     fn generate_encode_func_body(&self) -> Acc<Option<String>> {
         Acc::new_common(Some(format!(
             "// ignore: invalid_use_of_internal_member
-                return (raw as {}Impl).frbInternalCstEncode();",
+                return (raw as {}Impl).caliveneInternalCstEncode();",
             ApiDartGenerator::new(self.mir.clone(), self.context.as_api_dart_context())
                 .dart_api_type(),
         )))
@@ -76,7 +76,7 @@ mod tests {
         assert_eq!(
             generator.generate_encode_func_body().common.as_deref(),
             Some(
-                "// ignore: invalid_use_of_internal_member\n                return (raw as HandleImpl).frbInternalCstEncode();"
+                "// ignore: invalid_use_of_internal_member\n                return (raw as HandleImpl).caliveneInternalCstEncode();"
             )
         );
     }

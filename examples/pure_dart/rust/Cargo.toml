@@ -1,5 +1,5 @@
 [package]
-name = "frb_example_pure_dart"
+name = "calivene_example_pure_dart"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.88"
@@ -15,7 +15,7 @@ log = "0.4.35"
 nextjson = "0.1.6"
 backtrace = "0.3.77"
 uuid = "1.26.1"
-frb_example_pure_dart_example_external_lib = { path = "./example_external_lib" }
+calivene_example_pure_dart_example_external_lib = { path = "./example_external_lib" }
 byteorder = "1.5.1"
 lazy_static = "1.5.1"
 futures = "0.3.34"
@@ -25,10 +25,10 @@ tokio = { version = "1.54.2", features = ["rt"] }
 [features]
 internal_feature_for_testing = []
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(calivene_expand)'] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
 wasm-bindgen = "0.2.130"
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
-frb_example_native_symbol_prefix = { path = "../../native_symbol_prefix/rust" }
+calivene_example_native_symbol_prefix = { path = "../../native_symbol_prefix/rust" }

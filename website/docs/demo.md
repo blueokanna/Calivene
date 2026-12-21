@@ -39,9 +39,9 @@ Image credit: [Simpsons contributor](https://en.wikipedia.org/wiki/User:Simpsons
 Due to [the limitation](https://github.com/orgs/community/discussions/13309#discussioncomment-3844940) of GitHub Pages
 which hosts this documentation, this page will be auto refreshed once.
 
-import FrbExampleGallery from "@site/src/components/FrbExampleGallery";
+import CaliveneExampleGallery from "@site/src/components/CaliveneExampleGallery";
 
-<FrbExampleGallery />
+<CaliveneExampleGallery />
 
 All source code can be found in `examples/gallery.`
 Remember to ignore all `ignore_me` folders, which contain code unrelated to the purpose of the demos.

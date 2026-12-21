@@ -1,11 +1,11 @@
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
 use crate::api::misc_no_twin_example_a::{
     StructInMiscNoTwinExampleA, StructWithImplBlockInAnotherFile, StructWithImplBlockInMultiFile,
 };
 
 // Reproduce #1630
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct StructInMiscNoTwinExampleB {}
 
 impl StructInMiscNoTwinExampleB {

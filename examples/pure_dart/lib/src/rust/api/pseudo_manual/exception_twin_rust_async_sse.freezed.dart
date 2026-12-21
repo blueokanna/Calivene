@@ -211,7 +211,7 @@ return two(_that.message,_that.backtrace);case _:
 /// @nodoc
 
 
-class CustomEnumErrorTwinRustAsyncSse_One extends CustomEnumErrorTwinRustAsyncSse implements FrbBacktracedException {
+class CustomEnumErrorTwinRustAsyncSse_One extends CustomEnumErrorTwinRustAsyncSse implements CaliveneBacktracedException {
   const CustomEnumErrorTwinRustAsyncSse_One({required this.message, required this.backtrace}): super._();
   
 
@@ -281,7 +281,7 @@ as String,
 /// @nodoc
 
 
-class CustomEnumErrorTwinRustAsyncSse_Two extends CustomEnumErrorTwinRustAsyncSse implements FrbBacktracedException {
+class CustomEnumErrorTwinRustAsyncSse_Two extends CustomEnumErrorTwinRustAsyncSse implements CaliveneBacktracedException {
   const CustomEnumErrorTwinRustAsyncSse_Two({required this.message, required this.backtrace}): super._();
   
 
@@ -547,7 +547,7 @@ return error1(_that.e,_that.backtrace);case _:
 /// @nodoc
 
 
-class CustomErrorTwinRustAsyncSse_Error0 extends CustomErrorTwinRustAsyncSse implements FrbBacktracedException {
+class CustomErrorTwinRustAsyncSse_Error0 extends CustomErrorTwinRustAsyncSse implements CaliveneBacktracedException {
   const CustomErrorTwinRustAsyncSse_Error0({required this.e, required this.backtrace}): super._();
   
 
@@ -617,7 +617,7 @@ as String,
 /// @nodoc
 
 
-class CustomErrorTwinRustAsyncSse_Error1 extends CustomErrorTwinRustAsyncSse implements FrbBacktracedException {
+class CustomErrorTwinRustAsyncSse_Error1 extends CustomErrorTwinRustAsyncSse implements CaliveneBacktracedException {
   const CustomErrorTwinRustAsyncSse_Error1({required this.e, required this.backtrace}): super._();
   
 

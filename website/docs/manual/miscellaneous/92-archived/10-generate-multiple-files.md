@@ -6,7 +6,7 @@ This article describes some thoughts and implementations about the feature of ge
 
 Before, like the [pure_dart's api.rs](https://github.com/blueokanna/Calivene#readme), all APIs are exposed together in a single file(block). This is not bad when the whole project is simple. But it would become quite hard to maintain or develop, when the project becomes more and more complex, especially when it is a team project. Therefore, it is time to reconstruct code --- classify the exposed Api into proper blocks(files).
 
-(Before going on reading, make sure that you are quite familiar with how to use [template](https://github.com/Desdaemon/calivene_template) to generate code with calivene. If not, take a look at the former chapters or [the basic example](https://github.com/blueokanna/Calivene/tree/main/frb_example/pure_dart) again, please.)
+(Before going on reading, make sure that you are quite familiar with how to use [template](https://github.com/Desdaemon/flutter_rust_bridge_template) to generate code with calivene. If not, take a look at the former chapters or [the basic example](https://github.com/blueokanna/Calivene/tree/main/frb_example/pure_dart) again, please.)
 
 ## Try to classify Api into different blocks(files)
 
@@ -31,7 +31,7 @@ mod api_1;
 mod api_2;
 ```
 
-Ok, now the question is how to deal with them with calivene? From the [template justfile](https://github.com/Desdaemon/calivene_template/blob/main/justfile#L11), we know code from a single API file called `api_rs` can be generated with a command like this:
+Ok, now the question is how to deal with them with calivene? From the [template justfile](https://github.com/Desdaemon/flutter_rust_bridge_template/blob/main/justfile#L11), we know code from a single API file called `api_rs` can be generated with a command like this:
 
 ```
 gen:
@@ -78,7 +78,7 @@ gen:
 
 So now it seems to be perfect to generate code and using Api in Dart like `ApiClass1.simpleAdd(1,2)` or `ApiClass2.simpleMinus(1,2)`.
 
-But actually, the above command is still not enough to generate code correctly. Because multiple blocks need to be translated respectively through FFI. So on the rust side, instead of generating code to a single file [`bridge_generated.rs`](https://github.com/Desdaemon/calivene_template/blob/main/native/src/bridge_generated.rs), now there are 2 files needed. But, what are the names of these 2 auto-generated rust files?
+But actually, the above command is still not enough to generate code correctly. Because multiple blocks need to be translated respectively through FFI. So on the rust side, instead of generating code to a single file [`bridge_generated.rs`](https://github.com/Desdaemon/flutter_rust_bridge_template/blob/main/native/src/bridge_generated.rs), now there are 2 files needed. But, what are the names of these 2 auto-generated rust files?
 Here, for less misunderstanding, calivene decides to ask for another compulsory flag `rust-output`. So the command should be modified like this:
 
 ```

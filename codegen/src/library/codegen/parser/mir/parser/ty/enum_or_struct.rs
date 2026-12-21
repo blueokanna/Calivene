@@ -3,7 +3,7 @@ use crate::codegen::ir::hir::misc::syn_item_struct_or_enum::SynItemStructOrEnum;
 use crate::codegen::ir::hir::misc::visibility::HirVisibility;
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::rust_auto_opaque_implicit::MirTypeRustAutoOpaqueImplicitReason;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::ty::TypeParserParsingContext;
 use crate::codegen::parser::mir::parser::ty::generics::should_ignore_because_generics;
 use crate::codegen::parser::mir::parser::ty::unencodable::SplayedSegment;
@@ -38,7 +38,7 @@ where
         path: &syn::Path,
         last_segment: &SplayedSegment,
         override_opaque: Option<bool>,
-    ) -> anyhow::Result<Option<(MirType, FrbAttributes)>> {
+    ) -> anyhow::Result<Option<(MirType, CaliveneAttributes)>> {
         let (name, _) = last_segment;
         // let name = external_impl::parse_name_or_original(name)?;
 
@@ -48,7 +48,7 @@ where
             let namespace = self.parse_namespace(name).unwrap();
             let namespaced_name = NamespacedName::new(namespace, name.to_string());
 
-            let attrs = FrbAttributes::parse(src_object.src.attrs())?;
+            let attrs = CaliveneAttributes::parse(src_object.src.attrs())?;
             let attrs_opaque = override_opaque.or(attrs.opaque());
             if attrs_opaque == Some(true) {
                 debug!("Treat {name} as opaque since attribute says so");
@@ -101,7 +101,7 @@ where
             .map(|object| object.name.namespace.clone())
     }
 
-    fn handle_dart_code(&mut self, raw_output: &Option<(MirType, FrbAttributes)>) {
+    fn handle_dart_code(&mut self, raw_output: &Option<(MirType, CaliveneAttributes)>) {
         if let Some((ty, attrs)) = &raw_output {
             let dart_code = attrs.dart_code();
             if dart_code.is_empty() {
@@ -194,7 +194,7 @@ fn compute_name_and_wrapper_name(
 ) -> (NamespacedName, Option<String>) {
     let namespaced_name = NamespacedName::new(namespace.clone(), name.to_owned());
     let wrapper_name = if mirror {
-        Some(format!("FrbWrapper<{}>", namespaced_name.rust_style()))
+        Some(format!("CaliveneWrapper<{}>", namespaced_name.rust_style()))
     } else {
         None
     };
@@ -206,7 +206,7 @@ pub(crate) fn parse_struct_or_enum_should_ignore<Item: SynItemStructOrEnum>(
     crate_name: &CrateName,
     context: &TypeParserParsingContext,
 ) -> bool {
-    let attrs = FrbAttributes::parse(src_object.src.attrs()).unwrap();
+    let attrs = CaliveneAttributes::parse(src_object.src.attrs()).unwrap();
 
     attrs.ignore()
         // For third party crates, if a struct is not public, then it is impossible to utilize it,
@@ -242,7 +242,7 @@ mod tests {
 
         assert_eq!(
             wrapper_name.as_deref(),
-            Some("FrbWrapper<crate::models::Widget>")
+            Some("CaliveneWrapper<crate::models::Widget>")
         );
     }
 
@@ -255,12 +255,12 @@ mod tests {
         assert!(info.object_pool.is_empty());
     }
 
-    /// Ignores objects explicitly marked with the FRB ignore attribute.
+    /// Ignores objects explicitly marked with the CALIVENE ignore attribute.
     #[test]
     fn parse_struct_or_enum_should_ignore_honors_ignore_attribute() {
         let object = test_object(
             parse_quote!(
-                #[frb(ignore)]
+                #[calivene(ignore)]
                 struct Value;
             ),
             HirVisibility::Public,
@@ -351,7 +351,7 @@ mod tests {
     fn test_context(enable_lifetime: bool) -> TypeParserParsingContext {
         TypeParserParsingContext {
             initiated_namespace: Namespace::new_raw("crate".into()),
-            func_attributes: FrbAttributes::parse(&[]).unwrap(),
+            func_attributes: CaliveneAttributes::parse(&[]).unwrap(),
             struct_or_enum_attributes: None,
             rust_output_path_namespace: Namespace::new_raw("crate".into()),
             default_stream_sink_codec: CodecMode::Dco,

@@ -1,6 +1,6 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `benchmark_api.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `benchmark_api.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
 #![allow(unused_variables)]
 
@@ -10,15 +10,15 @@ use protobuf::Message;
 use std::collections::HashMap;
 use std::hint::black_box;
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_void_twin_sync() {}
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_input_bytes_twin_sync(bytes: Vec<u8>) -> i32 {
     bytes.into_iter().map(|x| x as i32).sum()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_output_bytes_twin_sync(size: i32) -> Vec<u8> {
     vec![0; size as usize]
 }
@@ -76,23 +76,23 @@ lazy_static! {
         create_binary_tree_map(create_binary_tree_protobuf);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_binary_tree_input_twin_sync(tree: BenchmarkBinaryTreeTwinSync) {
     black_box(tree);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_binary_tree_output_twin_sync(depth: i32) -> BenchmarkBinaryTreeTwinSync {
     BINARY_TREES.get(&depth).unwrap().to_owned()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_binary_tree_input_protobuf_twin_sync(raw: Vec<u8>) {
     let data = BinaryTreeProtobuf::parse_from_bytes(&raw).unwrap();
     black_box(data);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_binary_tree_output_protobuf_twin_sync(depth: i32) -> Vec<u8> {
     BINARY_TREES_PROTOBUF
         .get(&depth)
@@ -101,13 +101,13 @@ pub fn benchmark_binary_tree_output_protobuf_twin_sync(depth: i32) -> Vec<u8> {
         .unwrap()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_binary_tree_input_json_twin_sync(raw: String) {
     let obj: BenchmarkBinaryTreeTwinSync = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_binary_tree_output_json_twin_sync(depth: i32) -> String {
     nextjson::to_string(BINARY_TREES.get(&depth).unwrap()).unwrap()
 }
@@ -128,23 +128,23 @@ fn create_blob(size: i32) -> BenchmarkBlobTwinSync {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_blob_input_twin_sync(blob: BenchmarkBlobTwinSync) {
     black_box(blob);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_blob_output_twin_sync(size: i32) -> BenchmarkBlobTwinSync {
     create_blob(size)
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_blob_input_protobuf_twin_sync(raw: Vec<u8>) {
     let data = BlobProtobuf::parse_from_bytes(&raw).unwrap();
     black_box(data);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_blob_output_protobuf_twin_sync(size: i32) -> Vec<u8> {
     let data = vec![0; size as _];
     let output = BlobProtobuf {
@@ -156,13 +156,13 @@ pub fn benchmark_blob_output_protobuf_twin_sync(size: i32) -> Vec<u8> {
     output.write_to_bytes().unwrap()
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_blob_input_json_twin_sync(raw: String) {
     let obj: BenchmarkBlobTwinSync = nextjson::from_str(&raw).unwrap();
     black_box(obj);
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: sync"))]
 pub fn benchmark_blob_output_json_twin_sync(size: i32) -> String {
     nextjson::to_string(&create_blob(size)).unwrap()
 }

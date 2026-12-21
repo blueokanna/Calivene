@@ -13,7 +13,7 @@ test_dart_native[image=ubuntu-24.04,package=examples--dart_minimal]
 ## Source
 
 - Context: Manual coverage for the focused CI filtering workflow added to `.github/workflows/ci.yaml`.
-- Related docs or skills: `.claude/skills/frb-ci-filter/SKILL.md`, `.github/workflows/ci.yaml`, `tools/dev/lib/src/makefile_dart/ci_plan/`.
+- Related docs or skills: `.claude/skills/calivene-ci-filter/SKILL.md`, `.github/workflows/ci.yaml`, `tools/dev/lib/src/makefile_dart/ci_plan/`.
 
 ## When To Run
 
@@ -46,10 +46,10 @@ git status --short
 git submodule update --init --recursive
 ```
 
-If the local environment does not have the FRB toolchain, run the smoke check through the repository Docker helper:
+If the local environment does not have the CALIVENE toolchain, run the smoke check through the repository Docker helper:
 
 ```bash
-.claude/skills/frb-dev-env/frb_dev_env.py docker exec -- \
+.claude/skills/calivene-dev-env/calivene_dev_env.py docker exec -- \
   bash -lc "./calivene_dev plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=examples--dart_minimal]'"
 ```
 

@@ -24,8 +24,8 @@ run_if_available() {
 
 cd "${REPO_ROOT}"
 
-run python3 -m py_compile tools/vmware_windows/frb_vmware_windows_env.py
-run tools/vmware_windows/frb_vmware_windows_env.py self-test
+run python3 -m py_compile tools/vmware_windows/calivene_vmware_windows_env.py
+run tools/vmware_windows/calivene_vmware_windows_env.py self-test
 run zsh -f -n tools/vmware_windows/run_packer_build.zsh
 run_if_available ruby ruby -c tools/vmware_windows/Vagrantfile
 run_if_available packer packer fmt -check tools/vmware_windows/packer

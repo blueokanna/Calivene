@@ -6,7 +6,7 @@ use crate::codegen::ir::mir::ty::{MirContext, MirType};
 use crate::codegen::ir::misc::skip::{IrValueOrSkip, MirFuncOrSkip};
 use crate::codegen::parser::mir::ParseMode;
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::misc::extract_src_types_in_paths;
 use crate::codegen::parser::mir::parser::ty::path_data::extract_path_data;
 use crate::codegen::parser::mir::parser::ty::unencodable::splay_segments;
@@ -127,7 +127,7 @@ pub(crate) fn create_simplified_parsing_context(
 ) -> anyhow::Result<TypeParserParsingContext> {
     Ok(TypeParserParsingContext {
         initiated_namespace,
-        func_attributes: FrbAttributes::parse(&[])?,
+        func_attributes: CaliveneAttributes::parse(&[])?,
         struct_or_enum_attributes: None,
         rust_output_path_namespace: config
             .rust_input_namespace_pack

@@ -5,7 +5,7 @@ import 'dart:io';
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:collection/collection.dart';
@@ -100,18 +100,18 @@ Future<String> unwrapRustOpaqueTwinRustAsync({
     );
 
 /// Function to check the code generator.
-/// FrbOpaqueReturn must be only return type.
-/// FrbOpaqueReturn must not be used as an argument.
-Future<FrbOpaqueReturnTwinRustAsync> frbGeneratorTestTwinRustAsync() => RustLib
-    .instance
-    .api
-    .crateApiPseudoManualRustOpaqueTwinRustAsyncFrbGeneratorTestTwinRustAsync();
+/// CaliveneOpaqueReturn must be only return type.
+/// CaliveneOpaqueReturn must not be used as an argument.
+Future<CaliveneOpaqueReturnTwinRustAsync>
+caliveneGeneratorTestTwinRustAsync() => RustLib.instance.api
+    .crateApiPseudoManualRustOpaqueTwinRustAsyncCaliveneGeneratorTestTwinRustAsync();
 
 // Rust type: RustOpaqueNom<Box < dyn DartDebugTwinRustAsync >>
 abstract class BoxDartDebugTwinRustAsync implements RustOpaqueInterface {}
 
-// Rust type: RustOpaqueNom<FrbOpaqueReturnTwinRustAsync>
-abstract class FrbOpaqueReturnTwinRustAsync implements RustOpaqueInterface {}
+// Rust type: RustOpaqueNom<CaliveneOpaqueReturnTwinRustAsync>
+abstract class CaliveneOpaqueReturnTwinRustAsync
+    implements RustOpaqueInterface {}
 
 // Rust type: RustOpaqueNom<HideDataTwinRustAsync>
 abstract class HideDataTwinRustAsync implements RustOpaqueInterface {}

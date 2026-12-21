@@ -11,13 +11,13 @@ pub(crate) fn generate_field_required_modifier(field: &MirField) -> &str {
 }
 
 // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 pub(crate) fn generate_field_default(
     field: &MirField,
     freezed: bool,
     dart_enums_style: bool,
 ) -> String {
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
     if let Some(default_value) = field.default.as_ref() {
         let default_value = match default_value {
             MirDefaultValue::String { content }

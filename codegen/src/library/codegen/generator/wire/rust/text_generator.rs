@@ -138,7 +138,7 @@ mod tests {
             rust_crate_dir: PathBuf::new(),
             web_enabled,
             rust_output_path: PathBuf::new(),
-            c_symbol_prefix: "frb_".into(),
+            c_symbol_prefix: "calivene_".into(),
             has_ffigen: false,
             default_stream_sink_codec: CodecMode::Sse,
             default_rust_opaque_codec: RustOpaqueCodecMode::Moi,

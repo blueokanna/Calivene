@@ -30,7 +30,7 @@ impl BaseCodecEntrypointTrait<WireRustGeneratorContext<'_>, WireRustCodecOutputS
 }
 
 impl WireRustCodecEntrypointTrait<'_> for DcoWireRustCodecEntrypoint {
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     fn generate_func_params(
         &self,
         _func: &MirFunc,
@@ -46,5 +46,5 @@ impl WireRustCodecEntrypointTrait<'_> for DcoWireRustCodecEntrypoint {
     ) -> String {
         unreachable!()
     }
-    // frb-coverage:ignore-end
+    // calivene-coverage:ignore-end
 }

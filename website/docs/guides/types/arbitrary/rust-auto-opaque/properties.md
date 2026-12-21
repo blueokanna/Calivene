@@ -10,7 +10,7 @@ Suppose we have the following opaque type:
 ```rust
 pub struct MyOpaqueType {
     pub name: String,
-    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: ignore"))]
     pub no_accessor: String,
     db: Database,
 }
@@ -64,12 +64,12 @@ However, it may be confusing in some scenarios.
 For example,
 
 ```rust
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct A {
     pub b: B,
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: opaque"))]
 pub struct B {
     pub c: i32,
 }
@@ -104,7 +104,7 @@ To create/read/write objects of type `RustAutoOpaque<...>`, please refer to [thi
 
 ### Solution 2
 
-Another way is to make the struct non-opaque (possibly by adding `frb: non_opaque`).
+Another way is to make the struct non-opaque (possibly by adding `calivene: non_opaque`).
 
 ### Solution 3
 

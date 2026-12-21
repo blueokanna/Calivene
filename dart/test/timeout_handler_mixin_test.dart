@@ -15,7 +15,7 @@ import 'package:test/test.dart';
 class _MockApiImpl extends Mock implements BaseApiImpl {}
 
 class _MockCodec extends Mock
-    implements BaseCodec<int, FrbException, dynamic> {}
+    implements BaseCodec<int, CaliveneException, dynamic> {}
 
 class _TimeoutHandler extends BaseHandler with TimeoutHandlerMixin {
   @override
@@ -24,7 +24,7 @@ class _TimeoutHandler extends BaseHandler with TimeoutHandlerMixin {
   _TimeoutHandler(this.timeLimitForExecuteNormal);
 }
 
-NormalTask<int, FrbException> _task({
+NormalTask<int, CaliveneException> _task({
   required void Function(int port) callFfi,
   String debugName = 'test_task',
 }) => NormalTask(
@@ -47,7 +47,7 @@ void main() {
       await expectLater(
         future,
         throwsA(
-          isA<FrbTimeoutException>()
+          isA<CaliveneTimeoutException>()
               .having((exception) => exception.duration, 'duration', duration)
               .having(
                 (exception) => exception.debugName,

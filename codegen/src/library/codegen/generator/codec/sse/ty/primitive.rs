@@ -85,9 +85,9 @@ pub(super) fn get_serializer_dart_postfix(
         MirTypePrimitive::F32 => "Float32",
         MirTypePrimitive::F64 => "Float64",
         MirTypePrimitive::Bool => "Uint8",
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         MirTypePrimitive::Unit => unreachable!(),
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
 }
 

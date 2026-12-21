@@ -20,7 +20,7 @@ dart test test/minimal_test.dart
 
 仓库已包含生成的绑定。[Dart 构建钩子](hook/build.dart) 调用 [`simpleBuild`](../../tools/dev/lib/build.dart)，以 release 模式构建 Rust `cdylib`。如需手动构建，可执行 `cargo build --release --manifest-path rust/Cargo.toml`。
 
-[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的库，失败后再从当前工作目录下的 `rust/target/release/` 查找。Windows 上的文件名为 `frb_example_dart_minimal.dll`，Linux 上为 `libfrb_example_dart_minimal.so`，macOS 上为 `libfrb_example_dart_minimal.dylib`。如果使用自定义构建目录，可将 `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为动态库所在目录，加载器会优先使用该目录。
+[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的库，失败后再从当前工作目录下的 `rust/target/release/` 查找。Windows 上的文件名为 `calivene_example_dart_minimal.dll`，Linux 上为 `libcalivene_example_dart_minimal.so`，macOS 上为 `libcalivene_example_dart_minimal.dylib`。如果使用自定义构建目录，可将 `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 设为动态库所在目录，加载器会优先使用该目录。
 
 ## 修改 API
 
@@ -30,7 +30,7 @@ dart test test/minimal_test.dart
 cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
-[calivene.yaml](calivene.yaml) 选择 `rust/src/api/**/*.rs`，将绑定写入 [lib/src/rust](lib/src/rust) 和 [rust/src/frb_generated.rs](rust/src/frb_generated.rs)。默认分发模式下，[frb_generated.h](frb_generated.h) 仅作占位。`dump_all` 将诊断信息写入 `rust/target/frb_dump/`。
+[calivene.yaml](calivene.yaml) 选择 `rust/src/api/**/*.rs`，将绑定写入 [lib/src/rust](lib/src/rust) 和 [rust/src/calivene_generated.rs](rust/src/calivene_generated.rs)。默认分发模式下，[calivene_generated.h](calivene_generated.h) 仅作占位。`dump_all` 将诊断信息写入 `rust/target/calivene_dump/`。
 
 ## 浏览器测试
 

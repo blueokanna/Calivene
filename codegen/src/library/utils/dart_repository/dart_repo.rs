@@ -69,14 +69,14 @@ impl DartRepository {
     }
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
-    // frb-coverage:ignore-start
+    // calivene-coverage:ignore-start
     pub(crate) fn has_specified_and_installed(
         &self,
         package: &str,
         manager: DartDependencyMode,
         requirement: &VersionReq,
     ) -> anyhow::Result<()> {
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         self.has_specified(package, manager, requirement)?;
         self.has_installed(package, manager, requirement)?;
         Ok(())
@@ -160,7 +160,7 @@ impl DartRepository {
                     anyhow::Error::msg(format!(
                         "unable to parse {package} version in {filename}: {e:#}"
                     ))
-                    // frb-coverage:ignore-end
+                    // calivene-coverage:ignore-end
                 })?
             }
             None => return Err(error_missing_dep(package, manager, requirement)),
@@ -181,7 +181,7 @@ impl DartRepository {
 }
 
 // This will stop the whole generator and tell the users, so we do not care about testing it
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 fn error_missing_dep(
     package: &str,
     manager: DartDependencyMode,
@@ -189,10 +189,10 @@ fn error_missing_dep(
 ) -> anyhow::Error {
     anyhow!("MissingDep: Please add {package} to your {manager}. (version {requirement})")
 }
-// frb-coverage:ignore-end
+// calivene-coverage:ignore-end
 
 // This will stop the whole generator and tell the users, so we do not care about testing it
-// frb-coverage:ignore-start
+// calivene-coverage:ignore-start
 fn error_invalid_dep(
     package: &str,
     manager: DartDependencyMode,
@@ -202,7 +202,7 @@ fn error_invalid_dep(
         "InvalidDep: Please update version of {package} in your {manager}. (version {requirement})"
     )
 }
-// frb-coverage:ignore-end
+// calivene-coverage:ignore-end
 
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]
 pub enum DartDependencyMode {

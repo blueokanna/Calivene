@@ -1,12 +1,12 @@
 // NOTE: This file is mimicking how a human developer writes tests,
-// and is auto-generated from `event_listener.rs` by calivene_dev
-// Please do not modify manually, but modify the origin and re-run calivene_dev generator
+// and is auto-generated from `event_listener.rs` by calivene_internal
+// Please do not modify manually, but modify the origin and re-run calivene_internal generator
 
-// FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
+// CALIVENE_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "sync sse"]}
 
 // event listener test
 
-use crate::frb_generated::StreamSink;
+use crate::calivene_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use lazy_static::lazy_static;
 use std::sync::Mutex;
@@ -16,7 +16,10 @@ lazy_static! {
         Default::default();
 }
 
-#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
+#[cfg_attr(
+    calivene_expand,
+    allow(reason = r#"calivene: dart_metadata = ("freezed")"#)
+)]
 #[derive(Clone)]
 pub struct EventTwinSse {
     pub address: String,
@@ -24,14 +27,14 @@ pub struct EventTwinSse {
 }
 
 impl EventTwinSse {
-    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
     pub fn as_string_twin_sse(&self) -> String {
         format!("{}: {}", self.address, self.payload)
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: stream_dart_await"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn register_event_listener_twin_sse(
     listener: StreamSink<EventTwinSse, calivene::SseCodec>,
 ) -> Result<()> {
@@ -44,12 +47,12 @@ pub fn register_event_listener_twin_sse(
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn close_event_listener_twin_sse() {
     let _ = EVENTS.lock().map(|mut guard| guard.take());
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn create_event_twin_sse(address: String, payload: String) {
     if let Ok(mut guard) = EVENTS.lock() {
         if let Some(sink) = guard.as_mut() {
@@ -60,7 +63,7 @@ pub fn create_event_twin_sse(address: String, payload: String) {
     }
 }
 
-#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(calivene_expand, allow(reason = "calivene: serialize"))]
 pub fn try_create_event_twin_sse(address: String, payload: String) -> Result<bool> {
     let mut guard = EVENTS
         .lock()

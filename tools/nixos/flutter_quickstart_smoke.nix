@@ -45,25 +45,25 @@ pkgs.testers.runNixOSTest {
 
   testScript = ''
     def quickstart_running():
-        machine.succeed("systemctl is-active frb-quickstart.service")
+        machine.succeed("systemctl is-active calivene-quickstart.service")
 
     machine.start()
     machine.wait_for_unit("multi-user.target")
     machine.succeed("test -e /etc/NIXOS")
     machine.succeed(
-        "systemd-run --unit=frb-xvfb ${pkgs.xorg-server}/bin/Xvfb "
+        "systemd-run --unit=calivene-xvfb ${pkgs.xorg-server}/bin/Xvfb "
         ":99 -screen 0 1280x1024x24"
     )
     machine.wait_until_succeeds("test -S /tmp/.X11-unix/X99")
     machine.succeed(
-        "systemd-run --unit=frb-quickstart "
+        "systemd-run --unit=calivene-quickstart "
         "--property=Environment=DISPLAY=:99 "
         "--property=Environment=LIBGL_ALWAYS_SOFTWARE=1 "
         "--property=Environment=LD_LIBRARY_PATH=${runtimeLibraryPath}:/run/opengl-driver/lib "
         "${bundle}/flutter_via_create"
     )
     try:
-        machine.wait_for_unit("frb-quickstart.service", timeout=30)
+        machine.wait_for_unit("calivene-quickstart.service", timeout=30)
         with polling_condition(
             quickstart_running,
             description="check that the Flutter app is running",
@@ -78,11 +78,11 @@ pkgs.testers.runNixOSTest {
                 timeout=120,
             )
     except Exception:
-        print(machine.execute("systemctl status --no-pager frb-quickstart.service")[1])
-        print(machine.execute("journalctl -u frb-quickstart.service --no-pager")[1])
+        print(machine.execute("systemctl status --no-pager calivene-quickstart.service")[1])
+        print(machine.execute("journalctl -u calivene-quickstart.service --no-pager")[1])
         raise
     machine.copy_from_machine("/tmp/quickstart.png", "")
     machine.copy_from_machine("/tmp/quickstart.txt", "")
-    machine.succeed("systemctl stop frb-quickstart.service")
+    machine.succeed("systemctl stop calivene-quickstart.service")
   '';
 }

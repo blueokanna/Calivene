@@ -215,11 +215,11 @@ pub(crate) fn execute_command<'a>(
         );
         if stdout.contains("fatal error") {
             // We do not care about details of this message
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             warn!(
                 "See keywords such as `error` in command output. Maybe there is a problem? command={cmd:?} stdout={stdout:?}"
             );
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     } else if options.log_when_error.unwrap_or(true) && !stream_output {
         // Streaming already printed the child output live; do not dump it again.
@@ -311,10 +311,10 @@ fn tee_reader(reader: impl Read, collected: &mut Vec<u8>, print_line: impl Fn(&s
 pub(crate) fn check_exit_code(res: &Output) -> anyhow::Result<()> {
     if !res.status.success() {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         let msg = String::from_utf8_lossy(&res.stderr);
         bail!("Command execution failed: {msg}");
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
     }
     Ok(())
 }
@@ -325,7 +325,7 @@ mod tests {
     use std::io::Read;
     use std::time::{Duration, Instant};
 
-    const STREAMING_STDIN_TEST_CHILD: &str = "FRB_STREAMING_STDIN_TEST_CHILD";
+    const STREAMING_STDIN_TEST_CHILD: &str = "CALIVENE_STREAMING_STDIN_TEST_CHILD";
     #[test]
     #[cfg(windows)]
     fn test_call_shell_info() {
@@ -439,9 +439,9 @@ mod tests {
         let stdout = String::from_utf8_lossy(&out.stdout);
         if !stdout.contains("stream-ok") {
             // Failure-only diagnostics; a passing test never takes this arm.
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!("expected streamed stdout to contain marker, got {stdout:?}");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
@@ -488,16 +488,16 @@ mod tests {
         let stderr = String::from_utf8_lossy(&out.stderr);
         if !stderr.contains("stream-err") {
             // Failure-only diagnostics; a passing test never takes this arm.
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!("expected streamed stderr to contain marker, got {stderr:?}");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
     #[test]
     fn test_execute_command_streaming_missing_binary_fails() {
         let err = execute_command(
-            "definitely-not-a-real-binary-frb-stream-test-9f3c",
+            "definitely-not-a-real-binary-calivene-stream-test-9f3c",
             std::iter::empty(),
             None,
             streaming_options(),
@@ -506,9 +506,9 @@ mod tests {
         let msg = format!("{err:#}");
         if !msg.contains("failed to spawn") {
             // Failure-only diagnostics; a passing test never takes this arm.
-            // frb-coverage:ignore-start
+            // calivene-coverage:ignore-start
             panic!("expected spawn error, got {msg}");
-            // frb-coverage:ignore-end
+            // calivene-coverage:ignore-end
         }
     }
 
@@ -518,11 +518,14 @@ mod tests {
         if std::env::var_os(STREAMING_STDIN_TEST_CHILD).is_some() {
             let (bin, args) = if cfg!(windows) {
                 // Only executed on Windows; Linux llvm-cov is the uploaded host.
-                // frb-coverage:ignore-start
-                ("cmd", cmd_args(&["/c", "set /p FRB_INPUT= & exit /b 0"]))
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-start
+                (
+                    "cmd",
+                    cmd_args(&["/c", "set /p CALIVENE_INPUT= & exit /b 0"]),
+                )
+                // calivene-coverage:ignore-end
             } else {
-                ("sh", cmd_args(&["-c", "read frb_input || true"]))
+                ("sh", cmd_args(&["-c", "read calivene_input || true"]))
             };
             let output = execute_command(
                 bin,
@@ -557,11 +560,11 @@ mod tests {
             }
             if Instant::now() >= deadline {
                 // Failure-only diagnostics; a passing test never takes this arm.
-                // frb-coverage:ignore-start
+                // calivene-coverage:ignore-start
                 drop(test_process.stdin.take());
                 let _ = test_process.wait();
                 panic!("streaming child inherited an open stdin pipe");
-                // frb-coverage:ignore-end
+                // calivene-coverage:ignore-end
             }
             thread::sleep(Duration::from_millis(10));
         }

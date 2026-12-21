@@ -9,15 +9,15 @@
 使用完整仓库，准备 Rust 1.88 或更高版本、Cargo 和本机链接器。[本地工具依赖](../../tools/dev/pubspec.yaml) 要求 Dart 3.13 或更高的 3.x 版本。在当前示例目录中运行两个 `Good` 用例，即可检查入口并避开故意设置的错误。
 
 ```sh
-cargo run --manifest-path rust/Cargo.toml --bin frb_example_deliberate_bad_bin -- RustOnly_Good
+cargo run --manifest-path rust/Cargo.toml --bin calivene_example_deliberate_bad_bin -- RustOnly_Good
 dart pub get
 cargo build --release --manifest-path rust/Cargo.toml --lib
-dart run bin/frb_example_deliberate_bad.dart DartOnly_Good
+dart run bin/calivene_example_deliberate_bad.dart DartOnly_Good
 ```
 
-[Rust 可执行程序](rust/src/main.rs) 输出 `This is good code`。[Dart 程序](bin/frb_example_deliberate_bad.dart) 在选择用例前就会调用 `RustLib.init()`，因此 `DartOnly_Good` 也依赖 [Rust 动态库](rust/Cargo.toml)。初始化完成后会输出 `I am good Dart code`。
+[Rust 可执行程序](rust/src/main.rs) 输出 `This is good code`。[Dart 程序](bin/calivene_example_deliberate_bad.dart) 在选择用例前就会调用 `RustLib.init()`，因此 `DartOnly_Good` 也依赖 [Rust 动态库](rust/Cargo.toml)。初始化完成后会输出 `I am good Dart code`。
 
-示例根目录有 [build.dart](build.dart)，但没有 `hook/build.dart`，需要显式构建动态库。[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的 `frb_example_deliberate_bad` 库，失败后再从当前工作目录下的 `rust/target/release/` 查找。可通过 `FRB_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 指定优先查找的目录。
+示例根目录有 [build.dart](build.dart)，但没有 `hook/build.dart`，需要显式构建动态库。[桌面端加载器](../../dart/lib/src/loader/_io.dart) 先尝试加载打包的 `calivene_example_deliberate_bad` 库，失败后再从当前工作目录下的 `rust/target/release/` 查找。可通过 `CALIVENE_DART_LOAD_EXTERNAL_LIBRARY_NATIVE_LIB_DIR` 指定优先查找的目录。
 
 ## 运行 Sanitizer 检查
 
@@ -27,7 +27,7 @@ dart run bin/frb_example_deliberate_bad.dart DartOnly_Good
 bash ./calivene_dev test-dart-sanitizer --package examples/deliberate_bad --sanitizer asan
 ```
 
-[测试工具](../../tools/dev/lib/src/misc/dart_sanitizer_tester/runner.dart) 核对纯 Rust、纯 Dart 和 Dart 调用 Rust 三类用例的退出状态及诊断信息。它为 `x86_64-unknown-linux-gnu` 构建动态库，将 `libfrb_example_deliberate_bad.so` 复制到 `rust/target/release/`，并设置加载目录。恢复普通测试前请重新构建常规版本的动态库。
+[测试工具](../../tools/dev/lib/src/misc/dart_sanitizer_tester/runner.dart) 核对纯 Rust、纯 Dart 和 Dart 调用 Rust 三类用例的退出状态及诊断信息。它为 `x86_64-unknown-linux-gnu` 构建动态库，将 `libcalivene_example_deliberate_bad.so` 复制到 `rust/target/release/`，并设置加载目录。恢复普通测试前请重新构建常规版本的动态库。
 
 | 选项 | 检查内容 |
 | --- | --- |
@@ -38,4 +38,4 @@ bash ./calivene_dev test-dart-sanitizer --package examples/deliberate_bad --sani
 
 ## 更新桥接代码
 
-`DartCallRust_*` 用例调用 [Rust API](rust/src/api/simple.rs)。修改函数签名后，准备好 `cargo-expand`，在当前示例目录中依次执行 `dart pub get` 和 `cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate`。生成器根据 [calivene.yaml](calivene.yaml) 更新 [Dart 绑定](lib/src/rust) 和 [Rust 桥接代码](rust/src/frb_generated.rs)。再次运行 Dart 程序前请重新构建动态库。
+`DartCallRust_*` 用例调用 [Rust API](rust/src/api/simple.rs)。修改函数签名后，准备好 `cargo-expand`，在当前示例目录中依次执行 `dart pub get` 和 `cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate`。生成器根据 [calivene.yaml](calivene.yaml) 更新 [Dart 绑定](lib/src/rust) 和 [Rust 桥接代码](rust/src/calivene_generated.rs)。再次运行 Dart 程序前请重新构建动态库。

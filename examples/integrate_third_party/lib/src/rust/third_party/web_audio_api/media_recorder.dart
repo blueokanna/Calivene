@@ -4,14 +4,14 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../api/override_web_audio_api.dart';
-import '../../frb_generated.dart';
+import '../../calivene_generated.dart';
 import '../web_audio_api.dart';
 import 'media_streams.dart';
 import 'package:calivene/calivene_for_generated.dart';
 
 // These functions are ignored because they have generic arguments: `set_ondataavailable`, `set_onerror`, `set_onstop`
-// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `MediaRecorderInner`, `RecordedData`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `fmt`, `fmt`, `fmt`, `fmt`
+// These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `MediaRecorderInner`, `RecordedData`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `clone`, `fmt`, `fmt`, `fmt`, `fmt`
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<Blob>>
 abstract class Blob implements RustOpaqueInterface, BlobExt {
@@ -47,16 +47,17 @@ abstract class BlobEvent implements RustOpaqueInterface, BlobEventExt {
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<MediaRecorder>>
 abstract class MediaRecorder implements RustOpaqueInterface, MediaRecorderExt {
+  // HINT: Make it `#[calivene(sync)]` to let it become the default constructor of Dart class.
+  static Future<MediaRecorder> newInstance({required MediaStream stream}) =>
+      RustLib.instance.api
+          .webAudioApiMediaRecorderMediaRecorderCaliveneOverrideNew(
+              stream: stream);
+
   Future<void> clearOndataavailable();
 
   Future<void> clearOnerror();
 
   Future<void> clearOnstop();
-
-  // HINT: Make it `#[frb(sync)]` to let it become the default constructor of Dart class.
-  static Future<MediaRecorder> newInstance({required MediaStream stream}) =>
-      RustLib.instance.api
-          .webAudioApiMediaRecorderMediaRecorderFrbOverrideNew(stream: stream);
 
   /// A static method which returns a true or false value indicating if the given MIME media type
   /// is supported.

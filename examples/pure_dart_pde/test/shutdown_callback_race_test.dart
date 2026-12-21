@@ -1,4 +1,4 @@
-// AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
+// AUTO-GENERATED FROM examples/pure_dart, DO NOT EDIT
 
 // This isolate never calls `RustLib.init()`: once counted, it would keep the
 // isolate count above zero, and the race could not happen.
@@ -10,8 +10,8 @@ import 'dart:ffi';
 import 'dart:isolate';
 
 import 'package:calivene/calivene_for_generated.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/api/simple.dart';
-import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/api/simple.dart';
+import 'package:calivene_example_pure_dart_pde/src/rust/calivene_generated.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -98,7 +98,7 @@ Future<void> _hammer(SendPort messages) async {
       .lookupFunction<
         Pointer<NativeFunction<_ShutdownCallback>> Function(),
         Pointer<NativeFunction<_ShutdownCallback>> Function()
-      >('frb_create_shutdown_callback');
+      >('calivene_create_shutdown_callback');
   final shutdown = create().asFunction<void Function(Pointer<Void>)>();
   shutdown(nullptr);
 

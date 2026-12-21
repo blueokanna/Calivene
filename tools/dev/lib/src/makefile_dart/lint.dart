@@ -111,7 +111,8 @@ Future<void> lintDart(LintConfig config) async {
 /// this lint ensures what we generate is *EQUAL* to what ffigen generates.
 Future<void> lintDartFfigen() async {
   String readInterestText(String name) {
-    final path = '${exec.pwd}examples/$name/lib/src/rust/frb_generated.io.dart';
+    final path =
+        '${exec.pwd}examples/$name/lib/src/rust/calivene_generated.io.dart';
     final text = File(path).readAsStringSync().replaceAll('\r\n', '\n');
 
     const startPattern = 'class RustLibWire implements BaseWire {';
@@ -131,8 +132,8 @@ Future<void> lintDartFfigen() async {
     if (actualChunk.trim().isEmpty) continue;
     final modifiedActualChunk = normalizeFfigenLintText(
       actualChunk.replaceAll(
-        'frbgen_frb_example_pure_dart_pde',
-        'frbgen_frb_example_pure_dart',
+        'calivene_gen_calivene_example_pure_dart_pde',
+        'calivene_gen_calivene_example_pure_dart',
       ),
     );
     if (!textMatcherChunks.contains(modifiedActualChunk)) {
@@ -156,14 +157,14 @@ String normalizeFfigenLintText(String text) {
 }
 
 Future<void> lintDartVersion() async {
-  final path = FrbDartCodeVersionInfo.kPath;
+  final path = CaliveneDartCodeVersionInfo.kPath;
   final actualText = File(path).readAsStringSync();
   final version =
       decodeYaml(
             File('${exec.pwd}dart/pubspec.yaml').readAsStringSync(),
           )['version']!
           as String;
-  final matcher = FrbDartCodeVersionInfo.createCode(version);
+  final matcher = CaliveneDartCodeVersionInfo.createCode(version);
   if (!actualText.contains(matcher)) {
     throw Exception('$path should contain $matcher');
   }
@@ -227,6 +228,7 @@ Future<void> lintDartPana(LintConfig config) async {
     await exec(
       'dart pub global run pana '
       '--no-warning '
+      '--dartdoc-version sdk '
       '--exit-code-threshold $exitCodeThreshold',
       relativePwd: package,
     );

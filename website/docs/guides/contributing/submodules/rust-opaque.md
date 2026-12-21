@@ -1,6 +1,6 @@
 # Rust Opaque
 
-The listings record the original `RustOpaque` design and its fixture paths. Current coverage lives in the [Rust opaque tests](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/test/api/rust_opaque_test.dart).
+The listings record the original `RustOpaque` design. Current coverage lives in the [Rust opaque tests](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/test/api/rust_opaque_test.dart).
 
 ## Design
 
@@ -123,7 +123,7 @@ pub fn run_opaque(opaque: RustOpaque<HideData>) -> String {
 }
 ```
 
-Dart: (test:'Simple call' frb_example/pure_dart/dart/lib/main.dart)
+Dart:
 ```dart
 // (Arc counter = 1) Dart has full ownership.
 var opaque = await api.createOpaque();
@@ -157,7 +157,7 @@ pub fn run_opaque(opaque: RustOpaque<HideData>) -> String {
 }
 ```
 
-Dart: (test:'Call after dispose' frb_example/pure_dart/dart/lib/main.dart)
+Dart:
 ```dart
 // (Arc counter = 1) Dart has full ownership.
 var opaque = await api.createOpaque();
@@ -238,7 +238,7 @@ pub fn run_opaque(opaque: RustOpaque<HideData>) -> String {
 }
 ```
 
-Dart: (test:'Double Call' frb_example/pure_dart/dart/lib/main.dart)
+Dart:
 ```dart
 
 // (Arc counter = 1) Dart has full ownership.

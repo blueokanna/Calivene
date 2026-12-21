@@ -1,7 +1,7 @@
 exclude_paths:
   - "dart/README.md"
   - "dart/CHANGELOG.md"
-  - "frb_hooks/CHANGELOG.md"
+  - "calivene_hooks/CHANGELOG.md"
   - "tools/vmware_windows/**"
   - "website/**"
   - "**/cargokit/**"

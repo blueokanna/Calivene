@@ -7,7 +7,7 @@ use crate::codegen::ir::mir::ty::trait_def::MirTypeTraitDef;
 use crate::codegen::ir::misc::skip::IrSkipReason::IgnoreBecauseOwnerTyShouldIgnore;
 use crate::codegen::ir::misc::skip::{IrSkipReason, IrValueOrSkip};
 use crate::codegen::parser::hir::flat::transformer::remove_not_defined_trait_transformer::WHITELIST_TRAIT_NAMES;
-use crate::codegen::parser::mir::parser::attribute::FrbAttributes;
+use crate::codegen::parser::mir::parser::attribute::CaliveneAttributes;
 use crate::codegen::parser::mir::parser::function::real::{
     FunctionParser, is_struct_or_enum_or_opaque_from_them,
 };
@@ -23,7 +23,7 @@ impl FunctionParser<'_, '_> {
         func: &HirFlatFunction,
         context: &TypeParserParsingContext,
         actual_method_dart_name: Option<String>,
-        attributes: &FrbAttributes,
+        attributes: &CaliveneAttributes,
     ) -> anyhow::Result<IrValueOrSkip<MirFuncOwnerInfo, IrSkipReason>> {
         use crate::library::codegen::ir::misc::skip::IrSkipReason::*;
 
@@ -43,7 +43,7 @@ impl FunctionParser<'_, '_> {
                     if let Some(ans) = parse_type_trait(trait_def_name, self.type_parser) {
                         Some(ans)
                     } else {
-                        // If cannot find the trait and there is no things like `#[frb]` marker,
+                        // If cannot find the trait and there is no things like `#[calivene]` marker,
                         // we directly skip the function currently
                         if attributes.is_empty()
                             && !WHITELIST_TRAIT_NAMES.contains(&&**trait_def_name)
@@ -139,7 +139,7 @@ impl FunctionParser<'_, '_> {
     }
 }
 
-fn is_allowed_owner(owner_ty: &MirType, attributes: &FrbAttributes) -> bool {
-    // if `#[frb(external)]`, then allow arbitrary type
+fn is_allowed_owner(owner_ty: &MirType, attributes: &CaliveneAttributes) -> bool {
+    // if `#[calivene(external)]`, then allow arbitrary type
     attributes.external() || is_struct_or_enum_or_opaque_from_them(owner_ty)
 }

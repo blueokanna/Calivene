@@ -1,10 +1,10 @@
 import 'package:calivene/calivene.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:frb_example_integrate_third_party/src/rust/api/media_element.dart';
-import 'package:frb_example_integrate_third_party/src/rust/frb_generated.dart';
-import 'package:frb_example_integrate_third_party/src/rust/third_party/web_audio_api/context.dart';
-import 'package:frb_example_integrate_third_party/src/rust/third_party/web_audio_api/media_recorder.dart';
-import 'package:frb_example_integrate_third_party/src/rust/third_party/web_audio_api/media_streams.dart';
+import 'package:calivene_example_integrate_third_party/src/rust/api/media_element.dart';
+import 'package:calivene_example_integrate_third_party/src/rust/calivene_generated.dart';
+import 'package:calivene_example_integrate_third_party/src/rust/third_party/web_audio_api/context.dart';
+import 'package:calivene_example_integrate_third_party/src/rust/third_party/web_audio_api/media_recorder.dart';
+import 'package:calivene_example_integrate_third_party/src/rust/third_party/web_audio_api/media_streams.dart';
 import 'package:integration_test/integration_test.dart';
 
 void main() {

@@ -25,7 +25,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
 
   /// {@macro calivene.only_for_generated_code}
   @internal
-  RustOpaque.frbInternalDcoDecode(
+  RustOpaque.caliveneInternalDcoDecode(
     List<dynamic> wire,
     RustArcStaticData staticData,
   ) : this._fromRaw(
@@ -36,7 +36,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
 
   /// {@macro calivene.only_for_generated_code}
   @internal
-  RustOpaque.frbInternalSseDecode(
+  RustOpaque.caliveneInternalSseDecode(
     BigInt ptr,
     int externalSizeOnNative,
     RustArcStaticData staticData,
@@ -58,7 +58,9 @@ abstract class RustOpaque implements RustOpaqueInterface {
 
   /// {@macro calivene.only_for_generated_code}
   @internal
-  static void frbInternalValidateCstHandles(List<RustOpaqueInterface> values) {
+  static void caliveneInternalValidateCstHandles(
+    List<RustOpaqueInterface> values,
+  ) {
     Set<RustOpaque>? moved;
     for (final value in values) {
       final opaque = value as RustOpaque;
@@ -73,7 +75,7 @@ abstract class RustOpaque implements RustOpaqueInterface {
 
   /// {@macro calivene.only_for_generated_code}
   @internal
-  int frbInternalCstEncode({bool? move}) {
+  int caliveneInternalCstEncode({bool? move}) {
     assert(
       move == null || _move == null,
       'Cannot specify move semantics in two places',
@@ -86,8 +88,8 @@ abstract class RustOpaque implements RustOpaqueInterface {
 
   /// {@macro calivene.only_for_generated_code}
   @internal
-  BigInt frbInternalSseEncode({bool? move}) =>
-      BigInt.from(frbInternalCstEncode(move: move)).toUnsigned(64);
+  BigInt caliveneInternalSseEncode({bool? move}) =>
+      BigInt.from(caliveneInternalCstEncode(move: move)).toUnsigned(64);
 
   /// Dispose the underlying `Arc`.
   @override

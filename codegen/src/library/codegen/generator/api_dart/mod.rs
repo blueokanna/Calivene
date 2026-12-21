@@ -64,7 +64,7 @@ mod tests {
             HashMap::from([
                 ("api.dart", "expect_output.dart"),
                 ("dep.dart", "expect_output2.dart"),
-                ("frb_generated.dart", "expect_output3.dart"),
+                ("calivene_generated.dart", "expect_output3.dart"),
             ]),
         )
     }
@@ -77,7 +77,7 @@ mod tests {
             HashMap::from([
                 ("api.dart", "expect_output_deep_collection_equality.dart"),
                 ("dep.dart", "expect_output2_deep_collection_equality.dart"),
-                ("frb_generated.dart", "expect_output3.dart"),
+                ("calivene_generated.dart", "expect_output3.dart"),
             ]),
             Some(true),
         )
@@ -90,7 +90,7 @@ mod tests {
             "library/codegen/generator/api_dart/mod/functions",
             HashMap::from([
                 ("api.dart", "expect_output.dart"),
-                ("frb_generated.dart", "expect_output2.dart"),
+                ("calivene_generated.dart", "expect_output2.dart"),
             ]),
         )
     }

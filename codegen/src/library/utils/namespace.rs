@@ -30,12 +30,12 @@ impl Namespace {
 
     pub fn new_raw(joined_path: String) -> Self {
         // This will stop the whole generator and tell the users, so we do not care about testing it
-        // frb-coverage:ignore-start
+        // calivene-coverage:ignore-start
         assert!(
             !joined_path.contains('\\'),
             "joined_path={joined_path:?} seems weird"
         );
-        // frb-coverage:ignore-end
+        // calivene-coverage:ignore-end
         Self { joined_path }
     }
 

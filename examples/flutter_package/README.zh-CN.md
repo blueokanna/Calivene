@@ -23,4 +23,4 @@ flutter test integration_test/simple_test.dart -d windows
 
 插件为 Android、iOS、Linux、macOS、Windows 和 [HarmonyOS](ohos/src/main/cpp/CMakeLists.txt) 声明了 `ffiPlugin: true`。各平台的构建脚本直接调用插件目录下的 CargoKit。[Gradle](android/build.gradle)、[iOS podspec](ios/flutter_package.podspec) 和 [CMake](linux/CMakeLists.txt) 配置展示了如何定位 [Rust crate](rust/Cargo.toml) 及其 `flutter_package` 库。
 
-修改 [Rust API](rust/src/api/simple.rs) 后，回到插件根目录，安装 [Calivene 生成器](../README.zh-CN.md)和 `cargo-expand`，执行 `calivene_codegen generate`。[calivene.yaml](calivene.yaml) 从 `rust/` 读取 `crate::api`，将 Dart 绑定写入 [lib/src/rust](lib/src/rust)，将 Rust 桥接代码写入 [frb_generated.rs](rust/src/frb_generated.rs)。在公开入口导出新增模块后，重新构建示例应用。
+修改 [Rust API](rust/src/api/simple.rs) 后，回到插件根目录，安装 [Calivene 生成器](../README.zh-CN.md)和 `cargo-expand`，执行 `calivene_codegen generate`。[calivene.yaml](calivene.yaml) 从 `rust/` 读取 `crate::api`，将 Dart 绑定写入 [lib/src/rust](lib/src/rust)，将 Rust 桥接代码写入 [calivene_generated.rs](rust/src/calivene_generated.rs)。在公开入口导出新增模块后，重新构建示例应用。
