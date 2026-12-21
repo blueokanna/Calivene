@@ -4,24 +4,23 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-use calivene::frb;
 use log::info;
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug, Clone)]
 pub struct CustomizedTwinRustAsync {
     pub final_field: String,
-    #[frb(non_final)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: non_final"))]
     pub non_final_field: Option<String>,
 }
 
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub async fn func_should_not_exist_in_dart_twin_rust_async() {}
 
 pub struct StructWithOnlyIgnoredMethodTwinRustAsync {}
 
 impl StructWithOnlyIgnoredMethodTwinRustAsync {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub async fn method_should_not_exist_in_dart_twin_rust_async(&self) {}
 }
 
@@ -30,15 +29,24 @@ pub async fn handle_customized_struct_twin_rust_async(val: CustomizedTwinRustAsy
 }
 
 /// Example for @freezed and @meta.immutable
-#[frb(dart_metadata=("freezed", "immutable" import "package:meta/meta.dart" as meta))]
+#[cfg_attr(
+    frb_expand,
+    allow(
+        reason = r#"frb: dart_metadata=("freezed", "immutable" import "package:meta/meta.dart" as meta)"#
+    )
+)]
 pub struct UserIdTwinRustAsync {
-    #[frb(default = 0)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: default = 0"))]
     pub value: u32,
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 pub async fn next_user_id_twin_rust_async(
-    #[frb(default = "const UserIdTwinRustAsync()")] user_id: UserIdTwinRustAsync,
+    #[cfg_attr(
+        frb_expand,
+        allow(reason = r#"frb: default = "const UserIdTwinRustAsync()""#)
+    )]
+    user_id: UserIdTwinRustAsync,
 ) -> UserIdTwinRustAsync {
     UserIdTwinRustAsync {
         value: user_id.value + 1,
@@ -48,7 +56,7 @@ pub async fn next_user_id_twin_rust_async(
 // Note: Some attributes are put on `KitchenSinkTwinRustAsync` currently
 // (but we can add more tests in this file later)
 
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub struct IgnoredStructTwinRustAsync {
     pub value: u32,
 }

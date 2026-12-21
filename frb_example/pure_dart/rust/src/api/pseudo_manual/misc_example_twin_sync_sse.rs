@@ -3,7 +3,6 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::auxiliary::sample_types::MySize;
-use calivene::frb;
 use log::info;
 
 #[derive(Debug, Clone)]
@@ -14,8 +13,8 @@ pub struct MyTreeNodeTwinSyncSse {
     pub children: Vec<MyTreeNodeTwinSyncSse>,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_complex_struct_twin_sync_sse(s: MyTreeNodeTwinSyncSse) -> MyTreeNodeTwinSyncSse {
     // info!("handle_complex_struct({:?})", &s);
     let _s_cloned = s.clone();
@@ -34,12 +33,12 @@ pub enum WeekdaysTwinSyncSse {
 }
 
 //This seems to be a bug in the syn parser (v1), for whoever tries to fix it, after each failed build you need to manually remove all rust generated files (bridge_*)
-// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn test_raw_string_item_struct_with_raw_string_in_func_twin_sync_sse(r#type: String) -> RawStringItemStruct {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn test_raw_string_item_struct_with_raw_string_in_func_twin_sync_sse(r#type: String) -> RawStringItemStruct {
 //     RawStringItemStruct { r#type }
 // }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn list_of_primitive_enums_twin_sync_sse(
     weekdays: Vec<WeekdaysTwinSyncSse>,
 ) -> Vec<WeekdaysTwinSyncSse> {
@@ -52,8 +51,8 @@ pub struct MyNestedStructTwinSyncSse {
     pub weekday: WeekdaysTwinSyncSse,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_nested_struct_twin_sync_sse(
     s: MyNestedStructTwinSyncSse,
 ) -> MyNestedStructTwinSyncSse {
@@ -67,8 +66,8 @@ pub struct BigBuffersTwinSyncSse {
     pub uint64: Vec<u64>,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_big_buffers_twin_sync_sse() -> BigBuffersTwinSyncSse {
     BigBuffersTwinSyncSse {
         int64: vec![i64::MIN, i64::MAX],
@@ -95,8 +94,8 @@ pub enum AbcTwinSyncSse {
     JustInt(i32),
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_abc_enum_twin_sync_sse(abc: AbcTwinSyncSse) -> AbcTwinSyncSse {
     abc
 }
@@ -106,8 +105,8 @@ pub struct StructWithEnumTwinSyncSse {
     pub abc2: AbcTwinSyncSse,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_struct_with_enum_twin_sync_sse(
     se: StructWithEnumTwinSyncSse,
 ) -> StructWithEnumTwinSyncSse {
@@ -117,30 +116,30 @@ pub fn test_struct_with_enum_twin_sync_sse(
     }
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_string_twin_sync_sse(s: String) -> String {
     info!("handle_string({})", &s);
     let s2 = s.clone();
     s + &s2
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_char_twin_sync_sse(arg: char) -> char {
     arg
 }
 
 // to check that `Vec<u8>` can be used as return type
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_vec_u8_twin_sync_sse(v: Vec<u8>) -> Vec<u8> {
     info!("handle_vec_u8(first few elements: {:?})", &v[..5]);
     v.repeat(2)
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_struct_twin_sync_sse(arg: MySize, boxed: Box<MySize>) -> MySize {
     info!("handle_struct({:?}, {:?})", &arg, &boxed);
     MySize {
@@ -149,7 +148,7 @@ pub fn handle_struct_twin_sync_sse(arg: MySize, boxed: Box<MySize>) -> MySize {
     }
 }
 
-#[frb(dart_metadata = ("freezed"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
 #[derive(Debug, Clone)]
 pub struct MySizeFreezedTwinSyncSse {
     pub width: i32,
@@ -157,8 +156,8 @@ pub struct MySizeFreezedTwinSyncSse {
 }
 
 // TODO move it to a non-auto-generated test
-// #[frb(sync)]
-// #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn handle_struct_sync_freezed_twin_sync_sse(
+// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn handle_struct_sync_freezed_twin_sync_sse(
 //     arg: MySizeFreezedTwinSyncSse,
 //     boxed: Box<MySizeFreezedTwinSyncSse>,
 // ) -> MySizeFreezedTwinSyncSse {
@@ -173,9 +172,9 @@ pub struct MySizeFreezedTwinSyncSse {
 #[allow(dead_code)]
 pub(super) fn visibility_restricted_func_twin_sync_sse() {}
 
-#[frb(positional)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: positional"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn positional_arguments_twin_sync_sse(a: i32, b: i32) -> i32 {
     a + b
 }

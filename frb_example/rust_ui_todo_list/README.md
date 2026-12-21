@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Examples](../README.md)
 
-The [Rust model](src/app.rs) keeps items, the next ID, the input text and the active filter in `RustState`. The [Flutter view](ui/lib/main.dart) synchronizes the text field through `SyncTextField` and renders the result of `filteredItems()`. The `#[frb(ui_mutation)]` implementation groups `add`, `toggle` and `remove`. Items live in memory for the lifetime of the state.
+The [Rust model](src/app.rs) keeps items, the next ID, the input text and the active filter in `RustState`. The [Flutter view](ui/lib/main.dart) synchronizes the text field through `SyncTextField` and renders the result of `filteredItems()`. The `frb: ui_mutation` implementation groups `add`, `toggle` and `remove`. Items live in memory for the lifetime of the state.
 
 ## Run and check the UI
 

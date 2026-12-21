@@ -1,6 +1,4 @@
-use calivene::frb;
-
-#[frb(init)]
+#[cfg_attr(frb_expand, allow(reason = "frb: init"))]
 pub fn init_app() {
     calivene::setup_default_user_utils();
 }

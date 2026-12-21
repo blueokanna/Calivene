@@ -3,66 +3,13 @@ import TabItem from '@theme/TabItem';
 
 # Quickstart
 
-:::info
-
-If you like to setup in one command:
-
-```shell
-cargo install calivene_codegen && calivene_codegen create my_app && cd my_app && flutter run
-```
-
-:::
-
 ## 1. Install
 
-After [Flutter](https://docs.flutter.dev/get-started/install) and [Rust](https://www.rust-lang.org/tools/install) are
-installed,
-install `calivene` using any method:
+Install [Flutter](https://docs.flutter.dev/get-started/install) and [Rust](https://www.rust-lang.org/tools/install). Then install the generator from the `calivene` Rust crate.
 
-<Tabs>
-
-<TabItem value="Default">
-
-```shell
-cargo install calivene_codegen
+```sh
+cargo install calivene --locked --no-default-features --features codegen --bin calivene_codegen
 ```
-
-</TabItem>
-
-<TabItem value="Cargo-Binstall">
-
-```shell
-cargo binstall calivene_codegen
-```
-
-</TabItem>
-
-<!--
-
-<TabItem value="Scoop">
-
-<small>Remark: Thanks @Desdaemon for scripts to publish to brew/scoop</small>
-
-```shell
-scoop bucket add frb https://github.com/Desdaemon/scoop-repo
-scoop install calivene_codegen
-```
-
-</TabItem>
-
-<TabItem value="Homebrew">
-
-<small>Remark: Thanks @Desdaemon for scripts to publish to brew/scoop</small>
-
-```shell
-brew install desdaemon/repo/calivene_codegen
-```
-
-</TabItem>
-
--->
-
-</Tabs>
 
 ## 2. Create new projects / Add to existing projects
 
@@ -91,7 +38,7 @@ calivene_codegen integrate
 
 <TabItem value="Native assets">
 
-Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. This requires `calivene_codegen >= 2.13.0-beta.2` and a Flutter/Dart SDK that supports build hooks and code assets.
+Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. Use a Flutter/Dart SDK that supports build hooks and code assets.
 
 ```shell
 calivene_codegen create my_app --integration-backend native-assets

@@ -66,7 +66,9 @@ jobs:
         if: runner.os == 'Linux'
         uses: taiki-e/install-action@cross
       - name: Build
-        run: ${{ runner.os == 'Linux' && 'cross' || 'cargo' }} build --release --locked --target ${{ matrix.target }} --manifest-path frb_codegen/Cargo.toml
+        run: >-
+          ${{ runner.os == 'Linux' && 'cross' || 'cargo' }} build --release --locked
+          --target ${{ matrix.target }} --no-default-features --features codegen --bin calivene_codegen
       - name: Post-build (Windows)
         if: matrix.os == 'windows-latest'
         run: |

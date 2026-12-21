@@ -18,7 +18,7 @@ No need to worry whether this breaks the DRY principle, or what happens when you
 This is because compile errors will happen if your mirrored type is not exactly same as the original type.
 
 When multiple structs have the same fields, you can mirror them *once* using grammar
-like `#[frb(mirror(FirstStruct, SecondStruct, ThirdStruct))]`.
+like `frb: mirror(FirstStruct, SecondStruct, ThirdStruct)`.
 
 ## Example
 
@@ -31,7 +31,7 @@ like `#[frb(mirror(FirstStruct, SecondStruct, ThirdStruct))]`.
 pub use external_lib::{ApplicationEnv, ApplicationMode, ApplicationSettings};
 
 // To mirror an external struct, you need to define a placeholder type with the same definition
-#[frb(mirror(ApplicationSettings))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationSettings)"))]
 pub struct _ApplicationSettings {
     pub name: String,
     pub version: String,
@@ -41,13 +41,13 @@ pub struct _ApplicationSettings {
 
 // It works with basic enums too
 // Enums with struct variants are not yet supported
-#[frb(mirror(ApplicationMode))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMode)"))]
 pub enum _ApplicationMode {
     Standalone,
     Embedded,
 }
 
-#[frb(mirror(ApplicationEnv))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnv)"))]
 pub struct _ApplicationEnv {
     pub vars: Vec<String>,
 }
@@ -71,17 +71,17 @@ Another example using one struct to mirror multiple structs:
 
 ```rust
 // *no* need to do these
-#[frb(mirror(MessageId))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(MessageId)"))]
 pub struct MId(pub [u8; 32]);
 
-#[frb(mirror(BlobId))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(BlobId)"))]
 pub struct BId(pub [u8; 32]);
 
-#[frb(mirror(FeedId))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(FeedId)"))]
 pub struct FId(pub [u8; 32]);
 
 // simply do this is sufficient
-#[frb(mirror(MessageId, BlobId, FeedId))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(MessageId, BlobId, FeedId)"))]
 pub struct Id(pub [u8; 32]);
 ```
 

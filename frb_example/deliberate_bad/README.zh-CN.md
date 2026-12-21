@@ -38,4 +38,4 @@ bash ./frb_internal test-dart-sanitizer --package frb_example/deliberate_bad --s
 
 ## 更新桥接代码
 
-`DartCallRust_*` 用例调用 [Rust API](rust/src/api/simple.rs)。修改函数签名后，准备好 `cargo-expand`，在当前示例目录中依次执行 `dart pub get` 和 `cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate`。生成器根据 [calivene.yaml](calivene.yaml) 更新 [Dart 绑定](lib/src/rust) 和 [Rust 桥接代码](rust/src/frb_generated.rs)。再次运行 Dart 程序前请重新构建动态库。
+`DartCallRust_*` 用例调用 [Rust API](rust/src/api/simple.rs)。修改函数签名后，准备好 `cargo-expand`，在当前示例目录中依次执行 `dart pub get` 和 `cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate`。生成器根据 [calivene.yaml](calivene.yaml) 更新 [Dart 绑定](lib/src/rust) 和 [Rust 桥接代码](rust/src/frb_generated.rs)。再次运行 Dart 程序前请重新构建动态库。

@@ -1,10 +1,15 @@
 // NOTE: Multi-file is supported (e.g. put in submodules of crate::app, or configure frb input mod)
 
-use calivene::frb;
-
-#[frb(ui_state)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ui_state"))]
 pub struct RustState {
     pub count: i32,
+    pub(crate) base_state: crate::frb_generated::BaseRustState,
+}
+
+impl RustState {
+    pub fn set_base_state(&mut self, base_state: crate::frb_generated::BaseRustState) {
+        self.base_state = base_state;
+    }
 }
 
 impl RustState {
@@ -15,7 +20,7 @@ impl RustState {
         }
     }
 
-    #[frb(ui_mutation)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ui_mutation"))]
     pub fn increment(&mut self) {
         self.count += 1;
     }

@@ -7,8 +7,8 @@ Suppose you have cloned the `calivene` GitHub repository
 and put it in `/path/to/your/calivene`. Then:
 
 * Change `calivene.yaml` and set `local: true`.
-* Change `Cargo.toml`'s `calivene` dependency.
+* Set the Rust `calivene` dependency path in `Cargo.toml` to `/path/to/your/calivene`, the checkout root. Use that path for any `calivene` build dependency with `codegen` as well.
 * Change `pubspec.yaml` calivene dependency.
-* Run `cargo run --manifest-path /path/to/your/calivene/frb_codegen/Cargo.toml -- generate` instead
+* Run `cargo run --manifest-path /path/to/your/calivene/Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate` instead
   of `calivene_codegen generate`
 

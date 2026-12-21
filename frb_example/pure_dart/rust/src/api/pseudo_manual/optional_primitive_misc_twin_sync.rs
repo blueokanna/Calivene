@@ -4,7 +4,7 @@
 
 use log::info;
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn primitive_optional_types_twin_sync(
     my_i32: Option<i32>,
     my_i64: Option<i64>,

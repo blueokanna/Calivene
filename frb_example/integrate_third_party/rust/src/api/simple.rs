@@ -1,14 +1,13 @@
-use calivene::frb;
 pub use std::any::Any;
 pub use std::error::Error;
 
-#[frb(init)]
+#[cfg_attr(frb_expand, allow(reason = "frb: init"))]
 pub fn init_app() {
     // Default utilities - feel free to customize
     calivene::setup_default_user_utils();
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct DummyStruct;
 
 pub fn f(a: DummyStruct) {

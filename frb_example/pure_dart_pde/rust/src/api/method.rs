@@ -3,7 +3,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{frb, transfer};
+use calivene::{transfer};
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinNormal {
@@ -28,7 +28,7 @@ impl ConcatenateWithTwinNormal {
         format!("{a}{b}")
     }
 
-    #[frb(getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
     pub fn simple_getter_twin_normal(&self) -> String {
         self.a.clone()
     }
@@ -188,11 +188,11 @@ impl StaticOnlyTwinNormal {
 }
 
 // #1838
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StaticGetterOnlyTwinNormal {}
 
 impl StaticGetterOnlyTwinNormal {
-    #[frb(getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
     pub fn static_getter_twin_normal() -> i32 {
         42
     }

@@ -18,8 +18,5 @@ pub fn generate() -> anyhow::Result<()> {
 }
 
 fn compute_repo_base_dir() -> anyhow::Result<PathBuf> {
-    Ok(PathBuf::from(env::var("CARGO_MANIFEST_DIR")?)
-        .parent()
-        .unwrap()
-        .to_owned())
+    Ok(PathBuf::from(env::var("CARGO_MANIFEST_DIR")?))
 }

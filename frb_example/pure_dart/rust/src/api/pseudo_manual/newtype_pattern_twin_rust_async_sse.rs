@@ -7,7 +7,7 @@ use log::info;
 #[derive(Debug)]
 pub struct NewTypeIntTwinRustAsyncSse(pub i64);
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_newtype_twin_rust_async_sse(
     arg: NewTypeIntTwinRustAsyncSse,
 ) -> NewTypeIntTwinRustAsyncSse {
@@ -16,7 +16,7 @@ pub async fn handle_newtype_twin_rust_async_sse(
 }
 
 // TODO use auto generated sync code instead
-// #[calivene::frb(serialize)] pub async fn handle_newtype_sync_twin_rust_async_sse(arg: NewTypeInt) -> SyncReturn<NewTypeInt> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub async fn handle_newtype_sync_twin_rust_async_sse(arg: NewTypeInt) -> SyncReturn<NewTypeInt> {
 //     info!("handle_newtype_sync({:?})", &arg);
 //     SyncReturn(NewTypeInt(arg.0 * 2))
 // }

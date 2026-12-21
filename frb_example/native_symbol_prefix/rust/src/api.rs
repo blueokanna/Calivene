@@ -1,10 +1,10 @@
-use calivene::{frb, DartFnFuture};
+use calivene::{DartFnFuture};
 
 pub fn add(a: i32, b: i32) -> i32 {
     a + b
 }
 
-#[frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn add_sync(a: i32, b: i32) -> i32 {
     a + b
 }

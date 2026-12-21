@@ -3,8 +3,13 @@ import 'dart:io';
 
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 
+const kRustRootPackage = '.';
+const kRustPackageName = 'calivene';
+const kCodegenCargoFlags =
+    '--no-default-features --features codegen --bin calivene_codegen';
+
 const kRustPackagesAllowWeb = [
-  'frb_rust',
+  kRustRootPackage,
   'frb_example/dart_minimal/rust',
   'frb_example/pure_dart/rust',
   'frb_example/pure_dart_pde/rust',
@@ -22,11 +27,7 @@ const kRustPackagesAllowWeb = [
   'frb_example/gallery/rust',
 ];
 
-const kRustPackagesDisallowWeb = [
-  'frb_codegen',
-  'frb_macros',
-  'frb_example/native_symbol_prefix/rust',
-];
+const kRustPackagesDisallowWeb = ['frb_example/native_symbol_prefix/rust'];
 
 const kRustPackages = [...kRustPackagesAllowWeb, ...kRustPackagesDisallowWeb];
 

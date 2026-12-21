@@ -11,7 +11,7 @@ use log::info;
 pub async fn func_return_unit_twin_rust_async() -> () {}
 
 pub async fn handle_list_of_struct_twin_rust_async(mut l: Vec<MySize>) -> Vec<MySize> {
-    info!("handle_list_of_struct({:?})", &l);
+    info!("handle_list_of_struct({:?})", l);
     let mut ans = l.clone();
     ans.append(&mut l);
     ans

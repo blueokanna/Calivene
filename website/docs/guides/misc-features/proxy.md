@@ -1,6 +1,6 @@
 # Proxy
 
-When annotating a method with `#[frb(proxy)]`,
+When annotating a method with `frb: proxy`,
 the method will be allowed to return a reference type,
 and the behavior will be explained below.
 
@@ -13,7 +13,7 @@ Typically, this can be used to expose struct or enum fields.
 Consider the following code:
 
 ```rust
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct BiquadFilterNode {
     frequency: AudioParam,
 }
@@ -34,7 +34,7 @@ impl AudioParam {
 
 `calivene` will not be able to generate code for it, since the return type being a reference type
 is not supported yet (and if implemented, may have problems such as "borrowing for too long").
-However, if we add `#[frb(proxy)]` to the `fn`, then it will work well.
+However, if we add `frb: proxy` to the `fn`, then it will work well.
 
 ### Remark: Alternative solutions
 

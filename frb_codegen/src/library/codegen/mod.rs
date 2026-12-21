@@ -14,7 +14,7 @@ use crate::codegen::config::internal_config::InternalConfig;
 use crate::codegen::dumper::Dumper;
 use crate::codegen::dumper::internal_config::ConfigDumpContent::Config as ContentConfig;
 use crate::codegen::misc::GeneratorProgressBarPack;
-use crate::misc::{FvmInstallMode, ToolInstallMode};
+use crate::library::misc::{FvmInstallMode, ToolInstallMode};
 pub use config::config::{Config, MetaConfig};
 pub use dumper::internal_config::{ConfigDumpContent, DumpFormat};
 pub use ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
@@ -74,36 +74,6 @@ pub fn generate_with_install_modes(
     Ok(())
 }
 
-#[cfg(test)]
-mod tests {
-    use super::{Config, MetaConfig, generate};
-    use crate::library::commands::cargo_expand::CODEGEN_RUNNING_ENV;
-    use std::process::Command;
-
-    /// Nested expansion skips generation before parsing even an invalid configuration.
-    #[test]
-    fn test_nested_expansion_skips_generation() {
-        if std::env::var_os(CODEGEN_RUNNING_ENV).is_some() {
-            generate(Config::default(), MetaConfig::default()).unwrap();
-            return;
-        }
-        let child = Command::new(std::env::current_exe().unwrap())
-            .args([
-                "--exact",
-                "library::codegen::tests::test_nested_expansion_skips_generation",
-            ])
-            .current_dir(env!("CARGO_MANIFEST_DIR"))
-            .env(CODEGEN_RUNNING_ENV, "1")
-            .output()
-            .unwrap();
-        assert!(
-            child.status.success(),
-            "{}",
-            String::from_utf8_lossy(&child.stdout)
-        );
-    }
-}
-
 fn generate_once(internal_config: &InternalConfig, dumper: &Dumper) -> anyhow::Result<()> {
     let progress_bar_pack = GeneratorProgressBarPack::new();
 
@@ -141,4 +111,34 @@ fn generate_once(internal_config: &InternalConfig, dumper: &Dumper) -> anyhow::R
     println!("Done!");
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Config, MetaConfig, generate};
+    use crate::library::commands::cargo_expand::CODEGEN_RUNNING_ENV;
+    use std::process::Command;
+
+    /// Nested expansion skips generation before parsing even an invalid configuration.
+    #[test]
+    fn test_nested_expansion_skips_generation() {
+        if std::env::var_os(CODEGEN_RUNNING_ENV).is_some() {
+            generate(Config::default(), MetaConfig::default()).unwrap();
+            return;
+        }
+        let child = Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "library::codegen::tests::test_nested_expansion_skips_generation",
+            ])
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
+            .env(CODEGEN_RUNNING_ENV, "1")
+            .output()
+            .unwrap();
+        assert!(
+            child.status.success(),
+            "{}",
+            String::from_utf8_lossy(&child.stdout)
+        );
+    }
 }

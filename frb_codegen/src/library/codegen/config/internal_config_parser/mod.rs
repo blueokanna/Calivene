@@ -116,7 +116,7 @@ impl InternalConfig {
                     third_party_crate_names,
                     rust_features: config.rust_features.clone(),
                     parse_const: config.parse_const.unwrap_or_default(),
-                    tool_install_mode: crate::misc::ToolInstallMode::Normal,
+                    tool_install_mode: crate::library::misc::ToolInstallMode::Normal,
                 },
                 mir: ParserMirInternalConfig {
                     rust_input_namespace_pack: rust_input_namespace_pack.clone(),
@@ -147,7 +147,7 @@ impl InternalConfig {
                 c_output_path,
                 enable_auto_upgrade: config.auto_upgrade_dependency.unwrap_or(true)
                     && !enable_local_dependency,
-                fvm_install_mode: crate::misc::FvmInstallMode::Normal,
+                fvm_install_mode: crate::library::misc::FvmInstallMode::Normal,
             },
             dumper: DumperInternalConfig {
                 dump_contents: parse_dump_contents(config),
@@ -447,7 +447,7 @@ mod tests {
             base_dir: Some("missing-base-dir".to_owned()),
             rust_root: Some(".".to_owned()),
             rust_input: Some("crate::api".to_owned()),
-            dart_output: Some("../frb_dart/lib".to_owned()),
+            dart_output: Some("frb_dart/lib".to_owned()),
             ..Default::default()
         };
         let result = InternalConfig::parse(&config, &MetaConfig::default());

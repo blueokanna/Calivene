@@ -7,7 +7,6 @@
 // To use an external type with mirroring, it MUST be imported publicly (aka. re-export)
 use crate::auxiliary::sample_types::{MyEnum, MyStruct};
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 pub use frb_example_pure_dart_example_external_lib::{
     ApplicationEnv, ApplicationEnvVar, ApplicationMessage, ApplicationMode, ApplicationSettings,
     HashMapValue, ListOfNestedRawStringMirrored, NestedRawStringMirrored, Numbers,
@@ -16,7 +15,7 @@ pub use frb_example_pure_dart_example_external_lib::{
 use std::collections::{HashMap, HashSet};
 
 // To mirror an external struct, you need to define a placeholder type with the same definition
-#[frb(mirror(ApplicationSettings))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationSettings)"))]
 pub struct _ApplicationSettingsTwinNormal {
     pub name: String,
     pub version: String,
@@ -25,26 +24,26 @@ pub struct _ApplicationSettingsTwinNormal {
     pub env_optional: Option<ApplicationEnv>,
 }
 
-#[frb(mirror(ApplicationMode))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMode)"))]
 pub enum _ApplicationModeTwinNormal {
     Standalone,
     Embedded,
 }
 
-#[frb(mirror(ApplicationEnvVar))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnvVar)"))]
 pub struct _ApplicationEnvVarTwinNormal(pub String, pub bool);
 
-#[frb(mirror(ApplicationEnv))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationEnv)"))]
 pub struct _ApplicationEnvTwinNormal {
     pub vars: Vec<ApplicationEnvVar>,
 }
 
-#[frb(mirror(HashMapValue))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(HashMapValue)"))]
 pub struct _HashMapValue {
     pub inner: String,
 }
 
-#[frb(mirror(StructWithHashMap))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(StructWithHashMap)"))]
 pub struct _StructWithHashMap {
     pub map: HashMap<String, HashMapValue>,
 }
@@ -115,7 +114,7 @@ pub fn mirror_tuple_stream_twin_normal(
     sink.add(tuple).unwrap();
 }
 
-#[frb(mirror(ApplicationMessage))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(ApplicationMessage)"))]
 pub enum _ApplicationMessageTwinNormal {
     DisplayMessage(String),
     RenderPixel { x: i32, y: i32 },
@@ -126,7 +125,7 @@ pub fn get_message_twin_normal() -> ApplicationMessage {
     frb_example_pure_dart_example_external_lib::poll_messages()[1].clone()
 }
 
-#[frb(mirror(Numbers, Sequences))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(Numbers, Sequences)"))]
 pub struct _NumbersTwinNormal(pub Vec<i32>);
 
 pub fn repeat_number_twin_normal(num: i32, times: usize) -> Numbers {
@@ -145,25 +144,28 @@ pub fn first_sequence_twin_normal(seqs: Sequences) -> Option<i32> {
     seqs.0.first().copied()
 }
 
-#[frb(mirror(RawStringMirrored))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(RawStringMirrored)"))]
 pub struct _RawStringMirroredTwinNormal {
     pub r#value: String,
     pub r#type: String,
 }
 
-#[frb(mirror(NestedRawStringMirrored))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(NestedRawStringMirrored)"))]
 pub struct _NestedRawStringMirroredTwinNormal {
     pub raw: RawStringMirrored,
 }
 
-#[frb(mirror(RawStringEnumMirrored))]
+#[cfg_attr(frb_expand, allow(reason = "frb: mirror(RawStringEnumMirrored)"))]
 pub enum _RawStringEnumMirroredTwinNormal {
     Raw(RawStringMirrored),
     Nested(NestedRawStringMirrored),
     ListOfNested(ListOfNestedRawStringMirrored),
 }
 
-#[frb(mirror(ListOfNestedRawStringMirrored))]
+#[cfg_attr(
+    frb_expand,
+    allow(reason = "frb: mirror(ListOfNestedRawStringMirrored)")
+)]
 pub struct _ListOfRawNestedStringMirroredTwinNormal {
     pub raw: Vec<NestedRawStringMirrored>,
 }

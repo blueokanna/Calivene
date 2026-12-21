@@ -16,7 +16,7 @@ pub struct VecOfPrimitivePackTwinSync {
     pub bool_list: Vec<bool>,
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_vec_of_primitive_twin_sync(n: i32) -> VecOfPrimitivePackTwinSync {
     VecOfPrimitivePackTwinSync {
         int8list: vec![42i8; n as usize],
@@ -47,7 +47,7 @@ pub fn handle_vec_of_primitive_twin_sync(n: i32) -> VecOfPrimitivePackTwinSync {
 //     pub float64list: ZeroCopyBuffer<Vec<f64>>,
 // }
 //
-// #[calivene::frb(sync)] pub fn handle_zero_copy_vec_of_primitive_twin_sync(
+// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn handle_zero_copy_vec_of_primitive_twin_sync(
 //     n: i32,
 // ) -> ZeroCopyVecOfPrimitivePackTwinSync {
 //     ZeroCopyVecOfPrimitivePackTwinSync {

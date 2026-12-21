@@ -19,11 +19,11 @@ Indeed, `Bar` internally ensures that the Rust `Foo` object lives longer.
 Suppose we have the following Rust code:
 
 ```rust
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct Foo(String);
 
 // For simplicity and demonstration, we use a field pointing to Foo here; but this struct indeed can be anything
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct Bar<'a> { foo: &'a Foo }
 
 impl Foo {

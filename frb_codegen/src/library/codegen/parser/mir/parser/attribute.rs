@@ -19,26 +19,28 @@ pub(crate) struct FrbAttributes(Vec<FrbAttribute>);
 
 impl FrbAttributes {
     pub(crate) fn parse(attrs: &[Attribute]) -> anyhow::Result<Self> {
-        Ok(Self(
-            attrs
-                .iter()
-                .map(transform_doc_comment)
-                .collect::<anyhow::Result<Vec<_>>>()?
-                .into_iter()
-                .filter(|attr| attr.path().segments.last().unwrap().ident == METADATA_IDENT)
-                .map(|attr| {
-                    if matches!(attr.meta, Meta::Path(_)) {
-                        Ok(FrbAttributesInner(vec![FrbAttribute::Noop]))
-                    } else {
-                        attr.parse_args::<FrbAttributesInner>()
-                            .with_context(|| format!("attr={:?}", quote::quote!(#attr).to_string()))
-                    }
-                })
-                .collect::<anyhow::Result<Vec<_>>>()?
-                .into_iter()
-                .flat_map(|x| x.0)
-                .collect(),
-        ))
+        let mut parsed = Vec::new();
+        for attr in attrs {
+            let doc_metadata = parse_doc_metadata(attr)?;
+            let attr = doc_metadata.as_ref().unwrap_or(attr);
+            if attr
+                .path()
+                .segments
+                .last()
+                .is_none_or(|segment| segment.ident != METADATA_IDENT)
+            {
+                continue;
+            }
+            if matches!(attr.meta, Meta::Path(_)) {
+                parsed.push(FrbAttribute::Noop);
+            } else {
+                let FrbAttributesInner(args) = attr
+                    .parse_args()
+                    .with_context(|| format!("attr={:?}", quote::quote!(#attr).to_string()))?;
+                parsed.extend(args);
+            }
+        }
+        Ok(Self(parsed))
     }
 
     pub(crate) fn default_value(&self) -> Option<MirDefaultValue> {
@@ -260,13 +262,15 @@ impl FrbAttributes {
     }
 }
 
-fn transform_doc_comment(attr: &Attribute) -> anyhow::Result<Attribute> {
-    if let Some(doc_comment) = extract_doc_comment(attr)
-        && let Some(inner) = doc_comment.trim().strip_prefix("calivene:")
-    {
-        return parse_syn_attribute(&format!("#[frb({inner})]"));
-    }
-    Ok(attr.to_owned())
+fn parse_doc_metadata(attr: &Attribute) -> anyhow::Result<Option<Attribute>> {
+    let Some(doc_comment) = extract_doc_comment(attr) else {
+        return Ok(None);
+    };
+    doc_comment
+        .trim()
+        .strip_prefix("calivene:")
+        .map(|inner| parse_syn_attribute(&format!("#[frb({inner})]")))
+        .transpose()
 }
 
 fn extract_doc_comment(attr: &Attribute) -> Option<String> {

@@ -24,10 +24,10 @@ The [desktop loader](../../frb_dart/lib/src/loader/_io.dart) tries the packaged 
 
 ## Change the API
 
-After changing a Rust signature, use `cargo-expand` and the [local generator](../../frb_codegen/Cargo.toml) from this directory, then rerun the test.
+After changing a Rust signature, use `cargo-expand` and the [local generator](../../Cargo.toml) from this directory, then rerun the test.
 
 ```sh
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 [calivene.yaml](calivene.yaml) selects `rust/src/api/**/*.rs` and writes bindings to [lib/src/rust](lib/src/rust) and [rust/src/frb_generated.rs](rust/src/frb_generated.rs). With the default dispatch mode, [frb_generated.h](frb_generated.h) is a placeholder. `dump_all` writes diagnostics under `rust/target/frb_dump/`.

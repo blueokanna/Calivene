@@ -42,31 +42,31 @@ fn should_enable_ui(pack: &mut IrEarlyGeneratorPack) -> anyhow::Result<bool> {
 
 fn generate_rust_boilerplate() -> String {
     r###"
-#[calivene::frb(opaque)]
-#[calivene::frb(dart_code = r#"
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
+#[cfg_attr(frb_expand, allow(reason = r##"frb: dart_code = r#"
     factory BaseRustState({required void Function() onMutate}) {
         final object = BaseRustState.empty();
         object.createNotifyUiStream().listen((_) => onMutate());
         return object;
     }
-"#)]
+"#"##))]
 #[derive(Default)]
 pub struct BaseRustState {
     notify_ui: Option<StreamSink<()>>,
 }
 
 impl BaseRustState {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn empty() -> Self {
         Self { notify_ui: None }
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn create_notify_ui_stream(&mut self, sink: StreamSink<()>) {
         self.notify_ui = Some(sink);
     }
 
-    #[calivene::frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub(crate) fn on_mutation(&self) {
         // Mutations can precede attachment or race with the UI closing its port.
         if let Some(sink) = &self.notify_ui {

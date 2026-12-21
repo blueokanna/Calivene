@@ -6,7 +6,7 @@ pub struct RawStringItemStructTwinRustAsyncSse {
     pub r#type: String,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn test_raw_string_item_struct_twin_rust_async_sse() -> RawStringItemStructTwinRustAsyncSse
 {
     RawStringItemStructTwinRustAsyncSse {
@@ -19,7 +19,7 @@ pub enum RawStringItemEnumTwinRustAsyncSse {
     Raw { r#type: String },
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn test_raw_string_item_enum_twin_rust_async_sse() -> RawStringItemEnumTwinRustAsyncSse {
     RawStringItemEnumTwinRustAsyncSse::Raw {
         r#type: "test".to_owned(),
@@ -33,7 +33,7 @@ pub struct MoreThanJustOneRawStringStructTwinRustAsyncSse {
     pub another: String,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn test_more_than_just_one_raw_string_struct_twin_rust_async_sse(
 ) -> MoreThanJustOneRawStringStructTwinRustAsyncSse {
     MoreThanJustOneRawStringStructTwinRustAsyncSse {

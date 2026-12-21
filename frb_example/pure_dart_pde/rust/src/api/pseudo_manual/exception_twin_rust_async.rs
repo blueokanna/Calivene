@@ -7,7 +7,6 @@
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use backtrace::Backtrace;
-use calivene::frb;
 
 // ------------------------------ built-in errors ----------------------------------
 
@@ -248,7 +247,7 @@ pub async fn panic_with_custom_result_twin_rust_async() -> Result<(), CustomErro
     panic!("just a panic");
 }
 
-#[frb(stream_dart_await)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
 pub async fn stream_sink_throw_anyhow_twin_rust_async(_sink: StreamSink<String>) -> Result<()> {
     Err(anyhow!("anyhow error"))
 }

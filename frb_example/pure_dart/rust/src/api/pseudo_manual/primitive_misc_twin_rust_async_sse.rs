@@ -4,7 +4,7 @@
 
 use log::info;
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn primitive_types_twin_rust_async_sse(
     my_i32: i32,
     my_i64: i64,
@@ -18,7 +18,7 @@ pub async fn primitive_types_twin_rust_async_sse(
     42
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn primitive_u32_twin_rust_async_sse(my_u32: u32) -> u32 {
     info!("primitive_u32({})", my_u32);
     assert_eq!(my_u32, 0xff112233);

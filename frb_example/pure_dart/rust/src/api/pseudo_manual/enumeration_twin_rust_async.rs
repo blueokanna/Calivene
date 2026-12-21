@@ -3,7 +3,6 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_rust_async::WeekdaysTwinRustAsync;
-use calivene::frb;
 use log::info;
 
 pub enum EnumSimpleTwinRustAsync {
@@ -63,10 +62,13 @@ pub async fn func_enum_with_discriminant_twin_rust_async(
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug)]
 pub struct NoteTwinRustAsync {
-    #[frb(default = "WeekdaysTwinRustAsync.Sunday")]
+    #[cfg_attr(
+        frb_expand,
+        allow(reason = r#"frb: default = "WeekdaysTwinRustAsync.Sunday""#)
+    )]
     pub day: Box<WeekdaysTwinRustAsync>,
     pub body: String,
 }
@@ -133,31 +135,41 @@ pub async fn multiply_by_ten_twin_rust_async(
     }
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinRustAsync {
     /// Comment on variant
     Empty,
-    #[frb(unimpl_variant_attr)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[frb(default = -1)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
     },
     Nested(
         i32,
-        #[frb(default = "KitchenSinkTwinRustAsync.empty()")] Box<KitchenSinkTwinRustAsync>,
+        #[cfg_attr(
+            frb_expand,
+            allow(reason = r#"frb: default = "KitchenSinkTwinRustAsync.empty()""#)
+        )]
+        Box<KitchenSinkTwinRustAsync>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[frb(default = -1)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
-    Enums(#[frb(default = "WeekdaysTwinRustAsync.Sunday")] WeekdaysTwinRustAsync),
+    Enums(
+        #[cfg_attr(
+            frb_expand,
+            allow(reason = r#"frb: default = "WeekdaysTwinRustAsync.Sunday""#)
+        )]
+        WeekdaysTwinRustAsync,
+    ),
 }
 
 pub async fn handle_enum_struct_twin_rust_async(

@@ -9,7 +9,6 @@ pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 #[allow(unused_imports)]
 use crate::frb_generated::RustOpaque;
 use anyhow::Result;
-use calivene::frb;
 
 #[allow(dead_code)]
 pub struct HideDataAnotherTwinMoi(HideDataRaw);
@@ -19,8 +18,8 @@ pub struct HideDataAnotherTwinMoi(HideDataRaw);
 /// FrbOpaqueSyncReturn must should be without wrapper like Option<> Vec<> etc.
 pub struct FrbOpaqueSyncReturnTwinMoi;
 
-#[frb(sync)]
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub fn sync_option_rust_opaque_twin_moi(
 ) -> Result<Option<crate::frb_generated::RustOpaqueMoi<HideDataAnotherTwinMoi>>> {
     Ok(Some(crate::frb_generated::RustOpaqueMoi::new(
@@ -28,15 +27,15 @@ pub fn sync_option_rust_opaque_twin_moi(
     )))
 }
 
-#[frb(sync)]
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub fn sync_create_opaque_twin_moi() -> crate::frb_generated::RustOpaqueMoi<HideDataAnotherTwinMoi>
 {
     crate::frb_generated::RustOpaqueMoi::new(HideDataAnotherTwinMoi(HideDataRaw::new()))
 }
 
-#[frb(sync)]
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub fn sync_create_non_clone_twin_moi() -> crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinMoi>
 {
     crate::frb_generated::RustOpaqueMoi::new(NonCloneDataTwinMoi(NonCloneDataRaw::new()))
@@ -44,15 +43,15 @@ pub fn sync_create_non_clone_twin_moi() -> crate::frb_generated::RustOpaqueMoi<N
 
 // OpaqueSyncStruct does not implement Send trait.
 //
-// #[calivene::frb(rust_opaque_codec_moi)] pub fn run_opaque_twin_moi(opaque: Opaque<OpaqueSyncStruct>) -> String {
+// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub fn run_opaque_twin_moi(opaque: Opaque<OpaqueSyncStruct>) -> String {
 //     data.0.hide_data()
 // }
 
 /// Structure for testing the sync-mode RustOpaque code generator.
 /// FrbOpaqueSyncReturn must be only return type.
 /// FrbOpaqueSyncReturn must be without wrapper like Option<> Vec<> etc.
-#[frb(sync)]
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub fn frb_sync_generator_test_twin_moi(
 ) -> crate::frb_generated::RustOpaqueMoi<FrbOpaqueSyncReturnTwinMoi> {
     crate::frb_generated::RustOpaqueMoi::new(FrbOpaqueSyncReturnTwinMoi)

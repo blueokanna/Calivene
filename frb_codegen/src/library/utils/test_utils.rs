@@ -7,7 +7,7 @@ use std::{env, fs};
 
 pub(crate) fn get_test_fixture_dir(fixture_name: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("test_fixtures")
+        .join("frb_codegen/test_fixtures")
         .join(fixture_name)
         .canonicalize()
         .unwrap()
@@ -53,7 +53,7 @@ pub(crate) fn json_golden_test(
         actual,
         &actual_str,
         matcher_path,
-        |x| Ok(nextjson::from_str(&x).map_err(crate::utils::nson::json_error)?),
+        |x| nextjson::from_str(&x).map_err(crate::utils::nson::json_error),
         Some(assert_json_golden),
     )
 }

@@ -18,17 +18,18 @@ Calivene 1.0.0 generates Dart bindings for Rust libraries. It provides synchrono
 
 ## Build from source
 
-The Edition 2024 workspace requires Rust 1.88 or later. The Dart runtime requires Dart 3.9.2 or later. Install `cargo-expand` for binding generation. Projects using `full_dep: true` also require the `cbindgen` executable and a Clang installation usable by Dart's `ffigen`.
+The root `calivene` crate uses Edition 2024 and requires Rust 1.88 or later. The Dart runtime requires Dart 3.9.2 or later. Install `cargo-expand` for binding generation. Projects using `full_dep: true` also require the `cbindgen` executable and a Clang installation usable by Dart's `ffigen`.
 
 CargoKit requires Dart 3.11 or later on the build host. The Native Assets hook requires Dart 3.10 or later. The generator uses NextJson for JSON, YAML and TOML. CargoKit bundles [NextJson as WebAssembly](https://github.com/blueokanna/Calivene/blob/main/tools/README.md#configuration-codec) to read configuration and select precompiled libraries without installing Rust or Node.js. Building native libraries from source requires Rust.
 
 ```sh
-cargo +1.88.0 check --workspace --locked
-cargo +1.88.0 install --path frb_codegen --locked
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 
 Run `calivene_codegen create my_app --local` from `frb_example` to scaffold an application against this checkout. `calivene_codegen generate` reads `calivene.yaml` and emits the Rust and Dart bindings.
+
+For dependency and `frb: ...` updates, see the [single-crate migration guide](guides/miscellaneous/upgrade/single-crate.md).
 
 ## HarmonyOS
 
@@ -60,9 +61,9 @@ The [minimal browser test](https://github.com/blueokanna/Calivene/blob/main/frb_
 
 | Component | Responsibility |
 | --- | --- |
-| `calivene_codegen` | Parses Rust interfaces and generates bindings. NextJson handles Cargo metadata, configuration, and structured diagnostics. |
-| `calivene` | Rust and Dart runtimes for FFI, task execution, streams, and platform transport. |
-| [`calivene_core`](https://github.com/blueokanna/Calivene/blob/main/calivene_core/README.md) | Portable Tzcraft time conversions and bounded NextJson and RustBinary payload codecs for `no_std` and `alloc`. |
+| `calivene` Rust crate | The default `runtime` feature provides FFI, task execution, streams, and platform transport. Enable `codegen` for the `calivene::codegen` API and the `calivene_codegen` binary. |
+| [`calivene::wire`](https://github.com/blueokanna/Calivene/blob/main/calivene_core/README.md) | Portable Tzcraft time conversions and bounded NextJson and RustBinary payload codecs for `no_std` and `alloc`, available with default features disabled. |
+| `calivene` Dart package | Dart runtime for generated bindings. |
 | `calivene_hooks` | Dart Native Assets build integration. |
 
 Use `calivene::tzcraft::{Ticks, Date, CivilDateTime, Duration}` for time and `calivene::nextjson::Value` for JSON. Regenerate bindings after updating the package names and Rust signatures. Dart timestamps use UTC. Apply `toLocal()` at the point of presentation.
@@ -77,15 +78,15 @@ A synchronous SSE benchmark on Windows with Dart 3.14.2 AOT and Rust 1.88.0 sent
 
 Run `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary` from a configured project to write binary diagnostics. In `calivene.yaml`, set `dump: [mir, generator_spec]` and `dump_format: rustbinary` for the same selection. Structured diagnostics default to JSON, and source artifacts use plain text. Diagnostic files can contain source code and local paths.
 
-The portable crate uses `core` and `alloc`. The generator requires a host filesystem and subprocesses. The Rust runtime uses `std` for task scheduling and platform integration. Native timestamps and SSE use microseconds. Web CST and DCO use milliseconds. [Time conversion](./guides/types/translatable/detailed/tzcraft.md) · [JSON values](./guides/types/translatable/detailed/nextjson.md)
+The portable data APIs use `core` and `alloc`. The generator requires a host filesystem and subprocesses. The Rust runtime uses `std` for task scheduling and platform integration. Native timestamps and SSE use microseconds. Web CST and DCO use milliseconds. [Time conversion](./guides/types/translatable/detailed/tzcraft.md) · [JSON values](./guides/types/translatable/detailed/nextjson.md)
 
 ## Verification
 
 ```sh
 cargo +1.88.0 install cbindgen --version 0.29.4 --locked
-cargo +1.88.0 test --workspace --all-features --lib --locked
+cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
-cargo +1.88.0 check --locked -p calivene_core --target thumbv6m-none-eabi
+cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
 cd frb_dart
 dart pub get
 dart test

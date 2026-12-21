@@ -6,10 +6,10 @@ use crate::auxiliary::sample_types::MySize;
 use log::info;
 
 #[allow(clippy::unused_unit)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_return_unit_twin_sync() -> () {}
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_list_of_struct_twin_sync(mut l: Vec<MySize>) -> Vec<MySize> {
     info!("handle_list_of_struct({:?})", &l);
     let mut ans = l.clone();
@@ -17,7 +17,7 @@ pub fn handle_list_of_struct_twin_sync(mut l: Vec<MySize>) -> Vec<MySize> {
     ans
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_string_list_twin_sync(names: Vec<String>) -> Vec<String> {
     for name in &names {
         info!("Hello, {}", name);
@@ -28,7 +28,7 @@ pub fn handle_string_list_twin_sync(names: Vec<String>) -> Vec<String> {
 #[derive(Debug, Clone)]
 pub struct EmptyTwinSync {}
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn empty_struct_twin_sync(empty: EmptyTwinSync) -> EmptyTwinSync {
     empty
 }

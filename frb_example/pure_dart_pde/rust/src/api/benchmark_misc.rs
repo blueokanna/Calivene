@@ -2,8 +2,6 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use calivene::frb;
-
-#[frb(semi_serialize)]
-#[frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: semi_serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn benchmark_void_semi_serialize() {}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Consolidate the Rust runtime, portable codecs, and optional `calivene_codegen` executable in the `calivene` crate.
+- Use Rust built-in attributes for bridge metadata. Existing inputs that use `#[frb]` must migrate before building against the consolidated crate.
+- Log failed asynchronous Rust panic delivery when the Dart port is unavailable.
+
 ## 1.0.0
 
 - Establish the Calivene source baseline on Rust 1.88 and Edition 2024.

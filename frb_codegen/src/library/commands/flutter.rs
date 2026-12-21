@@ -2,7 +2,7 @@ use crate::command_run;
 use crate::commands::command_runner::call_shell;
 use crate::library::commands::command_runner::check_exit_code;
 use crate::library::commands::fvm::command_arg_maybe_fvm;
-use crate::misc::{FvmInstallMode, IntegrationBackend, Template};
+use crate::library::misc::{FvmInstallMode, IntegrationBackend, Template};
 use anyhow::ensure;
 use log::info;
 use std::path::Path;
@@ -207,7 +207,7 @@ mod tests {
         FlutterCreateTemplateArg, default_flutter_platforms, flutter_create_help_supports_platform,
         flutter_create_template_arg, platform_list_contains_ohos,
     };
-    use crate::misc::{IntegrationBackend, Template};
+    use crate::library::misc::{IntegrationBackend, Template};
 
     /// Detects OHOS regardless of surrounding whitespace.
     #[test]

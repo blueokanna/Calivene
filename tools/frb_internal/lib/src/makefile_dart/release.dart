@@ -52,27 +52,18 @@ Future<void> release() async {
 Future<void> releaseUpdateVersion() async {
   final versionInfo = computeVersionInfo();
 
-  simpleReplaceFile(
+  _updateVersionMarker(
     '${exec.pwd}Cargo.toml',
     '\nversion = "${versionInfo.oldVersion}"\n',
     '\nversion = "${versionInfo.newVersion}"\n',
   );
-  simpleReplaceFile(
-    '${exec.pwd}Cargo.toml',
-    ', version = "=${versionInfo.oldVersion}" }\n',
-    ', version = "=${versionInfo.newVersion}" }\n',
-    expectReplaceCount: 2,
-  );
-  simpleReplaceFile(
-    '${exec.pwd}frb_dart/pubspec.yaml',
-    '\nversion: ${versionInfo.oldVersion}\n',
-    '\nversion: ${versionInfo.newVersion}\n',
-  );
-  simpleReplaceFile(
-    '${exec.pwd}frb_hooks/pubspec.yaml',
-    '\nversion: ${versionInfo.oldVersion}\n',
-    '\nversion: ${versionInfo.newVersion}\n',
-  );
+  for (final package in kDartPublishedPackages) {
+    _updateVersionMarker(
+      '${exec.pwd}$package/pubspec.yaml',
+      '\nversion: ${versionInfo.oldVersion}\n',
+      '\nversion: ${versionInfo.newVersion}\n',
+    );
+  }
 }
 
 Future<void> releaseUpdateCode() async {
@@ -98,13 +89,11 @@ void _updateVersionInText() {
     FrbDartCodeVersionInfo.createCode(versionInfo.newVersion),
   );
 
-  for (final package in ['calivene', 'calivene_core', 'calivene_macros']) {
-    _updateVersionMarker(
-      releaseCargoLockTemplatePathForTesting(),
-      '[[package]]\nname = "$package"\nversion = "${versionInfo.oldVersion}"',
-      '[[package]]\nname = "$package"\nversion = "${versionInfo.newVersion}"',
-    );
-  }
+  _updateVersionMarker(
+    releaseCargoLockTemplatePathForTesting(),
+    '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.oldVersion}"',
+    '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.newVersion}"',
+  );
 
   final sourceDirs = {
     'frb_codegen/assets/integration_template',
@@ -156,7 +145,7 @@ void _updateVersionMarker(String path, String previous, String current) {
 }
 
 Future<void> releaseUpdateScoop() async {
-  final manifest = await exec('cd frb_codegen && ./contrib/scoop.json.sh');
+  final manifest = await exec('sh frb_codegen/contrib/scoop.json.sh');
   await File('${exec.pwd}frb_codegen/contrib/calivene_codegen.json')
       .writeAsString(manifest.stdout);
 }
@@ -206,10 +195,7 @@ String releaseCargoLockTemplatePathForTesting() =>
 
 Future<void> releasePublishAll() async {
   verifyReleaseSubmodules();
-  await exec('cd frb_codegen && cargo publish');
-  await exec('cd calivene_core && cargo publish');
-  await exec('cd frb_macros && cargo publish');
-  await exec('cd frb_rust && cargo publish');
+  await exec('cargo publish');
   for (final package in kDartPublishedPackages) {
     await exec(dartPublishCommand(package));
   }

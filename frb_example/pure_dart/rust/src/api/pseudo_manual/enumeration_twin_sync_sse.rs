@@ -3,7 +3,6 @@
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
 use crate::api::pseudo_manual::misc_example_twin_sync_sse::WeekdaysTwinSyncSse;
-use calivene::frb;
 use log::info;
 
 pub enum EnumSimpleTwinSyncSse {
@@ -11,8 +10,8 @@ pub enum EnumSimpleTwinSyncSse {
     B,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_enum_simple_twin_sync_sse(arg: EnumSimpleTwinSyncSse) -> EnumSimpleTwinSyncSse {
     arg
 }
@@ -23,8 +22,8 @@ pub enum EnumWithItemMixedTwinSyncSse {
     C { c_field: String },
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_enum_with_item_mixed_twin_sync_sse(
     arg: EnumWithItemMixedTwinSyncSse,
 ) -> EnumWithItemMixedTwinSyncSse {
@@ -36,8 +35,8 @@ pub enum EnumWithItemTupleTwinSyncSse {
     B(i32),
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_enum_with_item_tuple_twin_sync_sse(
     arg: EnumWithItemTupleTwinSyncSse,
 ) -> EnumWithItemTupleTwinSyncSse {
@@ -49,8 +48,8 @@ pub enum EnumWithItemStructTwinSyncSse {
     B { b_field: Vec<i32> },
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_enum_with_item_struct_twin_sync_sse(
     arg: EnumWithItemStructTwinSyncSse,
 ) -> EnumWithItemStructTwinSyncSse {
@@ -63,31 +62,34 @@ pub enum EnumWithDiscriminantTwinSyncSse {
     Fifty = 50,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_enum_with_discriminant_twin_sync_sse(
     arg: EnumWithDiscriminantTwinSyncSse,
 ) -> EnumWithDiscriminantTwinSyncSse {
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug)]
 pub struct NoteTwinSyncSse {
-    #[frb(default = "WeekdaysTwinSyncSse.Sunday")]
+    #[cfg_attr(
+        frb_expand,
+        allow(reason = r#"frb: default = "WeekdaysTwinSyncSse.Sunday""#)
+    )]
     pub day: Box<WeekdaysTwinSyncSse>,
     pub body: String,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn print_note_twin_sync_sse(note: NoteTwinSyncSse) -> Vec<u8> {
     info!("{:#?}", note);
     vec![1, 2, 3]
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_return_enum_twin_sync_sse(input: String) -> Option<WeekdaysTwinSyncSse> {
     match input.as_str() {
         "Monday" => Some(WeekdaysTwinSyncSse::Monday),
@@ -101,8 +103,8 @@ pub fn handle_return_enum_twin_sync_sse(input: String) -> Option<WeekdaysTwinSyn
     }
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_enum_parameter_twin_sync_sse(weekday: WeekdaysTwinSyncSse) -> WeekdaysTwinSyncSse {
     info!("The weekday is {:?}", weekday);
     weekday
@@ -126,8 +128,8 @@ pub enum MeasureTwinSyncSse {
     Distance(Box<DistanceTwinSyncSse>),
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn multiply_by_ten_twin_sync_sse(measure: MeasureTwinSyncSse) -> Option<MeasureTwinSyncSse> {
     match measure {
         MeasureTwinSyncSse::Speed(b) => match *b {
@@ -145,35 +147,45 @@ pub fn multiply_by_ten_twin_sync_sse(measure: MeasureTwinSyncSse) -> Option<Meas
     }
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinSyncSse {
     /// Comment on variant
     Empty,
-    #[frb(unimpl_variant_attr)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[frb(default = -1)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
     },
     Nested(
         i32,
-        #[frb(default = "KitchenSinkTwinSyncSse.empty()")] Box<KitchenSinkTwinSyncSse>,
+        #[cfg_attr(
+            frb_expand,
+            allow(reason = r#"frb: default = "KitchenSinkTwinSyncSse.empty()""#)
+        )]
+        Box<KitchenSinkTwinSyncSse>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[frb(default = -1)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
-    Enums(#[frb(default = "WeekdaysTwinSyncSse.Sunday")] WeekdaysTwinSyncSse),
+    Enums(
+        #[cfg_attr(
+            frb_expand,
+            allow(reason = r#"frb: default = "WeekdaysTwinSyncSse.Sunday""#)
+        )]
+        WeekdaysTwinSyncSse,
+    ),
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_enum_struct_twin_sync_sse(val: KitchenSinkTwinSyncSse) -> KitchenSinkTwinSyncSse {
     use KitchenSinkTwinSyncSse::*;
     use WeekdaysTwinSyncSse::*;

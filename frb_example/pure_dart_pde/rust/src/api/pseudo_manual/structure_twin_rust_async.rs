@@ -4,8 +4,6 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-use calivene::frb;
-
 pub struct StructWithZeroFieldTwinRustAsync {}
 
 pub async fn func_struct_with_zero_field_twin_rust_async(
@@ -51,9 +49,9 @@ pub async fn func_tuple_struct_with_two_field_twin_rust_async(
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 pub struct StructWithFieldRenameTwinRustAsync {
-    #[frb(name = "renamed_field")]
+    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
     pub class: i32,
 }
 

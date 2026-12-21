@@ -1,14 +1,11 @@
 use crate::codegen::ConfigDumpContent;
+use calivene::{IntegrationBackend, Template, codegen::RustOpaqueCodecMode};
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use lib_calivene_codegen::{
-    codegen::RustOpaqueCodecMode,
-    misc::{IntegrationBackend, Template},
-};
 use std::path::PathBuf;
 
 // The name `Cli`, `Commands` come from https://docs.rs/clap/latest/clap/_derive/_tutorial/chapter_0/index.html
 #[derive(Debug, Parser)]
-#[command(author, version, about, long_about = None)]
+#[command(name = "calivene_codegen", author, version, about, long_about = None)]
 pub(crate) struct Cli {
     /// Show debug messages and stream child command output.
     #[arg(short, long)]

@@ -40,7 +40,7 @@ cargo build --release --manifest-path rust/Cargo.toml --features internal_featur
 
 ```sh
 dart pub get
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 重新运行测试。如果 PDE 包的 API 也有变化，请单独更新 [PDE 绑定](../pure_dart_pde/README.zh-CN.md)。[lib/src/rust](lib/src/rust)、[rust/src/frb_generated.rs](rust/src/frb_generated.rs) 和 [frb_generated.h](frb_generated.h) 由生成器维护。

@@ -89,7 +89,7 @@ SHELL ["/bin/bash", "-c"]
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain ${RUST_VERSION} && \
     export PATH="$HOME/.cargo/bin:$PATH" && \
     rustup component add rustfmt clippy llvm-tools-preview && \
-    rustup target add wasm32-unknown-unknown && \
+    rustup target add wasm32-unknown-unknown thumbv6m-none-eabi && \
     rustup toolchain install "nightly-${RUST_NIGHTLY_VERSION}" && \
     rustup component add rust-src llvm-tools-preview --toolchain "nightly-${RUST_NIGHTLY_VERSION}" && \
     rustup target add wasm32-unknown-unknown --toolchain "nightly-${RUST_NIGHTLY_VERSION}"
@@ -148,6 +148,7 @@ RUN flutter --version && \
     cargo --version && \
     rustup toolchain list | grep "nightly-${RUST_NIGHTLY_VERSION}" && \
     rustup target list --installed | grep wasm32-unknown-unknown && \
+    rustup target list --installed | grep thumbv6m-none-eabi && \
     rustup target list --toolchain "nightly-${RUST_NIGHTLY_VERSION}" --installed | grep wasm32-unknown-unknown && \
     rustup component list --installed | grep llvm-tools && \
     rustup component list --toolchain "nightly-${RUST_NIGHTLY_VERSION}" --installed | grep rust-src && \

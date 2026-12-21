@@ -1,29 +1,31 @@
-use calivene::frb;
+#[cfg(frb_expand)]
 use web_audio_api::worklet::AudioWorkletNode;
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl AudioWorkletNode {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn port() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn set_onprocessorerror() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn disconnect_dest() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn disconnect_dest_from_output() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn disconnect_dest_from_output_to_input() {}
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 pub trait AudioWorkletProcessor {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     fn constructor();
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     fn onmessage();
 }

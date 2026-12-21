@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-`calivene_core` provides the payload codecs and time conversions shared by Calivene runtimes. It builds with `no_std` and `alloc` on Rust 1.88 or later. Owned fields, escaped JSON strings and temporary encoder storage can require an allocator.
+`calivene::wire` provides payload codecs and time conversions. With default features disabled, `calivene::wire`, `calivene::nextjson`, and `calivene::tzcraft` are available with `no_std` and `alloc` on Rust 1.88 or later. Owned fields, escaped JSON strings and temporary encoder storage can require an allocator.
 
 ## Payload limits
 
@@ -19,6 +19,6 @@
 Run from the workspace root with the target installed.
 
 ```sh
-cargo +1.88.0 test --locked -p calivene_core
-cargo +1.88.0 check --locked -p calivene_core --target thumbv6m-none-eabi
+cargo test --locked --no-default-features --lib
+cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
 ```

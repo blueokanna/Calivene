@@ -6,12 +6,12 @@ use crate::auxiliary::sample_types::MySize;
 use log::info;
 
 #[allow(clippy::unused_unit)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_return_unit_twin_sync_sse() -> () {}
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_list_of_struct_twin_sync_sse(mut l: Vec<MySize>) -> Vec<MySize> {
     info!("handle_list_of_struct({:?})", &l);
     let mut ans = l.clone();
@@ -19,8 +19,8 @@ pub fn handle_list_of_struct_twin_sync_sse(mut l: Vec<MySize>) -> Vec<MySize> {
     ans
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_string_list_twin_sync_sse(names: Vec<String>) -> Vec<String> {
     for name in &names {
         info!("Hello, {}", name);
@@ -31,8 +31,8 @@ pub fn handle_string_list_twin_sync_sse(names: Vec<String>) -> Vec<String> {
 #[derive(Debug, Clone)]
 pub struct EmptyTwinSyncSse {}
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn empty_struct_twin_sync_sse(empty: EmptyTwinSyncSse) -> EmptyTwinSyncSse {
     empty
 }

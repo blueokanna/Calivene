@@ -2,7 +2,7 @@
 
 [English](README.md) · [示例目录](../README.zh-CN.md)
 
-[Rust 模型](src/app.rs) 在 `RustState` 中保存待办事项、下一个 ID、输入内容和当前筛选条件。[Flutter 界面](ui/lib/main.dart) 通过 `SyncTextField` 同步输入框，显示 `filteredItems()` 返回的列表。`add`、`toggle` 和 `remove` 位于标有 `#[frb(ui_mutation)]` 的实现块中。列表保存在内存中，状态销毁后不会保留。
+[Rust 模型](src/app.rs) 在 `RustState` 中保存待办事项、下一个 ID、输入内容和当前筛选条件。[Flutter 界面](ui/lib/main.dart) 通过 `SyncTextField` 同步输入框，显示 `filteredItems()` 返回的列表。`add`、`toggle` 和 `remove` 位于标有 `frb: ui_mutation` 的实现块中。列表保存在内存中，状态销毁后不会保留。
 
 ## 运行与界面验证
 

@@ -4,14 +4,14 @@
 
 use crate::auxiliary::sample_types::{EnumAlias, Id, MyStruct, StructAlias, UserIdAlias};
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_type_alias_id_twin_sync_sse(input: Id) -> Id {
     input
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_type_nest_alias_id_twin_sync_sse(input: UserIdAlias) -> Id {
     input
 }
@@ -23,8 +23,8 @@ pub struct TestModelTwinSyncSse {
     pub alias_struct: MyStruct,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_type_alias_model_twin_sync_sse(input: Id) -> TestModelTwinSyncSse {
     TestModelTwinSyncSse {
         id: input,
@@ -43,43 +43,43 @@ pub enum GenericAliasErrorTwinSyncSse {
 
 pub type AppResultTwinSyncSse<T> = std::result::Result<T, GenericAliasErrorTwinSyncSse>;
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_result_alias_ok_twin_sync_sse() -> AppResultTwinSyncSse<i32> {
     Ok(42)
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_result_alias_err_twin_sync_sse() -> AppResultTwinSyncSse<i32> {
     Err(GenericAliasErrorTwinSyncSse::Deliberate)
 }
 
 pub type ChainedAppResultTwinSyncSse<T> = AppResultTwinSyncSse<T>;
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_result_alias_chained_ok_twin_sync_sse() -> ChainedAppResultTwinSyncSse<i32> {
     Ok(43)
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_result_alias_chained_err_twin_sync_sse() -> ChainedAppResultTwinSyncSse<i32> {
     Err(GenericAliasErrorTwinSyncSse::Deliberate)
 }
 
 pub type FlexibleResultTwinSyncSse<T, E> = std::result::Result<T, E>;
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_result_alias_two_params_ok_twin_sync_sse(
 ) -> FlexibleResultTwinSyncSse<i32, GenericAliasErrorTwinSyncSse> {
     Ok(44)
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_result_alias_two_params_err_twin_sync_sse(
 ) -> FlexibleResultTwinSyncSse<i32, GenericAliasErrorTwinSyncSse> {
     Err(GenericAliasErrorTwinSyncSse::Deliberate)
@@ -87,8 +87,8 @@ pub fn generic_result_alias_two_params_err_twin_sync_sse(
 
 pub type OptionalAliasTwinSyncSse<T> = Option<T>;
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_option_alias_return_twin_sync_sse(input: i32) -> OptionalAliasTwinSyncSse<i32> {
     if input >= 0 {
         Some(input)
@@ -97,8 +97,8 @@ pub fn generic_option_alias_return_twin_sync_sse(input: i32) -> OptionalAliasTwi
     }
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn generic_option_alias_arg_twin_sync_sse(input: OptionalAliasTwinSyncSse<i32>) -> i32 {
     input.unwrap_or(-1)
 }

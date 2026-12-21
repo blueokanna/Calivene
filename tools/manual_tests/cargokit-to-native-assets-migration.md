@@ -56,7 +56,7 @@ git submodule update --init --recursive
    .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- bash -lc '
    set -euxo pipefail
    rm -rf /root/frb_manual_test_cargokit_migration
-   cargo run --manifest-path frb_codegen/Cargo.toml -- create /root/frb_manual_test_cargokit_migration --platforms linux --skip-fvm-install
+   cargo run --locked --no-default-features --features codegen --bin calivene_codegen -- create /root/frb_manual_test_cargokit_migration --platforms linux --skip-fvm-install
    test -d /root/frb_manual_test_cargokit_migration/rust_builder/cargokit
    '
    ```
@@ -67,7 +67,7 @@ git submodule update --init --recursive
    .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- bash -lc '
    set -euxo pipefail
    cd /root/frb_manual_test_cargokit_migration
-   cargo run --manifest-path "$OLDPWD/frb_codegen/Cargo.toml" -- integrate --integration-backend native-assets --platforms linux --skip-fvm-install
+   cargo run --manifest-path "$OLDPWD/Cargo.toml" --locked --no-default-features --features codegen --bin calivene_codegen -- integrate --integration-backend native-assets --platforms linux --skip-fvm-install
    flutter pub remove rust_lib_frb_manual_test_cargokit_migration
    rm -rf rust_builder
    perl -0pi -e "s/analyzer:\n  exclude:\n    - rust_builder\/cargokit\/\*\*\n\n//" analysis_options.yaml
@@ -86,7 +86,7 @@ git submodule update --init --recursive
    set -euxo pipefail
    cd /root/frb_manual_test_cargokit_migration
    flutter pub get
-   cargo run --manifest-path "$OLDPWD/frb_codegen/Cargo.toml" -- generate
+   cargo run --manifest-path "$OLDPWD/Cargo.toml" --locked --no-default-features --features codegen --bin calivene_codegen -- generate
    xvfb-run -a flutter test integration_test/simple_test.dart -d linux
    '
    ```

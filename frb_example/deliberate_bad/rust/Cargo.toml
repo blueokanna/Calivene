@@ -14,7 +14,7 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow = { version = "1.0.105", features = ["backtrace"] }
-calivene = { path = "../../../frb_rust" }
+calivene = { path = "../../.." }
 log = "0.4.35"
 
 [lints.rust]

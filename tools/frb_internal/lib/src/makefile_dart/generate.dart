@@ -218,7 +218,7 @@ Future<void> generateInternalRust(GenerateConfig config) async {
 
     await executeFrbCodegen(
       'internal-generate',
-      relativePwd: 'frb_codegen',
+      relativePwd: kRustRootPackage,
       coverage: config.coverage,
       coverageName: 'GenerateInternalRust',
       // cbindgen expands macros with rustc -Zunpretty=expanded.
@@ -238,7 +238,7 @@ Future<void> generateInternalBookHelp(GenerateConfig config) async {
     ]) {
       final resp = await executeFrbCodegen(
         '$cmd $extraArgs --help',
-        relativePwd: 'frb_codegen',
+        relativePwd: kRustRootPackage,
         coverage: config.coverage,
         coverageName: 'GenerateInternalBookHelp',
         extraEnv: {'RUST_LOG': 'error'},
@@ -595,8 +595,12 @@ Future<RunCommandOutput> executeFrbCodegen(
   } else {
     final outputCodecovPath = '${getCoverageDir(coverageName)}/codecov.json';
     final toolchainPrefix = toolchain == null ? '' : '+$toolchain ';
+    final run = coverage
+        ? 'llvm-cov run --codecov --output-path "$outputCodecovPath"'
+        : 'run';
     final ans = await exec(
-      'cargo $toolchainPrefix${coverage ? "llvm-cov run --codecov --output-path $outputCodecovPath" : "run"} --manifest-path ${exec.pwd}frb_codegen/Cargo.toml -- $cmd',
+      'cargo $toolchainPrefix$run --manifest-path "${exec.pwd}Cargo.toml" '
+      '$kCodegenCargoFlags -- $cmd',
       relativePwd: relativePwd,
       extraEnv: {'RUST_BACKTRACE': '1', ...?extraEnv},
     );

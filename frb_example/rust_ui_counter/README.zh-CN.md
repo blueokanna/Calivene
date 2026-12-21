@@ -2,7 +2,7 @@
 
 [English](README.md) · [示例目录](../README.zh-CN.md)
 
-[Rust 模型](src/app.rs) 用 `#[frb(ui_state)]` 标记 `RustState`，构造时将 `count` 设为 `100`。[Flutter 界面](ui/lib/main.dart) 读取 `state.count`，并将 **+1** 按钮直接绑定到 `state.increment`。`increment` 上的 `#[frb(ui_mutation)]` 让生成的适配层在状态变化后通知 Flutter 更新界面。
+[Rust 模型](src/app.rs) 用 `frb: ui_state` 元数据标记 `RustState`，并定义 `base_state` 字段和 `set_base_state` 方法。构造时将 `count` 设为 `100`。[Flutter 界面](ui/lib/main.dart) 读取 `state.count`，并将 **+1** 按钮直接绑定到 `state.increment`。`increment` 上的 `frb: ui_mutation` 让生成的适配层在状态变化后通知 Flutter 更新界面。
 
 ## HarmonyOS
 

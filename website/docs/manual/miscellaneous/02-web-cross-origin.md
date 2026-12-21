@@ -75,7 +75,7 @@ most browsers will ignore cross-origin headers for security reasons.
 The main idea is to restrict ourselves to only use the main thread and never use other threads,
 which will stop the need for shared buffers, thus removing the need of cross-origin headers.
 
-To achieve this, simply configure `default_dart_async: false` (which makes every `pub fn` automatically `#[frb(sync)] pub fn`), and then use `pub fn / pub async fn` as usual.
+To achieve this, simply configure `default_dart_async: false` (which generates synchronous Dart bindings for ordinary `pub fn` functions by default), and then use `pub fn / pub async fn` as usual.
 
 Note that Rust's async system, such as `pub async fn` and [async spawns](../../guides/cross-platform/async), still works well here, because it runs on the main thread by default on the Web platform (though it is multi-threaded on native platforms).
 

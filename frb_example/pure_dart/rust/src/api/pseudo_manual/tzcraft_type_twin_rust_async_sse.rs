@@ -4,7 +4,7 @@
 
 use calivene::tzcraft;
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn datetime_utc_twin_rust_async_sse(d: tzcraft::Ticks) -> tzcraft::Ticks {
     let civil = d.to_civil_utc().unwrap();
     assert_sample_date(civil.date());
@@ -12,18 +12,18 @@ pub async fn datetime_utc_twin_rust_async_sse(d: tzcraft::Ticks) -> tzcraft::Tic
     d
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn datetime_local_twin_rust_async_sse(d: tzcraft::Ticks) -> tzcraft::Ticks {
     d
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn naivedate_twin_rust_async_sse(d: tzcraft::Date) -> tzcraft::Date {
     assert_sample_date(d);
     d
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn naivedatetime_twin_rust_async_sse(
     d: tzcraft::CivilDateTime,
 ) -> tzcraft::CivilDateTime {
@@ -32,7 +32,7 @@ pub async fn naivedatetime_twin_rust_async_sse(
     d
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn optional_empty_datetime_utc_twin_rust_async_sse(
     d: Option<tzcraft::Ticks>,
 ) -> Option<tzcraft::Ticks> {
@@ -40,13 +40,13 @@ pub async fn optional_empty_datetime_utc_twin_rust_async_sse(
     d
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn duration_twin_rust_async_sse(d: tzcraft::Duration) -> tzcraft::Duration {
     assert_eq!(d.num_hours().unwrap(), 4);
     d
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_timestamps_twin_rust_async_sse(
     timestamps: Vec<tzcraft::CivilDateTime>,
     epoch: tzcraft::CivilDateTime,
@@ -58,7 +58,7 @@ pub async fn handle_timestamps_twin_rust_async_sse(
         .collect()
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_durations_twin_rust_async_sse(
     durations: Vec<tzcraft::Duration>,
     since: tzcraft::Ticks,
@@ -76,12 +76,12 @@ pub struct TestTzcraftTwinRustAsyncSse {
     pub du: Option<tzcraft::Duration>,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn test_tzcraft_twin_rust_async_sse() -> TestTzcraftTwinRustAsyncSse {
     test_time(1631297333, 1631297333)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn test_precise_tzcraft_twin_rust_async_sse() -> TestTzcraftTwinRustAsyncSse {
     test_time(1014466435, -5362715015)
 }
@@ -94,7 +94,7 @@ pub struct FeatureTzcraftTwinRustAsyncSse {
     pub naive_date_time: tzcraft::CivilDateTime,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn how_long_does_it_take_twin_rust_async_sse(
     mine: FeatureTzcraftTwinRustAsyncSse,
 ) -> anyhow::Result<tzcraft::Duration> {

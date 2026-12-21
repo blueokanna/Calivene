@@ -10,7 +10,7 @@ publish = false
 crate-type = ["rlib"]
 
 [dependencies]
-calivene = { path = "../../../frb_rust" }
+calivene = { path = "../../.." }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

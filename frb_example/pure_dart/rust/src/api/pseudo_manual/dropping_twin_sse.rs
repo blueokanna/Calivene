@@ -5,7 +5,6 @@
 #![allow(clippy::new_without_default)]
 
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::atomic::{AtomicI32, Ordering};
 
@@ -13,7 +12,7 @@ lazy_static! {
     pub(crate) static ref DROP_COUNT: AtomicI32 = AtomicI32::new(0);
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct DroppableTwinSse {
     sink: Option<StreamSink<i32, calivene::SseCodec>>,
 }
@@ -25,21 +24,21 @@ impl Drop for DroppableTwinSse {
 }
 
 impl DroppableTwinSse {
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn new_twin_sse() -> DroppableTwinSse {
         Self { sink: None }
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn simple_method_twin_sse(&self) {}
 
     // #1723
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn create_stream_twin_sse(&mut self, sink: StreamSink<i32, calivene::SseCodec>) {
         self.sink = Some(sink);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn get_drop_count_twin_sse() -> i32 {
         DROP_COUNT.load(Ordering::SeqCst)
     }

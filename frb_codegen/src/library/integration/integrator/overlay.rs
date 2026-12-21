@@ -1,6 +1,6 @@
 use super::IntegrateConfig;
 use crate::integration::utils::{overlay_dir, replace_file_content};
-use crate::misc::{IntegrationBackend, Template};
+use crate::library::misc::{IntegrationBackend, Template};
 use crate::utils::dart_repository::decode_project_yaml;
 use anyhow::{Context, Result};
 use include_dir::{Dir, include_dir};
@@ -154,7 +154,7 @@ pub(super) fn compute_replacements<'a>(
     replacements.insert("REPLACE_ME_FRB_VERSION", env!("CARGO_PKG_VERSION"));
 
     let rust_frb_dependency = if config.enable_local_dependency {
-        r#"{ path = "../../../frb_rust" }"#
+        r#"{ path = "../../.." }"#
     } else {
         concat!(r#""="#, env!("CARGO_PKG_VERSION"), r#"""#)
     };
@@ -304,14 +304,9 @@ fn filter_file(
         }
     }
 
-    if !enable_integration_test
+    !(!enable_integration_test
         && (path.iter().contains(&OsStr::new("integration_test"))
-            || path.iter().contains(&OsStr::new("test_driver")))
-    {
-        return false;
-    }
-
-    true
+            || path.iter().contains(&OsStr::new("test_driver"))))
 }
 
 fn compute_cargokit_comments(path: &Path) -> Option<String> {
@@ -357,17 +352,19 @@ struct TemplateDirs;
 
 impl TemplateDirs {
     const SHARED_SHARED: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/shared/shared");
+        include_dir!("$CARGO_MANIFEST_DIR/frb_codegen/assets/integration_template/shared/shared");
     const SHARED_APP: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/shared/app");
+        include_dir!("$CARGO_MANIFEST_DIR/frb_codegen/assets/integration_template/shared/app");
     const SHARED_PLUGIN: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/shared/plugin");
+        include_dir!("$CARGO_MANIFEST_DIR/frb_codegen/assets/integration_template/shared/plugin");
     const CARGOKIT_APP: Dir<'static> = include_dir!("$OUT_DIR/cargokit/app");
     const CARGOKIT_PLUGIN: Dir<'static> = include_dir!("$OUT_DIR/cargokit/plugin");
-    const NATIVE_ASSETS_SHARED: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/native_assets/shared");
-    const NATIVE_ASSETS_PLUGIN: Dir<'static> =
-        include_dir!("$CARGO_MANIFEST_DIR/assets/integration_template/native_assets/plugin");
+    const NATIVE_ASSETS_SHARED: Dir<'static> = include_dir!(
+        "$CARGO_MANIFEST_DIR/frb_codegen/assets/integration_template/native_assets/shared"
+    );
+    const NATIVE_ASSETS_PLUGIN: Dir<'static> = include_dir!(
+        "$CARGO_MANIFEST_DIR/frb_codegen/assets/integration_template/native_assets/plugin"
+    );
 }
 
 #[cfg(test)]
@@ -378,7 +375,7 @@ mod tests {
         modify_file,
     };
     use crate::integration::integrator::IntegrateConfig;
-    use crate::misc::{FvmInstallMode, IntegrationBackend, Template};
+    use crate::library::misc::{FvmInstallMode, IntegrationBackend, Template};
     use std::collections::HashMap;
     use std::path::{Path, PathBuf};
 
@@ -462,7 +459,7 @@ mod tests {
         let local = compute_replacements(&local_config, "dart_package", "rust_crate", true);
         assert_eq!(
             local["REPLACE_ME_RUST_FRB_DEPENDENCY"],
-            r#"{ path = "../../../frb_rust" }"#
+            r#"{ path = "../../.." }"#
         );
         assert_eq!(
             local["REPLACE_ME_OHOS_PLUGIN_PLATFORM_TEXT"],

@@ -9,7 +9,7 @@ resolver = "3"
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
-calivene = { path = "../../../frb_rust" }
+calivene = { path = "../../.." }
 web-audio-api = { version = "1.8.0", default-features = false }
 extend = "1.2.0"
 anyhow = "1.0.105"

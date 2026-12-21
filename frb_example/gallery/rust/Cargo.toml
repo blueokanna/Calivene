@@ -9,7 +9,7 @@ resolver = "3"
 crate-type = ["cdylib", "staticlib"]
 
 [dependencies]
-calivene = { path = "../../../frb_rust" }
+calivene = { path = "../../.." }
 anyhow = { version = "1.0.105", features = ["backtrace"] }
 num-complex = "0.4.6"
 png = "0.18.1"

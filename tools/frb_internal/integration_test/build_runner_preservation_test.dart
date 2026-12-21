@@ -99,9 +99,10 @@ class _Fixture {
   Future<void> _buildCodegen() => _run('cargo', [
     'build',
     '--manifest-path',
-    '$_repoRoot/frb_codegen/Cargo.toml',
-    '--package',
-    'calivene_codegen',
+    '$_repoRoot/Cargo.toml',
+    '--no-default-features',
+    '--features',
+    'codegen',
     '--bin',
     'calivene_codegen',
   ], workingDirectory: _repoRoot);

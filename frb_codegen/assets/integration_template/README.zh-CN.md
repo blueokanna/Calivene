@@ -22,13 +22,13 @@
 准备 Rust 1.88 或更高版本和 Cargo，在仓库根目录运行覆盖四种模板与后端组合的测试。
 
 ```sh
-cargo test --locked -p calivene_codegen --lib execute_overlay_templates_selects_each_backend_template_directory
+cargo test --workspace --all-features --lib --locked execute_overlay_templates_selects_each_backend_template_directory
 ```
 
 如需检查完整生成的包，请使用支持 `package_ffi` 的 Flutter SDK、rustup 和目标平台的原生工具链。以下命令从仓库根目录开始执行，要求 `frb_example/sample_package` 路径尚未被占用。
 
 ```sh
-cargo install --path frb_codegen --locked
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 cd frb_example
 calivene_codegen create sample_package --local --template plugin --integration-backend native-assets
 cd sample_package/example

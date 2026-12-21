@@ -1,9 +1,8 @@
-use calivene::frb;
 use delegate_attr::delegate;
 use std::sync::Mutex;
 
 // TODO: Dart rename `MyMediaElement` -> `MediaElement`
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct MyMediaElement(pub(crate) Mutex<web_audio_api::MediaElement>);
 
 #[delegate(self.0.lock().unwrap())]
@@ -28,7 +27,7 @@ impl MyMediaElement {
 }
 
 impl MyMediaElement {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new(file: String) -> anyhow::Result<MyMediaElement> {
         Ok(MyMediaElement(Mutex::new(
             web_audio_api::MediaElement::new(file).map_err(|err| anyhow::anyhow!("{:?}", err))?,

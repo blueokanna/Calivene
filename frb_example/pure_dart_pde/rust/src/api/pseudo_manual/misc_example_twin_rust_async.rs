@@ -5,7 +5,6 @@
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
 use crate::auxiliary::sample_types::MySize;
-use calivene::frb;
 use log::info;
 
 #[derive(Debug, Clone)]
@@ -110,7 +109,7 @@ pub async fn test_struct_with_enum_twin_rust_async(
 }
 
 pub async fn handle_string_twin_rust_async(s: String) -> String {
-    info!("handle_string({})", &s);
+    info!("handle_string({})", s);
     let s2 = s.clone();
     s + &s2
 }
@@ -126,14 +125,14 @@ pub async fn handle_vec_u8_twin_rust_async(v: Vec<u8>) -> Vec<u8> {
 }
 
 pub async fn handle_struct_twin_rust_async(arg: MySize, boxed: Box<MySize>) -> MySize {
-    info!("handle_struct({:?}, {:?})", &arg, &boxed);
+    info!("handle_struct({:?}, {:?})", arg, boxed);
     MySize {
         width: arg.width + boxed.width,
         height: arg.height + boxed.height,
     }
 }
 
-#[frb(dart_metadata = ("freezed"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
 #[derive(Debug, Clone)]
 pub struct MySizeFreezedTwinRustAsync {
     pub width: i32,
@@ -141,7 +140,7 @@ pub struct MySizeFreezedTwinRustAsync {
 }
 
 // TODO move it to a non-auto-generated test
-// #[frb(sync)]
+// #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 // pub async fn handle_struct_sync_freezed_twin_rust_async(
 //     arg: MySizeFreezedTwinRustAsync,
 //     boxed: Box<MySizeFreezedTwinRustAsync>,
@@ -157,7 +156,7 @@ pub struct MySizeFreezedTwinRustAsync {
 #[allow(dead_code)]
 pub(super) fn visibility_restricted_func_twin_rust_async() {}
 
-#[frb(positional)]
+#[cfg_attr(frb_expand, allow(reason = "frb: positional"))]
 pub async fn positional_arguments_twin_rust_async(a: i32, b: i32) -> i32 {
     a + b
 }

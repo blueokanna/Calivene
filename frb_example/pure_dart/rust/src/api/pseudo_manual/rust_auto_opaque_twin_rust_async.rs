@@ -7,17 +7,16 @@
 #[allow(unused_imports)]
 use crate::frb_generated::RustAutoOpaque;
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub struct NonCloneSimpleTwinRustAsync {
     inner: i32,
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub enum NonCloneSimpleEnumTwinRustAsync {
     Apple,
@@ -120,7 +119,7 @@ pub async fn rust_auto_opaque_callable_return_twin_rust_async(
 //     fn func_hello(&self) -> &str;
 // }
 //
-// #[frb(opaque)]
+// #[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 // pub struct HelloOneStructTwinRustAsync {
 //     inner: String,
 // }
@@ -234,7 +233,7 @@ impl NonCloneSimpleTwinRustAsync {
         Self { inner: 42 }
     }
 
-    #[frb(getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
     pub async fn instance_method_getter_twin_rust_async(&self) -> i32 {
         self.inner
     }
@@ -242,7 +241,7 @@ impl NonCloneSimpleTwinRustAsync {
 
 // ================ struct with both encodable and opaque fields ===================
 
-#[frb(non_opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
 pub struct StructWithGoodAndOpaqueFieldTwinRustAsync {
     pub good: String,
     pub opaque: NonCloneSimpleTwinRustAsync,
@@ -269,7 +268,7 @@ pub async fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_
 
 // ================ enum with both encodable and opaque fields ===================
 
-#[frb(non_opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
 pub enum EnumWithGoodAndOpaqueTwinRustAsync {
     Good(String),
     Opaque(NonCloneSimpleTwinRustAsync),
@@ -404,10 +403,10 @@ pub async fn rust_auto_opaque_sleep_twin_rust_async(
 
 // #1577 - this should generate valid Dart code without name collisions
 #[allow(dead_code)]
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct OpaqueOneTwinRustAsync(PathBuf);
 #[allow(dead_code)]
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct OpaqueTwoTwinRustAsync(PathBuf);
 
 pub async fn rust_auto_opaque_return_opaque_one_and_two_twin_rust_async(

@@ -9,7 +9,6 @@ pub use crate::auxiliary::sample_types::{HideDataRaw, NonCloneDataRaw};
 #[allow(unused_imports)]
 use crate::frb_generated::RustOpaque;
 use anyhow::Result;
-use calivene::frb;
 
 #[allow(dead_code)]
 pub struct HideDataAnotherTwinSse(HideDataRaw);
@@ -19,37 +18,37 @@ pub struct HideDataAnotherTwinSse(HideDataRaw);
 /// FrbOpaqueSyncReturn must should be without wrapper like Option<> Vec<> etc.
 pub struct FrbOpaqueSyncReturnTwinSse;
 
-#[frb(sync)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn sync_option_rust_opaque_twin_sse() -> Result<Option<RustOpaque<HideDataAnotherTwinSse>>> {
     Ok(Some(RustOpaque::new(HideDataAnotherTwinSse(
         HideDataRaw::new(),
     ))))
 }
 
-#[frb(sync)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn sync_create_opaque_twin_sse() -> RustOpaque<HideDataAnotherTwinSse> {
     RustOpaque::new(HideDataAnotherTwinSse(HideDataRaw::new()))
 }
 
-#[frb(sync)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn sync_create_non_clone_twin_sse() -> RustOpaque<NonCloneDataTwinSse> {
     RustOpaque::new(NonCloneDataTwinSse(NonCloneDataRaw::new()))
 }
 
 // OpaqueSyncStruct does not implement Send trait.
 //
-// #[calivene::frb(serialize)] pub fn run_opaque_twin_sse(opaque: Opaque<OpaqueSyncStruct>) -> String {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn run_opaque_twin_sse(opaque: Opaque<OpaqueSyncStruct>) -> String {
 //     data.0.hide_data()
 // }
 
 /// Structure for testing the sync-mode RustOpaque code generator.
 /// FrbOpaqueSyncReturn must be only return type.
 /// FrbOpaqueSyncReturn must be without wrapper like Option<> Vec<> etc.
-#[frb(sync)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn frb_sync_generator_test_twin_sse() -> RustOpaque<FrbOpaqueSyncReturnTwinSse> {
     RustOpaque::new(FrbOpaqueSyncReturnTwinSse)
 }

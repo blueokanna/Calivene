@@ -1,13 +1,18 @@
 // NOTE: Multi-file is supported (e.g. put in submodules of crate::app, or configure frb input mod)
 
-use calivene::frb;
-
-#[frb(ui_state)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ui_state"))]
 pub struct RustState {
     items: Vec<Item>,
     pub input_text: String,
     pub filter: Filter,
     next_id: i32,
+    pub(crate) base_state: crate::frb_generated::BaseRustState,
+}
+
+impl RustState {
+    pub fn set_base_state(&mut self, base_state: crate::frb_generated::BaseRustState) {
+        self.base_state = base_state;
+    }
 }
 
 #[derive(Clone)]
@@ -24,7 +29,7 @@ pub enum Filter {
     Completed,
 }
 
-#[frb(ui_mutation)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ui_mutation"))]
 impl RustState {
     pub fn add(&mut self) {
         let id = self.next_id;

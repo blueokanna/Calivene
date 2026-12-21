@@ -3,7 +3,6 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["rustAsync", "rustAsync sse"]}
 
 // use crate::frb_generated::SimpleTraitForDynTwinNormalImplementor;
-use calivene::frb;
 
 pub trait SimpleTraitTwinNormal {
     fn simple_trait_fn_twin_normal(value: i32) -> Self;
@@ -15,7 +14,7 @@ pub trait SimpleTraitTwinNormal {
     fn simple_trait_fn_receiver_borrow_twin_normal(&self) -> i32;
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StructOneWithTraitTwinNormal {
     pub one: i32,
 }
@@ -30,7 +29,7 @@ impl SimpleTraitTwinNormal for StructOneWithTraitTwinNormal {
     }
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StructTwoWithTraitTwinNormal {
     pub two: i32,
 }
@@ -52,7 +51,7 @@ pub trait MyTraitWithSelfTwinNormal {
     fn method_with_good_self_twin_normal(&self) -> Self;
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct MyImplTraitWithSelfTwinNormal;
 
 impl MyTraitWithSelfTwinNormal for MyImplTraitWithSelfTwinNormal {

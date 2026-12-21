@@ -34,7 +34,7 @@ Run this after changing tool detection or auto-install logic for `cargo-expand`,
 
 ```bash
 git submodule update --init --recursive
-cargo build --manifest-path frb_codegen/Cargo.toml
+cargo build --locked --no-default-features --features codegen --bin calivene_codegen
 (cd frb_example/dart_minimal && dart pub get)
 ```
 
@@ -67,7 +67,7 @@ Run all commands from the repository root.
 2. Run `generate` with the flag.
 
    ```bash
-   (cd frb_example/dart_minimal && cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate --skip-tool-install); echo "exit=$?"
+   (cd frb_example/dart_minimal && cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate --skip-tool-install); echo "exit=$?"
    ```
 
 3. Confirm that `generate` did not install `cargo-expand`.
@@ -80,7 +80,7 @@ Run all commands from the repository root.
 4. Run `build-web` with the flag.
 
    ```bash
-   (cd frb_example/dart_minimal && cargo run --manifest-path ../../frb_codegen/Cargo.toml -- build-web --skip-tool-install); echo "exit=$?"
+   (cd frb_example/dart_minimal && cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- build-web --skip-tool-install); echo "exit=$?"
    ```
 
 5. Confirm that `build-web` did not install `wasm-pack`.

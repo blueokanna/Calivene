@@ -57,7 +57,7 @@ x86-64 使用 `ohos-x64`。设备测试需要已签名的 HAP。Rust 动态库�
 示例中已有生成的绑定。修改公开 API 后，请使用 `cargo-expand`、rustfmt 和本仓库的生成器。在**仓库根目录**安装命令行工具。
 
 ```sh
-cargo install --path frb_codegen --locked
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 

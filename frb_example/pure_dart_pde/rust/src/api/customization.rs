@@ -2,7 +2,6 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
@@ -11,7 +10,7 @@ lazy_static! {
     static ref INIT_TWO_DONE: Mutex<bool> = Mutex::new(false);
 }
 
-#[frb(init)]
+#[cfg_attr(frb_expand, allow(reason = "frb: init"))]
 pub fn init_app() {
     #[cfg(not(target_family = "wasm"))]
     frb_example_native_symbol_prefix::link_bridge();
@@ -20,13 +19,13 @@ pub fn init_app() {
     calivene::setup_backtrace();
 }
 
-#[frb(init)]
+#[cfg_attr(frb_expand, allow(reason = "frb: init"))]
 pub fn my_init_one() -> anyhow::Result<()> {
     *INIT_ONE_DONE.lock().unwrap() = true;
     Ok(())
 }
 
-#[frb(init)]
+#[cfg_attr(frb_expand, allow(reason = "frb: init"))]
 pub fn my_init_two() {
     *INIT_TWO_DONE.lock().unwrap() = true;
 }

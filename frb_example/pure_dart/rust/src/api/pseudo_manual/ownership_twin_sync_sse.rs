@@ -2,32 +2,32 @@
 // and is auto-generated from `ownership.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn borrow_string_twin_sync_sse(arg: &String) -> String {
     arg.to_owned()
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn borrow_str_twin_sync_sse(arg: &str) -> String {
     arg.to_owned()
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn borrow_i32_twin_sync_sse(arg: &i32) -> i32 {
     *arg
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn borrow_slice_u8_twin_sync_sse(arg: &[u8]) -> Vec<u8> {
     arg.to_owned()
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn borrow_slice_string_twin_sync_sse(arg: &[String]) -> Vec<String> {
     arg.to_owned()
 }
@@ -37,8 +37,8 @@ pub struct SimpleStructForBorrowTwinSyncSse {
     pub one: String,
 }
 
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn borrow_struct_twin_sync_sse(
     arg: &SimpleStructForBorrowTwinSyncSse,
 ) -> SimpleStructForBorrowTwinSyncSse {

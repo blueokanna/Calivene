@@ -1,7 +1,5 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use calivene::frb;
-
 macro_rules! generate_struct {
     ($name:ident) => {
         pub struct $name {
@@ -18,10 +16,10 @@ generate_struct!(MacroStruct);
 
 macro_rules! generate_another_struct {
     () => {
-        #[frb]
+        #[cfg_attr(frb_expand, allow(reason = "frb:"))]
         pub struct AnotherMacroStructTwinNormal {
             pub data: i32,
-            #[frb(non_final)]
+            #[cfg_attr(frb_expand, allow(reason = "frb: non_final"))]
             pub non_final_data: i32,
         }
         #[allow(unused)]

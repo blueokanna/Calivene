@@ -6,7 +6,6 @@
 
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
@@ -14,7 +13,7 @@ lazy_static! {
     static ref EVENTS: Mutex<Option<StreamSink<EventTwinNormal>>> = Default::default();
 }
 
-#[frb(dart_metadata = ("freezed"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
 #[derive(Clone)]
 pub struct EventTwinNormal {
     pub address: String,
@@ -27,7 +26,7 @@ impl EventTwinNormal {
     }
 }
 
-#[frb(stream_dart_await)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
 pub fn register_event_listener_twin_normal(listener: StreamSink<EventTwinNormal>) -> Result<()> {
     match EVENTS.lock() {
         Ok(mut guard) => {
@@ -64,7 +63,7 @@ pub fn try_create_event_twin_normal(address: String, payload: String) -> Result<
 
 // FRB_INTERNAL_GENERATOR_DISABLE_DUPLICATOR_START
 // #1836
-#[frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn create_event_sync_twin_normal(address: String, payload: String) {
     if let Ok(mut guard) = EVENTS.lock() {
         if let Some(sink) = guard.as_mut() {

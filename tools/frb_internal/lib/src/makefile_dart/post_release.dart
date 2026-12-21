@@ -46,7 +46,7 @@ Future<void> postReleaseMimicQuickstart(PostReleaseConfig config) async {
       'release_channel=${config.releaseChannel.name} '
       'codegen_install_mode=${config.codegenInstallMode.name} '
       'integration_backend=${config.integrationBackend.name} '
-      'package=$_codegenPackageName '
+      'package=$kRustPackageName '
       'reason=no newer unstable version',
     );
     return;
@@ -57,7 +57,7 @@ Future<void> postReleaseMimicQuickstart(PostReleaseConfig config) async {
     'release_channel=${config.releaseChannel.name} '
     'codegen_install_mode=${config.codegenInstallMode.name} '
     'integration_backend=${config.integrationBackend.name} '
-    'package=$_codegenPackageName '
+    'package=$kRustPackageName '
     'version_requirement=$versionRequirement',
   );
 
@@ -79,18 +79,16 @@ typedef CratesIoMetadataFetcher = Future<Map<String, dynamic>> Function(
   String package,
 );
 
-const _codegenPackageName = 'calivene_codegen';
-
 Future<String?> resolveCodegenVersionRequirement(
   ReleaseChannel channel, {
   CratesIoMetadataFetcher fetcher = fetchCratesIoMetadata,
 }) async {
   switch (channel) {
     case ReleaseChannel.stable:
-      return '^2.0.0';
+      return '^1.0.0';
     case ReleaseChannel.unstable:
       final version = parseLatestUnstableCodegenVersion(
-        await fetcher(_codegenPackageName),
+        await fetcher(kRustPackageName),
       );
       return version == null ? null : '=$version';
   }
@@ -132,9 +130,38 @@ Version _parseMaxStableVersion(
 
   final stableVersions = versions.where((version) => !version.isPreRelease);
   if (stableVersions.isEmpty) {
-    throw Exception('No stable $_codegenPackageName version found');
+    throw Exception('No stable $kRustPackageName version found');
   }
   return stableVersions.reduce((a, b) => a > b ? a : b);
+}
+
+Future<String?> resolvePreviousCodegenVersion(
+  String currentVersion, {
+  CratesIoMetadataFetcher fetcher = fetchCratesIoMetadata,
+}) async {
+  final current = Version.parse(currentVersion);
+  final Map<String, dynamic> metadata;
+  try {
+    metadata = await fetcher(kRustPackageName);
+  } on DioException catch (error) {
+    if (error.response?.statusCode == 404) return null;
+    rethrow;
+  }
+
+  final candidates =
+      [
+            for (final entry in metadata['versions'] as List<dynamic>? ?? [])
+              if (entry is Map &&
+                  entry['yanked'] != true &&
+                  entry['num'] is String &&
+                  entry['features'] is Map &&
+                  (entry['features'] as Map).containsKey('codegen'))
+                Version.parse(entry['num'] as String),
+          ]
+          .where((version) => !version.isPreRelease && version < current)
+          .toList()
+        ..sort();
+  return candidates.lastOrNull?.toString();
 }
 
 Future<Map<String, dynamic>> fetchCratesIoMetadata(String package) async {
@@ -154,9 +181,14 @@ Future<void> quickstartStepInstall(
 }) async {
   switch (mode) {
     case CodegenInstallMode.cargoInstall:
-      await exec("cargo install 'calivene_codegen@$versionConstraint'");
+      await exec(
+        "cargo install '$kRustPackageName@$versionConstraint' $kCodegenCargoFlags",
+      );
     case CodegenInstallMode.cargoBinstall:
-      await exec("cargo binstall -y 'calivene_codegen@$versionConstraint'");
+      await exec(
+        "cargo binstall -y --strategies crate-meta-data --bin calivene_codegen "
+        "'$kRustPackageName@$versionConstraint'",
+      );
     case CodegenInstallMode.scoop:
       await exec(
         'scoop bucket add frb https://github.com/Desdaemon/scoop-repo',

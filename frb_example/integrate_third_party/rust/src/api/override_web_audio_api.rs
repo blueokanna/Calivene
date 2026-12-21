@@ -1,7 +1,7 @@
 use crate::api::media_element::MyMediaElement;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::anyhow;
-use calivene::{frb, BaseAsyncRuntime, DartFnFuture};
+use calivene::{BaseAsyncRuntime, DartFnFuture};
 use extend::ext;
 use std::sync::Arc;
 use web_audio_api::context::{
@@ -156,7 +156,7 @@ handle_audio_scheduled_source_node_trait_impls_override!(AudioBufferSourceNode);
 
 #[ext]
 pub impl Event {
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     fn type_(&self) -> String {
         self.type_.to_owned()
     }
@@ -229,7 +229,7 @@ pub impl Blob {
 
 #[ext]
 pub impl BlobEvent {
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     fn blob(&self) -> Vec<u8> {
         self.blob.data.clone()
     }
@@ -239,32 +239,32 @@ pub impl BlobEvent {
         std::mem::take(&mut self.blob.data)
     }
 
-    #[frb(sync, setter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
     fn set_blob(&mut self, blob: Vec<u8>) {
         self.blob.data = blob;
     }
 
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     fn mime_type(&self) -> String {
         self.blob.type_().to_owned()
     }
 
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     fn timecode(&self) -> f64 {
         self.timecode
     }
 
-    #[frb(sync, setter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
     fn set_timecode(&mut self, timecode: f64) {
         self.timecode = timecode;
     }
 
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     fn event(&self) -> Event {
         self.event.clone()
     }
 
-    #[frb(sync, setter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
     fn set_event(&mut self, event: Event) {
         self.event = event;
     }

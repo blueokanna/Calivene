@@ -10,11 +10,11 @@ crate-type = ["cdylib"]
 
 [dependencies]
 anyhow = { version = "1.0.105", features = ["backtrace"] }
-calivene = { path = "../../../frb_rust" }
+calivene = { path = "../../.." }
 log = "0.4.35"
 
 [build-dependencies]
-calivene_codegen = { path = "../../../frb_codegen" }
+calivene = { path = "../../..", default-features = false, features = ["codegen"] }
 anyhow = { version = "1.0.105", features = ["backtrace"] }
 
 [lints.rust]

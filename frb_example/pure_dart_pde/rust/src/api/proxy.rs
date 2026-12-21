@@ -2,31 +2,29 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use calivene::frb;
-
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct MyAudioParamTwinNormal(String);
 
 impl MyAudioParamTwinNormal {
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn create_twin_normal(value: String) -> Self {
         Self(value)
     }
 
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn my_method_twin_normal(&self) -> String {
         self.0.repeat(2)
     }
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct MyNodeTwinNormal {
     param_one: MyAudioParamTwinNormal,
     param_two: MyAudioParamTwinNormal,
 }
 
 impl MyNodeTwinNormal {
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn create_twin_normal() -> Self {
         Self {
             param_one: MyAudioParamTwinNormal("a".to_owned()),
@@ -34,14 +32,14 @@ impl MyNodeTwinNormal {
         }
     }
 
-    #[frb(proxy)]
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: proxy"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn param_one_twin_normal(&self) -> &MyAudioParamTwinNormal {
         &self.param_one
     }
 
-    #[frb(proxy)]
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: proxy"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn param_two_twin_normal(&self) -> &MyAudioParamTwinNormal {
         &self.param_two
     }

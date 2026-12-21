@@ -1,7 +1,7 @@
 # Properties
 
 Properties, or called accessors, are supported.
-More specifically, you can use `#[frb(getter)]` and `#[frb(setter)]` to generate getters and setters on the Dart side.
+More specifically, you can use `frb: getter` and `frb: setter` to generate getters and setters on the Dart side.
 
 It is often reasonable to use together with `sync` to create a sync Dart function.
 
@@ -11,10 +11,10 @@ It is often reasonable to use together with `sync` to create a sync Dart functio
 pub struct A { ... }
 
 impl A {
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     pub fn something(&self) -> String { ... }
 
-    #[frb(sync, setter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
     pub fn something(&mut self, value: String) { ... }
 }
 ```

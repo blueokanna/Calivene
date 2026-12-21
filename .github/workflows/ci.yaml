@@ -300,36 +300,13 @@ jobs:
       - run: |-
           rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}
           rustup component add rustfmt --toolchain ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
-          rustup target add wasm32-unknown-unknown
+          rustup target add wasm32-unknown-unknown thumbv6m-none-eabi
 
       # execute
+      - run: cargo check --locked --no-default-features --target thumbv6m-none-eabi
       - run: ./frb_internal lint-rust-feature-flag
 
   # ----------------------------------- codegen -----------------------------------
-  # instead of running this explicit test for frb_codegen and frb_rust only, we run the test for
-  # all rust packages in the job "test_rust". While this would not be needed for these other packages,
-  # we avoid a ci dependency to cargo-msrv.
-  # However, the code is left commented here in case this decission changes.
-  # msrv:
-  #   name: 'Test :: FRB Codegen :: MSRV'
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #   - uses: actions/checkout@v2
-
-  #   - name: Install Rust
-  #     uses: actions-rs/toolchain@v1
-  #     with:
-  #       toolchain: stable
-
-  #   - name: Verify MSRV for frb_codegen
-  #     run: |
-  #       cargo install cargo-msrv
-  #       cargo msrv --path frb_codegen verify
-
-  #   - name: Verify MSRV for frb_rust
-  #     run: |
-  #       cargo install cargo-msrv
-  #       cargo msrv --path frb_rust verify
 
   generate_run_frb_codegen_command_generate:
     needs: plan_ci
@@ -793,6 +770,10 @@ jobs:
         with:
           sdk: ${{ env.FRB_MAIN_DART_VERSION }}
           architecture: x64
+      - if: runner.os == 'Windows'
+        name: Increase Rust test thread stack for coverage
+        shell: pwsh
+        run: '"RUST_MIN_STACK=16777216" >> $env:GITHUB_ENV'
       - run: cargo install cargo-llvm-cov --version ${{ matrix.info.version == 'nightly' && '0.8.6' || '0.6.24' }} --locked
 
       # execute

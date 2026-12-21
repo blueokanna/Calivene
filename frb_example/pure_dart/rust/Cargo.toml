@@ -10,7 +10,7 @@ crate-type = ["cdylib"]
 
 [dependencies]
 anyhow = { version = "1.0.105", features = ["backtrace"] }
-calivene = { path = "../../../frb_rust", features = ["uuid", "backtrace"] }
+calivene = { path = "../../..", features = ["uuid", "backtrace"] }
 log = "0.4.35"
 nextjson = "0.1.6"
 backtrace = "0.3.77"

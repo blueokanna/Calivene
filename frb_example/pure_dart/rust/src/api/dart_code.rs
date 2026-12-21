@@ -1,9 +1,8 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sse", "sync sse", "rustAsync sse"]}
 
-use calivene::frb;
-
-#[frb(
-    non_hash,
+#[cfg_attr(
+    frb_expand,
+    allow(reason = r#"frb: non_hash,
     non_eq,
     non_to_string,
     dart_code = "
@@ -22,7 +21,7 @@ use calivene::frb;
   String toString() => 'custom-translatable($a)';
 
   int dartCodeMethod() => a * 2;
-"
+""#)
 )]
 pub struct TranslatableStructWithDartCodeTwinNormal {
     pub a: i32,
@@ -34,7 +33,10 @@ impl TranslatableStructWithDartCodeTwinNormal {
     }
 }
 
-#[frb(opaque, dart_code = "static int get dartCodeGetter => 123;")]
+#[cfg_attr(
+    frb_expand,
+    allow(reason = r#"frb: opaque, dart_code = "static int get dartCodeGetter => 123;""#)
+)]
 pub struct OpaqueStructWithDartCodeTwinNormal;
 
 impl OpaqueStructWithDartCodeTwinNormal {

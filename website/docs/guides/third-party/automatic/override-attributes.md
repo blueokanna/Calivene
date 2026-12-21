@@ -7,7 +7,8 @@ then we only need to write down component name and new attributes inside our fir
 The rule is that:
 
 * Put the code inside `src/third_party/{third-party-crate-name}/{path-to-the-module}`.
-* Only write down function name, and no need to specify function arguments and return types.
+* For inherent methods, write the function name. The override can omit arguments and the return type.
+* On every metadata-only `impl`, add `#[cfg(frb_expand)]` so Rust includes the declaration during generation and excludes it during ordinary builds.
 
 ## Examples
 
@@ -32,9 +33,10 @@ Then, we can write down the following lines to make that method has synchronous 
 
 ```rust
 // src/third_party/some_crate/hello/world/mod.rs
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl SomeStruct {
-    #[frb(sync)] // <-- This attribute will be auto merged to third-party code
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] // <-- This attribute will be auto merged to third-party code
     pub fn method() {}
 }
 ```
@@ -44,9 +46,10 @@ impl SomeStruct {
 Support `SomeTrait` is a third party trait, then again we can do something like above.
 
 ```rust
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl SomeTrait {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn method() {}
 }
 ```
@@ -57,9 +60,10 @@ Suppose we have third party `SomeTrait` and `SomeStruct` implementing it.
 Then, to override the implementation method, we can do:
 
 ```rust
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl MyTrait for MyStruct {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     fn method(a: i32, b: String) -> Vec<f64> {}
 }
 ```

@@ -10,13 +10,13 @@ Tuple structs `struct Foo(A, B)` are translated as `class Foo { A field0; B fiel
 
 ## Non-final fields
 
-By adding `#[frb(non_final)]` to a field of struct, the corresponding field in Dart will be non-final. By default, we make all generated fields final because of Rust's philosophy - immutable by default.
+By adding `frb: non_final` to a field of struct, the corresponding field in Dart will be non-final. By default, we make all generated fields final because of Rust's philosophy - immutable by default.
 
-Unless a field has been annotated with `#[frb(non_final)]`, generated classes will also be const-constructible.
+Unless a field has been annotated with `frb: non_final`, generated classes will also be const-constructible.
 
 ## Dart metadata annotations
 
-You can add dart metadata annotations using `dart_metadata` parameter in `frb` macro.
+Use the `dart_metadata` option to add annotations to generated Dart classes.
 
 * For annotations that are prelude by dart (e.g. `@deprecated`), just put annotation as a Rust literal.
 * If importing is needed, then add importing part behind the annotation string. Currently two forms of importing supported:
@@ -28,12 +28,12 @@ See below for an example.
 
 ## `freezed` Dart classes
 
-If you want the generated Dart class to be [`freezed`](https://pub.dev/packages/freezed) (which is like data-classes in other languages like Kotlin), simply put `#[frb(dart_metadata=("freezed"))]` and it will generate everything needed for you.
+If you want the generated Dart class to be [`freezed`](https://pub.dev/packages/freezed) (which is like data-classes in other languages like Kotlin), simply put `frb: dart_metadata=("freezed")` and it will generate everything needed for you.
 
 ## JSON serialization support (`json_serializable`)
 
 In order to make the generated Dart class automatically support JSON serialization,
-mark the struct/enum with `#[frb(json_serializable)]`.
+mark the struct/enum with `frb: json_serializable`.
 
 Then, the class will have `fromJson` and `toJson` methods, thus the type can be used in, for example, `jsonDecode` and `jsonEncode`.
 
@@ -41,17 +41,16 @@ Then, the class will have `fromJson` and `toJson` methods, thus the type can be 
 
 By default, when a struct/enum is never used by any function that calivene recognizes,
 it will be ignored. This is because such struct/enum is usually unused when communicating between Dart and Rust.
-However, if you want the struct/enum to be generated regardless of such scenario, put `#[frb(unignore)]` on it.
+However, if you want the struct/enum to be generated regardless of such scenario, put `frb: unignore` on it.
 
 ## Rename fields
 
-The `#[frb(name = "...")]` can be utilized to change the Dart name of a struct field.
+The `frb: name = "..."` can be utilized to change the Dart name of a struct field.
 For example:
 
 ```rust
-#[frb]
 pub struct MyStruct {
-  #[frb(name = "dartFieldName")]
+  #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "dartFieldName""#))]
   pub rust_field_name: Vec<u8>,
 }
 ```
@@ -84,7 +83,7 @@ Remark: If you are curious about `Future`, have a look at [this](../../../concur
 ### Example 2: Metadata
 
 ```rust
-#[frb(dart_metadata=("freezed", "immutable" import "package:meta/meta.dart" as meta))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata=("freezed", "immutable" import "package:meta/meta.dart" as meta)"#))]
 pub struct UserId {
     pub value: u32,
 }

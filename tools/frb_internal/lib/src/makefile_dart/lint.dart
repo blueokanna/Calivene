@@ -69,14 +69,19 @@ Future<void> lintRustFormat(LintConfig config) async {
 Future<void> lintRustClippy(LintConfig config) async {
   for (final package in kRustPackages) {
     final feature = getRustFeaturesOfPackage(package);
+    final featureArgs = package == kRustRootPackage
+        ? '--all-features'
+        : feature != null
+        ? '--features $feature'
+        : '';
     if (config.fix) {
       await exec(
-        'cargo fix ${feature != null ? "--features $feature" : ""} --allow-dirty --allow-staged',
+        'cargo fix $featureArgs --allow-dirty --allow-staged',
         relativePwd: package,
       );
     }
     await exec(
-      'cargo clippy ${feature != null ? "--features $feature" : ""} ${config.fix ? "--fix --allow-dirty --allow-staged" : ""} -- -D warnings',
+      'cargo clippy $featureArgs ${config.fix ? "--fix --allow-dirty --allow-staged" : ""} -- -D warnings',
       relativePwd: package,
     );
   }
@@ -195,11 +200,9 @@ Future<void> lintDartPana(LintConfig config) async {
 }
 
 Future<void> lintRustFeatureFlag() async {
-  const package = 'frb_rust';
-  for (final extra in ['', '--target wasm32-unknown-unknown']) {
-    await exec(
-      'cargo hack check --each-feature --no-dev-deps $extra',
-      relativePwd: package,
-    );
-  }
+  const command = 'cargo hack check --each-feature --no-dev-deps';
+  await exec(command);
+  await exec(
+    '$command --target wasm32-unknown-unknown --exclude-features codegen',
+  );
 }

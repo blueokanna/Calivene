@@ -4,7 +4,7 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_tuple_twin_sync(value: Option<(String, i32)>) -> (String, i32) {
     if let Some((name, value)) = value {
         (format!("Hello {name}"), value + 1)
@@ -13,12 +13,12 @@ pub fn test_tuple_twin_sync(value: Option<(String, i32)>) -> (String, i32) {
     }
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_tuple_2_twin_sync(value: Vec<(String, i32)>) {
     drop(value)
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_optional_f_32_tuple_twin_sync() -> Option<(f32, f32)> {
     Some((1.25, 2.5))
 }

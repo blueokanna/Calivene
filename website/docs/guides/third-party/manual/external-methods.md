@@ -5,7 +5,7 @@ Third-party packages can be converted automatically; only use the feature in thi
 :::
 
 For methods that are not defined in the `rust_input` folders in the current crate,
-the `#[frb(external)]` syntax (see example below) is needed to make calivene aware of the methods.
+mark a metadata-only `impl` block with `frb: external`. Add `#[cfg(frb_expand)]` to include the block only during binding generation.
 
 ## Example
 
@@ -26,7 +26,8 @@ impl MyExternalStruct {
 Then, we only need to repeat the function signatures in our main crate as follows:
 
 ```rust
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl MyExternalStruct {
     pub fn simple_external_method(&self) -> String {}
 }

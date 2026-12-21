@@ -1,3 +1,5 @@
+#![cfg(feature = "log")]
+
 pub mod frb_generated {
     pub struct StreamSink<T> {
         marker: std::marker::PhantomData<T>,

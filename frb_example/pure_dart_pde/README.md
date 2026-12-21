@@ -41,7 +41,7 @@ The library stem is `frb_example_pure_dart_pde`. The [desktop loader](../../frb_
 
 ```sh
 dart pub get
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 Rerun the native tests after generation.

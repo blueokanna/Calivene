@@ -2,11 +2,9 @@
 // and is auto-generated from `structure.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use calivene::frb;
-
 pub struct StructWithZeroFieldTwinSse {}
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_struct_with_zero_field_twin_sse(
     arg: StructWithZeroFieldTwinSse,
 ) -> StructWithZeroFieldTwinSse {
@@ -17,7 +15,7 @@ pub struct StructWithOneFieldTwinSse {
     pub a: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_struct_with_one_field_twin_sse(
     arg: StructWithOneFieldTwinSse,
 ) -> StructWithOneFieldTwinSse {
@@ -29,7 +27,7 @@ pub struct StructWithTwoFieldTwinSse {
     pub b: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_struct_with_two_field_twin_sse(
     arg: StructWithTwoFieldTwinSse,
 ) -> StructWithTwoFieldTwinSse {
@@ -38,7 +36,7 @@ pub fn func_struct_with_two_field_twin_sse(
 
 pub struct TupleStructWithOneFieldTwinSse(pub i32);
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_tuple_struct_with_one_field_twin_sse(
     arg: TupleStructWithOneFieldTwinSse,
 ) -> TupleStructWithOneFieldTwinSse {
@@ -47,20 +45,20 @@ pub fn func_tuple_struct_with_one_field_twin_sse(
 
 pub struct TupleStructWithTwoFieldTwinSse(pub i32, pub i32);
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_tuple_struct_with_two_field_twin_sse(
     arg: TupleStructWithTwoFieldTwinSse,
 ) -> TupleStructWithTwoFieldTwinSse {
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 pub struct StructWithFieldRenameTwinSse {
-    #[frb(name = "renamed_field")]
+    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
     pub class: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_for_struct_with_field_rename_twin_sse(
     arg: StructWithFieldRenameTwinSse,
 ) -> StructWithFieldRenameTwinSse {
@@ -72,7 +70,7 @@ pub struct StructWithDartKeywordFieldTwinSse {
     pub interface: i64,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_for_struct_with_dart_keyword_field_twin_sse(
     arg: StructWithDartKeywordFieldTwinSse,
 ) -> StructWithDartKeywordFieldTwinSse {

@@ -4,8 +4,6 @@
 
 #![allow(clippy::new_without_default)]
 
-use calivene::frb;
-
 pub struct ConstructorTranslatableStructTwinNormal {
     pub one: String,
 }
@@ -18,7 +16,7 @@ impl ConstructorTranslatableStructTwinNormal {
     }
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct ConstructorOpaqueStructTwinNormal {
     pub one: String,
 }
@@ -30,7 +28,7 @@ impl ConstructorOpaqueStructTwinNormal {
         }
     }
 
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn check(&self) {
         assert_eq!(self.one, "hello");
     }
@@ -41,7 +39,7 @@ pub struct ConstructorTranslatableSyncStructTwinNormal {
 }
 
 impl ConstructorTranslatableSyncStructTwinNormal {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new() -> Self {
         Self {
             one: "hello".to_owned(),
@@ -49,20 +47,20 @@ impl ConstructorTranslatableSyncStructTwinNormal {
     }
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct ConstructorOpaqueSyncStructTwinNormal {
     pub one: String,
 }
 
 impl ConstructorOpaqueSyncStructTwinNormal {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new() -> Self {
         Self {
             one: "hello".to_owned(),
         }
     }
 
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn check(&self) {
         assert_eq!(self.one, "hello");
     }

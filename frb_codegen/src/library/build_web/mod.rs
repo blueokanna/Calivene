@@ -3,7 +3,7 @@
 use crate::command_run;
 use crate::library::commands::command_runner::{call_shell, call_shell_info, check_exit_code};
 use crate::library::commands::fvm::command_arg_maybe_fvm;
-use crate::misc::FvmInstallMode;
+use crate::library::misc::FvmInstallMode;
 use crate::utils::dart_repository::dart_repo::DartRepository;
 use crate::utils::path_utils::{find_dart_package_dir, path_to_string};
 use anyhow::{Context, bail};

@@ -80,16 +80,15 @@ Future<List<ReleasePackageStatus>> fetchReleasePackageStatuses({
   ];
 
   return [
-    for (final package in ['calivene_codegen', 'calivene_macros', 'calivene'])
-      ReleasePackageStatus(
-        registry: 'crates.io',
-        name: package,
-        manifestVersion: rustVersion,
-        releasedVersion: await fetchCratesIoReleasedVersion(
-          package,
-          fetcher: fetcher,
-        ),
+    ReleasePackageStatus(
+      registry: 'crates.io',
+      name: kRustPackageName,
+      manifestVersion: rustVersion,
+      releasedVersion: await fetchCratesIoReleasedVersion(
+        kRustPackageName,
+        fetcher: fetcher,
       ),
+    ),
     for (final package in dartPackages)
       ReleasePackageStatus(
         registry: 'pub.dev',
@@ -170,4 +169,4 @@ String getWorkspaceRustVersion() =>
     parseWorkspaceRustVersion(File('${exec.pwd}Cargo.toml').readAsStringSync());
 
 String parseWorkspaceRustVersion(String raw) =>
-    decodeToml(raw)['workspace']['package']['version'] as String;
+    decodeToml(raw)['package']['version'] as String;

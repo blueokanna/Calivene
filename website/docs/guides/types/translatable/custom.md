@@ -10,10 +10,10 @@ If we want to encode it using a `String` (can use arbitrary complex types as lon
 then we can write code like below:
 
 ```rust
-#[frb(rust2dart(dart_type = "FancyDartType", dart_code = "FancyDartType.letsParseIt({})"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: rust2dart(dart_type = "FancyDartType", dart_code = "FancyDartType.letsParseIt({})")"#))]
 pub fn encode_fancy_type(raw: FancyRustType) -> String { ... }
 
-#[frb(dart2rust(dart_type = "FancyDartType", dart_code = "{}.letsEncodeIt()"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart2rust(dart_type = "FancyDartType", dart_code = "{}.letsEncodeIt()")"#))]
 pub fn decode_fancy_type(raw: String) -> FancyRustType { ... }
 ```
 

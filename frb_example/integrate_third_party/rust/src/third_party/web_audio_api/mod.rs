@@ -5,40 +5,43 @@ pub mod node;
 pub mod worklet;
 
 use crate::{handle_audio_node_trait_impls_marker, handle_getter_audio_param};
-use calivene::frb;
+#[cfg(frb_expand)]
 use web_audio_api::{AudioBuffer, AudioListener, AudioParam, AudioRenderCapacity};
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl AudioRenderCapacity {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn set_onupdate() {}
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl AudioBuffer {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn copy_from_channel() {}
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn copy_from_channel_with_offset() {}
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn copy_to_channel() {}
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn copy_to_channel_with_offset() {}
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl AudioParam {
-    #[frb(sync, getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, getter"))]
     pub fn value() {}
 
-    #[frb(sync, setter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync, setter"))]
     pub fn set_value() {}
 }
 
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub struct ErrorEvent;
 
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub struct MediaElement;
 
 handle_audio_node_trait_impls_marker!(AudioParam);

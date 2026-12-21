@@ -3,10 +3,9 @@
 use crate::api::misc_no_twin_example_a::{
     StructInMiscNoTwinExampleA, StructWithImplBlockInAnotherFile, StructWithImplBlockInMultiFile,
 };
-use calivene::frb;
 
 // Reproduce #1630
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StructInMiscNoTwinExampleB {}
 
 impl StructInMiscNoTwinExampleB {

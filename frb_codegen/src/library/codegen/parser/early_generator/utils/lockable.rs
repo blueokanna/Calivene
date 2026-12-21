@@ -247,7 +247,7 @@ fn generate_match_raw(variants: &[VariantInfo], branch: impl Fn(&VariantInfo) ->
         .map(|variant| {
             format!(
                 "Self::{}(inner) => {},\n",
-                &variant.enum_variant_name,
+                variant.enum_variant_name,
                 branch(variant)
             )
         })

@@ -2,7 +2,7 @@ use crate::command_run;
 use crate::commands::command_runner::call_shell;
 use crate::library::commands::command_runner::ExecuteCommandOptions;
 use crate::library::commands::fvm::command_arg_maybe_fvm;
-use crate::misc::FvmInstallMode;
+use crate::library::misc::FvmInstallMode;
 use crate::utils::dart_repository::dart_repo::DartRepository;
 use crate::utils::dart_repository::get_dart_package_name;
 use crate::utils::path_utils::path_to_string;

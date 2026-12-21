@@ -4,10 +4,9 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-use calivene::frb;
 use std::collections::{HashMap, HashSet};
 
-#[frb(dart_collection_deep_equality)]
+#[cfg_attr(frb_expand, allow(reason = "frb: dart_collection_deep_equality"))]
 pub struct StructWithDeepCollectionEqualityTwinSync {
     pub list: Vec<String>,
     pub map: HashMap<String, String>,
@@ -26,14 +25,14 @@ pub struct StructWithShallowCollectionEqualityTwinSync {
     pub fixed_bytes: [u8; 3],
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn echo_struct_with_deep_collection_equality_twin_sync(
     value: StructWithDeepCollectionEqualityTwinSync,
 ) -> StructWithDeepCollectionEqualityTwinSync {
     value
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn echo_struct_with_shallow_collection_equality_twin_sync(
     value: StructWithShallowCollectionEqualityTwinSync,
 ) -> StructWithShallowCollectionEqualityTwinSync {

@@ -2,24 +2,28 @@
 
 #![allow(unused_variables)]
 
-use calivene::frb;
 pub use frb_example_pure_dart_example_external_lib::{
     SimpleOpaqueExternalStructWithMethod, SimpleTranslatableExternalStructWithMethod,
 };
 
-#[frb(mirror(SimpleTranslatableExternalStructWithMethod))]
+#[cfg_attr(
+    frb_expand,
+    allow(reason = "frb: mirror(SimpleTranslatableExternalStructWithMethod)")
+)]
 pub struct _SimpleTranslatableExternalStructWithMethod {
     pub a: String,
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl SimpleTranslatableExternalStructWithMethod {
     pub fn simple_external_method(&self) -> String {}
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl SimpleOpaqueExternalStructWithMethod {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new(a: String) -> Self {}
 
     pub fn simple_external_method(&self) -> String {}

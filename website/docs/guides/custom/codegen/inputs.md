@@ -33,7 +33,7 @@ which is often sufficient.
 The parameter names are the same as the one shown in command line help,
 except that there are no `no_` negations here.
 You can also refer to the fields of
-[this struct](https://docs.rs/calivene_codegen/latest/lib_calivene_codegen/codegen/struct.Config.html)
+[`calivene::codegen::Config`](https://github.com/blueokanna/Calivene/blob/main/frb_codegen/src/library/codegen/config/config.rs)
 for parameter names.
 Anyway, if a wrong name is provided, it will be immediately recognized and reported.
 

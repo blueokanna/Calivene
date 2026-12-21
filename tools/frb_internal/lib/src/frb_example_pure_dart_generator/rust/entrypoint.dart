@@ -30,13 +30,15 @@ class RustGenerator extends BaseGenerator {
       for (final component in mode.components) {
         switch (component) {
           case DuplicatorComponentMode.sync:
-            ans = '#[calivene::frb(sync)] $ans';
+            ans = '#[cfg_attr(frb_expand, allow(reason = "frb: sync"))] $ans';
           case DuplicatorComponentMode.rustAsync:
             ans = 'pub async fn';
           case DuplicatorComponentMode.sse:
-            ans = '#[calivene::frb(serialize)] $ans';
+            ans =
+                '#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] $ans';
           case DuplicatorComponentMode.moi:
-            ans = '#[calivene::frb(rust_opaque_codec_moi)] $ans';
+            ans =
+                '#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] $ans';
         }
       }
       return ans;

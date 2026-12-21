@@ -1,7 +1,6 @@
 #![allow(clippy::new_without_default)]
 
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::atomic::{AtomicI32, Ordering};
 
@@ -9,7 +8,7 @@ lazy_static! {
     pub(crate) static ref DROP_COUNT: AtomicI32 = AtomicI32::new(0);
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct DroppableTwinNormal {
     sink: Option<StreamSink<i32>>,
 }

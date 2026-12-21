@@ -1,4 +1,4 @@
-fn main() {
+pub(super) fn run() {
     required_file_detector::run();
     #[cfg(not(test))]
     {
@@ -8,7 +8,7 @@ fn main() {
             std::fs::remove_dir_all(&output).unwrap();
         }
         stage_cargokit(
-            std::path::Path::new("assets/integration_template/cargokit"),
+            std::path::Path::new("frb_codegen/assets/integration_template/cargokit"),
             &output,
         )
         .expect("cannot prepare CargoKit templates");
@@ -16,7 +16,10 @@ fn main() {
 }
 
 // include_dir! embeds everything it sees, even files filtered out at generation time.
-fn stage_cargokit(source: &std::path::Path, output: &std::path::Path) -> std::io::Result<()> {
+pub(super) fn stage_cargokit(
+    source: &std::path::Path,
+    output: &std::path::Path,
+) -> std::io::Result<()> {
     use std::fs;
     fs::create_dir_all(output)?;
     for entry in fs::read_dir(source)? {
@@ -27,6 +30,7 @@ fn stage_cargokit(source: &std::path::Path, output: &std::path::Path) -> std::io
             Some(
                 ".dart_tool"
                     | ".cxx"
+                    | ".gradle"
                     | ".git"
                     | ".github"
                     | "build"
@@ -53,13 +57,13 @@ mod required_file_detector {
     use std::path::{Path, PathBuf};
 
     const REQUIRED_ASSET_DIRS: [&str; 2] = [
-        "assets/integration_template/cargokit/app/rust_builder/cargokit",
-        "assets/integration_template/cargokit/plugin/cargokit",
+        "frb_codegen/assets/integration_template/cargokit/app/rust_builder/cargokit",
+        "frb_codegen/assets/integration_template/cargokit/plugin/cargokit",
     ];
 
     pub(super) fn run() {
         let manifest_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
-        println!("cargo:rerun-if-changed=assets");
+        println!("cargo:rerun-if-changed=frb_codegen/assets");
         require_submodules(&manifest_dir);
         for dir in REQUIRED_ASSET_DIRS {
             let package = manifest_dir.join(dir).join("build_tool/calivene_config");

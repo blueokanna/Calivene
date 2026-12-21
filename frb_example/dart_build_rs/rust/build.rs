@@ -1,6 +1,6 @@
-use lib_calivene_codegen::codegen;
-use lib_calivene_codegen::codegen::Config;
-use lib_calivene_codegen::utils::logs::configure_opinionated_logging;
+use calivene::codegen;
+use calivene::codegen::Config;
+use calivene::utils::logs::configure_opinionated_logging;
 
 fn main() -> anyhow::Result<()> {
     // Uncomment the line below, if you only want to generate bindings on api directory change.

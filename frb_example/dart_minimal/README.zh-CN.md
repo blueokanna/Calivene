@@ -24,10 +24,10 @@ dart test test/minimal_test.dart
 
 ## 修改 API
 
-修改 Rust 函数签名后，准备好 `cargo-expand`，在当前目录运行[仓库内的生成器](../../frb_codegen/Cargo.toml)，然后重新执行测试。
+修改 Rust 函数签名后，准备好 `cargo-expand`，在当前目录运行[仓库内的生成器](../../Cargo.toml)，然后重新执行测试。
 
 ```sh
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 [calivene.yaml](calivene.yaml) 选择 `rust/src/api/**/*.rs`，将绑定写入 [lib/src/rust](lib/src/rust) 和 [rust/src/frb_generated.rs](rust/src/frb_generated.rs)。默认分发模式下，[frb_generated.h](frb_generated.h) 仅作占位。`dump_all` 将诊断信息写入 `rust/target/frb_dump/`。

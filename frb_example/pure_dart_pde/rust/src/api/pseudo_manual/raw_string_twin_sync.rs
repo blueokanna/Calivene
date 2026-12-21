@@ -8,7 +8,7 @@ pub struct RawStringItemStructTwinSync {
     pub r#type: String,
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_raw_string_item_struct_twin_sync() -> RawStringItemStructTwinSync {
     RawStringItemStructTwinSync {
         r#type: "test".to_owned(),
@@ -20,7 +20,7 @@ pub enum RawStringItemEnumTwinSync {
     Raw { r#type: String },
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_raw_string_item_enum_twin_sync() -> RawStringItemEnumTwinSync {
     RawStringItemEnumTwinSync::Raw {
         r#type: "test".to_owned(),
@@ -34,7 +34,7 @@ pub struct MoreThanJustOneRawStringStructTwinSync {
     pub another: String,
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn test_more_than_just_one_raw_string_struct_twin_sync(
 ) -> MoreThanJustOneRawStringStructTwinSync {
     MoreThanJustOneRawStringStructTwinSync {

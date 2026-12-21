@@ -7,13 +7,34 @@ which contains background, pros, cons, tutorial, examples, etc.
 Firstly, this is just one of the infinitely many approaches to let Flutter be the GUI of Rust,
 and you are free to choose whatever other approaches that suits your need.
 
-In that article, the `#[frb(ui_state)]` and `#[frb(ui_mutation)]` lightweight attributes are utilized.
-They are not stabilized, i.e. can have breaking changes without major version bumping.
-More details are as follows:
+The article uses an earlier annotation syntax. In current Calivene, mark the state struct with `frb: ui_state` and mutating methods with `frb: ui_mutation`. You can put `frb: ui_mutation` on an `impl` block to mark all methods in that block. Calls through the generated bindings notify Flutter so it can refresh the UI. These utilities are experimental and may change in a minor release.
 
-* `#[frb(ui_state)]`: Annotate on your state struct.
-* `#[frb(ui_mutation)]`: Annotate on state methods that mutates the state. It can also be annotated on the `impl` block,
-  which is equivalent to annotate on each method in that block.
+Declare the `base_state` field and the public `set_base_state` method in your own Rust code. Initialize `base_state` when constructing the state.
 
-Then, whenever a method with `#[frb(ui_mutation)]` is called,
-the Flutter UI will know the state is changed and needs to automatically refresh the UI.
+```rust
+#[cfg_attr(frb_expand, allow(reason = "frb: ui_state"))]
+pub struct Counter {
+    pub count: i32,
+    pub(crate) base_state: crate::frb_generated::BaseRustState,
+}
+
+impl Counter {
+    pub fn new() -> Self {
+        Self {
+            count: 0,
+            base_state: Default::default(),
+        }
+    }
+
+    pub fn set_base_state(&mut self, base_state: crate::frb_generated::BaseRustState) {
+        self.base_state = base_state;
+    }
+
+    #[cfg_attr(frb_expand, allow(reason = "frb: ui_mutation"))]
+    pub fn increment(&mut self) {
+        self.count += 1;
+    }
+}
+```
+
+See the [Rust UI counter](https://github.com/blueokanna/Calivene/tree/main/frb_example/rust_ui_counter) for the complete example.

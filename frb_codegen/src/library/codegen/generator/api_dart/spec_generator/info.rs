@@ -205,7 +205,7 @@ impl ApiDartGeneratorInfoTrait for PrimitiveListApiDartGenerator<'_> {
                 MirTypePrimitive::F32 => "Float32List",
                 MirTypePrimitive::F64 => "Float64List",
                 // frb-coverage:ignore-start
-                _ => panic!("does not support {:?} yet", &self.mir.primitive),
+                _ => panic!("does not support {:?} yet", self.mir.primitive),
                 // frb-coverage:ignore-end
             }
             .to_string()

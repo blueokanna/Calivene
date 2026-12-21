@@ -1,6 +1,6 @@
 use crate::command_run;
 use crate::library::commands::command_runner::{ExecuteCommandOptions, call_shell};
-use crate::misc::FvmInstallMode;
+use crate::library::misc::FvmInstallMode;
 use std::path::Path;
 
 pub(crate) fn command_arg_maybe_fvm(

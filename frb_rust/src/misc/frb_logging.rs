@@ -104,7 +104,7 @@ macro_rules! enable_frb_rust_to_dart_logging {
         }
 
         #[doc(hidden)]
-        #[calivene::frb(init_dart_code = r#"
+        #[cfg_attr(frb_expand, allow(reason = r##"frb: init_dart_code = r#"
                     kFrbDartLogging.init(
                       rustLogStream: frbInternalInitLogger(maxLevel: frbInternalLoggingMaxLevel()),
                       mapRecord: (record) => FrbLogRecordData(
@@ -118,7 +118,7 @@ macro_rules! enable_frb_rust_to_dart_logging {
                       setupDefaultOutput: frbInternalLoggingSetupDartLoggingOutput(),
                       disposeRustLogger: frbInternalDisposeLogger,
                     );
-"#)]
+"#"##))]
         pub fn frb_internal_init_logger(
             sink: crate::frb_generated::StreamSink<FrbLogRecord>,
             max_level: String,
@@ -135,7 +135,7 @@ macro_rules! enable_frb_rust_to_dart_logging {
         }
 
         #[doc(hidden)]
-        #[calivene::frb(sync)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
         pub fn frb_internal_dispose_logger() {
             if let Some(logger) = FRB_DART_LOGGER.get() {
                 logger.swap_sink(None);
@@ -157,13 +157,13 @@ macro_rules! enable_frb_rust_to_dart_logging {
         }
 
         #[doc(hidden)]
-        #[calivene::frb(sync)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
         pub fn frb_internal_logging_max_level() -> String {
             $max_level.to_string()
         }
 
         #[doc(hidden)]
-        #[calivene::frb(sync)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
         pub fn frb_internal_logging_setup_dart_logging_output() -> bool {
             $setup_dart_logging_output
         }

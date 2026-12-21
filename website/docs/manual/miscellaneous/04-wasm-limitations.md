@@ -16,7 +16,7 @@
   catch these errors resides within the bodies of the workers, i.e. it is not straightforward enough to
   generalize for other use-cases.
 - Synchronous Rust calls running on the browser event loop cannot wait for an async Rust task to release
-  a `RustAutoOpaque` borrow. For example, avoid calling a `#[frb(sync)]` function that takes `&T`
+  a `RustAutoOpaque` borrow. For example, avoid calling a `frb: sync` function that takes `&T`
   or `&mut T` while an async Rust function is still borrowing the same object. On the browser event
   loop, such calls fail immediately; use an async API and `await` it instead. Worker contexts that can
   safely block may still use the normal blocking lock path.

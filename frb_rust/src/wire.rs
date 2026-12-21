@@ -3,6 +3,7 @@
 //! The codecs work with `no_std` + `alloc`. A borrowed decode can reference the
 //! input directly. Owned fields, escaped JSON strings and encoder scratch space
 //! may still require an allocator.
+#![forbid(unsafe_code)]
 
 mod time;
 

@@ -33,11 +33,11 @@ dart test test/native_symbol_prefix_test.dart
 
 ## 修改 API 或前缀后重新生成
 
-准备好 `cargo-expand`，回到本目录运行[仓库内的生成器](../../frb_codegen/Cargo.toml)。[本包](pubspec.yaml) 支持 Dart 3.9.2 或更高的 3.x 版本。运行两个宿主包的测试需要 Dart 3.10 或更高的 3.x 版本。
+准备好 `cargo-expand`，回到本目录运行[仓库内的生成器](../../Cargo.toml)。[本包](pubspec.yaml) 支持 Dart 3.9.2 或更高的 3.x 版本。运行两个宿主包的测试需要 Dart 3.10 或更高的 3.x 版本。
 
 ```sh
 dart pub get
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 从头生成绑定时，请**先为本包的 [Rust API](rust/src/api.rs) 生成绑定**，再生成两个宿主包的绑定。Cargo 展开宿主代码时会把本包作为依赖项编译。分别在两个宿主目录中运行 `cargo build --release --manifest-path rust/Cargo.toml --features internal_feature_for_testing`，再重新执行测试。如果修改了前缀，还需更新[宿主测试源文件](../pure_dart/test/native_symbol_prefix_test.dart) 中显式查找的符号名，并重新生成 PDE 副本。

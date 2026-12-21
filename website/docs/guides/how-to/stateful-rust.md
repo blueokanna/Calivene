@@ -7,7 +7,7 @@ Here are some non-exhaustive possibilities using the calivene features.
 
 The [automatic arbitrary Rust types](../types/arbitrary/rust-auto-opaque)
 can be used to hold the state -
-just write normal Rust code, and use `#[frb(opaque)]` on your struct to ensure it is
+just write normal Rust code, and use `frb: opaque` on your struct to ensure it is
 never serialized and transferred across the language boundary.
 
 I personally prefer this approach, because it is the most seamless,

@@ -1,8 +1,6 @@
-use calivene::frb;
-
 calivene::enable_frb_rust_to_dart_logging!();
 
-#[frb(init)]
+#[cfg_attr(frb_expand, allow(reason = "frb: init"))]
 pub fn init_app() {
     // Keep stacktraces, but do not install a default logger, since that would
     // prevent users from enabling the FRB Rust-to-Dart logging bridge.

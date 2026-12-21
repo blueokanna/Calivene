@@ -41,7 +41,7 @@ cargo build --release --manifest-path rust/Cargo.toml --features internal_featur
 
 ```sh
 dart pub get
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 生成后重新执行原生测试。

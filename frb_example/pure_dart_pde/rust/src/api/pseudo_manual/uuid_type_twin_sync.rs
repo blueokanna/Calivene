@@ -10,17 +10,17 @@ pub struct FeatureUuidTwinSync {
     // pub many: Vec<uuid::Uuid>,
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_uuid_twin_sync(id: uuid::Uuid) -> anyhow::Result<uuid::Uuid> {
     Ok(id)
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_uuids_twin_sync(ids: Vec<uuid::Uuid>) -> anyhow::Result<Vec<uuid::Uuid>> {
     Ok(ids)
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn handle_nested_uuids_twin_sync(
     ids: FeatureUuidTwinSync,
 ) -> anyhow::Result<FeatureUuidTwinSync> {

@@ -19,7 +19,7 @@ The [CargoKit plugin](rust_builder/README.md) builds the Rust library. The [test
 ## Inspect or change the interface
 
 - [calivene.yaml](calivene.yaml) sets `rust_input: crate::api,web-audio-api`. This scans both the [local API](rust/src/api) and the Cargo dependency. It also enables constant parsing, `type_64bit_int` and diagnostic dumps.
-- [External declarations](rust/src/third_party/web_audio_api/mod.rs) use `#[frb(external)]` and `#[frb(ignore)]` to control which methods appear. The [extension methods](rust/src/api/override_web_audio_api.rs) adapt signatures. For example, `frb_override_decode_audio_data_sync` opens a path supplied by Dart.
+- [External declarations](rust/src/third_party/web_audio_api/mod.rs) use `#[cfg(frb_expand)]` on metadata-only declarations and `frb: external` and `frb: ignore` metadata to control which methods appear. The [extension methods](rust/src/api/override_web_audio_api.rs) adapt signatures. For example, `frb_override_decode_audio_data_sync` opens a path supplied by Dart.
 - The [opaque Rust wrapper](rust/src/api/media_element.rs) holds a `Mutex<web_audio_api::MediaElement>`. The `dart_type_rename` mapping exposes `MyMediaElement` as [`MediaElement`](lib/src/rust/api/media_element.dart). Compare it with [the generated third-party types](lib/src/rust/third_party/web_audio_api).
 
 After changes, install the [workspace generator](../README.md) and `cargo-expand`. From this directory, fetch the dependency sources, regenerate the bindings and rerun the test. With `dump_all: true`, intermediate generator output goes under `rust/target/frb_dump/`.

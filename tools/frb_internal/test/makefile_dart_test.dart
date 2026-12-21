@@ -1192,8 +1192,6 @@ dev_dependencies:
         everyElement('9.9.9'),
       );
       expect(statuses.map((status) => (status.registry, status.name)), [
-        ('crates.io', 'calivene_codegen'),
-        ('crates.io', 'calivene_macros'),
         ('crates.io', 'calivene'),
         ('pub.dev', 'calivene'),
         ('pub.dev', 'calivene_hooks'),
@@ -1328,7 +1326,7 @@ version: 9.9.8
         fetcher: (_) => throw StateError('should not fetch'),
       );
 
-      expect(requirement, '^2.0.0');
+      expect(requirement, '^1.0.0');
     });
 
     test('uses latest unstable exact constraint from crates.io', () async {
@@ -1361,6 +1359,45 @@ version: 9.9.8
       );
 
       expect(requirement, isNull);
+    });
+
+    test('finds the newest stable codegen release below the target', () async {
+      final version = await resolvePreviousCodegenVersion(
+        '1.2.0',
+        fetcher: (package) async {
+          expect(package, 'calivene');
+          return {
+            'versions': [
+              {
+                'num': '1.2.0',
+                'features': {'codegen': []},
+              },
+              {
+                'num': '1.1.3',
+                'features': {'runtime': []},
+              },
+              {
+                'num': '1.1.2',
+                'features': {'codegen': []},
+                'yanked': true,
+              },
+              {
+                'num': '1.1.1-beta.1',
+                'features': {'codegen': []},
+              },
+              {
+                'num': '1.1.0',
+                'features': {'codegen': []},
+              },
+              {
+                'num': '1.0.0',
+                'features': {'codegen': []},
+              },
+            ],
+          };
+        },
+      );
+      expect(version, '1.1.0');
     });
 
     test('parses release channel from CLI arguments', () {

@@ -1,4 +1,4 @@
-use crate::misc::FvmInstallMode;
+use crate::library::misc::FvmInstallMode;
 use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;
 
@@ -31,7 +31,7 @@ pub(crate) struct PolisherInternalConfig {
 #[cfg(test)]
 mod tests {
     use super::PolisherInternalConfig;
-    use crate::misc::FvmInstallMode;
+    use crate::library::misc::FvmInstallMode;
     use std::path::PathBuf;
 
     /// Round-trips the polisher declaration without invoking polishing commands.

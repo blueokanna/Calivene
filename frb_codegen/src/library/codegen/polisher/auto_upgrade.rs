@@ -2,7 +2,7 @@ use crate::codegen::misc::GeneratorProgressBarPack;
 use crate::codegen::polisher::internal_config::PolisherInternalConfig;
 use crate::integration::integrator::pub_add_dependency_frb;
 use crate::library::commands::cargo::cargo_add;
-use crate::misc::FvmInstallMode;
+use crate::library::misc::FvmInstallMode;
 use crate::utils::dart_repository::dart_repo::{DartDependencyMode, DartRepository};
 use crate::utils::nson::json_error;
 use anyhow::{Context, Result, anyhow};

@@ -1,38 +1,41 @@
-use calivene::frb;
+#[cfg(frb_expand)]
 use web_audio_api::context::{AudioContext, AudioContextRenderSizeCategory};
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl AudioContext {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn create_media_element_source() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn set_sink_id_sync() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn resume() {}
 
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     pub fn base() {}
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 pub trait BaseAudioContext {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     fn base() {}
 }
 
-#[frb(external)]
+#[cfg(frb_expand)]
+#[cfg_attr(frb_expand, allow(reason = "frb: external"))]
 impl Default for AudioContextRenderSizeCategory {
-    #[frb(ignore)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
     fn default() -> Self {}
 }
 
-#[frb(non_opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
 pub struct AudioContextOptions;
 
-#[frb(non_opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
 pub enum AudioContextLatencyCategory {}

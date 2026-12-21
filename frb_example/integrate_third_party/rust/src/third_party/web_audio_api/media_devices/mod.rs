@@ -1,10 +1,8 @@
-use calivene::frb;
-
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub struct MediaDeviceInfo;
 
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub fn enumerate_devices_sync() {}
 
-#[frb(ignore)]
+#[cfg_attr(frb_expand, allow(reason = "frb: ignore"))]
 pub struct MediaTrackConstraints;

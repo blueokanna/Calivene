@@ -5,35 +5,34 @@
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use backtrace::Backtrace;
-use calivene::frb;
 
 // ------------------------------ built-in errors ----------------------------------
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_return_error_twin_rust_async_sse() -> Result<i32> {
     Err(anyhow!("deliberate error"))
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_type_fallible_panic_twin_rust_async_sse() -> Result<i32> {
     panic!("deliberate panic")
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_type_infallible_panic_twin_rust_async_sse() -> i32 {
     panic!("deliberate panic")
 }
 
 // ------------------------------ custom error + return ok/panic ----------------------------------
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn custom_enum_error_return_ok_twin_rust_async_sse(
     arg: u32,
 ) -> Result<u32, CustomEnumErrorTwinRustAsyncSse> {
     Ok(arg)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn custom_enum_error_panic_twin_rust_async_sse(
 ) -> Result<(), CustomEnumErrorTwinRustAsyncSse> {
     panic!("deliberate panic");
@@ -52,7 +51,7 @@ pub enum CustomEnumErrorTwinRustAsyncSse {
     },
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn custom_enum_error_return_error_twin_rust_async_sse(
 ) -> Result<u32, CustomEnumErrorTwinRustAsyncSse> {
     Err(CustomEnumErrorTwinRustAsyncSse::One {
@@ -73,7 +72,7 @@ pub enum CustomNestedErrorInnerTwinRustAsyncSse {
     Four(u32),
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn custom_nested_error_return_error_twin_rust_async_sse(
     arg: CustomNestedErrorOuterTwinRustAsyncSse,
 ) -> Result<(), CustomNestedErrorOuterTwinRustAsyncSse> {
@@ -86,7 +85,7 @@ pub struct CustomStructErrorTwinRustAsyncSse {
     pub a: String,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn custom_struct_error_return_error_twin_rust_async_sse(
     arg: CustomStructErrorTwinRustAsyncSse,
 ) -> Result<(), CustomStructErrorTwinRustAsyncSse> {
@@ -100,7 +99,7 @@ pub enum CustomErrorTwinRustAsyncSse {
     Error1 { e: u32, backtrace: Backtrace },
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_err_custom_error_twin_rust_async_sse(
 ) -> Result<u32, CustomErrorTwinRustAsyncSse> {
     Err(CustomErrorTwinRustAsyncSse::Error0 {
@@ -109,13 +108,13 @@ pub async fn return_err_custom_error_twin_rust_async_sse(
     })
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_ok_custom_error_twin_rust_async_sse() -> Result<u32, CustomErrorTwinRustAsyncSse>
 {
     Ok(3)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_error_variant_twin_rust_async_sse(
     variant: u32,
 ) -> Result<u32, CustomErrorTwinRustAsyncSse> {
@@ -137,12 +136,12 @@ pub struct SomeStructTwinRustAsyncSse {
 }
 
 impl SomeStructTwinRustAsyncSse {
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn new_twin_rust_async_sse(value: u32) -> SomeStructTwinRustAsyncSse {
         SomeStructTwinRustAsyncSse { value }
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn static_return_err_custom_error_twin_rust_async_sse(
     ) -> Result<u32, CustomErrorTwinRustAsyncSse> {
         Err(CustomErrorTwinRustAsyncSse::Error1 {
@@ -151,13 +150,13 @@ impl SomeStructTwinRustAsyncSse {
         })
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn static_return_ok_custom_error_twin_rust_async_sse(
     ) -> Result<u32, CustomErrorTwinRustAsyncSse> {
         Ok(3)
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn non_static_return_err_custom_error_twin_rust_async_sse(
         &self,
     ) -> Result<u32, CustomErrorTwinRustAsyncSse> {
@@ -167,7 +166,7 @@ impl SomeStructTwinRustAsyncSse {
         })
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn non_static_return_ok_custom_error_twin_rust_async_sse(
         &self,
     ) -> Result<u32, CustomErrorTwinRustAsyncSse> {
@@ -185,7 +184,7 @@ pub enum CustomNestedError2TwinRustAsyncSse {
     CustomNested2Number(u32),
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_custom_nested_error_1_twin_rust_async_sse(
 ) -> Result<(), CustomNestedError1TwinRustAsyncSse> {
     Err(CustomNestedError1TwinRustAsyncSse::ErrorNested(
@@ -193,7 +192,7 @@ pub async fn return_custom_nested_error_1_twin_rust_async_sse(
     ))
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_custom_nested_error_1_variant1_twin_rust_async_sse(
 ) -> Result<(), CustomNestedError1TwinRustAsyncSse> {
     Err(CustomNestedError1TwinRustAsyncSse::CustomNested1(
@@ -201,7 +200,7 @@ pub async fn return_custom_nested_error_1_variant1_twin_rust_async_sse(
     ))
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_custom_nested_error_2_twin_rust_async_sse(
 ) -> Result<(), CustomNestedError2TwinRustAsyncSse> {
     Err(CustomNestedError2TwinRustAsyncSse::CustomNested2(
@@ -212,7 +211,7 @@ pub struct CustomStructErrorAnotherTwinRustAsyncSse {
     pub message: String,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_custom_struct_error_twin_rust_async_sse(
 ) -> Result<(), CustomStructErrorAnotherTwinRustAsyncSse> {
     Err(CustomStructErrorAnotherTwinRustAsyncSse {
@@ -220,7 +219,7 @@ pub async fn return_custom_struct_error_twin_rust_async_sse(
     })
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn return_custom_struct_ok_twin_rust_async_sse(
 ) -> Result<u32, CustomStructErrorAnotherTwinRustAsyncSse> {
     Ok(3)
@@ -231,12 +230,12 @@ pub struct CustomStructTwinRustAsyncSse {
 }
 
 impl CustomStructTwinRustAsyncSse {
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn new_twin_rust_async_sse(message: String) -> CustomStructTwinRustAsyncSse {
         CustomStructTwinRustAsyncSse { message }
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn static_return_custom_struct_error_twin_rust_async_sse(
     ) -> Result<(), CustomStructErrorAnotherTwinRustAsyncSse> {
         Err(CustomStructErrorAnotherTwinRustAsyncSse {
@@ -244,13 +243,13 @@ impl CustomStructTwinRustAsyncSse {
         })
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn static_return_custom_struct_ok_twin_rust_async_sse(
     ) -> Result<u32, CustomStructErrorAnotherTwinRustAsyncSse> {
         Ok(3)
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn nonstatic_return_custom_struct_error_twin_rust_async_sse(
         &self,
     ) -> Result<(), CustomStructErrorAnotherTwinRustAsyncSse> {
@@ -259,7 +258,7 @@ impl CustomStructTwinRustAsyncSse {
         })
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn nonstatic_return_custom_struct_ok_twin_rust_async_sse(
         &self,
     ) -> Result<u32, CustomStructErrorAnotherTwinRustAsyncSse> {
@@ -267,19 +266,19 @@ impl CustomStructTwinRustAsyncSse {
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn throw_anyhow_twin_rust_async_sse() -> Result<(), anyhow::Error> {
     Err(anyhow!("anyhow error"))
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn panic_with_custom_result_twin_rust_async_sse(
 ) -> Result<(), CustomErrorTwinRustAsyncSse> {
     panic!("just a panic");
 }
 
-#[frb(stream_dart_await)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn stream_sink_throw_anyhow_twin_rust_async_sse(
     _sink: StreamSink<String, calivene::SseCodec>,
 ) -> Result<()> {

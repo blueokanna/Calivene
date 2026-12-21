@@ -1,7 +1,5 @@
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-use calivene::frb;
-
 pub struct StructWithZeroFieldTwinNormal {}
 
 pub fn func_struct_with_zero_field_twin_normal(
@@ -47,9 +45,9 @@ pub fn func_tuple_struct_with_two_field_twin_normal(
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 pub struct StructWithFieldRenameTwinNormal {
-    #[frb(name = "renamed_field")]
+    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
     pub class: i32,
 }
 

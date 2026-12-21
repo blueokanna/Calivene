@@ -5,7 +5,6 @@
 #![allow(clippy::new_without_default)]
 
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::atomic::{AtomicI32, Ordering};
 
@@ -13,7 +12,7 @@ lazy_static! {
     pub(crate) static ref DROP_COUNT: AtomicI32 = AtomicI32::new(0);
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct DroppableTwinRustAsyncSse {
     sink: Option<StreamSink<i32, calivene::SseCodec>>,
 }
@@ -25,16 +24,16 @@ impl Drop for DroppableTwinRustAsyncSse {
 }
 
 impl DroppableTwinRustAsyncSse {
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn new_twin_rust_async_sse() -> DroppableTwinRustAsyncSse {
         Self { sink: None }
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn simple_method_twin_rust_async_sse(&self) {}
 
     // #1723
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn create_stream_twin_rust_async_sse(
         &mut self,
         sink: StreamSink<i32, calivene::SseCodec>,
@@ -42,7 +41,7 @@ impl DroppableTwinRustAsyncSse {
         self.sink = Some(sink);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub async fn get_drop_count_twin_rust_async_sse() -> i32 {
         DROP_COUNT.load(Ordering::SeqCst)
     }

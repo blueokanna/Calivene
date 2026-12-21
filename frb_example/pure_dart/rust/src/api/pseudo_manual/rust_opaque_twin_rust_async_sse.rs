@@ -42,12 +42,12 @@ pub struct OpaqueNestedTwinRustAsyncSse {
     pub second: RustOpaqueNom<HideDataTwinRustAsyncSse>,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn create_opaque_twin_rust_async_sse() -> RustOpaque<HideDataTwinRustAsyncSse> {
     RustOpaque::new(HideDataTwinRustAsyncSse(HideDataRaw::new()))
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn create_option_opaque_twin_rust_async_sse(
     opaque: Option<RustOpaque<HideDataTwinRustAsyncSse>>,
 ) -> Option<RustOpaque<HideDataTwinRustAsyncSse>> {
@@ -55,11 +55,11 @@ pub async fn create_option_opaque_twin_rust_async_sse(
 }
 
 // TODO about sync
-// #[calivene::frb(serialize)] pub async fn sync_create_opaque_twin_rust_async_sse() -> SyncReturn<RustOpaque<HideDataTwinRustAsyncSse>> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub async fn sync_create_opaque_twin_rust_async_sse() -> SyncReturn<RustOpaque<HideDataTwinRustAsyncSse>> {
 //     SyncReturn(RustOpaque::new(HideDataTwinRustAsyncSse(HideDataRaw::new())))
 // }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn create_array_opaque_enum_twin_rust_async_sse() -> [EnumOpaqueTwinRustAsyncSse; 5] {
     [
         EnumOpaqueTwinRustAsyncSse::Struct(RustOpaque::new(HideDataTwinRustAsyncSse(
@@ -76,7 +76,7 @@ pub async fn create_array_opaque_enum_twin_rust_async_sse() -> [EnumOpaqueTwinRu
     ]
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn run_enum_opaque_twin_rust_async_sse(opaque: EnumOpaqueTwinRustAsyncSse) -> String {
     match opaque {
         EnumOpaqueTwinRustAsyncSse::Struct(s) => s.0.hide_data(),
@@ -92,14 +92,14 @@ pub async fn run_enum_opaque_twin_rust_async_sse(opaque: EnumOpaqueTwinRustAsync
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn run_opaque_twin_rust_async_sse(
     opaque: RustOpaque<HideDataTwinRustAsyncSse>,
 ) -> String {
     opaque.0.hide_data()
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn run_opaque_with_delay_twin_rust_async_sse(
     opaque: RustOpaque<HideDataTwinRustAsyncSse>,
 ) -> String {
@@ -111,7 +111,7 @@ pub async fn run_opaque_with_delay_twin_rust_async_sse(
     opaque.0.hide_data()
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn opaque_array_twin_rust_async_sse() -> [RustOpaque<HideDataTwinRustAsyncSse>; 2] {
     [
         RustOpaque::new(HideDataTwinRustAsyncSse(HideDataRaw::new())),
@@ -120,12 +120,12 @@ pub async fn opaque_array_twin_rust_async_sse() -> [RustOpaque<HideDataTwinRustA
 }
 
 // TODO about sync
-// #[calivene::frb(serialize)] pub async fn sync_create_non_clone_twin_rust_async_sse() -> SyncReturn<RustOpaque<NonCloneDataTwinRustAsyncSse>> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub async fn sync_create_non_clone_twin_rust_async_sse() -> SyncReturn<RustOpaque<NonCloneDataTwinRustAsyncSse>> {
 //     SyncReturn(RustOpaque::new(NonCloneDataTwinRustAsyncSse::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn run_non_clone_twin_rust_async_sse(
     clone: RustOpaque<NonCloneDataTwinRustAsyncSse>,
 ) -> String {
@@ -134,14 +134,14 @@ pub async fn run_non_clone_twin_rust_async_sse(
     clone.clone().0.hide_data()
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn opaque_array_run_twin_rust_async_sse(data: [RustOpaque<HideDataTwinRustAsyncSse>; 2]) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn opaque_vec_twin_rust_async_sse() -> Vec<RustOpaque<HideDataTwinRustAsyncSse>> {
     vec![
         RustOpaque::new(HideDataTwinRustAsyncSse(HideDataRaw::new())),
@@ -149,14 +149,14 @@ pub async fn opaque_vec_twin_rust_async_sse() -> Vec<RustOpaque<HideDataTwinRust
     ]
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn opaque_vec_run_twin_rust_async_sse(data: Vec<RustOpaque<HideDataTwinRustAsyncSse>>) {
     for i in data {
         i.0.hide_data();
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn create_nested_opaque_twin_rust_async_sse() -> OpaqueNestedTwinRustAsyncSse {
     OpaqueNestedTwinRustAsyncSse {
         first: RustOpaque::new(HideDataTwinRustAsyncSse(HideDataRaw::new())),
@@ -164,13 +164,13 @@ pub async fn create_nested_opaque_twin_rust_async_sse() -> OpaqueNestedTwinRustA
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn run_nested_opaque_twin_rust_async_sse(opaque: OpaqueNestedTwinRustAsyncSse) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn unwrap_rust_opaque_twin_rust_async_sse(
     opaque: RustOpaque<HideDataTwinRustAsyncSse>,
 ) -> Result<String> {
@@ -183,7 +183,7 @@ pub async fn unwrap_rust_opaque_twin_rust_async_sse(
 /// Function to check the code generator.
 /// FrbOpaqueReturn must be only return type.
 /// FrbOpaqueReturn must not be used as an argument.
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn frb_generator_test_twin_rust_async_sse() -> RustOpaque<FrbOpaqueReturnTwinRustAsyncSse>
 {
     panic!("dummy code");

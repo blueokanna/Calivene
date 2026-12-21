@@ -1,7 +1,7 @@
 use crate::integration::integrator;
 use crate::integration::integrator::IntegrateConfig;
 use crate::library::commands::flutter::flutter_create;
-use crate::misc::{FvmInstallMode, IntegrationBackend, Template};
+use crate::library::misc::{FvmInstallMode, IntegrationBackend, Template};
 use anyhow::{bail, ensure};
 use log::{debug, info};
 use regex::Regex;
@@ -211,7 +211,7 @@ mod tests {
         remove_files_in_dir, remove_package_ffi_pubspec_dependencies, remove_unnecessary_app_files,
         remove_unnecessary_plugin_files,
     };
-    use crate::misc::IntegrationBackend;
+    use crate::library::misc::IntegrationBackend;
     use std::fs;
     use std::path::Path;
 

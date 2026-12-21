@@ -56,4 +56,4 @@ The [integration test](../integration_test/build_runner_preservation_test.dart) 
 dart test integration_test/build_runner_preservation_test.dart
 ```
 
-The equivalent root command is `bash ./frb_internal test-build-runner-preservation`. The test copies the [fixture](../integration_test/fixtures/build_runner_preservation/) into a temporary package, builds [calivene_codegen](../../../frb_codegen/Cargo.toml) and runs generation with warm, cold and filtered builds. It checks that other builders' outputs survive and that filtered generation skips unrelated outputs even when they are missing.
+The equivalent root command is `bash ./frb_internal test-build-runner-preservation`. The test copies the [fixture](../integration_test/fixtures/build_runner_preservation/) into a temporary package, builds [calivene_codegen](../../../Cargo.toml) and runs generation with warm, cold and filtered builds. It checks that other builders' outputs survive and that filtered generation skips unrelated outputs even when they are missing.

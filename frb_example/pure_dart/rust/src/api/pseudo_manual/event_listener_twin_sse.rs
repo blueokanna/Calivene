@@ -8,7 +8,6 @@
 
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
@@ -17,7 +16,7 @@ lazy_static! {
         Default::default();
 }
 
-#[frb(dart_metadata = ("freezed"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
 #[derive(Clone)]
 pub struct EventTwinSse {
     pub address: String,
@@ -25,14 +24,14 @@ pub struct EventTwinSse {
 }
 
 impl EventTwinSse {
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn as_string_twin_sse(&self) -> String {
         format!("{}: {}", self.address, self.payload)
     }
 }
 
-#[frb(stream_dart_await)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn register_event_listener_twin_sse(
     listener: StreamSink<EventTwinSse, calivene::SseCodec>,
 ) -> Result<()> {
@@ -45,12 +44,12 @@ pub fn register_event_listener_twin_sse(
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn close_event_listener_twin_sse() {
     let _ = EVENTS.lock().map(|mut guard| guard.take());
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn create_event_twin_sse(address: String, payload: String) {
     if let Ok(mut guard) = EVENTS.lock() {
         if let Some(sink) = guard.as_mut() {
@@ -61,7 +60,7 @@ pub fn create_event_twin_sse(address: String, payload: String) {
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn try_create_event_twin_sse(address: String, payload: String) -> Result<bool> {
     let mut guard = EVENTS
         .lock()

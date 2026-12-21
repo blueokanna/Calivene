@@ -7,7 +7,7 @@ use log::info;
 pub fn func_return_unit_twin_normal() -> () {}
 
 pub fn handle_list_of_struct_twin_normal(mut l: Vec<MySize>) -> Vec<MySize> {
-    info!("handle_list_of_struct({:?})", &l);
+    info!("handle_list_of_struct({:?})", l);
     let mut ans = l.clone();
     ans.append(&mut l);
     ans

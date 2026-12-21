@@ -1,12 +1,10 @@
 # Regular upgrades
 
-Just upgrade your `calivene_codegen` and run the `generate` command.
-Everything (the Dart and Rust calivene dependency) will be automatically upgraded.
+Install the generator from the `calivene` package, then run generation from your project. Keep the generator and both runtimes on the same release.
 
-## Example
-
-Suppose you installed the codegen by the standard `cargo install`, then just run:
-
-```shell
-cargo install calivene_codegen && calivene_codegen generate
+```sh
+cargo install calivene --locked --no-default-features --features codegen --bin calivene_codegen
+calivene_codegen generate
 ```
+
+If your project uses separate Rust packages or the old `#[frb(...)]` macro, follow the [single-crate migration guide](single-crate.md) before regenerating.

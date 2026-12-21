@@ -1,6 +1,6 @@
 use crate::binary::commands::{GenerateCommandArgs, GenerateCommandArgsPrimary};
 use anyhow::{Context, Result};
-use lib_calivene_codegen::codegen::{Config, MetaConfig, RustOpaqueCodecMode};
+use calivene::codegen::{Config, MetaConfig, RustOpaqueCodecMode};
 
 pub(crate) fn compute_codegen_config(args: GenerateCommandArgsPrimary) -> Result<Config> {
     let config_from_file = if let Some(config_file) = &args.config_file {
@@ -82,10 +82,10 @@ mod tests {
     use crate::binary::commands::{Cli, Commands};
     use crate::binary::commands_parser::compute_codegen_config;
     use crate::binary::test_utils::set_cwd_test_fixture;
+    use calivene::utils::logs::configure_opinionated_test_logging;
+    use calivene::{codegen, if_then_some};
     use clap::Parser;
     use itertools::concat;
-    use lib_calivene_codegen::utils::logs::configure_opinionated_test_logging;
-    use lib_calivene_codegen::{codegen, if_then_some};
     use serial_test::serial;
 
     #[test]

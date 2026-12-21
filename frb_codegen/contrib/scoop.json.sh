@@ -3,11 +3,12 @@
 # If updating, prefer using the CI workflow to this script.
 set -eu
 REPO="https://github.com/blueokanna/Calivene"
-METADATA=$(cargo metadata --locked --no-deps --format-version 1)
-MANIFEST=$(printf '%s' "$METADATA" | jq -ce '.packages[] | select(.name == "calivene_codegen")')
+NAME="calivene_codegen"
+REPO_ROOT=$(CDPATH= cd "$(dirname "$0")/../.." && pwd)
+METADATA=$(cargo metadata --manifest-path "$REPO_ROOT/Cargo.toml" --locked --no-deps --format-version 1)
+MANIFEST=$(printf '%s' "$METADATA" | jq -ce '.packages[] | select(.name == "calivene")')
 VERSION=$(printf '%s' "$MANIFEST" | jq -er '.version')
 DESCRIPTION=$(printf '%s' "$MANIFEST" | jq -ce '.description')
-NAME=$(printf '%s' "$MANIFEST" | jq -er '.name')
 LICENSE=$(printf '%s' "$MANIFEST" | jq -ce '.license')
 TAG="v$VERSION"
 URL64="$REPO/releases/download/$TAG/$NAME-x86_64-pc-windows-msvc-$TAG.zip"

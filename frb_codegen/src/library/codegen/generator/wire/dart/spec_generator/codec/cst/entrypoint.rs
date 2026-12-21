@@ -40,7 +40,7 @@ impl WireDartCodecEntrypointTrait<'_> for CstWireDartCodecEntrypoint {
                 format!(
                     "var arg{index} = cst_encode_{ty_ident}({name});",
                     ty_ident = input.inner.ty.safe_ident(),
-                    name = &input.inner.name.dart_style()
+                    name = input.inner.name.dart_style()
                 )
             })
             .collect_vec();

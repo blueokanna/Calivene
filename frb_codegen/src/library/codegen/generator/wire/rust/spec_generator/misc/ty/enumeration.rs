@@ -19,7 +19,7 @@ impl WireRustGeneratorMiscTrait for EnumRefWireRustGenerator<'_> {
             .iter()
             .map(|variant| match &variant.kind {
                 MirVariantKind::Value => {
-                    format!("{}::{} => {{}}", src.name.rust_style(), &variant.name)
+                    format!("{}::{} => {{}}", src.name.rust_style(), variant.name)
                 }
                 MirVariantKind::Struct(s) => {
                     let pattern = s
@@ -38,7 +38,7 @@ impl WireRustGeneratorMiscTrait for EnumRefWireRustGenerator<'_> {
                         format!(
                             "{}::{}({})",
                             src.name.rust_style(),
-                            &variant.name,
+                            variant.name,
                             pattern.join(",")
                         )
                     };

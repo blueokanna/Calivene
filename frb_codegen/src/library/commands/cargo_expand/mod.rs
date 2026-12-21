@@ -1,7 +1,7 @@
 mod real;
 
 use crate::codegen::dumper::Dumper;
-use crate::misc::ToolInstallMode;
+use crate::library::misc::ToolInstallMode;
 use crate::utils::crate_name::CrateName;
 use anyhow::Result;
 use std::path::Path;

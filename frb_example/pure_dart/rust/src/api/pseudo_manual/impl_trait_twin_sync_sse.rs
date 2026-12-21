@@ -5,7 +5,6 @@
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["rustAsync", "rustAsync sse"]}
 
 // use crate::frb_generated::SimpleTraitForDynTwinSyncSseImplementor;
-use calivene::frb;
 
 pub trait SimpleTraitTwinSyncSse {
     fn simple_trait_fn_twin_sync_sse(value: i32) -> Self;
@@ -17,7 +16,7 @@ pub trait SimpleTraitTwinSyncSse {
     fn simple_trait_fn_receiver_borrow_twin_sync_sse(&self) -> i32;
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StructOneWithTraitTwinSyncSse {
     pub one: i32,
 }
@@ -32,7 +31,7 @@ impl SimpleTraitTwinSyncSse for StructOneWithTraitTwinSyncSse {
     }
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StructTwoWithTraitTwinSyncSse {
     pub two: i32,
 }
@@ -54,7 +53,7 @@ pub trait MyTraitWithSelfTwinSyncSse {
     fn method_with_good_self_twin_sync_sse(&self) -> Self;
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct MyImplTraitWithSelfTwinSyncSse;
 
 impl MyTraitWithSelfTwinSyncSse for MyImplTraitWithSelfTwinSyncSse {

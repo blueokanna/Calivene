@@ -16,7 +16,7 @@ pub struct VecOfPrimitivePackTwinSse {
     pub bool_list: Vec<bool>,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn handle_vec_of_primitive_twin_sse(n: i32) -> VecOfPrimitivePackTwinSse {
     VecOfPrimitivePackTwinSse {
         int8list: vec![42i8; n as usize],
@@ -47,7 +47,7 @@ pub fn handle_vec_of_primitive_twin_sse(n: i32) -> VecOfPrimitivePackTwinSse {
 //     pub float64list: ZeroCopyBuffer<Vec<f64>>,
 // }
 //
-// #[calivene::frb(serialize)] pub fn handle_zero_copy_vec_of_primitive_twin_sse(
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn handle_zero_copy_vec_of_primitive_twin_sse(
 //     n: i32,
 // ) -> ZeroCopyVecOfPrimitivePackTwinSse {
 //     ZeroCopyVecOfPrimitivePackTwinSse {

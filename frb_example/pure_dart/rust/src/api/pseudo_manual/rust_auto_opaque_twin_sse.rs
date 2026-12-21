@@ -7,17 +7,16 @@
 #[allow(unused_imports)]
 use crate::frb_generated::RustAutoOpaque;
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 use std::path::PathBuf;
 
 // TODO auto determine it is opaque or not later
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub struct NonCloneSimpleTwinSse {
     inner: i32,
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 // Do *NOT* make it Clone or serializable
 pub enum NonCloneSimpleEnumTwinSse {
     Apple,
@@ -26,17 +25,17 @@ pub enum NonCloneSimpleEnumTwinSse {
 
 // ==================================== simple =======================================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_arg_own_twin_sse(arg: NonCloneSimpleTwinSse, expect: i32) {
     assert_eq!(arg.inner, expect);
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_arg_borrow_twin_sse(arg: &NonCloneSimpleTwinSse, expect: i32) {
     assert_eq!(arg.inner, expect);
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_arg_mut_borrow_twin_sse(
     arg: &mut NonCloneSimpleTwinSse,
     expect: i32,
@@ -46,14 +45,14 @@ pub fn rust_auto_opaque_arg_mut_borrow_twin_sse(
     arg.inner += adder;
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_return_own_twin_sse(initial: i32) -> NonCloneSimpleTwinSse {
     NonCloneSimpleTwinSse { inner: initial }
 }
 
 // ==================================== with other args =======================================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_arg_own_and_return_own_twin_sse(
     arg: NonCloneSimpleTwinSse,
 ) -> NonCloneSimpleTwinSse {
@@ -61,13 +60,13 @@ pub fn rust_auto_opaque_arg_own_and_return_own_twin_sse(
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_two_args_twin_sse(a: NonCloneSimpleTwinSse, b: NonCloneSimpleTwinSse) {
     assert_eq!(a.inner, 10);
     assert_eq!(b.inner, 20);
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_normal_and_opaque_arg_twin_sse(a: NonCloneSimpleTwinSse, b: String) {
     assert_eq!(a.inner, 42);
     assert_eq!(b, "hello");
@@ -85,22 +84,22 @@ impl MyTraitTwinSse for String {
 }
 
 /// "+" inside the type signature
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_plus_sign_arg_twin_sse(arg: Box<dyn MyTraitTwinSse + Send + Sync>) {
     assert_eq!(arg.f(), "hello");
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_plus_sign_return_twin_sse() -> Box<dyn MyTraitTwinSse + Send + Sync> {
     Box::new("hello".to_owned())
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_callable_arg_twin_sse(arg: Box<dyn Fn(String) -> String + Send + Sync>) {
     assert_eq!(&arg("hello".into()), "hellohello");
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_callable_return_twin_sse() -> Box<dyn Fn(String) -> String + Send + Sync> {
     Box::new(|x: String| x.repeat(2))
 }
@@ -111,7 +110,7 @@ pub fn rust_auto_opaque_callable_return_twin_sse() -> Box<dyn Fn(String) -> Stri
 //     fn func_hello(&self) -> &str;
 // }
 //
-// #[frb(opaque)]
+// #[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 // pub struct HelloOneStructTwinSse {
 //     inner: String,
 // }
@@ -136,7 +135,7 @@ pub fn rust_auto_opaque_callable_return_twin_sse() -> Box<dyn Fn(String) -> Stri
 //     }
 // }
 //
-// #[calivene::frb(serialize)] pub fn rust_auto_opaque_trait_object_arg_own_twin_sse(
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn rust_auto_opaque_trait_object_arg_own_twin_sse(
 //     arg: Box<dyn HelloTraitTwinSse>,
 //     expect: String,
 // ) {
@@ -144,27 +143,27 @@ pub fn rust_auto_opaque_callable_return_twin_sse() -> Box<dyn Fn(String) -> Stri
 // }
 //
 // #[allow(clippy::borrowed_box)]
-// #[calivene::frb(serialize)] pub fn rust_auto_opaque_trait_object_arg_borrow_twin_sse(
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn rust_auto_opaque_trait_object_arg_borrow_twin_sse(
 //     arg: &Box<dyn HelloTraitTwinSse>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[calivene::frb(serialize)] pub fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_sse(
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn rust_auto_opaque_trait_object_arg_mut_borrow_twin_sse(
 //     arg: &mut Box<dyn HelloTraitTwinSse>,
 //     expect: String,
 // ) {
 //     assert_eq!(arg.func_hello(), expect);
 // }
 //
-// #[calivene::frb(serialize)] pub fn rust_auto_opaque_trait_object_return_own_one_twin_sse() -> Box<dyn HelloTraitTwinSse> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn rust_auto_opaque_trait_object_return_own_one_twin_sse() -> Box<dyn HelloTraitTwinSse> {
 //     Box::new(HelloOneStructTwinSse {
 //         inner: "hello".into(),
 //     })
 // }
 //
-// #[calivene::frb(serialize)] pub fn rust_auto_opaque_trait_object_return_own_two_twin_sse() -> Box<dyn HelloTraitTwinSse> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] pub fn rust_auto_opaque_trait_object_return_own_two_twin_sse() -> Box<dyn HelloTraitTwinSse> {
 //     Box::new(HelloTwoEnumTwinSse::B)
 // }
 //
@@ -172,22 +171,22 @@ pub fn rust_auto_opaque_callable_return_twin_sse() -> Box<dyn Fn(String) -> Stri
 // ==================================== static method =======================================
 
 impl NonCloneSimpleTwinSse {
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn static_method_arg_own_twin_sse(arg: NonCloneSimpleTwinSse) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn static_method_arg_borrow_twin_sse(arg: &NonCloneSimpleTwinSse) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn static_method_arg_mut_borrow_twin_sse(arg: &mut NonCloneSimpleTwinSse) {
         assert_eq!(arg.inner, 42);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn static_method_return_own_twin_sse() -> NonCloneSimpleTwinSse {
         NonCloneSimpleTwinSse { inner: 42 }
     }
@@ -197,45 +196,45 @@ impl NonCloneSimpleTwinSse {
 
 impl NonCloneSimpleTwinSse {
     /// unnamed constructor
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn new_twin_sse() -> NonCloneSimpleTwinSse {
         Self { inner: 42 }
     }
 
     /// named constructor
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn new_custom_name_twin_sse() -> NonCloneSimpleTwinSse {
         Self { inner: 42 }
     }
 
     /// constructor with Result
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn new_with_result_twin_sse() -> anyhow::Result<NonCloneSimpleTwinSse> {
         Ok(Self { inner: 42 })
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn instance_method_arg_own_twin_sse(self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn instance_method_arg_borrow_twin_sse(&self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn instance_method_arg_mut_borrow_twin_sse(&mut self) {
         assert_eq!(self.inner, 42);
     }
 
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn instance_method_return_own_twin_sse(&self) -> NonCloneSimpleTwinSse {
         Self { inner: 42 }
     }
 
-    #[frb(getter)]
-    #[calivene::frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn instance_method_getter_twin_sse(&self) -> i32 {
         self.inner
     }
@@ -243,7 +242,7 @@ impl NonCloneSimpleTwinSse {
 
 // ================ struct with both encodable and opaque fields ===================
 
-#[frb(non_opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
 pub struct StructWithGoodAndOpaqueFieldTwinSse {
     pub good: String,
     pub opaque: NonCloneSimpleTwinSse,
@@ -251,7 +250,7 @@ pub struct StructWithGoodAndOpaqueFieldTwinSse {
     pub option_opaque: Option<NonCloneSimpleTwinSse>,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_sse(
     arg: StructWithGoodAndOpaqueFieldTwinSse,
 ) {
@@ -260,7 +259,7 @@ pub fn rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_sse(
     assert_eq!(arg.option_opaque.unwrap().inner, 42);
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_sse(
 ) -> StructWithGoodAndOpaqueFieldTwinSse {
     StructWithGoodAndOpaqueFieldTwinSse {
@@ -272,13 +271,13 @@ pub fn rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_sse(
 
 // ================ enum with both encodable and opaque fields ===================
 
-#[frb(non_opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: non_opaque"))]
 pub enum EnumWithGoodAndOpaqueTwinSse {
     Good(String),
     Opaque(NonCloneSimpleTwinSse),
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_sse(
     arg: EnumWithGoodAndOpaqueTwinSse,
 ) {
@@ -288,13 +287,13 @@ pub fn rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_sse(
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_sse(
 ) -> EnumWithGoodAndOpaqueTwinSse {
     EnumWithGoodAndOpaqueTwinSse::Good("hello".to_owned())
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_sse(
 ) -> EnumWithGoodAndOpaqueTwinSse {
     EnumWithGoodAndOpaqueTwinSse::Opaque(NonCloneSimpleTwinSse { inner: 42 })
@@ -314,7 +313,7 @@ pub enum EnumWithGoodAndOpaqueWithoutOptionTwinSse {
 }
 
 #[allow(unused_variables)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_dummy_twin_sse(
     a: StructWithGoodAndOpaqueFieldWithoutOptionTwinSse,
     b: EnumWithGoodAndOpaqueWithoutOptionTwinSse,
@@ -323,19 +322,19 @@ pub fn rust_auto_opaque_dummy_twin_sse(
 
 // ================ enum opaque type ===================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_enum_arg_borrow_twin_sse(arg: &NonCloneSimpleEnumTwinSse) {
     assert!(matches!(arg, NonCloneSimpleEnumTwinSse::Orange));
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_enum_return_own_twin_sse() -> NonCloneSimpleEnumTwinSse {
     NonCloneSimpleEnumTwinSse::Orange
 }
 
 // ================ stream sink ===================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_stream_sink_twin_sse(
     sink: StreamSink<NonCloneSimpleTwinSse, calivene::SseCodec>,
 ) {
@@ -344,14 +343,14 @@ pub fn rust_auto_opaque_stream_sink_twin_sse(
 
 // ================ vec of opaque ===================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_arg_vec_own_twin_sse(arg: Vec<NonCloneSimpleTwinSse>, expect: Vec<i32>) {
     for i in 0..expect.len() {
         assert_eq!(arg[i].inner, expect[i]);
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_return_vec_own_twin_sse() -> Vec<NonCloneSimpleTwinSse> {
     vec![
         NonCloneSimpleTwinSse { inner: 10 },
@@ -361,7 +360,7 @@ pub fn rust_auto_opaque_return_vec_own_twin_sse() -> Vec<NonCloneSimpleTwinSse> 
 
 // ================ use explicit type ===================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_explicit_arg_twin_sse(
     arg: RustAutoOpaque<NonCloneSimpleTwinSse>,
     expect: i32,
@@ -374,12 +373,12 @@ pub struct StructWithExplicitAutoOpaqueFieldTwinSse {
     pub normal: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_explicit_struct_twin_sse(arg: StructWithExplicitAutoOpaqueFieldTwinSse) {
     assert_eq!(arg.auto_opaque.try_read().unwrap().inner, arg.normal);
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_explicit_return_struct_twin_sse() -> StructWithExplicitAutoOpaqueFieldTwinSse
 {
     StructWithExplicitAutoOpaqueFieldTwinSse {
@@ -388,7 +387,7 @@ pub fn rust_auto_opaque_explicit_return_struct_twin_sse() -> StructWithExplicitA
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_explicit_return_twin_sse(
     initial: i32,
 ) -> RustAutoOpaque<NonCloneSimpleTwinSse> {
@@ -397,7 +396,7 @@ pub fn rust_auto_opaque_explicit_return_twin_sse(
 
 // ================ deadlock detection ===================
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_sleep_twin_sse(
     apple: &mut NonCloneSimpleTwinSse,
     orange: &mut NonCloneSimpleTwinSse,
@@ -414,23 +413,23 @@ pub fn rust_auto_opaque_sleep_twin_sse(
 
 // #1577 - this should generate valid Dart code without name collisions
 #[allow(dead_code)]
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct OpaqueOneTwinSse(PathBuf);
 #[allow(dead_code)]
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct OpaqueTwoTwinSse(PathBuf);
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_return_opaque_one_and_two_twin_sse() -> (OpaqueOneTwinSse, OpaqueTwoTwinSse)
 {
     unimplemented!()
 }
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_return_opaque_two_twin_sse() -> OpaqueTwoTwinSse {
     unimplemented!()
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_borrow_and_mut_borrow_twin_sse(
     borrow: &NonCloneSimpleTwinSse,
     mut_borrow: &mut NonCloneSimpleTwinSse,
@@ -438,7 +437,7 @@ pub fn rust_auto_opaque_borrow_and_mut_borrow_twin_sse(
     borrow.inner + mut_borrow.inner
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn rust_auto_opaque_borrow_and_borrow_twin_sse(
     a: &NonCloneSimpleTwinSse,
     b: &NonCloneSimpleTwinSse,

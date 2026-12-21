@@ -27,64 +27,64 @@ impl std::hash::BuildHasher for CustomHasherTwinSse {
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_i32_i32_twin_sse(arg: HashMap<i32, i32>) -> HashMap<i32, i32> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_set_i32_twin_sse(arg: HashSet<i32>) -> HashSet<i32> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_string_string_twin_sse(
     arg: HashMap<String, String>,
 ) -> HashMap<String, String> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_string_string_hasher_twin_sse(
     arg: HashMap<String, String, CustomHasherTwinSse>,
 ) -> HashMap<String, String, CustomHasherTwinSse> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_set_string_twin_sse(arg: HashSet<String>) -> HashSet<String> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_set_string_hasher_twin_sse(
     arg: HashSet<String, CustomHasherTwinSse>,
 ) -> HashSet<String, CustomHasherTwinSse> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_string_bytes_twin_sse(
     arg: HashMap<String, Vec<u8>>,
 ) -> HashMap<String, Vec<u8>> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_string_struct_twin_sse(
     arg: HashMap<String, MySize>,
 ) -> HashMap<String, MySize> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_string_simple_enum_twin_sse(
     arg: HashMap<String, EnumSimpleTwinSse>,
 ) -> HashMap<String, EnumSimpleTwinSse> {
     arg
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_hash_map_string_complex_enum_twin_sse(
     arg: HashMap<String, KitchenSinkTwinSse>,
 ) -> HashMap<String, KitchenSinkTwinSse> {

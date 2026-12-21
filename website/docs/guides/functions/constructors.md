@@ -10,7 +10,7 @@ pub struct MyStruct {
 }
 
 impl MyStruct {
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new() -> Self { ... }
 }
 ```
@@ -32,7 +32,7 @@ For example:
 impl MyStruct {
     pub fn new_with_name(name: String) -> Self { ... }
 
-    #[frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new_from_pieces(a: String, b: i32, c: Vec<u8>) -> Self { ... }
 
     pub async fn whatever_you_like(x: (String, String)) -> Self { ... }

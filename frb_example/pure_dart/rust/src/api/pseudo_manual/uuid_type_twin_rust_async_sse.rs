@@ -8,19 +8,19 @@ pub struct FeatureUuidTwinRustAsyncSse {
     // pub many: Vec<uuid::Uuid>,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_uuid_twin_rust_async_sse(id: uuid::Uuid) -> anyhow::Result<uuid::Uuid> {
     Ok(id)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_uuids_twin_rust_async_sse(
     ids: Vec<uuid::Uuid>,
 ) -> anyhow::Result<Vec<uuid::Uuid>> {
     Ok(ids)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_nested_uuids_twin_rust_async_sse(
     ids: FeatureUuidTwinRustAsyncSse,
 ) -> anyhow::Result<FeatureUuidTwinRustAsyncSse> {

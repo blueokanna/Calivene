@@ -22,13 +22,13 @@ The [Flutter command builder](../../src/library/commands/flutter.rs) selects `pl
 From the repository root, use Rust 1.88 or later and Cargo to run the test for all four template and backend combinations.
 
 ```sh
-cargo test --locked -p calivene_codegen --lib execute_overlay_templates_selects_each_backend_template_directory
+cargo test --workspace --all-features --lib --locked execute_overlay_templates_selects_each_backend_template_directory
 ```
 
 To inspect a complete generated package, use a Flutter SDK with `package_ffi` support, rustup and your native platform tools. Start at the repository root with an unused `frb_example/sample_package` path.
 
 ```sh
-cargo install --path frb_codegen --locked
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 cd frb_example
 calivene_codegen create sample_package --local --template plugin --integration-backend native-assets
 cd sample_package/example

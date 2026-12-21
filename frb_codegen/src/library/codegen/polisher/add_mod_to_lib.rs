@@ -45,7 +45,7 @@ fn auto_add_mod_to_lib_core(rust_crate_dir: &Path, rust_output_path: &Path) -> R
 
     let raw_content_lib_rs = fs::read_to_string(path_lib_rs.clone())?;
     if !raw_content_lib_rs.contains(&expect_code) {
-        info!("Inject `{}` into {:?}", &expect_code, &path_lib_rs);
+        info!("Inject `{expect_code}` into {path_lib_rs:?}");
 
         let comments = " /* AUTO INJECTED BY calivene. This line may not be accurate, and you can change it according to your needs. */";
         let modified_content_lib_rs = format!("{expect_code}{comments}\n{raw_content_lib_rs}");

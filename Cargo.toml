@@ -1,5 +1,46 @@
+[package]
+name = "calivene"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Calivene generates Dart and Flutter bindings for Rust APIs"
+repository = "https://github.com/blueokanna/Calivene"
+keywords = ["flutter", "dart", "ffi", "code-generation", "bindings"]
+categories = ["development-tools::ffi"]
+readme = "README.md"
+include = [
+    "/build.rs", "/LICENSE", "/README.md", "/README.zh-CN.md",
+    "/frb_rust/src/", "/frb_rust/tests/",
+    "/frb_codegen/src/", "/frb_codegen/tests/", "/frb_codegen/build.rs",
+    "/frb_codegen/LICENSE-MIT", "/frb_codegen/assets/",
+    "!**/.dart_tool/", "!**/.cxx/", "!**/.gradle/", "!**/build/", "!**/target/",
+]
+
+[lib]
+path = "frb_rust/src/lib.rs"
+
+[[bin]]
+name = "calivene_codegen"
+path = "frb_codegen/src/main.rs"
+required-features = ["codegen"]
+
+[[test]]
+name = "cargokit_submodule_guard"
+path = "frb_codegen/tests/cargokit_submodule_guard.rs"
+required-features = ["codegen"]
+
+[[test]]
+name = "frb_logging_test"
+path = "frb_rust/tests/frb_logging_test.rs"
+required-features = ["runtime"]
+
+[[test]]
+name = "native_symbol_prefix_test"
+path = "frb_rust/tests/native_symbol_prefix_test.rs"
+required-features = ["runtime"]
+
 [workspace]
-members = ["calivene_core", "frb_codegen", "frb_macros", "frb_rust"]
 exclude = [
     "frb_example/dart_minimal/rust",
     "frb_example/native_symbol_prefix/rust",
@@ -20,36 +61,120 @@ exclude = [
 ]
 resolver = "3"
 
-[workspace.package]
-version = "1.0.0"
-edition = "2024"
-rust-version = "1.88"
-license = "Apache-2.0"
-description = "Calivene generates Dart and Flutter bindings for Rust APIs"
-repository = "https://github.com/blueokanna/Calivene"
-keywords = ["flutter", "dart", "ffi", "code-generation", "bindings"]
-categories = ["development-tools::ffi"]
-
-[workspace.dependencies]
-allo-isolate = { version = "0.1.27", features = ["anyhow"] }
-anyhow = "1.0.105"
-lazy_static = "1.5.1"
-log = "0.4.35"
-proc-macro2 = "1.0.107"
-quote = "1.0.47"
-syn = { version = "3.0.10", features = ["full", "extra-traits"] }
-uuid = "1.26.1"
-backtrace = "0.3.77"
-calivene_core = { path = "calivene_core", version = "=1.0.0" }
+[dependencies]
 nextjson = { version = "0.1.6", default-features = false }
 rustbinary = { version = "0.1.10", default-features = false }
 tzcraft = { version = "0.1.2", default-features = false }
 
-calivene_macros = { path = "frb_macros", version = "=1.0.0" }
+anyhow = { version = "1.0.105", optional = true }
+lazy_static = { version = "1.5.1", optional = true }
+log = { version = "0.4.35", optional = true }
 
-[profile.release.package.calivene_codegen]
+backtrace = { version = "0.3.77", optional = true }
+byteorder = { version = "1.5.1", optional = true }
+delegate-attr = { version = "0.3.1", optional = true }
+futures = { version = "0.3.34", optional = true }
+portable-atomic = { version = "1.15.0", optional = true }
+uuid = { version = "1.26.1", optional = true }
+
+clap = { version = "4.6.10", optional = true, features = ["derive"] }
+convert_case = { version = "0.12.0", optional = true }
+derive-where = { version = "1.7.0", optional = true }
+enum_dispatch = { version = "0.3.13", optional = true }
+fern = { version = "0.7.1", optional = true, features = ["colored"] }
+hex = { version = "0.4.3", optional = true }
+include_dir = { version = "0.7.4", optional = true }
+indicatif = { version = "0.18.6", optional = true }
+indicatif-log-bridge = { version = "0.2.3", optional = true }
+itertools = { version = "0.16.0", optional = true }
+notify = { version = "8.2.2", optional = true }
+notify-debouncer-mini = { version = "0.7.0", optional = true }
+pastey = { version = "0.2.3", optional = true }
+pathdiff = { version = "0.2.3", optional = true }
+proc-macro2 = { version = "1.0.107", optional = true, features = ["span-locations"] }
+quote = { version = "1.0.47", optional = true }
+regex = { version = "1.13.2", optional = true }
+semver = { version = "1.0.28", optional = true }
+sha1 = { version = "0.11.0", optional = true }
+strum = { version = "0.28.0", optional = true }
+strum_macros = { version = "0.28.0", optional = true }
+syn = { version = "3.0.10", optional = true, features = ["full", "extra-traits", "visit-mut"] }
+tempfile = { version = "3.27.0", optional = true }
+topological-sort = { version = "0.3.1", optional = true }
+
+[target.'cfg(not(target_family = "wasm"))'.dependencies]
+allo-isolate = { version = "0.1.27", optional = true, features = ["anyhow", "zero-copy"] }
+dart-sys = { version = "4.1.5", optional = true }
+threadpool = { version = "1.8.1", optional = true }
+tokio = { version = "1.54.2", optional = true, features = ["rt-multi-thread", "sync"] }
+
+[target.'cfg(target_family = "wasm")'.dependencies]
+bytemuck = { version = "1.25.2", optional = true }
+console_error_panic_hook = { version = "0.1.7", optional = true }
+js-sys = { version = "0.3.107", optional = true }
+tokio = { version = "1.54.2", optional = true, features = ["sync"] }
+wasm-bindgen = { version = "0.2.130", optional = true }
+wasm-bindgen-futures = { version = "0.4.80", optional = true }
+web-sys = { version = "0.3.107", optional = true, features = [
+    "DedicatedWorkerGlobalScope", "MessageEvent", "MessagePort", "ErrorEvent",
+    "Blob", "BlobPropertyBag", "Worker", "Url", "BroadcastChannel",
+] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = { version = "0.15.1", optional = true }
+
+[target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
+oslog = { version = "0.2.0", optional = true }
+
+[dev-dependencies]
+cool_asserts = "2.0.4"
+pretty_assertions = "1.4.1"
+serial_test = { version = "3.5.0", default-features = false }
+
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "sync", "macros"] }
+
+[features]
+default = [
+    "runtime", "anyhow", "dart-opaque", "log", "portable-atomic", "rust-async",
+    "thread-pool", "user-utils", "wasm-start",
+]
+runtime = [
+    "dep:allo-isolate", "dep:byteorder", "dep:bytemuck", "dep:delegate-attr",
+    "dep:js-sys", "dep:lazy_static", "dep:wasm-bindgen", "dep:web-sys",
+]
+anyhow = ["runtime", "dep:anyhow"]
+backtrace = ["runtime", "dep:backtrace", "allo-isolate/backtrace"]
+dart-opaque = ["runtime", "dep:dart-sys"]
+log = ["runtime", "dep:log"]
+portable-atomic = ["runtime", "dep:portable-atomic"]
+rust-async = ["runtime", "dep:tokio", "dep:futures", "dep:wasm-bindgen-futures"]
+thread-pool = ["runtime", "dep:threadpool"]
+user-utils = ["runtime", "dep:android_logger", "dep:oslog"]
+uuid = ["runtime", "dep:uuid", "allo-isolate/uuid"]
+wasm-start = ["runtime", "dep:console_error_panic_hook"]
+codegen = [
+    "dep:anyhow", "anyhow?/backtrace", "dep:clap", "dep:convert_case", "dep:derive-where",
+    "dep:enum_dispatch", "dep:fern", "dep:hex", "dep:include_dir", "dep:indicatif",
+    "dep:indicatif-log-bridge", "dep:itertools", "dep:lazy_static", "dep:log",
+    "dep:notify", "dep:notify-debouncer-mini", "dep:pastey", "dep:pathdiff",
+    "dep:proc-macro2", "dep:quote", "dep:regex", "dep:semver", "dep:sha1",
+    "dep:strum", "dep:strum_macros", "dep:syn", "dep:tempfile",
+    "dep:topological-sort", "nextjson/derive", "rustbinary/std", "tzcraft/std",
+]
+
+[package.metadata.binstall]
+pkg-url = "{repo}/releases/download/v{version}/calivene_codegen-{target}-v{version}{archive-suffix}"
+bin-dir = "{bin}{binary-ext}"
+
+[package.metadata.binstall.overrides]
+i686-pc-windows-msvc = { pkg-fmt = "zip" }
+x86_64-pc-windows-msvc = { pkg-fmt = "zip" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
 strip = "debuginfo"
-debug = 1           # preserves some debug information
 
-[workspace.lints.rust]
+[lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

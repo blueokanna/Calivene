@@ -21,7 +21,7 @@ as the intermediate step.
 In addition, CST is implemented for Dart-to-Rust, DCO for Rust-to-Dart,
 and SSE for both directions.
 
-Currently, CST+DCO is the default choice. To use SSE instead, specify `#[frb(serialize)]` to your function.
+Currently, CST+DCO is the default choice. To use SSE instead, specify `frb: serialize` to your function.
 (The attribute syntax may be changed in the future, but should be as minimal as changing the name.)
 On the other hand, if `full_dep` is false,
 i.e. users are not required to install full dependencies like LLVM in order to use calivene,
@@ -57,6 +57,6 @@ There are currently two codecs underlying the "arbitrary Rust types" features.
 
 The MOI codec mainly helps as an extra test utility.
 However, if you are super worried about code safety, this mode may be useful.
-It can be enabled by `#[frb(rust_opaque_codec_moi)]` annotation on functions
+It can be enabled by `frb: rust_opaque_codec_moi` annotation on functions
 (this name may be changed, but even if changed, will only be a simple rename).
 If needed, there can also be a global flag (feel free create an issue on GitHub).

@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Examples](../README.md)
 
-The [Rust model](src/app.rs) defines `RustState` with `#[frb(ui_state)]`. Its constructor sets `count` to `100`. The [Flutter view](ui/lib/main.dart) reads `state.count` and binds **+1** directly to `state.increment`. The `#[frb(ui_mutation)]` annotation on `increment` lets the generated adapter notify Flutter after the change.
+The [Rust model](src/app.rs) declares `RustState` with `frb: ui_state` metadata and defines its `base_state` field and `set_base_state` method. Its constructor sets `count` to `100`. The [Flutter view](ui/lib/main.dart) reads `state.count` and binds **+1** directly to `state.increment`. The `frb: ui_mutation` annotation on `increment` lets the generated adapter notify Flutter after the change.
 
 ## HarmonyOS
 

@@ -15,7 +15,7 @@ use crate::codegen::ir::mir::func::{MirFunc, MirFuncMode, MirFuncOwnerInfo};
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
-use crate::misc::consts::HANDLER_NAME;
+use crate::library::misc::consts::HANDLER_NAME;
 use convert_case::{Case, Casing};
 use itertools::Itertools;
 use lazy_static::lazy_static;
@@ -264,7 +264,7 @@ pub(crate) fn wire_func_name(func: &MirFunc) -> String {
     format!(
         "wire__{}__{}",
         func.namespace.safe_ident(),
-        &func.name.rust_style(true)
+        func.name.rust_style(true)
     )
 }
 

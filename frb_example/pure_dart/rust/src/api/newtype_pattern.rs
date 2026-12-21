@@ -4,7 +4,7 @@ use log::info;
 pub struct NewTypeIntTwinNormal(pub i64);
 
 pub fn handle_newtype_twin_normal(arg: NewTypeIntTwinNormal) -> NewTypeIntTwinNormal {
-    info!("handle_newtype({:?})", &arg);
+    info!("handle_newtype({:?})", arg);
     NewTypeIntTwinNormal(arg.0 * 2)
 }
 

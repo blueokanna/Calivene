@@ -5,7 +5,8 @@ use crate::command_args;
 use crate::library::commands::command_runner::{
     ExecuteCommandOptions, check_exit_code, execute_command,
 };
-use crate::misc::ToolInstallMode;
+use crate::library::misc::ToolInstallMode;
+use crate::utils::bridge_annotations::parse_bridge_source;
 use crate::utils::crate_name::CrateName;
 use anyhow::{Context, Result, bail};
 use itertools::Itertools;
@@ -34,7 +35,7 @@ pub(super) fn run(
         tool_install_mode,
     )?;
     (dumper.with_content(ConfigDumpContent::Source)).dump_str("cargo_expand.rs", &text)?;
-    Ok(syn::parse_file(&text)?)
+    parse_bridge_source(&text)
 }
 
 fn run_with_frb_aware(

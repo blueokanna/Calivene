@@ -5,33 +5,32 @@
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
 use backtrace::Backtrace;
-use calivene::frb;
 
 // ------------------------------ built-in errors ----------------------------------
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_return_error_twin_sync() -> Result<i32> {
     Err(anyhow!("deliberate error"))
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_type_fallible_panic_twin_sync() -> Result<i32> {
     panic!("deliberate panic")
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn func_type_infallible_panic_twin_sync() -> i32 {
     panic!("deliberate panic")
 }
 
 // ------------------------------ custom error + return ok/panic ----------------------------------
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn custom_enum_error_return_ok_twin_sync(arg: u32) -> Result<u32, CustomEnumErrorTwinSync> {
     Ok(arg)
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn custom_enum_error_panic_twin_sync() -> Result<(), CustomEnumErrorTwinSync> {
     panic!("deliberate panic");
 }
@@ -49,7 +48,7 @@ pub enum CustomEnumErrorTwinSync {
     },
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn custom_enum_error_return_error_twin_sync() -> Result<u32, CustomEnumErrorTwinSync> {
     Err(CustomEnumErrorTwinSync::One {
         message: "deliberate error".into(),
@@ -69,7 +68,7 @@ pub enum CustomNestedErrorInnerTwinSync {
     Four(u32),
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn custom_nested_error_return_error_twin_sync(
     arg: CustomNestedErrorOuterTwinSync,
 ) -> Result<(), CustomNestedErrorOuterTwinSync> {
@@ -82,7 +81,7 @@ pub struct CustomStructErrorTwinSync {
     pub a: String,
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn custom_struct_error_return_error_twin_sync(
     arg: CustomStructErrorTwinSync,
 ) -> Result<(), CustomStructErrorTwinSync> {
@@ -96,7 +95,7 @@ pub enum CustomErrorTwinSync {
     Error1 { e: u32, backtrace: Backtrace },
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_err_custom_error_twin_sync() -> Result<u32, CustomErrorTwinSync> {
     Err(CustomErrorTwinSync::Error0 {
         e: "".into(),
@@ -104,12 +103,12 @@ pub fn return_err_custom_error_twin_sync() -> Result<u32, CustomErrorTwinSync> {
     })
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_ok_custom_error_twin_sync() -> Result<u32, CustomErrorTwinSync> {
     Ok(3)
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_error_variant_twin_sync(variant: u32) -> Result<u32, CustomErrorTwinSync> {
     match variant {
         0 => Err(CustomErrorTwinSync::Error0 {
@@ -129,12 +128,12 @@ pub struct SomeStructTwinSync {
 }
 
 impl SomeStructTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new_twin_sync(value: u32) -> SomeStructTwinSync {
         SomeStructTwinSync { value }
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn static_return_err_custom_error_twin_sync() -> Result<u32, CustomErrorTwinSync> {
         Err(CustomErrorTwinSync::Error1 {
             e: 3,
@@ -142,12 +141,12 @@ impl SomeStructTwinSync {
         })
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn static_return_ok_custom_error_twin_sync() -> Result<u32, CustomErrorTwinSync> {
         Ok(3)
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn non_static_return_err_custom_error_twin_sync(&self) -> Result<u32, CustomErrorTwinSync> {
         Err(CustomErrorTwinSync::Error1 {
             e: self.value,
@@ -155,7 +154,7 @@ impl SomeStructTwinSync {
         })
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn non_static_return_ok_custom_error_twin_sync(&self) -> Result<u32, CustomErrorTwinSync> {
         Ok(self.value)
     }
@@ -171,21 +170,21 @@ pub enum CustomNestedError2TwinSync {
     CustomNested2Number(u32),
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_custom_nested_error_1_twin_sync() -> Result<(), CustomNestedError1TwinSync> {
     Err(CustomNestedError1TwinSync::ErrorNested(
         CustomNestedError2TwinSync::CustomNested2Number(3),
     ))
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_custom_nested_error_1_variant1_twin_sync() -> Result<(), CustomNestedError1TwinSync> {
     Err(CustomNestedError1TwinSync::CustomNested1(
         "custom".to_string(),
     ))
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_custom_nested_error_2_twin_sync() -> Result<(), CustomNestedError2TwinSync> {
     Err(CustomNestedError2TwinSync::CustomNested2(
         "custom".to_string(),
@@ -195,14 +194,14 @@ pub struct CustomStructErrorAnotherTwinSync {
     pub message: String,
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_custom_struct_error_twin_sync() -> Result<(), CustomStructErrorAnotherTwinSync> {
     Err(CustomStructErrorAnotherTwinSync {
         message: "error message".to_string(),
     })
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_custom_struct_ok_twin_sync() -> Result<u32, CustomStructErrorAnotherTwinSync> {
     Ok(3)
 }
@@ -212,12 +211,12 @@ pub struct CustomStructTwinSync {
 }
 
 impl CustomStructTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new_twin_sync(message: String) -> CustomStructTwinSync {
         CustomStructTwinSync { message }
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn static_return_custom_struct_error_twin_sync(
     ) -> Result<(), CustomStructErrorAnotherTwinSync> {
         Err(CustomStructErrorAnotherTwinSync {
@@ -225,13 +224,13 @@ impl CustomStructTwinSync {
         })
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn static_return_custom_struct_ok_twin_sync(
     ) -> Result<u32, CustomStructErrorAnotherTwinSync> {
         Ok(3)
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn nonstatic_return_custom_struct_error_twin_sync(
         &self,
     ) -> Result<(), CustomStructErrorAnotherTwinSync> {
@@ -240,7 +239,7 @@ impl CustomStructTwinSync {
         })
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn nonstatic_return_custom_struct_ok_twin_sync(
         &self,
     ) -> Result<u32, CustomStructErrorAnotherTwinSync> {
@@ -248,18 +247,18 @@ impl CustomStructTwinSync {
     }
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn throw_anyhow_twin_sync() -> Result<(), anyhow::Error> {
     Err(anyhow!("anyhow error"))
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn panic_with_custom_result_twin_sync() -> Result<(), CustomErrorTwinSync> {
     panic!("just a panic");
 }
 
-#[frb(stream_dart_await)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn stream_sink_throw_anyhow_twin_sync(_sink: StreamSink<String>) -> Result<()> {
     Err(anyhow!("anyhow error"))
 }

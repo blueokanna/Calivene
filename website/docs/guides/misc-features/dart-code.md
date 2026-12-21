@@ -1,15 +1,14 @@
 # Extra Dart code
 
 Arbitrary extra Dart code can be inserted into auto-generated Dart classes,
-by using the attribute `#[frb(dart_code = ...)]` syntax.
+using `frb: dart_code = ...` metadata.
 
 ## Example
 
 ```rust
-#[frb(dart_code = "
+#[cfg_attr(frb_expand, allow(reason = r##"frb: dart_code = r#"
     int extraMethod() => a * 2;
-"
-)]
+"#"##))]
 pub struct MyStruct {
     ...
 }
@@ -40,10 +39,10 @@ For example, if you annotate a `struct MyStruct` in the rust file `minimal.rs`, 
 
 ## Difference from `init_dart_code`
 
-`#[frb(dart_code = ...)]` inserts Dart code into a generated class body, and is
+`frb: dart_code = ...` inserts Dart code into a generated class body, and is
 therefore only meaningful on Rust structs and enums that become Dart classes.
 
-`#[frb(init_dart_code = ...)]` inserts Dart code into the generated
+`frb: init_dart_code = ...` inserts Dart code into the generated
 `RustLib.init()` startup flow, and is therefore meaningful on generated Rust
 functions. See [Initialization](../how-to/init.md) for details.
 
@@ -57,7 +56,7 @@ For the same reason `extend` doesn't work neither.
 
 ## Possible Dart Code
 
-Any valid Dart Code for a class body is allowed in the `#[frb(dart_code =...)]`. 
+Use any valid Dart class member in the `dart_code` string.
 
 ## Works only if rust code is callable
 
@@ -68,7 +67,7 @@ This may be improved in the future, i.e. auto detect such scenario and generate 
 You can achieve this in two ways: Having an additional rust function inside your struct:
 
 ```rust
-#[frb(dart_code = "static void dartSay() => print('Dart_code at struct');")]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_code = "static void dartSay() => print('Dart_code at struct');""#))]
 pub struct DartCodeStruct {}
 
 impl DartCodeStruct {
@@ -79,7 +78,7 @@ impl DartCodeStruct {
 or having another rust function using your rust struct as a parameter:
 
 ```rust
-#[frb(dart_code = "static void dartSay() => print('Dart_code at struct');")]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_code = "static void dartSay() => print('Dart_code at struct');""#))]
 pub struct DartCodeStruct {}
 
 pub fn noop(dcs: DartCodeStruct) {}

@@ -4,7 +4,7 @@
 
 // AUTO-GENERATED FROM frb_example/pure_dart, DO NOT EDIT
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn simple_adder_twin_sync(a: i32, b: i32) -> i32 {
     a + b
 }

@@ -8,7 +8,6 @@
 
 use crate::frb_generated::StreamSink;
 use anyhow::{anyhow, Result};
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
@@ -16,7 +15,7 @@ lazy_static! {
     static ref EVENTS: Mutex<Option<StreamSink<EventTwinRustAsync>>> = Default::default();
 }
 
-#[frb(dart_metadata = ("freezed"))]
+#[cfg_attr(frb_expand, allow(reason = r#"frb: dart_metadata = ("freezed")"#))]
 #[derive(Clone)]
 pub struct EventTwinRustAsync {
     pub address: String,
@@ -29,7 +28,7 @@ impl EventTwinRustAsync {
     }
 }
 
-#[frb(stream_dart_await)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
 pub async fn register_event_listener_twin_rust_async(
     listener: StreamSink<EventTwinRustAsync>,
 ) -> Result<()> {

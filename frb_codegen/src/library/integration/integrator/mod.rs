@@ -12,7 +12,7 @@ use crate::library::commands::cargo::cargo_fetch;
 use crate::library::commands::dart_fix::dart_fix;
 use crate::library::commands::dart_format::dart_format;
 use crate::library::commands::flutter::{platform_list_contains_ohos, resolve_flutter_platforms};
-use crate::misc::{FvmInstallMode, IntegrationBackend, Template};
+use crate::library::misc::{FvmInstallMode, IntegrationBackend, Template};
 use crate::utils::dart_repository::get_dart_package_name;
 use crate::utils::path_utils::find_dart_package_dir;
 use anyhow::Result;

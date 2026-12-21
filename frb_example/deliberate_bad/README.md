@@ -38,4 +38,4 @@ The [runner](../../tools/frb_internal/lib/src/misc/dart_sanitizer_tester/runner.
 
 ## Update the bridge
 
-The [Rust API](rust/src/api/simple.rs) supplies the `DartCallRust_*` cases. After changing its signatures, run `dart pub get` and `cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate` from this example with `cargo-expand` available. [calivene.yaml](calivene.yaml) drives generation of [Dart bindings](lib/src/rust) and [Rust glue](rust/src/frb_generated.rs). Rebuild the library before running the Dart driver again.
+The [Rust API](rust/src/api/simple.rs) supplies the `DartCallRust_*` cases. After changing its signatures, run `dart pub get` and `cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate` from this example with `cargo-expand` available. [calivene.yaml](calivene.yaml) drives generation of [Dart bindings](lib/src/rust) and [Rust glue](rust/src/frb_generated.rs). Rebuild the library before running the Dart driver again.

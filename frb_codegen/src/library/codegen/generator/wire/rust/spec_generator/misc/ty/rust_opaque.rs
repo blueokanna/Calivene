@@ -40,7 +40,7 @@ impl WireRustGeneratorMiscTrait for RustOpaqueWireRustGenerator<'_> {
                         &format!(
                             "{}::<{}>::{op}_strong_count(ptr as _);",
                             self.mir.codec.arc_ty(),
-                            &self.mir.inner.0.with_static_lifetime(),
+                            self.mir.inner.0.with_static_lifetime(),
                         ),
                         self.mir.codec.needs_unsafe_block(),
                     ),

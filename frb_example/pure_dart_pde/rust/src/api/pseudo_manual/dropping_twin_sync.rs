@@ -7,7 +7,6 @@
 #![allow(clippy::new_without_default)]
 
 use crate::frb_generated::StreamSink;
-use calivene::frb;
 use lazy_static::lazy_static;
 use std::sync::atomic::{AtomicI32, Ordering};
 
@@ -15,7 +14,7 @@ lazy_static! {
     pub(crate) static ref DROP_COUNT: AtomicI32 = AtomicI32::new(0);
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct DroppableTwinSync {
     sink: Option<StreamSink<i32>>,
 }
@@ -27,21 +26,21 @@ impl Drop for DroppableTwinSync {
 }
 
 impl DroppableTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new_twin_sync() -> DroppableTwinSync {
         Self { sink: None }
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn simple_method_twin_sync(&self) {}
 
     // #1723
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn create_stream_twin_sync(&mut self, sink: StreamSink<i32>) {
         self.sink = Some(sink);
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn get_drop_count_twin_sync() -> i32 {
         DROP_COUNT.load(Ordering::SeqCst)
     }

@@ -6,10 +6,10 @@ use crate::auxiliary::sample_types::MySize;
 use log::info;
 
 #[allow(clippy::unused_unit)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_return_unit_twin_rust_async_sse() -> () {}
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_list_of_struct_twin_rust_async_sse(mut l: Vec<MySize>) -> Vec<MySize> {
     info!("handle_list_of_struct({:?})", &l);
     let mut ans = l.clone();
@@ -17,7 +17,7 @@ pub async fn handle_list_of_struct_twin_rust_async_sse(mut l: Vec<MySize>) -> Ve
     ans
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn handle_string_list_twin_rust_async_sse(names: Vec<String>) -> Vec<String> {
     for name in &names {
         info!("Hello, {}", name);
@@ -28,7 +28,7 @@ pub async fn handle_string_list_twin_rust_async_sse(names: Vec<String>) -> Vec<S
 #[derive(Debug, Clone)]
 pub struct EmptyTwinRustAsyncSse {}
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn empty_struct_twin_rust_async_sse(
     empty: EmptyTwinRustAsyncSse,
 ) -> EmptyTwinRustAsyncSse {

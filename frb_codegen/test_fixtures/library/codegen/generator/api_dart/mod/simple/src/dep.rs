@@ -5,7 +5,7 @@ pub struct Simple {
     values: Vec<String>,
 }
 
-#[calivene_macros::frb(dart_collection_deep_equality)]
+#[cfg_attr(frb_expand, allow(reason = "frb: dart_collection_deep_equality"))]
 pub struct DeepCollectionStruct {
     values: Vec<String>,
     map: HashMap<String, String>,

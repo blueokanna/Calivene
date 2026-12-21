@@ -7,9 +7,10 @@ default:
 
 # Execute the in-tree version of `calivene_codegen`
 codegen *args:
-    cd {{invocation_directory()}} && \
+    cd "{{invocation_directory()}}" && \
         cargo run \
-        --manifest-path {{justfile_directory()}}/frb_codegen/Cargo.toml \
+        --manifest-path "{{justfile_directory()}}/Cargo.toml" \
+        --no-default-features --features codegen --bin calivene_codegen \
         -- {{args}}
 
 # rsync code from my host to VM

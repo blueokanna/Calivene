@@ -7,7 +7,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{frb, transfer};
+use calivene::{transfer};
 use log::info;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::Arc;
@@ -15,7 +15,7 @@ use std::thread::sleep;
 use std::time::Duration;
 
 // Do not test this on web+async, since atomic is not allowed there
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_stream_realistic_twin_sse(sink: StreamSink<String, calivene::SseCodec>, arg: String) {
     info!("handle_stream_realistic arg={}", arg);
 
@@ -43,8 +43,8 @@ pub fn func_stream_realistic_twin_sse(sink: StreamSink<String, calivene::SseCode
     }
 }
 
-#[frb(stream_dart_await)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn stream_sink_dart_async_twin_sse(sink: StreamSink<i32, calivene::SseCodec>) {
     sink.add(100).unwrap()
 }

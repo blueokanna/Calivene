@@ -4,12 +4,12 @@
 
 use crate::auxiliary::sample_types::{EnumAlias, Id, MyStruct, StructAlias, UserIdAlias};
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn handle_type_alias_id_twin_sse(input: Id) -> Id {
     input
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn handle_type_nest_alias_id_twin_sse(input: UserIdAlias) -> Id {
     input
 }
@@ -21,7 +21,7 @@ pub struct TestModelTwinSse {
     pub alias_struct: MyStruct,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn handle_type_alias_model_twin_sse(input: Id) -> TestModelTwinSse {
     TestModelTwinSse {
         id: input,
@@ -40,37 +40,37 @@ pub enum GenericAliasErrorTwinSse {
 
 pub type AppResultTwinSse<T> = std::result::Result<T, GenericAliasErrorTwinSse>;
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_result_alias_ok_twin_sse() -> AppResultTwinSse<i32> {
     Ok(42)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_result_alias_err_twin_sse() -> AppResultTwinSse<i32> {
     Err(GenericAliasErrorTwinSse::Deliberate)
 }
 
 pub type ChainedAppResultTwinSse<T> = AppResultTwinSse<T>;
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_result_alias_chained_ok_twin_sse() -> ChainedAppResultTwinSse<i32> {
     Ok(43)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_result_alias_chained_err_twin_sse() -> ChainedAppResultTwinSse<i32> {
     Err(GenericAliasErrorTwinSse::Deliberate)
 }
 
 pub type FlexibleResultTwinSse<T, E> = std::result::Result<T, E>;
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_result_alias_two_params_ok_twin_sse(
 ) -> FlexibleResultTwinSse<i32, GenericAliasErrorTwinSse> {
     Ok(44)
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_result_alias_two_params_err_twin_sse(
 ) -> FlexibleResultTwinSse<i32, GenericAliasErrorTwinSse> {
     Err(GenericAliasErrorTwinSse::Deliberate)
@@ -78,7 +78,7 @@ pub fn generic_result_alias_two_params_err_twin_sse(
 
 pub type OptionalAliasTwinSse<T> = Option<T>;
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_option_alias_return_twin_sse(input: i32) -> OptionalAliasTwinSse<i32> {
     if input >= 0 {
         Some(input)
@@ -87,7 +87,7 @@ pub fn generic_option_alias_return_twin_sse(input: i32) -> OptionalAliasTwinSse<
     }
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn generic_option_alias_arg_twin_sse(input: OptionalAliasTwinSse<i32>) -> i32 {
     input.unwrap_or(-1)
 }

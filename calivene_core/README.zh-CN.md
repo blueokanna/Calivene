@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-`calivene_core` 提供 Calivene 运行时共用的载荷编解码与时间转换功能。该包支持 `no_std` 和 `alloc`，最低要求为 Rust 1.88。拥有所有权的字段、带转义的 JSON 字符串和编码临时存储仍可能需要分配器。
+`calivene::wire` 提供载荷编解码与时间转换功能。关闭 `calivene` 的默认 feature 后，`calivene::wire`、`calivene::nextjson` 和 `calivene::tzcraft` 仍可用于 `no_std` 与 `alloc` 环境，最低要求为 Rust 1.88。拥有所有权的字段、带转义的 JSON 字符串和编码临时存储仍可能需要分配器。
 
 ## 载荷限制
 
@@ -19,6 +19,6 @@
 安装目标平台后，在工作区根目录执行以下命令。
 
 ```sh
-cargo +1.88.0 test --locked -p calivene_core
-cargo +1.88.0 check --locked -p calivene_core --target thumbv6m-none-eabi
+cargo test --locked --no-default-features --lib
+cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
 ```

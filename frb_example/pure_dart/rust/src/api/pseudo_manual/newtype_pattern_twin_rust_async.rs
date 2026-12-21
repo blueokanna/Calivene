@@ -10,7 +10,7 @@ pub struct NewTypeIntTwinRustAsync(pub i64);
 pub async fn handle_newtype_twin_rust_async(
     arg: NewTypeIntTwinRustAsync,
 ) -> NewTypeIntTwinRustAsync {
-    info!("handle_newtype({:?})", &arg);
+    info!("handle_newtype({:?})", arg);
     NewTypeIntTwinRustAsync(arg.0 * 2)
 }
 

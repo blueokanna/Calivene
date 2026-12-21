@@ -33,11 +33,11 @@ For example, the second hash lookup uses `example_2nd_pkg_frb_get_rust_content_h
 
 ## Regenerate after an API or prefix change
 
-With `cargo-expand` available, return to this directory and run the [local generator](../../frb_codegen/Cargo.toml). This [package](pubspec.yaml) accepts Dart 3.9.2 through 3.x. Use Dart 3.10 or later in that range to run both host suites.
+With `cargo-expand` available, return to this directory and run the [local generator](../../Cargo.toml). This [package](pubspec.yaml) accepts Dart 3.9.2 through 3.x. Use Dart 3.10 or later in that range to run both host suites.
 
 ```sh
 dart pub get
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 Generate this [API](rust/src/api.rs) **before** either host if rebuilding bindings from scratch. Cargo expands each host with this crate as a dependency. Rebuild each host from its directory with `cargo build --release --manifest-path rust/Cargo.toml --features internal_feature_for_testing`, then rerun its test. If the prefix changes, update the explicit symbol lookup in the source [host test](../pure_dart/test/native_symbol_prefix_test.dart) and refresh the PDE copy.

@@ -50,11 +50,8 @@ mod tests {
     use tempfile::TempDir;
 
     lazy_static! {
-        static ref FRB_EXAMPLES_FOLDER: PathBuf = {
-            PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-                .join("..")
-                .join("frb_example")
-        };
+        static ref FRB_EXAMPLES_FOLDER: PathBuf =
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("frb_example");
     }
 
     fn guess_toolchain_base(path: &Path, expect_toolchain: DartToolchain) {

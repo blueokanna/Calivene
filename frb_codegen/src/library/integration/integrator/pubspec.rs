@@ -1,5 +1,5 @@
 use crate::library::commands::flutter::flutter_pub_add;
-use crate::misc::{FvmInstallMode, IntegrationBackend, Template};
+use crate::library::misc::{FvmInstallMode, IntegrationBackend, Template};
 use anyhow::Result;
 use std::path::Path;
 

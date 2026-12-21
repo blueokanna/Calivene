@@ -2,11 +2,9 @@
 // and is auto-generated from `structure.rs` by frb_internal
 // Please do not modify manually, but modify the origin and re-run frb_internal generator
 
-use calivene::frb;
-
 pub struct StructWithZeroFieldTwinRustAsyncSse {}
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_struct_with_zero_field_twin_rust_async_sse(
     arg: StructWithZeroFieldTwinRustAsyncSse,
 ) -> StructWithZeroFieldTwinRustAsyncSse {
@@ -17,7 +15,7 @@ pub struct StructWithOneFieldTwinRustAsyncSse {
     pub a: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_struct_with_one_field_twin_rust_async_sse(
     arg: StructWithOneFieldTwinRustAsyncSse,
 ) -> StructWithOneFieldTwinRustAsyncSse {
@@ -29,7 +27,7 @@ pub struct StructWithTwoFieldTwinRustAsyncSse {
     pub b: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_struct_with_two_field_twin_rust_async_sse(
     arg: StructWithTwoFieldTwinRustAsyncSse,
 ) -> StructWithTwoFieldTwinRustAsyncSse {
@@ -38,7 +36,7 @@ pub async fn func_struct_with_two_field_twin_rust_async_sse(
 
 pub struct TupleStructWithOneFieldTwinRustAsyncSse(pub i32);
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_tuple_struct_with_one_field_twin_rust_async_sse(
     arg: TupleStructWithOneFieldTwinRustAsyncSse,
 ) -> TupleStructWithOneFieldTwinRustAsyncSse {
@@ -47,20 +45,20 @@ pub async fn func_tuple_struct_with_one_field_twin_rust_async_sse(
 
 pub struct TupleStructWithTwoFieldTwinRustAsyncSse(pub i32, pub i32);
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_tuple_struct_with_two_field_twin_rust_async_sse(
     arg: TupleStructWithTwoFieldTwinRustAsyncSse,
 ) -> TupleStructWithTwoFieldTwinRustAsyncSse {
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 pub struct StructWithFieldRenameTwinRustAsyncSse {
-    #[frb(name = "renamed_field")]
+    #[cfg_attr(frb_expand, allow(reason = r#"frb: name = "renamed_field""#))]
     pub class: i32,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_for_struct_with_field_rename_twin_rust_async_sse(
     arg: StructWithFieldRenameTwinRustAsyncSse,
 ) -> StructWithFieldRenameTwinRustAsyncSse {
@@ -72,7 +70,7 @@ pub struct StructWithDartKeywordFieldTwinRustAsyncSse {
     pub interface: i64,
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub async fn func_for_struct_with_dart_keyword_field_twin_rust_async_sse(
     arg: StructWithDartKeywordFieldTwinRustAsyncSse,
 ) -> StructWithDartKeywordFieldTwinRustAsyncSse {

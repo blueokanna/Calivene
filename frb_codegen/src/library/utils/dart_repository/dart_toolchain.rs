@@ -1,6 +1,6 @@
 use crate::commands::command_runner::call_shell;
 use crate::library::commands::fvm::command_arg_maybe_fvm;
-use crate::misc::FvmInstallMode;
+use crate::library::misc::FvmInstallMode;
 use crate::{command_args, command_run};
 use std::fmt::Display;
 use std::path::PathBuf;

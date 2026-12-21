@@ -5,7 +5,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{frb, transfer};
+use calivene::{transfer};
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinSync {
@@ -18,28 +18,28 @@ pub struct ConcatenateWithTwinSync {
 }
 
 impl ConcatenateWithTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new_twin_sync(a: String) -> ConcatenateWithTwinSync {
         ConcatenateWithTwinSync { a }
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn concatenate_twin_sync(&self, b: String) -> String {
         format!("{}{b}", self.a)
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn concatenate_static_twin_sync(a: String, b: String) -> String {
         format!("{a}{b}")
     }
 
-    #[frb(getter)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn simple_getter_twin_sync(&self) -> String {
         self.a.clone()
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn handle_some_stream_sink_twin_sync(
         &self,
         key: u32,
@@ -58,7 +58,7 @@ impl ConcatenateWithTwinSync {
         }));
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn handle_some_stream_sink_at_1_twin_sync(&self, sink: StreamSink<u32>) {
         (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
@@ -67,7 +67,7 @@ impl ConcatenateWithTwinSync {
         }));
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn handle_some_static_stream_sink_twin_sync(
         key: u32,
         max: u32,
@@ -84,7 +84,7 @@ impl ConcatenateWithTwinSync {
         }));
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn handle_some_static_stream_sink_single_arg_twin_sync(sink: StreamSink<u32>) {
         (CALIVENE_HANDLER.thread_pool()).execute(transfer!(|| {
             for i in 0..5 {
@@ -99,18 +99,18 @@ pub struct SumWithTwinSync {
 }
 
 impl SumWithTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn sum_twin_sync(&self, y: u32, z: u32) -> u32 {
         self.x + y + z
     }
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn get_sum_struct_twin_sync() -> SumWithTwinSync {
     SumWithTwinSync { x: 21 }
 }
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn get_sum_array_twin_sync(a: u32, b: u32, c: u32) -> [SumWithTwinSync; 3] {
     [
         SumWithTwinSync { x: a },
@@ -124,7 +124,7 @@ pub struct MyCallableTwinSync {
 }
 
 impl MyCallableTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn call(&self, two: String) -> String {
         self.one.clone() + &two
     }
@@ -135,27 +135,27 @@ pub struct SimpleStructTwinSync {
 }
 
 impl SimpleStructTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn return_self_twin_sync(one: String) -> Self {
         Self { one }
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn receiver_borrow_twin_sync(&self) -> String {
         self.one.to_owned()
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn receiver_own_twin_sync(self) -> String {
         self.one.to_owned()
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn arg_self_twin_sync(a: Self, b: Self) -> String {
         a.one + &b.one
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn vec_self_twin_sync(arg: Vec<Self>) -> Vec<String> {
         arg.into_iter().map(|x| x.one).collect()
     }
@@ -168,12 +168,12 @@ pub enum SimpleEnumTwinSync {
 }
 
 impl SimpleEnumTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn return_self_twin_sync(one: String) -> Self {
         Self::Second(one)
     }
 
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn simple_method_twin_sync(&self) -> String {
         match self {
             SimpleEnumTwinSync::First => "".to_owned(),
@@ -189,7 +189,7 @@ pub enum SimplePrimitiveEnumTwinSync {
 }
 
 impl SimplePrimitiveEnumTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn simple_method_twin_sync(&self) -> i32 {
         match self {
             SimplePrimitiveEnumTwinSync::First => 100,
@@ -204,19 +204,19 @@ pub struct StaticOnlyTwinSync {
 }
 
 impl StaticOnlyTwinSync {
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn static_method_twin_sync(a: i32) -> i32 {
         a
     }
 }
 
 // #1838
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StaticGetterOnlyTwinSync {}
 
 impl StaticGetterOnlyTwinSync {
-    #[frb(getter)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn static_getter_twin_sync() -> i32 {
         42
     }

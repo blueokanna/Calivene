@@ -42,17 +42,17 @@ pub struct OpaqueNestedTwinSyncSseMoi {
     pub second: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>,
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn create_opaque_twin_sync_sse_moi(
 ) -> crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi> {
     crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncSseMoi(HideDataRaw::new()))
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn create_option_opaque_twin_sync_sse_moi(
     opaque: Option<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>>,
 ) -> Option<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>> {
@@ -60,13 +60,13 @@ pub fn create_option_opaque_twin_sync_sse_moi(
 }
 
 // TODO about sync
-// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn sync_create_opaque_twin_sync_sse_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_create_opaque_twin_sync_sse_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>> {
 //     SyncReturn(crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncSseMoi(HideDataRaw::new())))
 // }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn create_array_opaque_enum_twin_sync_sse_moi() -> [EnumOpaqueTwinSyncSseMoi; 5] {
     [
         EnumOpaqueTwinSyncSseMoi::Struct(crate::frb_generated::RustOpaqueMoi::new(
@@ -83,9 +83,9 @@ pub fn create_array_opaque_enum_twin_sync_sse_moi() -> [EnumOpaqueTwinSyncSseMoi
     ]
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn run_enum_opaque_twin_sync_sse_moi(opaque: EnumOpaqueTwinSyncSseMoi) -> String {
     match opaque {
         EnumOpaqueTwinSyncSseMoi::Struct(s) => s.0.hide_data(),
@@ -101,18 +101,18 @@ pub fn run_enum_opaque_twin_sync_sse_moi(opaque: EnumOpaqueTwinSyncSseMoi) -> St
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn run_opaque_twin_sync_sse_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>,
 ) -> String {
     opaque.0.hide_data()
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn run_opaque_with_delay_twin_sync_sse_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>,
 ) -> String {
@@ -124,9 +124,9 @@ pub fn run_opaque_with_delay_twin_sync_sse_moi(
     opaque.0.hide_data()
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn opaque_array_twin_sync_sse_moi(
 ) -> [crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>; 2] {
     [
@@ -136,14 +136,14 @@ pub fn opaque_array_twin_sync_sse_moi(
 }
 
 // TODO about sync
-// #[calivene::frb(rust_opaque_codec_moi)] #[calivene::frb(serialize)] #[calivene::frb(sync)] pub fn sync_create_non_clone_twin_sync_sse_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinSyncSseMoi>> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))] #[cfg_attr(frb_expand, allow(reason = "frb: sync"))] pub fn sync_create_non_clone_twin_sync_sse_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinSyncSseMoi>> {
 //     SyncReturn(crate::frb_generated::RustOpaqueMoi::new(NonCloneDataTwinSyncSseMoi::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn run_non_clone_twin_sync_sse_moi(
     clone: crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinSyncSseMoi>,
 ) -> String {
@@ -152,9 +152,9 @@ pub fn run_non_clone_twin_sync_sse_moi(
     clone.clone().0.hide_data()
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn opaque_array_run_twin_sync_sse_moi(
     data: [crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>; 2],
 ) {
@@ -163,9 +163,9 @@ pub fn opaque_array_run_twin_sync_sse_moi(
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn opaque_vec_twin_sync_sse_moi(
 ) -> Vec<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>> {
     vec![
@@ -174,9 +174,9 @@ pub fn opaque_vec_twin_sync_sse_moi(
     ]
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn opaque_vec_run_twin_sync_sse_moi(
     data: Vec<crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>>,
 ) {
@@ -185,9 +185,9 @@ pub fn opaque_vec_run_twin_sync_sse_moi(
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn create_nested_opaque_twin_sync_sse_moi() -> OpaqueNestedTwinSyncSseMoi {
     OpaqueNestedTwinSyncSseMoi {
         first: crate::frb_generated::RustOpaqueMoi::new(HideDataTwinSyncSseMoi(HideDataRaw::new())),
@@ -197,17 +197,17 @@ pub fn create_nested_opaque_twin_sync_sse_moi() -> OpaqueNestedTwinSyncSseMoi {
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn run_nested_opaque_twin_sync_sse_moi(opaque: OpaqueNestedTwinSyncSseMoi) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn unwrap_rust_opaque_twin_sync_sse_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinSyncSseMoi>,
 ) -> Result<String> {
@@ -220,9 +220,9 @@ pub fn unwrap_rust_opaque_twin_sync_sse_moi(
 /// Function to check the code generator.
 /// FrbOpaqueReturn must be only return type.
 /// FrbOpaqueReturn must not be used as an argument.
-#[calivene::frb(rust_opaque_codec_moi)]
-#[calivene::frb(serialize)]
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn frb_generator_test_twin_sync_sse_moi(
 ) -> crate::frb_generated::RustOpaqueMoi<FrbOpaqueReturnTwinSyncSseMoi> {
     panic!("dummy code");

@@ -26,11 +26,11 @@ pub(crate) fn generate_frb_dart_source_code(repo_base_dir: &Path) -> anyhow::Res
 fn generate_frb_rust_cbindgen(repo_base_dir: &Path) -> anyhow::Result<()> {
     info!("generate_frb_rust_cbindgen");
 
-    let dir_frb_rust = repo_base_dir.join("frb_rust");
+    let path = repo_base_dir.join("frb_rust/src/lib.rs");
 
     let extra_code = generate_frb_rust_extra_code();
     debug!("extra_code={extra_code:?}");
-    let path = dir_frb_rust.join("src").join("lib.rs");
+
     let contents = fs::read_to_string(&path)? + &extra_code;
     let temp_change_handle = temp_change_file(path, &contents)?;
 
@@ -44,7 +44,7 @@ fn generate_frb_rust_cbindgen(repo_base_dir: &Path) -> anyhow::Result<()> {
         .export
         .rename
         .insert("DartCObject".into(), "Dart_CObject");
-    cbindgen(&config, repo_base_dir, &dir_frb_rust, "frb_rust")?;
+    cbindgen(&config, repo_base_dir, repo_base_dir, "frb_rust")?;
 
     temp_change_handle.restore()?;
 
@@ -70,7 +70,7 @@ fn generate_frb_rust_extra_code() -> String {
 fn generate_allo_isolate_cbindgen(repo_base_dir: &Path) -> anyhow::Result<()> {
     info!("generate_allo_isolate_cbindgen");
 
-    let metadata = execute_cargo_metadata(&repo_base_dir.join("frb_codegen/Cargo.toml"), true)?;
+    let metadata = execute_cargo_metadata(&repo_base_dir.join("Cargo.toml"), true)?;
 
     let package_name = "allo-isolate";
     let package = (metadata.packages.iter())

@@ -5,7 +5,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{frb, transfer};
+use calivene::{transfer};
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinRustAsync {
@@ -30,7 +30,7 @@ impl ConcatenateWithTwinRustAsync {
         format!("{a}{b}")
     }
 
-    #[frb(getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
     pub async fn simple_getter_twin_rust_async(&self) -> String {
         self.a.clone()
     }
@@ -190,11 +190,11 @@ impl StaticOnlyTwinRustAsync {
 }
 
 // #1838
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 pub struct StaticGetterOnlyTwinRustAsync {}
 
 impl StaticGetterOnlyTwinRustAsync {
-    #[frb(getter)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: getter"))]
     pub async fn static_getter_twin_rust_async() -> i32 {
         42
     }

@@ -40,7 +40,7 @@ The [desktop loader](../../frb_dart/lib/src/loader/_io.dart) tries a packaged `f
 
 ```sh
 dart pub get
-cargo run --manifest-path ../../frb_codegen/Cargo.toml -- generate
+cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate
 ```
 
 Rerun the tests. Regenerate the [PDE bindings](../pure_dart_pde/README.md) separately if the PDE API changed. The generator writes [lib/src/rust](lib/src/rust), [rust/src/frb_generated.rs](rust/src/frb_generated.rs) and [frb_generated.h](frb_generated.h).

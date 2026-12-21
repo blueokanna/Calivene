@@ -175,48 +175,31 @@ dependencies = [
  "backtrace",
  "bytemuck",
  "byteorder",
- "calivene_core",
- "calivene_macros",
+ "clap",
  "console_error_panic_hook",
+ "convert_case",
  "cool_asserts",
  "dart-sys",
  "delegate-attr",
- "futures",
- "js-sys",
- "lazy_static",
- "log",
- "oslog",
- "portable-atomic",
- "threadpool",
- "tokio",
- "uuid",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
-name = "calivene_codegen"
-version = "1.0.0"
-dependencies = [
- "anyhow",
- "clap",
- "convert_case",
  "derive-where",
  "enum_dispatch",
  "fern",
+ "futures",
  "hex",
  "include_dir",
  "indicatif",
  "indicatif-log-bridge",
  "itertools",
+ "js-sys",
  "lazy_static",
  "log",
  "nextjson",
  "notify",
  "notify-debouncer-mini",
+ "oslog",
  "pastey",
  "pathdiff",
+ "portable-atomic",
  "pretty_assertions",
  "proc-macro2",
  "quote",
@@ -229,28 +212,14 @@ dependencies = [
  "strum_macros",
  "syn 3.0.10",
  "tempfile",
+ "threadpool",
+ "tokio",
  "topological-sort",
  "tzcraft",
-]
-
-[[package]]
-name = "calivene_core"
-version = "1.0.0"
-dependencies = [
- "nextjson",
- "rustbinary",
- "tzcraft",
-]
-
-[[package]]
-name = "calivene_macros"
-version = "1.0.0"
-dependencies = [
- "hex",
- "md-5",
- "proc-macro2",
- "quote",
- "syn 3.0.10",
+ "uuid",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]
@@ -800,16 +769,6 @@ name = "log"
 version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
-
-[[package]]
-name = "md-5"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
-dependencies = [
- "cfg-if",
- "digest",
-]
 
 [[package]]
 name = "memchr"

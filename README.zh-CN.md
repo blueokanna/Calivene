@@ -11,17 +11,18 @@ Calivene 1.0.0 为 Rust 库生成 Dart 绑定，支持同步调用、异步任�
 
 ## 从源码构建
 
-工作区采用 Rust Edition 2024，最低版本为 Rust 1.88。Dart 运行时要求 Dart 3.9.2 或更高版本。生成绑定需要 `cargo-expand`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令和可供 Dart `ffigen` 使用的 Clang 环境。
+根目录的 `calivene` crate 采用 Rust Edition 2024，最低版本为 Rust 1.88。Dart 运行时要求 Dart 3.9.2 或更高版本。生成绑定需要 `cargo-expand`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令和可供 Dart `ffigen` 使用的 Clang 环境。
 
 CargoKit 要求构建机使用 Dart 3.11 或更高版本，Native Assets 构建钩子要求 Dart 3.10 或更高版本。生成器通过 NextJson 解析 JSON、YAML 和 TOML。CargoKit 随附 [NextJson WebAssembly 模块](tools/README.zh-CN.md#配置编解码)，无需安装 Rust 或 Node.js 即可读取配置并选择预编译库。从源码构建原生库仍需 Rust 工具链。
 
 ```sh
-cargo +1.88.0 check --workspace --locked
-cargo +1.88.0 install --path frb_codegen --locked
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 
 在 `frb_example` 目录执行 `calivene_codegen create my_app --local`，可创建依赖当前检出源码的应用。`calivene_codegen generate` 读取 `calivene.yaml` 并生成 Rust 与 Dart 绑定。
+
+旧版 Rust 依赖和 `#[frb(...)]` 标记的迁移步骤见[单一 Rust crate 迁移指南（英文）](website/docs/guides/miscellaneous/upgrade/single-crate.md)。
 
 ## HarmonyOS
 
@@ -53,9 +54,9 @@ Dart 可编译为 JavaScript 或 WebAssembly。两种模式都通过支持多线
 
 | 组件 | 职责 |
 | --- | --- |
-| `calivene_codegen` | 解析 Rust 接口并生成绑定。使用 NextJson 处理 Cargo 元数据、配置和结构化诊断。 |
-| `calivene` | 提供 Rust 与 Dart 运行时，负责 FFI、任务执行、流和平台传输。 |
-| [`calivene_core`](calivene_core/README.zh-CN.md) | 提供可用于 `no_std` 与 `alloc` 环境的 Tzcraft 时间转换以及带限额的 NextJson 和 RustBinary 编解码器。 |
+| `calivene` Rust crate | 默认启用 `runtime`，提供 FFI、任务执行、流和平台传输。启用 `codegen` 后可使用 `calivene::codegen` 和 `calivene_codegen` 命令。 |
+| [`calivene::wire`](calivene_core/README.zh-CN.md) | 提供可用于 `no_std` 与 `alloc` 环境的 Tzcraft 时间转换以及带限额的 NextJson 和 RustBinary 编解码器。关闭默认 feature 后仍可使用。 |
+| `calivene` Dart 包 | 为生成的绑定提供 Dart 运行时。 |
 | `calivene_hooks` | 提供 Dart Native Assets 构建集成。 |
 
 时间类型使用 `calivene::tzcraft::{Ticks, Date, CivilDateTime, Duration}`，JSON 值使用 `calivene::nextjson::Value`。更新包名和 Rust 签名后重新生成绑定。Dart 的时间戳使用 UTC，在展示时可调用 `toLocal()`。
@@ -70,15 +71,15 @@ Calivene 的 Cargo 工作区已移除 Chrono 和 Serde 依赖。可选的 C 头�
 
 在已配置的项目目录中运行 `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary`，即可导出二进制诊断文件。也可在 `calivene.yaml` 中设置 `dump: [mir, generator_spec]` 和 `dump_format: rustbinary`。结构化诊断默认为 JSON，源码产物使用纯文本。诊断文件可能包含源码和本机路径。
 
-可移植核心依赖 `core` 和 `alloc`。生成器需要宿主机文件系统和子进程，Rust 运行时依赖 `std` 调度任务并接入平台。原生时间戳与 SSE 使用微秒，Web 的 CST 和 DCO 使用毫秒。[时间转换](website/docs/guides/types/translatable/detailed/tzcraft.md) · [JSON 值](website/docs/guides/types/translatable/detailed/nextjson.md)
+可移植数据 API 依赖 `core` 和 `alloc`。生成器需要宿主机文件系统和子进程，Rust 运行时依赖 `std` 调度任务并接入平台。原生时间戳与 SSE 使用微秒，Web 的 CST 和 DCO 使用毫秒。[时间转换](website/docs/guides/types/translatable/detailed/tzcraft.md) · [JSON 值](website/docs/guides/types/translatable/detailed/nextjson.md)
 
 ## 验证
 
 ```sh
 cargo +1.88.0 install cbindgen --version 0.29.4 --locked
-cargo +1.88.0 test --workspace --all-features --lib --locked
+cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
-cargo +1.88.0 check --locked -p calivene_core --target thumbv6m-none-eabi
+cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
 cd frb_dart
 dart pub get
 dart test

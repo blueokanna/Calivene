@@ -39,16 +39,16 @@ There is no need to read it word by word, since it serves as a reference to find
 
 :::
 
-- `frb_codegen` (`calivene_codegen` binary): Code generator. It inputs Rust files and generates Rust and Dart files.
-- `frb_example`: Examples.
+- The root `Cargo.toml` defines the production `calivene` package. It enables `runtime` by default. The `codegen` feature exposes `calivene::codegen` and builds the `calivene_codegen` binary.
+- `frb_codegen` holds generator source and integration templates.
+- `frb_example` contains examples and test projects with independent manifests.
     - `pure_dart`: A pure-Dart example + contains most tests.
     - `dart_minimal`: Minimalist pure-Dart example. Suitable as a playground.
     - `flutter_via_create` / `flutter_via_integrate` / `flutter_package`: Checked-in examples generated via `calivene_codegen create/integrate` with the default integration backend.
     - `flutter_via_create_native_assets` / `flutter_via_integrate_native_assets` / `flutter_package_native_assets`: Checked-in examples generated via `calivene_codegen create/integrate` with the native-assets integration backend.
     - `deliberate_bad`: Deliberately buggy code to check sanitizers catch them.
 - `frb_dart` (`calivene` Dart package): Support library for Dart - to be imported by users.
-- `frb_rust` (`calivene` Rust package): Support library for Rust - to be imported by users.
-- `frb_macros`: Indeed part of `frb_rust`. <small>It is a separate package simply because limitation of proc macros.</small>
+- `frb_rust` holds the Rust library source, including the bridge runtime and portable wire APIs.
 - `frb_utils`: Utilities that may be published later.
 - `tools/frb_internal`: Internal utilities for development of this library.
 - `website`: The documentation.

@@ -1,5 +1,4 @@
 use crate::api::misc_example::WeekdaysTwinNormal;
-use calivene::frb;
 use log::info;
 
 pub enum EnumSimpleTwinNormal {
@@ -57,10 +56,13 @@ pub fn func_enum_with_discriminant_twin_normal(
     arg
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug)]
 pub struct NoteTwinNormal {
-    #[frb(default = "WeekdaysTwinNormal.Sunday")]
+    #[cfg_attr(
+        frb_expand,
+        allow(reason = r#"frb: default = "WeekdaysTwinNormal.Sunday""#)
+    )]
     pub day: Box<WeekdaysTwinNormal>,
     pub body: String,
 }
@@ -123,31 +125,41 @@ pub fn multiply_by_ten_twin_normal(measure: MeasureTwinNormal) -> Option<Measure
     }
 }
 
-#[frb]
+#[cfg_attr(frb_expand, allow(reason = "frb:"))]
 #[derive(Debug)]
 pub enum KitchenSinkTwinNormal {
     /// Comment on variant
     Empty,
-    #[frb(unimpl_variant_attr)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: unimpl_variant_attr"))]
     Primitives {
         /// Dart field comment
-        #[frb(default = -1)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
         int32: i32,
         float64: f64,
         boolean: bool,
     },
     Nested(
         i32,
-        #[frb(default = "KitchenSinkTwinNormal.empty()")] Box<KitchenSinkTwinNormal>,
+        #[cfg_attr(
+            frb_expand,
+            allow(reason = r#"frb: default = "KitchenSinkTwinNormal.empty()""#)
+        )]
+        Box<KitchenSinkTwinNormal>,
     ),
     Optional(
         /// Comment on anonymous field
-        #[frb(default = -1)]
+        #[cfg_attr(frb_expand, allow(reason = "frb: default = -1"))]
         Option<i32>,
         Option<i32>,
     ),
     Buffer(Vec<u8>),
-    Enums(#[frb(default = "WeekdaysTwinNormal.Sunday")] WeekdaysTwinNormal),
+    Enums(
+        #[cfg_attr(
+            frb_expand,
+            allow(reason = r#"frb: default = "WeekdaysTwinNormal.Sunday""#)
+        )]
+        WeekdaysTwinNormal,
+    ),
 }
 
 pub fn handle_enum_struct_twin_normal(val: KitchenSinkTwinNormal) -> KitchenSinkTwinNormal {

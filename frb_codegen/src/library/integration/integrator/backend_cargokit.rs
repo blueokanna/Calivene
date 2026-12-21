@@ -1,5 +1,5 @@
 use crate::library::commands::flutter::flutter_pub_get;
-use crate::misc::{FvmInstallMode, Template};
+use crate::library::misc::{FvmInstallMode, Template};
 use anyhow::Result;
 use itertools::Itertools;
 use std::fs;
@@ -139,7 +139,7 @@ mod tests {
     use super::{
         add_analyzer_exclude, exclude_cargokit_from_outer_analyzer, set_permission_executable,
     };
-    use crate::misc::Template;
+    use crate::library::misc::Template;
     use std::fs;
     use std::os::unix::fs::PermissionsExt;
 

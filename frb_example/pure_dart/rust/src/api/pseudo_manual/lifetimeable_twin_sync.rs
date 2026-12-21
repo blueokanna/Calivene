@@ -7,37 +7,36 @@
 #![allow(clippy::needless_lifetimes)]
 
 use crate::api::misc_no_twin_example_a::SimpleLogger;
-use calivene::frb;
 
 // --------------------------- struct definitions ---------------------------
 
 /// Try *NOT* to impl Clone for these types in order to ensure there are no extra clones
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 #[derive(Debug)]
 pub struct LtOwnedStructTwinSync {
     sub: LtSubStructTwinSync,
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 #[derive(Debug)]
 pub struct LtSubStructTwinSync {
     value: String,
     logger: SimpleLogger,
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 #[derive(Debug)]
 pub struct LtTypeWithLifetimeTwinSync<'a> {
     field: &'a LtOwnedStructTwinSync,
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 #[derive(Debug)]
 pub struct LtNestedTypeWithLifetimeTwinSync<'a> {
     field: &'a LtTypeWithLifetimeTwinSync<'a>,
 }
 
-#[frb(opaque)]
+#[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
 #[derive(Debug)]
 pub struct LtTypeWithMultiDepTwinSync<'a> {
     fields: Vec<&'a LtOwnedStructTwinSync>,
@@ -72,8 +71,8 @@ impl Drop for LtNestedTypeWithLifetimeTwinSync<'_> {
 // --------------------------- methods ---------------------------
 
 impl LtOwnedStructTwinSync {
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn create_twin_sync(value: String) -> Self {
         Self {
             sub: LtSubStructTwinSync {
@@ -83,8 +82,8 @@ impl LtOwnedStructTwinSync {
         }
     }
 
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn create_with_logger_twin_sync(value: String, logger: &SimpleLogger) -> Self {
         Self {
             sub: LtSubStructTwinSync {
@@ -95,7 +94,7 @@ impl LtOwnedStructTwinSync {
     }
 
     /// `fn f(x: &'a T) -> S<'a>`
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn compute_type_with_lifetime_twin_sync<'a>(&'a self) -> LtTypeWithLifetimeTwinSync<'a> {
         LtTypeWithLifetimeTwinSync { field: self }
     }
@@ -106,7 +105,7 @@ impl LtOwnedStructTwinSync {
     // }
 
     /// The unrelated arg should not affect results
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn compute_with_unrelated_borrowed_arg_twin_sync<'a>(
         &'a self,
         unrelated_borrowed: &LtOwnedStructTwinSync,
@@ -119,7 +118,7 @@ impl LtOwnedStructTwinSync {
 }
 
 /// Functions (other tests are mainly methods)
-#[frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn lt_compute_with_lifetime_function_twin_sync<'a>(
     arg: &'a LtOwnedStructTwinSync,
 ) -> LtTypeWithLifetimeTwinSync<'a> {
@@ -127,14 +126,14 @@ pub fn lt_compute_with_lifetime_function_twin_sync<'a>(
 }
 
 impl LtSubStructTwinSync {
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_self_twin_sync(&self) -> String {
         self.value.clone()
     }
 
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> String {
         self.value.clone()
     }
@@ -142,21 +141,21 @@ impl LtSubStructTwinSync {
 
 impl LtTypeWithLifetimeTwinSync<'_> {
     /// `&T` where T is lifetimeable
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_self_twin_sync(&self) -> String {
         self.field.sub.value.clone()
     }
 
     /// `&mut T` where T is lifetimeable
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> String {
         self.field.sub.value.clone()
     }
 
     /// Input lifetimeable and output another lifetimeable
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn compute_nested_type_with_lifetime_twin_sync<'a>(
         &'a self,
     ) -> LtNestedTypeWithLifetimeTwinSync<'a> {
@@ -164,7 +163,7 @@ impl LtTypeWithLifetimeTwinSync<'_> {
     }
 
     /// Input argument has type `T<'a>` (other tests mainly are `&'a T`)
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn compute_arg_generic_lifetime_twin_sync<'a>(
         arg: &LtTypeWithLifetimeTwinSync<'a>,
     ) -> LtTypeWithLifetimeTwinSync<'a> {
@@ -173,14 +172,14 @@ impl LtTypeWithLifetimeTwinSync<'_> {
 }
 
 impl LtNestedTypeWithLifetimeTwinSync<'_> {
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_self_twin_sync(&self) -> String {
         self.field.field.sub.value.clone()
     }
 
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> String {
         self.field.field.sub.value.clone()
     }
@@ -188,7 +187,7 @@ impl LtNestedTypeWithLifetimeTwinSync<'_> {
 
 impl LtTypeWithMultiDepTwinSync<'_> {
     /// Multiple input args have lifetime
-    #[frb(serialize)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
     pub fn compute_with_multi_arg_having_lifetime_twin_sync<'a>(
         a: &'a LtOwnedStructTwinSync,
         b: &'a LtOwnedStructTwinSync,
@@ -200,14 +199,14 @@ impl LtTypeWithMultiDepTwinSync<'_> {
         LtTypeWithMultiDepTwinSync { fields: vec![a, b] }
     }
 
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_self_twin_sync(&self) -> Vec<String> {
         self.fields.iter().map(|x| x.sub.value.clone()).collect()
     }
 
-    #[frb(serialize)]
-    #[calivene::frb(sync)]
+    #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
+    #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn greet_borrow_mut_self_twin_sync(&mut self) -> Vec<String> {
         self.fields.iter().map(|x| x.sub.value.clone()).collect()
     }

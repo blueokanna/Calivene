@@ -6,10 +6,10 @@ use crate::auxiliary::sample_types::MySize;
 use log::info;
 
 #[allow(clippy::unused_unit)]
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn func_return_unit_twin_sse() -> () {}
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn handle_list_of_struct_twin_sse(mut l: Vec<MySize>) -> Vec<MySize> {
     info!("handle_list_of_struct({:?})", &l);
     let mut ans = l.clone();
@@ -17,7 +17,7 @@ pub fn handle_list_of_struct_twin_sse(mut l: Vec<MySize>) -> Vec<MySize> {
     ans
 }
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn handle_string_list_twin_sse(names: Vec<String>) -> Vec<String> {
     for name in &names {
         info!("Hello, {}", name);
@@ -28,7 +28,7 @@ pub fn handle_string_list_twin_sse(names: Vec<String>) -> Vec<String> {
 #[derive(Debug, Clone)]
 pub struct EmptyTwinSse {}
 
-#[calivene::frb(serialize)]
+#[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn empty_struct_twin_sse(empty: EmptyTwinSse) -> EmptyTwinSse {
     empty
 }

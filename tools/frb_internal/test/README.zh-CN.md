@@ -56,4 +56,4 @@ bash ./frb_internal test-dart-native --package tools/frb_internal
 dart test integration_test/build_runner_preservation_test.dart
 ```
 
-也可以在仓库根目录运行 `bash ./frb_internal test-build-runner-preservation`。测试会把[测试工程](../integration_test/fixtures/build_runner_preservation/)复制到临时目录，构建 [calivene_codegen](../../../frb_codegen/Cargo.toml)，再分别在有缓存、无缓存和启用构建过滤的情况下生成代码。它会检查其他构建器的已有产物是否保留，以及启用过滤后是否跳过与本次生成无关的缺失产物。
+也可以在仓库根目录运行 `bash ./frb_internal test-build-runner-preservation`。测试会把[测试工程](../integration_test/fixtures/build_runner_preservation/)复制到临时目录，构建 [calivene_codegen](../../../Cargo.toml)，再分别在有缓存、无缓存和启用构建过滤的情况下生成代码。它会检查其他构建器的已有产物是否保留，以及启用过滤后是否跳过与本次生成无关的缺失产物。

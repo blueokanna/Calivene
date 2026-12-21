@@ -6,14 +6,14 @@ use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use anyhow::anyhow;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{frb, transfer};
+use calivene::{transfer};
 
-#[frb(stream_dart_await)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
 pub fn func_stream_return_error_twin_normal(_sink: StreamSink<String>) -> anyhow::Result<()> {
     Err(anyhow!("deliberate error"))
 }
 
-#[frb(stream_dart_await)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
 pub fn func_stream_return_panic_twin_normal(_sink: StreamSink<String>) -> anyhow::Result<()> {
     panic!("deliberate panic")
 }

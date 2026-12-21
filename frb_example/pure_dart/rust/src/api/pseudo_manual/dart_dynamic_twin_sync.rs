@@ -6,7 +6,7 @@
 
 use calivene::{DartDynamic, IntoDart};
 
-#[calivene::frb(sync)]
+#[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn return_dart_dynamic_twin_sync() -> DartDynamic {
     vec!["foo".into_dart()].into_dart()
 }

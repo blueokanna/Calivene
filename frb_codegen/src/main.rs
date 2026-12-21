@@ -7,11 +7,10 @@ mod binary;
 
 use crate::binary::commands::{Cli, Commands, CreateOrIntegrateCommandCommonArgs};
 use crate::binary::commands_parser::{compute_codegen_config, compute_codegen_meta_config};
+use calivene::integration::{CreateConfig, IntegrateConfig};
+use calivene::utils::logs::configure_opinionated_logging;
+use calivene::{FvmInstallMode, ToolInstallMode, build_web, codegen, integration, internal};
 use clap::Parser;
-use lib_calivene_codegen::integration::{CreateConfig, IntegrateConfig};
-use lib_calivene_codegen::misc::{FvmInstallMode, ToolInstallMode};
-use lib_calivene_codegen::utils::logs::configure_opinionated_logging;
-use lib_calivene_codegen::*;
 use log::{debug, warn};
 use std::path::Path;
 

@@ -42,13 +42,13 @@ pub struct OpaqueNestedTwinRustAsyncMoi {
     pub second: crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>,
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn create_opaque_twin_rust_async_moi(
 ) -> crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi> {
     crate::frb_generated::RustOpaqueMoi::new(HideDataTwinRustAsyncMoi(HideDataRaw::new()))
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn create_option_opaque_twin_rust_async_moi(
     opaque: Option<crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>>,
 ) -> Option<crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>> {
@@ -56,11 +56,11 @@ pub async fn create_option_opaque_twin_rust_async_moi(
 }
 
 // TODO about sync
-// #[calivene::frb(rust_opaque_codec_moi)] pub async fn sync_create_opaque_twin_rust_async_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn sync_create_opaque_twin_rust_async_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>> {
 //     SyncReturn(crate::frb_generated::RustOpaqueMoi::new(HideDataTwinRustAsyncMoi(HideDataRaw::new())))
 // }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn create_array_opaque_enum_twin_rust_async_moi() -> [EnumOpaqueTwinRustAsyncMoi; 5] {
     [
         EnumOpaqueTwinRustAsyncMoi::Struct(crate::frb_generated::RustOpaqueMoi::new(
@@ -77,7 +77,7 @@ pub async fn create_array_opaque_enum_twin_rust_async_moi() -> [EnumOpaqueTwinRu
     ]
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn run_enum_opaque_twin_rust_async_moi(opaque: EnumOpaqueTwinRustAsyncMoi) -> String {
     match opaque {
         EnumOpaqueTwinRustAsyncMoi::Struct(s) => s.0.hide_data(),
@@ -93,14 +93,14 @@ pub async fn run_enum_opaque_twin_rust_async_moi(opaque: EnumOpaqueTwinRustAsync
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn run_opaque_twin_rust_async_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>,
 ) -> String {
     opaque.0.hide_data()
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn run_opaque_with_delay_twin_rust_async_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>,
 ) -> String {
@@ -112,7 +112,7 @@ pub async fn run_opaque_with_delay_twin_rust_async_moi(
     opaque.0.hide_data()
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn opaque_array_twin_rust_async_moi(
 ) -> [crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>; 2] {
     [
@@ -122,12 +122,12 @@ pub async fn opaque_array_twin_rust_async_moi(
 }
 
 // TODO about sync
-// #[calivene::frb(rust_opaque_codec_moi)] pub async fn sync_create_non_clone_twin_rust_async_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinRustAsyncMoi>> {
+// #[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))] pub async fn sync_create_non_clone_twin_rust_async_moi() -> SyncReturn<crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinRustAsyncMoi>> {
 //     SyncReturn(crate::frb_generated::RustOpaqueMoi::new(NonCloneDataTwinRustAsyncMoi::new()))
 // }
 
 #[allow(clippy::redundant_clone)]
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn run_non_clone_twin_rust_async_moi(
     clone: crate::frb_generated::RustOpaqueMoi<NonCloneDataTwinRustAsyncMoi>,
 ) -> String {
@@ -136,7 +136,7 @@ pub async fn run_non_clone_twin_rust_async_moi(
     clone.clone().0.hide_data()
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn opaque_array_run_twin_rust_async_moi(
     data: [crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>; 2],
 ) {
@@ -145,7 +145,7 @@ pub async fn opaque_array_run_twin_rust_async_moi(
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn opaque_vec_twin_rust_async_moi(
 ) -> Vec<crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>> {
     vec![
@@ -154,7 +154,7 @@ pub async fn opaque_vec_twin_rust_async_moi(
     ]
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn opaque_vec_run_twin_rust_async_moi(
     data: Vec<crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>>,
 ) {
@@ -163,7 +163,7 @@ pub async fn opaque_vec_run_twin_rust_async_moi(
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn create_nested_opaque_twin_rust_async_moi() -> OpaqueNestedTwinRustAsyncMoi {
     OpaqueNestedTwinRustAsyncMoi {
         first: crate::frb_generated::RustOpaqueMoi::new(HideDataTwinRustAsyncMoi(
@@ -175,13 +175,13 @@ pub async fn create_nested_opaque_twin_rust_async_moi() -> OpaqueNestedTwinRustA
     }
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn run_nested_opaque_twin_rust_async_moi(opaque: OpaqueNestedTwinRustAsyncMoi) {
     opaque.first.0.hide_data();
     opaque.second.0.hide_data();
 }
 
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn unwrap_rust_opaque_twin_rust_async_moi(
     opaque: crate::frb_generated::RustOpaqueMoi<HideDataTwinRustAsyncMoi>,
 ) -> Result<String> {
@@ -194,7 +194,7 @@ pub async fn unwrap_rust_opaque_twin_rust_async_moi(
 /// Function to check the code generator.
 /// FrbOpaqueReturn must be only return type.
 /// FrbOpaqueReturn must not be used as an argument.
-#[calivene::frb(rust_opaque_codec_moi)]
+#[cfg_attr(frb_expand, allow(reason = "frb: rust_opaque_codec_moi"))]
 pub async fn frb_generator_test_twin_rust_async_moi(
 ) -> crate::frb_generated::RustOpaqueMoi<FrbOpaqueReturnTwinRustAsyncMoi> {
     panic!("dummy code");

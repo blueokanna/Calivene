@@ -57,7 +57,7 @@ Use `ohos-x64` for x86-64. A signed HAP is required for device tests. The native
 The examples include generated bindings. After changing a public API, use `cargo-expand`, rustfmt and the generator from the same checkout. To install the CLI, start at the **repository root**.
 
 ```sh
-cargo install --path frb_codegen --locked
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 

@@ -3,7 +3,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{frb, transfer};
+use calivene::{transfer};
 use log::info;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::Arc;
@@ -38,7 +38,7 @@ pub fn func_stream_realistic_twin_normal(sink: StreamSink<String>, arg: String) 
     }
 }
 
-#[frb(stream_dart_await)]
+#[cfg_attr(frb_expand, allow(reason = "frb: stream_dart_await"))]
 pub fn stream_sink_dart_async_twin_normal(sink: StreamSink<i32>) {
     sink.add(100).unwrap()
 }

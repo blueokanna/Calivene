@@ -1,6 +1,7 @@
 //! Utilities
 
 pub(crate) mod basic_code;
+pub(crate) mod bridge_annotations;
 pub(crate) mod cbindgen_keywords;
 pub(crate) mod console;
 pub(crate) mod control_utils;

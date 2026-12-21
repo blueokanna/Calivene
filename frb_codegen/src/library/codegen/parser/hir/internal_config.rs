@@ -1,5 +1,5 @@
 use crate::codegen::parser::mir::internal_config::RustInputNamespacePack;
-use crate::misc::ToolInstallMode;
+use crate::library::misc::ToolInstallMode;
 use crate::utils::crate_name::CrateName;
 use nextjson::{NsonDeserialize, NsonSerialize};
 use std::path::PathBuf;

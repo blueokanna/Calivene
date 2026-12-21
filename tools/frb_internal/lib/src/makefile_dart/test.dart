@@ -377,16 +377,18 @@ Future<void> testUpgrade() async {
     }
   }
 
-  // This old-version can be bumped if needed
-  const oldVersion = '2.11.0';
   final newVersion = getFrbDartVersion();
-  if (oldVersion == newVersion) {
-    throw Exception('This test requires oldVersion!=newVersion');
+  final oldVersion = await resolvePreviousCodegenVersion(newVersion);
+  if (oldVersion == null) {
+    print(
+      'Upgrade test skipped because no earlier stable release includes codegen.',
+    );
+    return;
   }
 
   await quickstartStepInstall(
     CodegenInstallMode.cargoInstall,
-    versionConstraint: oldVersion,
+    versionConstraint: '=$oldVersion',
   );
 
   MimicQuickstartTester._prepareDir();
@@ -417,20 +419,23 @@ Future<void> testRustPackage(TestRustPackageConfig config) async {
   await runPubGetIfNotRunYet('frb_example/dart_minimal');
   await runPubGetIfNotRunYet('frb_example/pure_dart');
   print("testRustPackage ${config.package}");
+  final isRootPackage = config.package == kRustRootPackage;
   final feature = getRustFeaturesOfPackage(config.package);
-  await exec(
-    'cargo build ${feature != null ? "--features $feature" : ""}',
-    relativePwd: config.package,
-  );
+  final cargoArgs = isRootPackage
+      ? '--workspace --all-features'
+      : feature != null
+      ? '--features $feature'
+      : '';
+  await exec('cargo build $cargoArgs', relativePwd: config.package);
 
-  final effectiveEnableCoverage =
-      config.coverage &&
-      const ['frb_codegen', 'frb_rust'].contains(config.package);
-
-  final outputCodecovPath =
-      '${getCoverageDir('test_rust_package_${config.package.replaceAll("/", "_")}')}/codecov.json';
+  final outputCodecovPath = config.coverage && isRootPackage
+      ? '${getCoverageDir('test_rust_package_$kRustPackageName')}/codecov.json'
+      : null;
+  final test = outputCodecovPath == null
+      ? 'test'
+      : 'llvm-cov --codecov --output-path "$outputCodecovPath"';
   await exec(
-    'cargo ${effectiveEnableCoverage ? "llvm-cov --codecov --output-path $outputCodecovPath" : "test"} ${feature != null ? "--features $feature" : ""}',
+    'cargo $test $cargoArgs',
     relativePwd: config.package,
     extraEnv: {
       'FRB_SKIP_GENERATE_FRB_EXAMPLE_TEST': '1',
@@ -439,7 +444,7 @@ Future<void> testRustPackage(TestRustPackageConfig config) async {
     },
   );
 
-  if (effectiveEnableCoverage) transformCodecovReport(outputCodecovPath);
+  if (outputCodecovPath != null) transformCodecovReport(outputCodecovPath);
 }
 
 Future<void> testDartNative(TestDartNativeConfig config) async {
