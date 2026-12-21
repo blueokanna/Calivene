@@ -8,6 +8,7 @@ import 'dart:io';
 import '../auxiliary/sample_types.dart';
 import '../frb_generated.dart';
 import 'misc_no_twin_example_b.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:collection/collection.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
@@ -245,8 +246,6 @@ sealed class MyEnumWithJsonSerializableTwinNormal
 @freezed
 sealed class MyEnumWithoutFnWithUnignoreTwinNormal
     with _$MyEnumWithoutFnWithUnignoreTwinNormal {
-  const MyEnumWithoutFnWithUnignoreTwinNormal._();
-
   const factory MyEnumWithoutFnWithUnignoreTwinNormal.one(String field0) =
       MyEnumWithoutFnWithUnignoreTwinNormal_One;
 }

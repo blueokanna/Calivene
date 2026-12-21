@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'enumeration_twin_sync.dart';
@@ -9,6 +9,7 @@ part of 'enumeration_twin_sync.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$DistanceTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DistanceTwinSync);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DistanceTwinSync);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'DistanceTwinSync()';
+    return 'DistanceTwinSync()';
 }
 
 
@@ -185,7 +186,7 @@ class DistanceTwinSync_Unknown extends DistanceTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DistanceTwinSync_Unknown);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DistanceTwinSync_Unknown);
 }
 
 
@@ -194,7 +195,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'DistanceTwinSync.unknown()';
+    return 'DistanceTwinSync.unknown()';
 }
 
 
@@ -222,16 +223,18 @@ $DistanceTwinSync_MapCopyWith<DistanceTwinSync_Map> get copyWith => _$DistanceTw
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DistanceTwinSync_Map&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DistanceTwinSync_Map&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'DistanceTwinSync.map(field0: $field0)';
+    return 'DistanceTwinSync.map(field0: $field0)';
 }
 
 
@@ -278,7 +281,7 @@ mixin _$EnumWithItemMixedTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync);
 }
 
 
@@ -287,7 +290,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EnumWithItemMixedTwinSync()';
+    return 'EnumWithItemMixedTwinSync()';
 }
 
 
@@ -449,7 +452,7 @@ class EnumWithItemMixedTwinSync_A extends EnumWithItemMixedTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync_A);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync_A);
 }
 
 
@@ -458,7 +461,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EnumWithItemMixedTwinSync.a()';
+    return 'EnumWithItemMixedTwinSync.a()';
 }
 
 
@@ -486,16 +489,18 @@ $EnumWithItemMixedTwinSync_BCopyWith<EnumWithItemMixedTwinSync_B> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync_B&&const DeepCollectionEquality().equals(other.field0, field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync_B&&const DeepCollectionEquality().equals(other.field0, field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+}
 
 @override
 String toString() {
-  return 'EnumWithItemMixedTwinSync.b(field0: $field0)';
+    return 'EnumWithItemMixedTwinSync.b(field0: $field0)';
 }
 
 
@@ -552,16 +557,18 @@ $EnumWithItemMixedTwinSync_CCopyWith<EnumWithItemMixedTwinSync_C> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync_C&&(identical(other.cField, cField) || other.cField == cField));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemMixedTwinSync_C&&(identical(other.cField, cField) || other.cField == cField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,cField);
+int get hashCode {
+    return Object.hash(runtimeType,cField);
+}
 
 @override
 String toString() {
-  return 'EnumWithItemMixedTwinSync.c(cField: $cField)';
+    return 'EnumWithItemMixedTwinSync.c(cField: $cField)';
 }
 
 
@@ -608,7 +615,7 @@ mixin _$EnumWithItemStructTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemStructTwinSync);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemStructTwinSync);
 }
 
 
@@ -617,7 +624,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EnumWithItemStructTwinSync()';
+    return 'EnumWithItemStructTwinSync()';
 }
 
 
@@ -778,16 +785,18 @@ $EnumWithItemStructTwinSync_ACopyWith<EnumWithItemStructTwinSync_A> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemStructTwinSync_A&&const DeepCollectionEquality().equals(other.aField, aField));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemStructTwinSync_A&&const DeepCollectionEquality().equals(other.aField, aField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(aField));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(aField));
+}
 
 @override
 String toString() {
-  return 'EnumWithItemStructTwinSync.a(aField: $aField)';
+    return 'EnumWithItemStructTwinSync.a(aField: $aField)';
 }
 
 
@@ -844,16 +853,18 @@ $EnumWithItemStructTwinSync_BCopyWith<EnumWithItemStructTwinSync_B> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemStructTwinSync_B&&const DeepCollectionEquality().equals(other.bField, bField));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemStructTwinSync_B&&const DeepCollectionEquality().equals(other.bField, bField));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(bField));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(bField));
+}
 
 @override
 String toString() {
-  return 'EnumWithItemStructTwinSync.b(bField: $bField)';
+    return 'EnumWithItemStructTwinSync.b(bField: $bField)';
 }
 
 
@@ -900,16 +911,21 @@ mixin _$EnumWithItemTupleTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemTupleTwinSync&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as EnumWithItemTupleTwinSync;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemTupleTwinSync&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as EnumWithItemTupleTwinSync;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'EnumWithItemTupleTwinSync(field0: $field0)';
+  final _this = this as EnumWithItemTupleTwinSync;
+  return 'EnumWithItemTupleTwinSync(field0: ${_this.field0})';
 }
 
 
@@ -1070,16 +1086,18 @@ $EnumWithItemTupleTwinSync_ACopyWith<EnumWithItemTupleTwinSync_A> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemTupleTwinSync_A&&const DeepCollectionEquality().equals(other.field0, field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemTupleTwinSync_A&&const DeepCollectionEquality().equals(other.field0, field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+}
 
 @override
 String toString() {
-  return 'EnumWithItemTupleTwinSync.a(field0: $field0)';
+    return 'EnumWithItemTupleTwinSync.a(field0: $field0)';
 }
 
 
@@ -1136,16 +1154,18 @@ $EnumWithItemTupleTwinSync_BCopyWith<EnumWithItemTupleTwinSync_B> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemTupleTwinSync_B&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithItemTupleTwinSync_B&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumWithItemTupleTwinSync.b(field0: $field0)';
+    return 'EnumWithItemTupleTwinSync.b(field0: $field0)';
 }
 
 
@@ -1192,7 +1212,7 @@ mixin _$KitchenSinkTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync);
 }
 
 
@@ -1201,7 +1221,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync()';
+    return 'KitchenSinkTwinSync()';
 }
 
 
@@ -1381,7 +1401,7 @@ class KitchenSinkTwinSync_Empty extends KitchenSinkTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Empty);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Empty);
 }
 
 
@@ -1390,7 +1410,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync.empty()';
+    return 'KitchenSinkTwinSync.empty()';
 }
 
 
@@ -1421,16 +1441,18 @@ $KitchenSinkTwinSync_PrimitivesCopyWith<KitchenSinkTwinSync_Primitives> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Primitives&&(identical(other.int32, int32) || other.int32 == int32)&&(identical(other.float64, float64) || other.float64 == float64)&&(identical(other.boolean, boolean) || other.boolean == boolean));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Primitives&&(identical(other.int32, int32) || other.int32 == int32)&&(identical(other.float64, float64) || other.float64 == float64)&&(identical(other.boolean, boolean) || other.boolean == boolean));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,int32,float64,boolean);
+int get hashCode {
+    return Object.hash(runtimeType,int32,float64,boolean);
+}
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync.primitives(int32: $int32, float64: $float64, boolean: $boolean)';
+    return 'KitchenSinkTwinSync.primitives(int32: $int32, float64: $float64, boolean: $boolean)';
 }
 
 
@@ -1490,16 +1512,18 @@ $KitchenSinkTwinSync_NestedCopyWith<KitchenSinkTwinSync_Nested> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Nested&&(identical(other.field0, field0) || other.field0 == field0)&&(identical(other.field1, field1) || other.field1 == field1));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Nested&&(identical(other.field0, field0) || other.field0 == field0)&&(identical(other.field1, field1) || other.field1 == field1));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0,field1);
+int get hashCode {
+    return Object.hash(runtimeType,field0,field1);
+}
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync.nested(field0: $field0, field1: $field1)';
+    return 'KitchenSinkTwinSync.nested(field0: $field0, field1: $field1)';
 }
 
 
@@ -1568,16 +1592,18 @@ $KitchenSinkTwinSync_OptionalCopyWith<KitchenSinkTwinSync_Optional> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Optional&&(identical(other.field0, field0) || other.field0 == field0)&&(identical(other.field1, field1) || other.field1 == field1));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Optional&&(identical(other.field0, field0) || other.field0 == field0)&&(identical(other.field1, field1) || other.field1 == field1));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0,field1);
+int get hashCode {
+    return Object.hash(runtimeType,field0,field1);
+}
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync.optional(field0: $field0, field1: $field1)';
+    return 'KitchenSinkTwinSync.optional(field0: $field0, field1: $field1)';
 }
 
 
@@ -1635,16 +1661,18 @@ $KitchenSinkTwinSync_BufferCopyWith<KitchenSinkTwinSync_Buffer> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Buffer&&const DeepCollectionEquality().equals(other.field0, field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Buffer&&const DeepCollectionEquality().equals(other.field0, field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+}
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync.buffer(field0: $field0)';
+    return 'KitchenSinkTwinSync.buffer(field0: $field0)';
 }
 
 
@@ -1701,16 +1729,18 @@ $KitchenSinkTwinSync_EnumsCopyWith<KitchenSinkTwinSync_Enums> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Enums&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is KitchenSinkTwinSync_Enums&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'KitchenSinkTwinSync.enums(field0: $field0)';
+    return 'KitchenSinkTwinSync.enums(field0: $field0)';
 }
 
 
@@ -1757,16 +1787,21 @@ mixin _$MeasureTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeasureTwinSync&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as MeasureTwinSync;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeasureTwinSync&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as MeasureTwinSync;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'MeasureTwinSync(field0: $field0)';
+  final _this = this as MeasureTwinSync;
+  return 'MeasureTwinSync(field0: ${_this.field0})';
 }
 
 
@@ -1927,16 +1962,18 @@ $MeasureTwinSync_SpeedCopyWith<MeasureTwinSync_Speed> get copyWith => _$MeasureT
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeasureTwinSync_Speed&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MeasureTwinSync_Speed&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'MeasureTwinSync.speed(field0: $field0)';
+    return 'MeasureTwinSync.speed(field0: $field0)';
 }
 
 
@@ -2002,16 +2039,18 @@ $MeasureTwinSync_DistanceCopyWith<MeasureTwinSync_Distance> get copyWith => _$Me
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeasureTwinSync_Distance&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MeasureTwinSync_Distance&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'MeasureTwinSync.distance(field0: $field0)';
+    return 'MeasureTwinSync.distance(field0: $field0)';
 }
 
 
@@ -2067,7 +2106,7 @@ mixin _$SpeedTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpeedTwinSync);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SpeedTwinSync);
 }
 
 
@@ -2076,7 +2115,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SpeedTwinSync()';
+    return 'SpeedTwinSync()';
 }
 
 
@@ -2232,7 +2271,7 @@ class SpeedTwinSync_Unknown extends SpeedTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpeedTwinSync_Unknown);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SpeedTwinSync_Unknown);
 }
 
 
@@ -2241,7 +2280,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SpeedTwinSync.unknown()';
+    return 'SpeedTwinSync.unknown()';
 }
 
 
@@ -2269,16 +2308,18 @@ $SpeedTwinSync_GPSCopyWith<SpeedTwinSync_GPS> get copyWith => _$SpeedTwinSync_GP
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpeedTwinSync_GPS&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SpeedTwinSync_GPS&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'SpeedTwinSync.gps(field0: $field0)';
+    return 'SpeedTwinSync.gps(field0: $field0)';
 }
 
 

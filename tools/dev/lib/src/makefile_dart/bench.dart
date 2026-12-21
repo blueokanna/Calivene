@@ -5,10 +5,13 @@ import 'dart:io';
 
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
+// ignore: implementation_imports
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:glob/glob.dart';
 import 'package:glob/list_local_fs.dart';
+import 'package:path/path.dart' as path;
 
 part 'bench.g.dart';
 
@@ -84,9 +87,16 @@ Future<void> benchDartNative(BenchConfig config) async {
   await runPubGetIfNotRunYet(_kPackage);
 
   await _dartBuild();
-  await exec(
-    'build/simple_benchmark/bundle/bin/simple_benchmark benchmark build/simple_benchmark/benchmark_result.json ${config.filter ?? ""}',
-    relativePwd: _kPackage,
+  final package = path.join(exec.pwd!, _kPackage);
+  final build = path.join(package, 'build', 'simple_benchmark');
+  final executable = Platform.isWindows
+      ? 'simple_benchmark.exe'
+      : 'simple_benchmark';
+  await runCommand(
+    path.join(build, 'bundle', 'bin', executable),
+    ['benchmark', path.join(build, 'benchmark_result.json'), ?config.filter],
+    pwd: package,
+    shell: false,
   );
 }
 

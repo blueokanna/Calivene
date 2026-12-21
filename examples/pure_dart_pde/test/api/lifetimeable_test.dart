@@ -99,40 +99,37 @@ Future<void> main({bool skipRustLibInit = false}) async {
       ]);
     });
 
-    test(
-      'dispose ownedStruct - dispose typeWithLifetime - dispose nestedTypeWithLifetime',
-      () async {
-        final simpleLogger = SimpleLogger();
-        final ownedStruct =
-            await LtOwnedStructTwinNormal.createWithLoggerTwinNormal(
-              value: 'a',
-              logger: simpleLogger,
-            );
-        final typeWithLifetime = await ownedStruct
-            .computeTypeWithLifetimeTwinNormal();
-        final nestedTypeWithLifetime = await typeWithLifetime
-            .computeNestedTypeWithLifetimeTwinNormal();
+    test('dispose ownedStruct - dispose typeWithLifetime - dispose nestedTypeWithLifetime', () async {
+      final simpleLogger = SimpleLogger();
+      final ownedStruct =
+          await LtOwnedStructTwinNormal.createWithLoggerTwinNormal(
+            value: 'a',
+            logger: simpleLogger,
+          );
+      final typeWithLifetime = await ownedStruct
+          .computeTypeWithLifetimeTwinNormal();
+      final nestedTypeWithLifetime = await typeWithLifetime
+          .computeNestedTypeWithLifetimeTwinNormal();
 
-        ownedStruct.dispose();
-        expect(simpleLogger.getAndReset(), <String>[
-          // Do *not* really dispose
-        ]);
+      ownedStruct.dispose();
+      expect(simpleLogger.getAndReset(), <String>[
+        // Do *not* really dispose
+      ]);
 
-        typeWithLifetime.dispose();
-        expect(simpleLogger.getAndReset(), <String>[
-          // Do *not* really dispose
-        ]);
+      typeWithLifetime.dispose();
+      expect(simpleLogger.getAndReset(), <String>[
+        // Do *not* really dispose
+      ]);
 
-        nestedTypeWithLifetime.dispose();
-        expect(simpleLogger.getAndReset(), <String>[
-          // NOTE the order
-          'LtNestedTypeWithLifetimeTwinNormal.drop',
-          'LtTypeWithLifetimeTwinNormal.drop',
-          'LtOwnedStructTwinNormal.drop',
-          'LtOwnedSubStructTwinNormal.drop',
-        ]);
-      },
-    );
+      nestedTypeWithLifetime.dispose();
+      expect(simpleLogger.getAndReset(), <String>[
+        // NOTE the order
+        'LtNestedTypeWithLifetimeTwinNormal.drop',
+        'LtTypeWithLifetimeTwinNormal.drop',
+        'LtOwnedStructTwinNormal.drop',
+        'LtOwnedSubStructTwinNormal.drop',
+      ]);
+    });
   });
 
   group('features', () {

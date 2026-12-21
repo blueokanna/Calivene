@@ -2,7 +2,7 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
-use calivene::{DartOpaque};
+use calivene::DartOpaque;
 
 #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 pub fn sync_loopback_twin_normal(opaque: DartOpaque) -> DartOpaque {

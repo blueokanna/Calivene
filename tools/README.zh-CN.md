@@ -2,7 +2,7 @@
 
 [English](README.md) · [Calivene](../README.zh-CN.md)
 
-从仓库根目录开始操作。这里的工具用于维护源码、运行检查和准备本地测试环境。
+从仓库根目录开始操作。对外发布的 Dart/Flutter 运行时和 Native Assets 钩子位于 [`dart/`](../dart/)。原 `frb_utils` 的构建与浏览器测试工具已合并到 [`tools/dev/`](dev/)。CargoKit 的配置解析器由 [`tools/calivene_config/`](calivene_config/) 构建和同步。
 
 ## 运行内部命令行工具
 
@@ -32,6 +32,8 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 ```
 
 [测试指南](dev/test/README.zh-CN.md)介绍了测试发现规则、测试数据和单独运行的集成测试。运行代码生成、自动修复或发布命令前，请先查看[命令实现](dev/lib/src/makefile_dart/)。这些命令可能改写工作区文件、提交或推送代码，甚至发布软件包。
+
+运行 `./calivene_dev lint-dart` 可检查格式、静态分析和包质量。格式检查读取 Git 已跟踪及可加入版本控制的 Dart 文件，包括已提交的生成绑定。只有使用 `--fix` 才会写入格式化结果并应用分析器修复。
 
 ## CI 开发镜像
 

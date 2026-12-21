@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../../frb_generated.dart';
 import 'misc_example_twin_sync_sse.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 part 'enumeration_twin_sync_sse.freezed.dart';

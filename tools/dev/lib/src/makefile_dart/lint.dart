@@ -1,9 +1,11 @@
 // ignore_for_file: avoid_print
 
-import 'dart:io' show File;
+import 'dart:io' show File, Platform;
 
 import 'package:args/command_runner.dart';
 import 'package:build_cli_annotations/build_cli_annotations.dart';
+// ignore: implementation_imports
+import 'package:calivene/src/cli/run_command.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:calivene_internal/src/makefile_dart/misc.dart';
 import 'package:calivene_internal/src/makefile_dart/release.dart';
@@ -11,6 +13,8 @@ import 'package:calivene_internal/src/utils/execute_process.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:calivene_internal/src/utils/misc_utils.dart';
 import 'package:calivene_config/calivene_config.dart';
+import 'package:collection/collection.dart';
+import 'package:path/path.dart' as path;
 
 part 'lint.g.dart';
 
@@ -168,10 +172,41 @@ Future<void> lintDartVersion() async {
 Future<void> lintDartFormat(LintConfig config) async {
   for (final package in kDartPackages) {
     await runPubGetIfNotRunYet(package);
-    await exec(
-      'dart format ${config.fix ? "" : "--set-exit-if-changed"} .',
-      relativePwd: package,
+    final directory = path.join(exec.pwd!, package);
+    final sources = await runCommand(
+      'git',
+      [
+        'ls-files',
+        '-z',
+        '--cached',
+        '--others',
+        '--exclude-standard',
+        '--',
+        '*.dart',
+      ],
+      pwd: directory,
+      shell: false,
+      silent: true,
     );
+    final files = sources.stdout
+        .split('\x00')
+        .where(
+          (file) =>
+              file.isNotEmpty && File(path.join(directory, file)).existsSync(),
+        );
+    for (final batch in files.slices(64)) {
+      await runCommand(
+        Platform.resolvedExecutable,
+        [
+          'format',
+          if (!config.fix) ...['--output=none', '--set-exit-if-changed'],
+          '--',
+          ...batch,
+        ],
+        pwd: directory,
+        shell: false,
+      );
+    }
   }
 }
 

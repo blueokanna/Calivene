@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'rust_auto_opaque_twin_rust_async.dart';
@@ -9,6 +9,7 @@ part of 'rust_auto_opaque_twin_rust_async.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,16 +21,21 @@ mixin _$EnumWithGoodAndOpaqueTwinRustAsync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithGoodAndOpaqueTwinRustAsync&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as EnumWithGoodAndOpaqueTwinRustAsync;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithGoodAndOpaqueTwinRustAsync&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as EnumWithGoodAndOpaqueTwinRustAsync;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'EnumWithGoodAndOpaqueTwinRustAsync(field0: $field0)';
+  final _this = this as EnumWithGoodAndOpaqueTwinRustAsync;
+  return 'EnumWithGoodAndOpaqueTwinRustAsync(field0: ${_this.field0})';
 }
 
 
@@ -190,16 +196,18 @@ $EnumWithGoodAndOpaqueTwinRustAsync_GoodCopyWith<EnumWithGoodAndOpaqueTwinRustAs
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithGoodAndOpaqueTwinRustAsync_Good&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithGoodAndOpaqueTwinRustAsync_Good&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumWithGoodAndOpaqueTwinRustAsync.good(field0: $field0)';
+    return 'EnumWithGoodAndOpaqueTwinRustAsync.good(field0: $field0)';
 }
 
 
@@ -256,16 +264,18 @@ $EnumWithGoodAndOpaqueTwinRustAsync_OpaqueCopyWith<EnumWithGoodAndOpaqueTwinRust
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithGoodAndOpaqueTwinRustAsync_Opaque&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumWithGoodAndOpaqueTwinRustAsync_Opaque&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumWithGoodAndOpaqueTwinRustAsync.opaque(field0: $field0)';
+    return 'EnumWithGoodAndOpaqueTwinRustAsync.opaque(field0: $field0)';
 }
 
 

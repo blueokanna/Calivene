@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'dart_opaque_twin_sync.dart';
@@ -9,6 +9,7 @@ part of 'dart_opaque_twin_sync.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,16 +21,21 @@ mixin _$EnumDartOpaqueTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumDartOpaqueTwinSync&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as EnumDartOpaqueTwinSync;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumDartOpaqueTwinSync&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as EnumDartOpaqueTwinSync;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'EnumDartOpaqueTwinSync(field0: $field0)';
+  final _this = this as EnumDartOpaqueTwinSync;
+  return 'EnumDartOpaqueTwinSync(field0: ${_this.field0})';
 }
 
 
@@ -190,16 +196,18 @@ $EnumDartOpaqueTwinSync_PrimitiveCopyWith<EnumDartOpaqueTwinSync_Primitive> get 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumDartOpaqueTwinSync_Primitive&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumDartOpaqueTwinSync_Primitive&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumDartOpaqueTwinSync.primitive(field0: $field0)';
+    return 'EnumDartOpaqueTwinSync.primitive(field0: $field0)';
 }
 
 
@@ -256,16 +264,18 @@ $EnumDartOpaqueTwinSync_OpaqueCopyWith<EnumDartOpaqueTwinSync_Opaque> get copyWi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumDartOpaqueTwinSync_Opaque&&const DeepCollectionEquality().equals(other.field0, field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumDartOpaqueTwinSync_Opaque&&const DeepCollectionEquality().equals(other.field0, field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+}
 
 @override
 String toString() {
-  return 'EnumDartOpaqueTwinSync.opaque(field0: $field0)';
+    return 'EnumDartOpaqueTwinSync.opaque(field0: $field0)';
 }
 
 

@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Calivene](../README.md)
 
-Start at the repository root. These tools maintain the checkout, run checks and prepare local test environments.
+Start at the repository root. The published Dart/Flutter runtime and Native Assets hooks live in [`dart/`](../dart/). The former `frb_utils` build and browser test commands live in [`tools/dev/`](dev/). The source of the CargoKit configuration parser lives in [`tools/calivene_config/`](calivene_config/).
 
 ## Run the internal CLI
 
@@ -32,6 +32,8 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 ```
 
 See the [test guide](dev/test/README.md) for discovery, fixtures and the separate integration test. Browse the [command implementations](dev/lib/src/makefile_dart/) before running generation, autofix or release commands. They can rewrite the checkout, commit, push or publish packages.
+
+Run `./calivene_dev lint-dart` for formatting, analysis and package checks. The format check reads Dart files tracked by Git or eligible to be added, including checked-in generated bindings. Use `--fix` to write formatting and apply analyzer fixes.
 
 ## CI development image
 

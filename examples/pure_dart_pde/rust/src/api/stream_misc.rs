@@ -5,7 +5,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{transfer};
+use calivene::transfer;
 use log::info;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::Arc;

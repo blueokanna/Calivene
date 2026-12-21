@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'mirror.dart';
@@ -9,6 +9,7 @@ part of 'mirror.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$ApplicationMessage {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ApplicationMessage()';
+    return 'ApplicationMessage()';
 }
 
 
@@ -196,16 +197,18 @@ $ApplicationMessage_DisplayMessageCopyWith<ApplicationMessage_DisplayMessage> ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage_DisplayMessage&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage_DisplayMessage&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'ApplicationMessage.displayMessage(field0: $field0)';
+    return 'ApplicationMessage.displayMessage(field0: $field0)';
 }
 
 
@@ -263,16 +266,18 @@ $ApplicationMessage_RenderPixelCopyWith<ApplicationMessage_RenderPixel> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage_RenderPixel&&(identical(other.x, x) || other.x == x)&&(identical(other.y, y) || other.y == y));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage_RenderPixel&&(identical(other.x, x) || other.x == x)&&(identical(other.y, y) || other.y == y));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,x,y);
+int get hashCode {
+    return Object.hash(runtimeType,x,y);
+}
 
 @override
 String toString() {
-  return 'ApplicationMessage.renderPixel(x: $x, y: $y)';
+    return 'ApplicationMessage.renderPixel(x: $x, y: $y)';
 }
 
 
@@ -325,7 +330,7 @@ class ApplicationMessage_Exit extends ApplicationMessage {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage_Exit);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ApplicationMessage_Exit);
 }
 
 
@@ -334,7 +339,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ApplicationMessage.exit()';
+    return 'ApplicationMessage.exit()';
 }
 
 
@@ -352,16 +357,21 @@ mixin _$RawStringEnumMirrored {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as RawStringEnumMirrored;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as RawStringEnumMirrored;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'RawStringEnumMirrored(field0: $field0)';
+  final _this = this as RawStringEnumMirrored;
+  return 'RawStringEnumMirrored(field0: ${_this.field0})';
 }
 
 
@@ -528,16 +538,18 @@ $RawStringEnumMirrored_RawCopyWith<RawStringEnumMirrored_Raw> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored_Raw&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored_Raw&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'RawStringEnumMirrored.raw(field0: $field0)';
+    return 'RawStringEnumMirrored.raw(field0: $field0)';
 }
 
 
@@ -594,16 +606,18 @@ $RawStringEnumMirrored_NestedCopyWith<RawStringEnumMirrored_Nested> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored_Nested&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored_Nested&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'RawStringEnumMirrored.nested(field0: $field0)';
+    return 'RawStringEnumMirrored.nested(field0: $field0)';
 }
 
 
@@ -660,16 +674,18 @@ $RawStringEnumMirrored_ListOfNestedCopyWith<RawStringEnumMirrored_ListOfNested> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored_ListOfNested&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringEnumMirrored_ListOfNested&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'RawStringEnumMirrored.listOfNested(field0: $field0)';
+    return 'RawStringEnumMirrored.listOfNested(field0: $field0)';
 }
 
 

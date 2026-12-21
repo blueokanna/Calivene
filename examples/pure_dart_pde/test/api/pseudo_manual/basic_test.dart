@@ -6,6 +6,7 @@ import 'package:calivene/calivene_for_generated.dart';
 import 'package:frb_example_pure_dart_pde/src/rust/api/pseudo_manual/basic.dart';
 import 'package:frb_example_pure_dart_pde/src/rust/frb_generated.dart';
 import 'package:test/test.dart';
+
 import '../../test_utils.dart';
 
 Future<void> main({bool skipRustLibInit = false}) async {

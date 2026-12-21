@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../../frb_generated.dart';
 import '../collection_equality.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 
 StructWithDeepCollectionEqualityTwinSyncSse

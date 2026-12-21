@@ -36,7 +36,7 @@ The [desktop loader](../../dart/lib/src/loader/_io.dart) tries a packaged `frb_e
 [calivene.yaml](calivene.yaml) enables `full_dep`, constant parsing and lifetime support. For the adder, [generated Dart code](lib/src/rust/frb_generated.dart) encodes arguments with CST, calls a dedicated FFI function and decodes the result with DCO. Compare the same call in [pure_dart_pde](../pure_dart_pde/README.md).
 
 1. Edit the source cases in [rust/src/api](rust/src/api) or [test/api](test/api). For changes that affect generated variants, run `bash ./calivene_dev generate-internal-frb-example-pure-dart` from the **repository root** in Bash. The [fixture generator](../../tools/dev/lib/src/frb_example_pure_dart_generator/generator.dart) refreshes both packages and their test entry points. It needs Dart 3.13 or later in the 3.x series and rustfmt for `nightly-2025-02-01`.
-2. When starting without bindings, generate [native_symbol_prefix](../native_symbol_prefix/README.md) first. Return here and run the commands below with `cargo-expand`, rustfmt and LLVM/libclang available. The local generator uses `ffigen` and runs `build_runner` for Freezed and JSON models.
+2. When starting without bindings, generate [native_symbol_prefix](../native_symbol_prefix/README.md) first. Return here and run the commands below with `cargo-expand`, rustfmt and LLVM/libclang available. The local generator uses `ffigen` and runs `build_runner` for Freezed and JSON models. The example uses Freezed 4 so its generated constructors compile on Dart 3.13 and later.
 
 ```sh
 dart pub get

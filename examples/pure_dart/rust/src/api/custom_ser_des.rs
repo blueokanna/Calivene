@@ -38,7 +38,7 @@ pub fn function_using_type_with_custom_serializer(
 )]
 #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]
 pub fn serializer_ipv4_addr(raw: Ipv4Addr) -> String {
-    return raw.to_string();
+    raw.to_string()
 }
 
 #[cfg_attr(

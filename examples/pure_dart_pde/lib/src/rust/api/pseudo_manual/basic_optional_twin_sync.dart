@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../../frb_generated.dart';
 import 'basic_twin_sync.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 
 int? exampleBasicOptionalTypeI8TwinSync({int? arg}) => RustLib.instance.api

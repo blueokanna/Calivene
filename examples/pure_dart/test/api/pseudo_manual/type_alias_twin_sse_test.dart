@@ -66,15 +66,12 @@ Future<void> main({bool skipRustLibInit = false}) async {
     },
   );
 
-  test(
-    'two-parameter generic type alias Err translates to a Dart exception (#3071)',
-    () async {
-      await expectLater(
-        () async => genericResultAliasTwoParamsErrTwinSse(),
-        throwsA(isA<GenericAliasErrorTwinSse>()),
-      );
-    },
-  );
+  test('two-parameter generic type alias Err translates to a Dart exception (#3071)', () async {
+    await expectLater(
+      () async => genericResultAliasTwoParamsErrTwinSse(),
+      throwsA(isA<GenericAliasErrorTwinSse>()),
+    );
+  });
 
   test('generic Option alias resolves in return position (#3071)', () async {
     expect(await genericOptionAliasReturnTwinSse(input: 45), 45);

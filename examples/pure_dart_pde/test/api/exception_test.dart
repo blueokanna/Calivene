@@ -115,9 +115,9 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
       test('Throw CustomStructError non static method', () async {
         await expectLater(
-          () async => CustomStructTwinNormal(
-            message: "hello",
-          ).nonstaticReturnCustomStructErrorTwinNormal(),
+          () async =>
+              CustomStructTwinNormal(message: "hello")
+                  .nonstaticReturnCustomStructErrorTwinNormal(),
           throwsA(isA<CustomStructErrorAnotherTwinNormal>()),
         );
       });
@@ -219,16 +219,15 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
       test('Throw CustomError non-static method', () async {
         await expectLater(
-          () async => SomeStructTwinNormal(
-            value: 7,
-          ).nonStaticReturnErrCustomErrorTwinNormal(),
+          () async =>
+              SomeStructTwinNormal(value: 7)
+                  .nonStaticReturnErrCustomErrorTwinNormal(),
           throwsA(isA<CustomErrorTwinNormal>()),
         );
         bool didCatch = false;
         try {
-          await SomeStructTwinNormal(
-            value: 7,
-          ).nonStaticReturnErrCustomErrorTwinNormal();
+          await SomeStructTwinNormal(value: 7)
+              .nonStaticReturnErrCustomErrorTwinNormal();
         } catch (e) {
           final FrbBacktracedException ex = e as FrbBacktracedException;
           print("backtrace: ${ex.backtrace}");
@@ -240,9 +239,8 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
       test('Do not throw CustomError non-static method', () async {
         expect(
-          await SomeStructTwinNormal(
-            value: 6,
-          ).nonStaticReturnOkCustomErrorTwinNormal(),
+          await SomeStructTwinNormal(value: 6)
+              .nonStaticReturnOkCustomErrorTwinNormal(),
           6,
         );
       });

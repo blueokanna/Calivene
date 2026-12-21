@@ -11,18 +11,16 @@ Future<void> main({bool skipRustLibInit = false}) async {
 
   test('SimpleTranslatableExternalStructWithMethod', () async {
     expect(
-      await SimpleTranslatableExternalStructWithMethod(
-        a: 'hello',
-      ).simpleExternalMethod(),
+      await SimpleTranslatableExternalStructWithMethod(a: 'hello')
+          .simpleExternalMethod(),
       'hello',
     );
   });
 
   test('SimpleTranslatableExternalStructWithMethod', () async {
     expect(
-      await SimpleTranslatableExternalStructWithMethod(
-        a: 'hello',
-      ).simpleExternalMethod(),
+      await SimpleTranslatableExternalStructWithMethod(a: 'hello')
+          .simpleExternalMethod(),
       'hello',
     );
   });

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'exception_twin_sse.dart';
@@ -9,6 +9,7 @@ part of 'exception_twin_sse.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $CustomEnumErrorTwinSseCopyWith<CustomEnumErrorTwinSse> get copyWith => _$Custom
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinSse&&const DeepCollectionEquality().equals(other.message, message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+  final _this = this as CustomEnumErrorTwinSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinSse&&const DeepCollectionEquality().equals(other.message, _this.message)&&(identical(other.backtrace, _this.backtrace) || other.backtrace == _this.backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(message),backtrace);
+int get hashCode {
+  final _this = this as CustomEnumErrorTwinSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.message),_this.backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomEnumErrorTwinSse(message: $message, backtrace: $backtrace)';
+  final _this = this as CustomEnumErrorTwinSse;
+  return 'CustomEnumErrorTwinSse(message: ${_this.message}, backtrace: ${_this.backtrace})';
 }
 
 
@@ -222,16 +228,18 @@ $CustomEnumErrorTwinSse_OneCopyWith<CustomEnumErrorTwinSse_One> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinSse_One&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinSse_One&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,message,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomEnumErrorTwinSse.one(message: $message, backtrace: $backtrace)';
+    return 'CustomEnumErrorTwinSse.one(message: $message, backtrace: $backtrace)';
 }
 
 
@@ -290,16 +298,18 @@ $CustomEnumErrorTwinSse_TwoCopyWith<CustomEnumErrorTwinSse_Two> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinSse_Two&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinSse_Two&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,message,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomEnumErrorTwinSse.two(message: $message, backtrace: $backtrace)';
+    return 'CustomEnumErrorTwinSse.two(message: $message, backtrace: $backtrace)';
 }
 
 
@@ -352,16 +362,21 @@ $CustomErrorTwinSseCopyWith<CustomErrorTwinSse> get copyWith => _$CustomErrorTwi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinSse&&const DeepCollectionEquality().equals(other.e, e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+  final _this = this as CustomErrorTwinSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinSse&&const DeepCollectionEquality().equals(other.e, _this.e)&&(identical(other.backtrace, _this.backtrace) || other.backtrace == _this.backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(e),backtrace);
+int get hashCode {
+  final _this = this as CustomErrorTwinSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.e),_this.backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomErrorTwinSse(e: $e, backtrace: $backtrace)';
+  final _this = this as CustomErrorTwinSse;
+  return 'CustomErrorTwinSse(e: ${_this.e}, backtrace: ${_this.backtrace})';
 }
 
 
@@ -549,16 +564,18 @@ $CustomErrorTwinSse_Error0CopyWith<CustomErrorTwinSse_Error0> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinSse_Error0&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinSse_Error0&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,e,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,e,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomErrorTwinSse.error0(e: $e, backtrace: $backtrace)';
+    return 'CustomErrorTwinSse.error0(e: $e, backtrace: $backtrace)';
 }
 
 
@@ -617,16 +634,18 @@ $CustomErrorTwinSse_Error1CopyWith<CustomErrorTwinSse_Error1> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinSse_Error1&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinSse_Error1&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,e,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,e,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomErrorTwinSse.error1(e: $e, backtrace: $backtrace)';
+    return 'CustomErrorTwinSse.error1(e: $e, backtrace: $backtrace)';
 }
 
 
@@ -674,16 +693,21 @@ mixin _$CustomNestedError1TwinSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedError1TwinSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedError1TwinSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedError1TwinSse(field0: $field0)';
+  final _this = this as CustomNestedError1TwinSse;
+  return 'CustomNestedError1TwinSse(field0: ${_this.field0})';
 }
 
 
@@ -844,16 +868,18 @@ $CustomNestedError1TwinSse_CustomNested1CopyWith<CustomNestedError1TwinSse_Custo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinSse_CustomNested1&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinSse_CustomNested1&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError1TwinSse.customNested1(field0: $field0)';
+    return 'CustomNestedError1TwinSse.customNested1(field0: $field0)';
 }
 
 
@@ -910,16 +936,18 @@ $CustomNestedError1TwinSse_ErrorNestedCopyWith<CustomNestedError1TwinSse_ErrorNe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinSse_ErrorNested&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinSse_ErrorNested&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError1TwinSse.errorNested(field0: $field0)';
+    return 'CustomNestedError1TwinSse.errorNested(field0: $field0)';
 }
 
 
@@ -975,16 +1003,21 @@ mixin _$CustomNestedError2TwinSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedError2TwinSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedError2TwinSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedError2TwinSse(field0: $field0)';
+  final _this = this as CustomNestedError2TwinSse;
+  return 'CustomNestedError2TwinSse(field0: ${_this.field0})';
 }
 
 
@@ -1145,16 +1178,18 @@ $CustomNestedError2TwinSse_CustomNested2CopyWith<CustomNestedError2TwinSse_Custo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinSse_CustomNested2&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinSse_CustomNested2&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError2TwinSse.customNested2(field0: $field0)';
+    return 'CustomNestedError2TwinSse.customNested2(field0: $field0)';
 }
 
 
@@ -1211,16 +1246,18 @@ $CustomNestedError2TwinSse_CustomNested2NumberCopyWith<CustomNestedError2TwinSse
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinSse_CustomNested2Number&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinSse_CustomNested2Number&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError2TwinSse.customNested2Number(field0: $field0)';
+    return 'CustomNestedError2TwinSse.customNested2Number(field0: $field0)';
 }
 
 
@@ -1267,16 +1304,21 @@ mixin _$CustomNestedErrorInnerTwinSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedErrorInnerTwinSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedErrorInnerTwinSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorInnerTwinSse(field0: $field0)';
+  final _this = this as CustomNestedErrorInnerTwinSse;
+  return 'CustomNestedErrorInnerTwinSse(field0: ${_this.field0})';
 }
 
 
@@ -1437,16 +1479,18 @@ $CustomNestedErrorInnerTwinSse_ThreeCopyWith<CustomNestedErrorInnerTwinSse_Three
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinSse_Three&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinSse_Three&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorInnerTwinSse.three(field0: $field0)';
+    return 'CustomNestedErrorInnerTwinSse.three(field0: $field0)';
 }
 
 
@@ -1503,16 +1547,18 @@ $CustomNestedErrorInnerTwinSse_FourCopyWith<CustomNestedErrorInnerTwinSse_Four> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinSse_Four&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinSse_Four&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorInnerTwinSse.four(field0: $field0)';
+    return 'CustomNestedErrorInnerTwinSse.four(field0: $field0)';
 }
 
 
@@ -1559,16 +1605,21 @@ mixin _$CustomNestedErrorOuterTwinSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedErrorOuterTwinSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedErrorOuterTwinSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorOuterTwinSse(field0: $field0)';
+  final _this = this as CustomNestedErrorOuterTwinSse;
+  return 'CustomNestedErrorOuterTwinSse(field0: ${_this.field0})';
 }
 
 
@@ -1729,16 +1780,18 @@ $CustomNestedErrorOuterTwinSse_OneCopyWith<CustomNestedErrorOuterTwinSse_One> ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinSse_One&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinSse_One&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorOuterTwinSse.one(field0: $field0)';
+    return 'CustomNestedErrorOuterTwinSse.one(field0: $field0)';
 }
 
 
@@ -1795,16 +1848,18 @@ $CustomNestedErrorOuterTwinSse_TwoCopyWith<CustomNestedErrorOuterTwinSse_Two> ge
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinSse_Two&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinSse_Two&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorOuterTwinSse.two(field0: $field0)';
+    return 'CustomNestedErrorOuterTwinSse.two(field0: $field0)';
 }
 
 

@@ -43,6 +43,10 @@ pub fn function_with_custom_name_twin_normal() {}
 pub struct StructWithSimpleSetterTwinNormal(i32);
 
 impl StructWithSimpleSetterTwinNormal {
+    #[allow(
+        clippy::new_without_default,
+        reason = "fixture tests the generated constructor"
+    )]
     #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new() -> Self {
         Self(100)
@@ -141,6 +145,10 @@ pub fn function_with_arg_type_name_override(a: Box<dyn Any + Send + Sync + 'stat
 pub struct SimpleLogger(Arc<Mutex<Vec<String>>>);
 
 impl SimpleLogger {
+    #[allow(
+        clippy::new_without_default,
+        reason = "fixture tests the generated constructor"
+    )]
     #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
     pub fn new() -> Self {
         Self(Arc::new(Mutex::new(vec![])))

@@ -149,12 +149,15 @@ import 'api/uuid_type.dart';
 import 'auxiliary/new_module_system/sub_module.dart';
 import 'auxiliary/old_module_system/sub_module.dart';
 import 'auxiliary/sample_types.dart';
+
 import 'dart:async';
 import 'dart:convert';
+
 import 'deliberate_name_conflict.dart';
 import 'frb_generated.dart';
 import 'frb_generated.io.dart'
     if (dart.library.js_interop) 'frb_generated.web.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
 import 'package:meta/meta.dart' as meta;
@@ -7358,8 +7361,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorGetDeliberateBadFieldAConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_deliberate_bad_field_a",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_deliberate_bad_field_a",
         argNames: ["that"],
       );
 
@@ -7399,8 +7401,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorGetDeliberateBadFieldBConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_deliberate_bad_field_b",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_deliberate_bad_field_b",
         argNames: ["that"],
       );
 
@@ -7440,8 +7441,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorGetDeliberateBadFieldCConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_deliberate_bad_field_c",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_deliberate_bad_field_c",
         argNames: ["that"],
       );
 
@@ -7480,8 +7480,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorGetGoodFieldAConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_good_field_a",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_good_field_a",
         argNames: ["that"],
       );
 
@@ -7520,8 +7519,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorGetGoodFieldBConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_good_field_b",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_good_field_b",
         argNames: ["that"],
       );
 
@@ -7561,8 +7559,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorGetGoodFieldCConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_good_field_c",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_get_good_field_c",
         argNames: ["that"],
       );
 
@@ -7603,8 +7600,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorSetDeliberateBadFieldAConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_deliberate_bad_field_a",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_deliberate_bad_field_a",
         argNames: ["that", "deliberateBadFieldA"],
       );
 
@@ -7648,8 +7644,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorSetDeliberateBadFieldBConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_deliberate_bad_field_b",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_deliberate_bad_field_b",
         argNames: ["that", "deliberateBadFieldB"],
       );
 
@@ -7693,8 +7688,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorSetDeliberateBadFieldCConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_deliberate_bad_field_c",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_deliberate_bad_field_c",
         argNames: ["that", "deliberateBadFieldC"],
       );
 
@@ -7735,8 +7729,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorSetGoodFieldAConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_good_field_a",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_good_field_a",
         argNames: ["that", "goodFieldA"],
       );
 
@@ -7777,8 +7770,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorSetGoodFieldBConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_good_field_b",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_good_field_b",
         argNames: ["that", "goodFieldB"],
       );
 
@@ -7822,8 +7814,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleADeliberateFailSanityCheckTwinNormalAutoAccessorSetGoodFieldCConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_good_field_c",
+        debugName: "DeliberateFailSanityCheckTwinNormal_auto_accessor_set_good_field_c",
         argNames: ["that", "goodFieldC"],
       );
 
@@ -8512,8 +8503,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinNormalstaticGreetBorrowMutSelfTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinNormalstatic_greet_borrow_mut_self_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinNormalstatic_greet_borrow_mut_self_twin_normal",
         argNames: ["that"],
       );
 
@@ -8557,8 +8547,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinNormalstaticGreetBorrowSelfTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinNormalstatic_greet_borrow_self_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinNormalstatic_greet_borrow_self_twin_normal",
         argNames: ["that"],
       );
 
@@ -8597,8 +8586,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinSyncstaticGreetBorrowMutSelfTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinSyncstatic_greet_borrow_mut_self_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinSyncstatic_greet_borrow_mut_self_twin_sync",
         argNames: ["that"],
       );
 
@@ -8637,8 +8625,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinSyncstaticGreetBorrowSelfTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinSyncstatic_greet_borrow_self_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtNestedTypeWithLifetimeTwinSyncstatic_greet_borrow_self_twin_sync",
         argNames: ["that"],
       );
 
@@ -8683,8 +8670,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstaticComputeArgGenericLifetimeTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_compute_arg_generic_lifetime_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_compute_arg_generic_lifetime_twin_normal",
         argNames: ["arg"],
       );
 
@@ -8729,8 +8715,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstaticComputeNestedTypeWithLifetimeTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_compute_nested_type_with_lifetime_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_compute_nested_type_with_lifetime_twin_normal",
         argNames: ["that"],
       );
 
@@ -8774,8 +8759,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstaticGreetBorrowMutSelfTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_greet_borrow_mut_self_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_greet_borrow_mut_self_twin_normal",
         argNames: ["that"],
       );
 
@@ -8819,8 +8803,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstaticGreetBorrowSelfTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_greet_borrow_self_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinNormalstatic_greet_borrow_self_twin_normal",
         argNames: ["that"],
       );
 
@@ -8865,8 +8848,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstaticComputeArgGenericLifetimeTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_compute_arg_generic_lifetime_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_compute_arg_generic_lifetime_twin_sync",
         argNames: ["arg"],
       );
 
@@ -8911,8 +8893,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstaticComputeNestedTypeWithLifetimeTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_compute_nested_type_with_lifetime_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_compute_nested_type_with_lifetime_twin_sync",
         argNames: ["that"],
       );
 
@@ -8951,8 +8932,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstaticGreetBorrowMutSelfTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_greet_borrow_mut_self_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_greet_borrow_mut_self_twin_sync",
         argNames: ["that"],
       );
 
@@ -8991,8 +8971,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstaticGreetBorrowSelfTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_greet_borrow_self_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithLifetimeTwinSyncstatic_greet_borrow_self_twin_sync",
         argNames: ["that"],
       );
 
@@ -9052,8 +9031,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstaticComputeWithMultiArgHavingLifetimeTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstatic_compute_with_multi_arg_having_lifetime_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstatic_compute_with_multi_arg_having_lifetime_twin_normal",
         argNames: ["a", "b", "unrelatedBorrowed", "unrelatedOwned"],
       );
 
@@ -9097,8 +9075,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstaticGreetBorrowMutSelfTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstatic_greet_borrow_mut_self_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstatic_greet_borrow_mut_self_twin_normal",
         argNames: ["that"],
       );
 
@@ -9142,8 +9119,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstaticGreetBorrowSelfTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstatic_greet_borrow_self_twin_normal",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinNormalstatic_greet_borrow_self_twin_normal",
         argNames: ["that"],
       );
 
@@ -9203,8 +9179,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstaticComputeWithMultiArgHavingLifetimeTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstatic_compute_with_multi_arg_having_lifetime_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstatic_compute_with_multi_arg_having_lifetime_twin_sync",
         argNames: ["a", "b", "unrelatedBorrowed", "unrelatedOwned"],
       );
 
@@ -9243,8 +9218,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstaticGreetBorrowMutSelfTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstatic_greet_borrow_mut_self_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstatic_greet_borrow_mut_self_twin_sync",
         argNames: ["that"],
       );
 
@@ -9283,8 +9257,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLifetimeableAutoOwnedRustOpaqueCaliveneforGeneratedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstaticGreetBorrowSelfTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstatic_greet_borrow_self_twin_sync",
+        debugName: "Lifetimeable_Auto_Owned_RustOpaque_calivenefor_generatedRustAutoOpaqueInnerLtTypeWithMultiDepTwinSyncstatic_greet_borrow_self_twin_sync",
         argNames: ["that"],
       );
 
@@ -9385,8 +9358,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiLifetimeableLtOwnedStructTwinNormalComputeWithUnrelatedBorrowedArgTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "LtOwnedStructTwinNormal_compute_with_unrelated_borrowed_arg_twin_normal",
+        debugName: "LtOwnedStructTwinNormal_compute_with_unrelated_borrowed_arg_twin_normal",
         argNames: ["that", "unrelatedBorrowed", "unrelatedOwned"],
       );
 
@@ -9575,8 +9547,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualLifetimeableTwinSyncLtOwnedStructTwinSyncComputeWithUnrelatedBorrowedArgTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "LtOwnedStructTwinSync_compute_with_unrelated_borrowed_arg_twin_sync",
+        debugName: "LtOwnedStructTwinSync_compute_with_unrelated_borrowed_arg_twin_sync",
         argNames: ["that", "unrelatedBorrowed", "unrelatedOwned"],
       );
 
@@ -10301,8 +10272,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueNonCloneSimpleTwinNormalInstanceMethodArgMutBorrowTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinNormal_instance_method_arg_mut_borrow_twin_normal",
+        debugName: "NonCloneSimpleTwinNormal_instance_method_arg_mut_borrow_twin_normal",
         argNames: ["that"],
       );
 
@@ -10753,8 +10723,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncInstanceMethodArgBorrowTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_instance_method_arg_borrow_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_instance_method_arg_borrow_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -10798,8 +10767,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncInstanceMethodArgMutBorrowTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_instance_method_arg_mut_borrow_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_instance_method_arg_mut_borrow_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -10843,8 +10811,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncInstanceMethodArgOwnTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_instance_method_arg_own_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_instance_method_arg_own_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -10888,8 +10855,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncInstanceMethodGetterTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_instance_method_getter_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_instance_method_getter_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -10934,8 +10900,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncInstanceMethodReturnOwnTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_instance_method_return_own_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_instance_method_return_own_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -11083,8 +11048,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncStaticMethodArgBorrowTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_static_method_arg_borrow_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_static_method_arg_borrow_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -11128,8 +11092,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncStaticMethodArgMutBorrowTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_static_method_arg_mut_borrow_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_static_method_arg_mut_borrow_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -11208,8 +11171,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncNonCloneSimpleTwinRustAsyncStaticMethodReturnOwnTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "NonCloneSimpleTwinRustAsync_static_method_return_own_twin_rust_async",
+        debugName: "NonCloneSimpleTwinRustAsync_static_method_return_own_twin_rust_async",
         argNames: [],
       );
 
@@ -12424,8 +12386,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiImplTraitStructOneWithTraitTwinNormalSimpleTraitFnReceiverBorrowTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructOneWithTraitTwinNormal_simple_trait_fn_receiver_borrow_twin_normal",
+        debugName: "StructOneWithTraitTwinNormal_simple_trait_fn_receiver_borrow_twin_normal",
         argNames: ["that"],
       );
 
@@ -12500,8 +12461,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiImplTraitStructOneWithTraitTwinNormalSimpleTraitFnWithDefaultImplTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructOneWithTraitTwinNormal_simple_trait_fn_with_default_impl_twin_normal",
+        debugName: "StructOneWithTraitTwinNormal_simple_trait_fn_with_default_impl_twin_normal",
         argNames: [],
       );
 
@@ -12633,8 +12593,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualImplTraitTwinSyncStructOneWithTraitTwinSyncSimpleTraitFnReceiverBorrowTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructOneWithTraitTwinSync_simple_trait_fn_receiver_borrow_twin_sync",
+        debugName: "StructOneWithTraitTwinSync_simple_trait_fn_receiver_borrow_twin_sync",
         argNames: ["that"],
       );
 
@@ -12709,8 +12668,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualImplTraitTwinSyncStructOneWithTraitTwinSyncSimpleTraitFnWithDefaultImplTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructOneWithTraitTwinSync_simple_trait_fn_with_default_impl_twin_sync",
+        debugName: "StructOneWithTraitTwinSync_simple_trait_fn_with_default_impl_twin_sync",
         argNames: [],
       );
 
@@ -13013,8 +12971,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiImplTraitStructTwoWithTraitTwinNormalSimpleTraitFnReceiverBorrowTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructTwoWithTraitTwinNormal_simple_trait_fn_receiver_borrow_twin_normal",
+        debugName: "StructTwoWithTraitTwinNormal_simple_trait_fn_receiver_borrow_twin_normal",
         argNames: ["that"],
       );
 
@@ -13089,8 +13046,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiImplTraitStructTwoWithTraitTwinNormalSimpleTraitFnWithDefaultImplTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructTwoWithTraitTwinNormal_simple_trait_fn_with_default_impl_twin_normal",
+        debugName: "StructTwoWithTraitTwinNormal_simple_trait_fn_with_default_impl_twin_normal",
         argNames: [],
       );
 
@@ -13222,8 +13178,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualImplTraitTwinSyncStructTwoWithTraitTwinSyncSimpleTraitFnReceiverBorrowTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructTwoWithTraitTwinSync_simple_trait_fn_receiver_borrow_twin_sync",
+        debugName: "StructTwoWithTraitTwinSync_simple_trait_fn_receiver_borrow_twin_sync",
         argNames: ["that"],
       );
 
@@ -13298,8 +13253,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualImplTraitTwinSyncStructTwoWithTraitTwinSyncSimpleTraitFnWithDefaultImplTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructTwoWithTraitTwinSync_simple_trait_fn_with_default_impl_twin_sync",
+        debugName: "StructTwoWithTraitTwinSync_simple_trait_fn_with_default_impl_twin_sync",
         argNames: [],
       );
 
@@ -13342,8 +13296,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueStructWithGoodAndOpaqueFieldWithoutOptionTwinNormalAutoAccessorGetGoodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithGoodAndOpaqueFieldWithoutOptionTwinNormal_auto_accessor_get_good",
+        debugName: "StructWithGoodAndOpaqueFieldWithoutOptionTwinNormal_auto_accessor_get_good",
         argNames: ["that"],
       );
 
@@ -13388,8 +13341,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueStructWithGoodAndOpaqueFieldWithoutOptionTwinNormalAutoAccessorSetGoodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithGoodAndOpaqueFieldWithoutOptionTwinNormal_auto_accessor_set_good",
+        debugName: "StructWithGoodAndOpaqueFieldWithoutOptionTwinNormal_auto_accessor_set_good",
         argNames: ["that", "good"],
       );
 
@@ -13432,8 +13384,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncStructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsyncAutoAccessorGetGoodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsync_auto_accessor_get_good",
+        debugName: "StructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsync_auto_accessor_get_good",
         argNames: ["that"],
       );
 
@@ -13478,8 +13429,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncStructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsyncAutoAccessorSetGoodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsync_auto_accessor_set_good",
+        debugName: "StructWithGoodAndOpaqueFieldWithoutOptionTwinRustAsync_auto_accessor_set_good",
         argNames: ["that", "good"],
       );
 
@@ -13522,8 +13472,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinSyncStructWithGoodAndOpaqueFieldWithoutOptionTwinSyncAutoAccessorGetGoodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithGoodAndOpaqueFieldWithoutOptionTwinSync_auto_accessor_get_good",
+        debugName: "StructWithGoodAndOpaqueFieldWithoutOptionTwinSync_auto_accessor_get_good",
         argNames: ["that"],
       );
 
@@ -13568,8 +13517,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinSyncStructWithGoodAndOpaqueFieldWithoutOptionTwinSyncAutoAccessorSetGoodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithGoodAndOpaqueFieldWithoutOptionTwinSync_auto_accessor_set_good",
+        debugName: "StructWithGoodAndOpaqueFieldWithoutOptionTwinSync_auto_accessor_set_good",
         argNames: ["that", "good"],
       );
 
@@ -13733,8 +13681,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleAStructWithSimpleSetterTwinNormalGetSomethingConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithSimpleSetterTwinNormal_get_something(dart_style=something)",
+        debugName: "StructWithSimpleSetterTwinNormal_get_something(dart_style=something)",
         argNames: ["that"],
       );
 
@@ -13811,8 +13758,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleAStructWithSimpleSetterTwinNormalSetSomethingConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "StructWithSimpleSetterTwinNormal_set_something(dart_style=something)",
+        debugName: "StructWithSimpleSetterTwinNormal_set_something(dart_style=something)",
         argNames: ["that", "value"],
       );
 
@@ -17992,8 +17938,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMethodConcatenateWithTwinNormalHandleSomeStaticStreamSinkSingleArgTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_normal_handle_some_static_stream_sink_single_arg_twin_normal",
+        debugName: "concatenate_with_twin_normal_handle_some_static_stream_sink_single_arg_twin_normal",
         argNames: ["sink"],
       );
 
@@ -18041,8 +17986,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMethodConcatenateWithTwinNormalHandleSomeStaticStreamSinkTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_normal_handle_some_static_stream_sink_twin_normal",
+        debugName: "concatenate_with_twin_normal_handle_some_static_stream_sink_twin_normal",
         argNames: ["key", "max", "sink"],
       );
 
@@ -18091,8 +18035,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMethodConcatenateWithTwinNormalHandleSomeStreamSinkAt1TwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_normal_handle_some_stream_sink_at_1_twin_normal",
+        debugName: "concatenate_with_twin_normal_handle_some_stream_sink_at_1_twin_normal",
         argNames: ["that", "sink"],
       );
 
@@ -18271,8 +18214,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinRustAsyncConcatenateWithTwinRustAsyncConcatenateStaticTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_rust_async_concatenate_static_twin_rust_async",
+        debugName: "concatenate_with_twin_rust_async_concatenate_static_twin_rust_async",
         argNames: ["a", "b"],
       );
 
@@ -18362,8 +18304,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinRustAsyncConcatenateWithTwinRustAsyncHandleSomeStaticStreamSinkSingleArgTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_rust_async_handle_some_static_stream_sink_single_arg_twin_rust_async",
+        debugName: "concatenate_with_twin_rust_async_handle_some_static_stream_sink_single_arg_twin_rust_async",
         argNames: ["sink"],
       );
 
@@ -18411,8 +18352,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinRustAsyncConcatenateWithTwinRustAsyncHandleSomeStaticStreamSinkTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_rust_async_handle_some_static_stream_sink_twin_rust_async",
+        debugName: "concatenate_with_twin_rust_async_handle_some_static_stream_sink_twin_rust_async",
         argNames: ["key", "max", "sink"],
       );
 
@@ -18461,8 +18401,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinRustAsyncConcatenateWithTwinRustAsyncHandleSomeStreamSinkAt1TwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_rust_async_handle_some_stream_sink_at_1_twin_rust_async",
+        debugName: "concatenate_with_twin_rust_async_handle_some_stream_sink_at_1_twin_rust_async",
         argNames: ["that", "sink"],
       );
 
@@ -18515,8 +18454,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinRustAsyncConcatenateWithTwinRustAsyncHandleSomeStreamSinkTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_rust_async_handle_some_stream_sink_twin_rust_async",
+        debugName: "concatenate_with_twin_rust_async_handle_some_stream_sink_twin_rust_async",
         argNames: ["that", "key", "max", "sink"],
       );
 
@@ -18726,8 +18664,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinSyncConcatenateWithTwinSyncHandleSomeStaticStreamSinkSingleArgTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_sync_handle_some_static_stream_sink_single_arg_twin_sync",
+        debugName: "concatenate_with_twin_sync_handle_some_static_stream_sink_single_arg_twin_sync",
         argNames: ["sink"],
       );
 
@@ -18772,8 +18709,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinSyncConcatenateWithTwinSyncHandleSomeStaticStreamSinkTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "concatenate_with_twin_sync_handle_some_static_stream_sink_twin_sync",
+        debugName: "concatenate_with_twin_sync_handle_some_static_stream_sink_twin_sync",
         argNames: ["key", "max", "sink"],
       );
 
@@ -20445,8 +20381,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionCustomStructTwinNormalNonstaticReturnCustomStructErrorTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_normal_nonstatic_return_custom_struct_error_twin_normal",
+        debugName: "custom_struct_twin_normal_nonstatic_return_custom_struct_error_twin_normal",
         argNames: ["that"],
       );
 
@@ -20487,8 +20422,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionCustomStructTwinNormalNonstaticReturnCustomStructOkTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_normal_nonstatic_return_custom_struct_ok_twin_normal",
+        debugName: "custom_struct_twin_normal_nonstatic_return_custom_struct_ok_twin_normal",
         argNames: ["that"],
       );
 
@@ -20521,8 +20455,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionCustomStructTwinNormalStaticReturnCustomStructErrorTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_normal_static_return_custom_struct_error_twin_normal",
+        debugName: "custom_struct_twin_normal_static_return_custom_struct_error_twin_normal",
         argNames: [],
       );
 
@@ -20555,8 +20488,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionCustomStructTwinNormalStaticReturnCustomStructOkTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_normal_static_return_custom_struct_ok_twin_normal",
+        debugName: "custom_struct_twin_normal_static_return_custom_struct_ok_twin_normal",
         argNames: [],
       );
 
@@ -20642,8 +20574,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncCustomStructTwinRustAsyncNonstaticReturnCustomStructErrorTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_rust_async_nonstatic_return_custom_struct_error_twin_rust_async",
+        debugName: "custom_struct_twin_rust_async_nonstatic_return_custom_struct_error_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -20688,8 +20619,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncCustomStructTwinRustAsyncNonstaticReturnCustomStructOkTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_rust_async_nonstatic_return_custom_struct_ok_twin_rust_async",
+        debugName: "custom_struct_twin_rust_async_nonstatic_return_custom_struct_ok_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -20723,8 +20653,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncCustomStructTwinRustAsyncStaticReturnCustomStructErrorTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_rust_async_static_return_custom_struct_error_twin_rust_async",
+        debugName: "custom_struct_twin_rust_async_static_return_custom_struct_error_twin_rust_async",
         argNames: [],
       );
 
@@ -20758,8 +20687,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncCustomStructTwinRustAsyncStaticReturnCustomStructOkTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_rust_async_static_return_custom_struct_ok_twin_rust_async",
+        debugName: "custom_struct_twin_rust_async_static_return_custom_struct_ok_twin_rust_async",
         argNames: [],
       );
 
@@ -20839,8 +20767,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinSyncCustomStructTwinSyncNonstaticReturnCustomStructErrorTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_sync_nonstatic_return_custom_struct_error_twin_sync",
+        debugName: "custom_struct_twin_sync_nonstatic_return_custom_struct_error_twin_sync",
         argNames: ["that"],
       );
 
@@ -20880,8 +20807,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinSyncCustomStructTwinSyncNonstaticReturnCustomStructOkTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_sync_nonstatic_return_custom_struct_ok_twin_sync",
+        debugName: "custom_struct_twin_sync_nonstatic_return_custom_struct_ok_twin_sync",
         argNames: ["that"],
       );
 
@@ -20913,8 +20839,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinSyncCustomStructTwinSyncStaticReturnCustomStructErrorTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "custom_struct_twin_sync_static_return_custom_struct_error_twin_sync",
+        debugName: "custom_struct_twin_sync_static_return_custom_struct_error_twin_sync",
         argNames: [],
       );
 
@@ -22046,8 +21971,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicListExampleBasicListTypeBasicGeneralEnumTwinNormalTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_list_type_basic_general_enum_twin_normal_twin_normal",
+        debugName: "example_basic_list_type_basic_general_enum_twin_normal_twin_normal",
         argNames: ["arg"],
       );
 
@@ -22088,8 +22012,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicListTwinRustAsyncExampleBasicListTypeBasicGeneralEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_list_type_basic_general_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_list_type_basic_general_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -22171,8 +22094,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicListExampleBasicListTypeBasicPrimitiveEnumTwinNormalTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_list_type_basic_primitive_enum_twin_normal_twin_normal",
+        debugName: "example_basic_list_type_basic_primitive_enum_twin_normal_twin_normal",
         argNames: ["arg"],
       );
 
@@ -22217,8 +22139,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicListTwinRustAsyncExampleBasicListTypeBasicPrimitiveEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_list_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_list_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -22342,8 +22263,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicListTwinRustAsyncExampleBasicListTypeBasicStructTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_list_type_basic_struct_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_list_type_basic_struct_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -24059,8 +23979,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicMapTwinRustAsyncExampleBasicMapTypeBasicGeneralEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_map_type_basic_general_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_map_type_basic_general_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -24150,8 +24069,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicMapExampleBasicMapTypeBasicPrimitiveEnumTwinNormalTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_map_type_basic_primitive_enum_twin_normal_twin_normal",
+        debugName: "example_basic_map_type_basic_primitive_enum_twin_normal_twin_normal",
         argNames: ["arg"],
       );
 
@@ -24196,8 +24114,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicMapTwinRustAsyncExampleBasicMapTypeBasicPrimitiveEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_map_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_map_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -24329,8 +24246,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicMapTwinRustAsyncExampleBasicMapTypeBasicStructTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_map_type_basic_struct_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_map_type_basic_struct_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -26489,8 +26405,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalExampleBasicOptionalTypeBasicGeneralEnumTwinNormalTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_general_enum_twin_normal_twin_normal",
+        debugName: "example_basic_optional_type_basic_general_enum_twin_normal_twin_normal",
         argNames: ["arg"],
       );
 
@@ -26535,8 +26450,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalTwinRustAsyncExampleBasicOptionalTypeBasicGeneralEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_general_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_optional_type_basic_general_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -26580,8 +26494,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalTwinSyncExampleBasicOptionalTypeBasicGeneralEnumTwinSyncTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_general_enum_twin_sync_twin_sync",
+        debugName: "example_basic_optional_type_basic_general_enum_twin_sync_twin_sync",
         argNames: ["arg"],
       );
 
@@ -26626,8 +26539,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalExampleBasicOptionalTypeBasicPrimitiveEnumTwinNormalTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_primitive_enum_twin_normal_twin_normal",
+        debugName: "example_basic_optional_type_basic_primitive_enum_twin_normal_twin_normal",
         argNames: ["arg"],
       );
 
@@ -26672,8 +26584,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalTwinRustAsyncExampleBasicOptionalTypeBasicPrimitiveEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_optional_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -26717,8 +26628,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalTwinSyncExampleBasicOptionalTypeBasicPrimitiveEnumTwinSyncTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_primitive_enum_twin_sync_twin_sync",
+        debugName: "example_basic_optional_type_basic_primitive_enum_twin_sync_twin_sync",
         argNames: ["arg"],
       );
 
@@ -26809,8 +26719,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicOptionalTwinRustAsyncExampleBasicOptionalTypeBasicStructTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_optional_type_basic_struct_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_optional_type_basic_struct_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -29014,8 +28923,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicTwinRustAsyncExampleBasicTypeBasicGeneralEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_type_basic_general_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_type_basic_general_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -29141,8 +29049,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualBasicTwinRustAsyncExampleBasicTypeBasicPrimitiveEnumTwinRustAsyncTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "example_basic_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
+        debugName: "example_basic_type_basic_primitive_enum_twin_rust_async_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -43014,8 +42921,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleAItemContainerSolutionTwoTwinNormalGetItemContentsTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "item_container_solution_two_twin_normal_get_item_contents_twin_normal",
+        debugName: "item_container_solution_two_twin_normal_get_item_contents_twin_normal",
         argNames: ["that"],
       );
 
@@ -51403,8 +51309,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncRustAutoOpaqueEnumWithGoodAndOpaqueArgOwnTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_rust_async",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_arg_own_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -51481,8 +51386,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueRustAutoOpaqueEnumWithGoodAndOpaqueReturnOwnGoodTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_normal",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_normal",
         argNames: [],
       );
 
@@ -51516,8 +51420,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncRustAutoOpaqueEnumWithGoodAndOpaqueReturnOwnGoodTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_rust_async",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_rust_async",
         argNames: [],
       );
 
@@ -51549,8 +51452,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinSyncRustAutoOpaqueEnumWithGoodAndOpaqueReturnOwnGoodTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_sync",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_return_own_good_twin_sync",
         argNames: [],
       );
 
@@ -51583,8 +51485,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueRustAutoOpaqueEnumWithGoodAndOpaqueReturnOwnOpaqueTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_normal",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_normal",
         argNames: [],
       );
 
@@ -51618,8 +51519,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncRustAutoOpaqueEnumWithGoodAndOpaqueReturnOwnOpaqueTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_rust_async",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_rust_async",
         argNames: [],
       );
 
@@ -51651,8 +51551,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinSyncRustAutoOpaqueEnumWithGoodAndOpaqueReturnOwnOpaqueTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_sync",
+        debugName: "rust_auto_opaque_enum_with_good_and_opaque_return_own_opaque_twin_sync",
         argNames: [],
       );
 
@@ -53263,8 +53162,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueRustAutoOpaqueStructWithGoodAndOpaqueFieldArgOwnTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_normal",
+        debugName: "rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_normal",
         argNames: ["arg"],
       );
 
@@ -53308,8 +53206,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncRustAutoOpaqueStructWithGoodAndOpaqueFieldArgOwnTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_rust_async",
+        debugName: "rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_rust_async",
         argNames: ["arg"],
       );
 
@@ -53352,8 +53249,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinSyncRustAutoOpaqueStructWithGoodAndOpaqueFieldArgOwnTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_sync",
+        debugName: "rust_auto_opaque_struct_with_good_and_opaque_field_arg_own_twin_sync",
         argNames: ["arg"],
       );
 
@@ -53387,8 +53283,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiRustAutoOpaqueRustAutoOpaqueStructWithGoodAndOpaqueFieldReturnOwnTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_normal",
+        debugName: "rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_normal",
         argNames: [],
       );
 
@@ -53422,8 +53317,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinRustAsyncRustAutoOpaqueStructWithGoodAndOpaqueFieldReturnOwnTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_rust_async",
+        debugName: "rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_rust_async",
         argNames: [],
       );
 
@@ -53456,8 +53350,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualRustAutoOpaqueTwinSyncRustAutoOpaqueStructWithGoodAndOpaqueFieldReturnOwnTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_sync",
+        debugName: "rust_auto_opaque_struct_with_good_and_opaque_field_return_own_twin_sync",
         argNames: [],
       );
 
@@ -55660,8 +55553,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualMethodTwinRustAsyncSimplePrimitiveEnumTwinRustAsyncSimpleMethodTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "simple_primitive_enum_twin_rust_async_simple_method_twin_rust_async",
+        debugName: "simple_primitive_enum_twin_rust_async_simple_method_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -56363,8 +56255,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExternalImplSimpleTranslatableExternalStructWithMethodSimpleExternalMethodConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "simple_translatable_external_struct_with_method_simple_external_method",
+        debugName: "simple_translatable_external_struct_with_method_simple_external_method",
         argNames: ["that"],
       );
 
@@ -56560,8 +56451,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionSomeStructTwinNormalNonStaticReturnErrCustomErrorTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_normal_non_static_return_err_custom_error_twin_normal",
+        debugName: "some_struct_twin_normal_non_static_return_err_custom_error_twin_normal",
         argNames: ["that"],
       );
 
@@ -56602,8 +56492,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionSomeStructTwinNormalNonStaticReturnOkCustomErrorTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_normal_non_static_return_ok_custom_error_twin_normal",
+        debugName: "some_struct_twin_normal_non_static_return_ok_custom_error_twin_normal",
         argNames: ["that"],
       );
 
@@ -56636,8 +56525,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiExceptionSomeStructTwinNormalStaticReturnErrCustomErrorTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_normal_static_return_err_custom_error_twin_normal",
+        debugName: "some_struct_twin_normal_static_return_err_custom_error_twin_normal",
         argNames: [],
       );
 
@@ -56756,8 +56644,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncSomeStructTwinRustAsyncNonStaticReturnErrCustomErrorTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_rust_async_non_static_return_err_custom_error_twin_rust_async",
+        debugName: "some_struct_twin_rust_async_non_static_return_err_custom_error_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -56801,8 +56688,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncSomeStructTwinRustAsyncNonStaticReturnOkCustomErrorTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_rust_async_non_static_return_ok_custom_error_twin_rust_async",
+        debugName: "some_struct_twin_rust_async_non_static_return_ok_custom_error_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -56835,8 +56721,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncSomeStructTwinRustAsyncStaticReturnErrCustomErrorTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_rust_async_static_return_err_custom_error_twin_rust_async",
+        debugName: "some_struct_twin_rust_async_static_return_err_custom_error_twin_rust_async",
         argNames: [],
       );
 
@@ -56869,8 +56754,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinRustAsyncSomeStructTwinRustAsyncStaticReturnOkCustomErrorTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_rust_async_static_return_ok_custom_error_twin_rust_async",
+        debugName: "some_struct_twin_rust_async_static_return_ok_custom_error_twin_rust_async",
         argNames: [],
       );
 
@@ -56950,8 +56834,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualExceptionTwinSyncSomeStructTwinSyncNonStaticReturnErrCustomErrorTwinSyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "some_struct_twin_sync_non_static_return_err_custom_error_twin_sync",
+        debugName: "some_struct_twin_sync_non_static_return_err_custom_error_twin_sync",
         argNames: ["that"],
       );
 
@@ -57709,8 +57592,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualCommentTwinRustAsyncStructWithCommentsTwinRustAsyncInstanceMethodTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "struct_with_comments_twin_rust_async_instance_method_twin_rust_async",
+        debugName: "struct_with_comments_twin_rust_async_instance_method_twin_rust_async",
         argNames: ["that"],
       );
 
@@ -57743,8 +57625,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiPseudoManualCommentTwinRustAsyncStructWithCommentsTwinRustAsyncStaticMethodTwinRustAsyncConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "struct_with_comments_twin_rust_async_static_method_twin_rust_async",
+        debugName: "struct_with_comments_twin_rust_async_static_method_twin_rust_async",
         argNames: [],
       );
 
@@ -57862,8 +57743,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiMiscNoTwinExampleAStructWithCustomNameMethodTwinNormalMethodWithCustomNameTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "struct_with_custom_name_method_twin_normal_method_with_custom_name_twin_normal(dart_style=renamedMethod)",
+        debugName: "struct_with_custom_name_method_twin_normal_method_with_custom_name_twin_normal(dart_style=renamedMethod)",
         argNames: ["that"],
       );
 
@@ -60367,8 +60247,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta
   get kCrateApiDartCodeTranslatableStructWithDartCodeTwinNormalNormalMethodTwinNormalConstMeta =>
       const TaskConstMeta(
-        debugName:
-            "translatable_struct_with_dart_code_twin_normal_normal_method_twin_normal",
+        debugName: "translatable_struct_with_dart_code_twin_normal_normal_method_twin_normal",
         argNames: ["that"],
       );
 
@@ -64094,9 +63973,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Map<String, Object?> dco_decode_Map_String_JsonValue_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_json_value(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_json_value(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64107,9 +63985,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_string(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_string(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64120,9 +63997,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_string(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_string(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64133,9 +64009,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_string(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_string(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64143,9 +64018,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Map<String, String> dco_decode_Map_String_String_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_string(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_string(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64154,9 +64028,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_String_enum_simple_twin_normal_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_enum_simple_twin_normal(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_enum_simple_twin_normal(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64165,9 +64038,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_String_enum_simple_twin_rust_async_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_enum_simple_twin_rust_async(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_enum_simple_twin_rust_async(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64176,9 +64048,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_String_enum_simple_twin_sync_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_enum_simple_twin_sync(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_enum_simple_twin_sync(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64188,9 +64059,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_hash_map_value(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_hash_map_value(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64199,9 +64069,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_String_kitchen_sink_twin_normal_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_kitchen_sink_twin_normal(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_kitchen_sink_twin_normal(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64210,9 +64079,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_String_kitchen_sink_twin_rust_async_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_kitchen_sink_twin_rust_async(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_kitchen_sink_twin_rust_async(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64221,9 +64089,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_String_kitchen_sink_twin_sync_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_kitchen_sink_twin_sync(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_kitchen_sink_twin_sync(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64233,9 +64100,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_list_prim_u_8_strict(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_list_prim_u_8_strict(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64243,9 +64109,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Map<String, MySize> dco_decode_Map_String_my_size_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_string_my_size(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_string_my_size(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64278,9 +64143,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_general_enum_twin_normal_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_general_enum_twin_normal(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_general_enum_twin_normal(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64289,9 +64153,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_general_enum_twin_rust_async_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_general_enum_twin_rust_async(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_general_enum_twin_rust_async(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64300,9 +64163,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_general_enum_twin_sync_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_general_enum_twin_sync(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_general_enum_twin_sync(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64311,9 +64173,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_primitive_enum_twin_normal_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_primitive_enum_twin_normal(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_primitive_enum_twin_normal(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64322,9 +64183,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_primitive_enum_twin_rust_async_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_primitive_enum_twin_rust_async(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_primitive_enum_twin_rust_async(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64333,9 +64193,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_primitive_enum_twin_sync_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_primitive_enum_twin_sync(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_primitive_enum_twin_sync(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64344,9 +64203,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_struct_twin_normal_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_struct_twin_normal(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_struct_twin_normal(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64355,9 +64213,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_Map_i_32_basic_struct_twin_rust_async_None(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_struct_twin_rust_async(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_struct_twin_rust_async(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64367,9 +64224,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_basic_struct_twin_sync(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_basic_struct_twin_sync(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64443,9 +64299,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_i_32_list_prim_u_8_strict(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_i_32_list_prim_u_8_strict(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64495,9 +64350,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return Map.fromEntries(
-      dco_decode_list_record_u_8_application_mode(
-        raw,
-      ).map((e) => MapEntry(e.$1, e.$2)),
+      dco_decode_list_record_u_8_application_mode(raw)
+          .map((e) => MapEntry(e.$1, e.$2)),
     );
   }
 
@@ -64635,9 +64489,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   dco_decode_RustOpaque_HideDataTwinRustAsync_array_2(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return HideDataTwinRustAsyncArray2(
-      dcoDecodeList(
-        raw,
-      ).map(dco_decode_RustOpaque_HideDataTwinRustAsync).toList(),
+      dcoDecodeList(raw)
+          .map(dco_decode_RustOpaque_HideDataTwinRustAsync)
+          .toList(),
     );
   }
 
@@ -70152,9 +70006,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_RustOpaque_HideDataTwinNormal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_RustOpaque_HideDataTwinNormal)
+        .toList();
   }
 
   @protected
@@ -70162,9 +70016,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_RustOpaque_HideDataTwinRustAsync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_RustOpaque_HideDataTwinRustAsync)
+        .toList();
   }
 
   @protected
@@ -70172,9 +70026,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_RustOpaque_HideDataTwinSync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_RustOpaque_HideDataTwinSync)
+        .toList();
   }
 
   @protected
@@ -70250,9 +70104,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_attribute_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_attribute_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70265,18 +70119,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<BasicGeneralEnumTwinNormal>
   dco_decode_list_basic_general_enum_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_general_enum_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_general_enum_twin_normal)
+        .toList();
   }
 
   @protected
   List<BasicGeneralEnumTwinRustAsync>
   dco_decode_list_basic_general_enum_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_general_enum_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_general_enum_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70284,36 +70138,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_general_enum_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_general_enum_twin_sync)
+        .toList();
   }
 
   @protected
   List<BasicPrimitiveEnumTwinNormal>
   dco_decode_list_basic_primitive_enum_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_primitive_enum_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_primitive_enum_twin_normal)
+        .toList();
   }
 
   @protected
   List<BasicPrimitiveEnumTwinRustAsync>
   dco_decode_list_basic_primitive_enum_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_primitive_enum_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_primitive_enum_twin_rust_async)
+        .toList();
   }
 
   @protected
   List<BasicPrimitiveEnumTwinSync>
   dco_decode_list_basic_primitive_enum_twin_sync(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_primitive_enum_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_primitive_enum_twin_sync)
+        .toList();
   }
 
   @protected
@@ -70329,9 +70183,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_basic_struct_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_basic_struct_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70381,9 +70235,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_enum_opaque_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_enum_opaque_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70423,9 +70277,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_my_tree_node_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_my_tree_node_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70439,9 +70293,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_nested_raw_string_mirrored).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_nested_raw_string_mirrored)
+        .toList();
   }
 
   @protected
@@ -70467,18 +70321,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<AttributeTwinNormal?>
   dco_decode_list_opt_box_autoadd_attribute_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_box_autoadd_attribute_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_box_autoadd_attribute_twin_normal)
+        .toList();
   }
 
   @protected
   List<AttributeTwinRustAsync?>
   dco_decode_list_opt_box_autoadd_attribute_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_box_autoadd_attribute_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_box_autoadd_attribute_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70486,9 +70340,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_box_autoadd_attribute_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_box_autoadd_attribute_twin_sync)
+        .toList();
   }
 
   @protected
@@ -70501,18 +70355,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<WeekdaysTwinNormal?>
   dco_decode_list_opt_box_autoadd_weekdays_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_box_autoadd_weekdays_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_box_autoadd_weekdays_twin_normal)
+        .toList();
   }
 
   @protected
   List<WeekdaysTwinRustAsync?>
   dco_decode_list_opt_box_autoadd_weekdays_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_box_autoadd_weekdays_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_box_autoadd_weekdays_twin_rust_async)
+        .toList();
   }
 
   @protected
@@ -70520,17 +70374,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_box_autoadd_weekdays_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_box_autoadd_weekdays_twin_sync)
+        .toList();
   }
 
   @protected
   List<Int32List?> dco_decode_list_opt_list_prim_i_32_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_opt_list_prim_i_32_strict).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_opt_list_prim_i_32_strict)
+        .toList();
   }
 
   @protected
@@ -70677,36 +70531,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<(int, BasicGeneralEnumTwinNormal)>
   dco_decode_list_record_i_32_basic_general_enum_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_general_enum_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_general_enum_twin_normal)
+        .toList();
   }
 
   @protected
   List<(int, BasicGeneralEnumTwinRustAsync)>
   dco_decode_list_record_i_32_basic_general_enum_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_general_enum_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_general_enum_twin_rust_async)
+        .toList();
   }
 
   @protected
   List<(int, BasicGeneralEnumTwinSync)>
   dco_decode_list_record_i_32_basic_general_enum_twin_sync(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_general_enum_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_general_enum_twin_sync)
+        .toList();
   }
 
   @protected
   List<(int, BasicPrimitiveEnumTwinNormal)>
   dco_decode_list_record_i_32_basic_primitive_enum_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_primitive_enum_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_primitive_enum_twin_normal)
+        .toList();
   }
 
   @protected
@@ -70715,45 +70569,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_primitive_enum_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_primitive_enum_twin_rust_async)
+        .toList();
   }
 
   @protected
   List<(int, BasicPrimitiveEnumTwinSync)>
   dco_decode_list_record_i_32_basic_primitive_enum_twin_sync(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_primitive_enum_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_primitive_enum_twin_sync)
+        .toList();
   }
 
   @protected
   List<(int, BasicStructTwinNormal)>
   dco_decode_list_record_i_32_basic_struct_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_struct_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_struct_twin_normal)
+        .toList();
   }
 
   @protected
   List<(int, BasicStructTwinRustAsync)>
   dco_decode_list_record_i_32_basic_struct_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_struct_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_struct_twin_rust_async)
+        .toList();
   }
 
   @protected
   List<(int, BasicStructTwinSync)>
   dco_decode_list_record_i_32_basic_struct_twin_sync(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_basic_struct_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_basic_struct_twin_sync)
+        .toList();
   }
 
   @protected
@@ -70815,9 +70669,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_i_32_list_prim_u_8_strict).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_i_32_list_prim_u_8_strict)
+        .toList();
   }
 
   @protected
@@ -70866,27 +70720,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<(String, EnumSimpleTwinNormal)>
   dco_decode_list_record_string_enum_simple_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_enum_simple_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_enum_simple_twin_normal)
+        .toList();
   }
 
   @protected
   List<(String, EnumSimpleTwinRustAsync)>
   dco_decode_list_record_string_enum_simple_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_enum_simple_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_enum_simple_twin_rust_async)
+        .toList();
   }
 
   @protected
   List<(String, EnumSimpleTwinSync)>
   dco_decode_list_record_string_enum_simple_twin_sync(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_enum_simple_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_enum_simple_twin_sync)
+        .toList();
   }
 
   @protected
@@ -70894,9 +70748,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_hash_map_value).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_hash_map_value)
+        .toList();
   }
 
   @protected
@@ -70917,27 +70771,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<(String, KitchenSinkTwinNormal)>
   dco_decode_list_record_string_kitchen_sink_twin_normal(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_kitchen_sink_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_kitchen_sink_twin_normal)
+        .toList();
   }
 
   @protected
   List<(String, KitchenSinkTwinRustAsync)>
   dco_decode_list_record_string_kitchen_sink_twin_rust_async(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_kitchen_sink_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_kitchen_sink_twin_rust_async)
+        .toList();
   }
 
   @protected
   List<(String, KitchenSinkTwinSync)>
   dco_decode_list_record_string_kitchen_sink_twin_sync(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_kitchen_sink_twin_sync).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_kitchen_sink_twin_sync)
+        .toList();
   }
 
   @protected
@@ -70945,9 +70799,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_string_list_prim_u_8_strict).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_string_list_prim_u_8_strict)
+        .toList();
   }
 
   @protected
@@ -70967,9 +70821,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_record_u_8_application_mode).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_record_u_8_application_mode)
+        .toList();
   }
 
   @protected
@@ -70977,9 +70831,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_simple_struct_twin_normal).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_simple_struct_twin_normal)
+        .toList();
   }
 
   @protected
@@ -70987,9 +70841,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return dcoDecodeList(
-      raw,
-    ).map(dco_decode_simple_struct_twin_rust_async).toList();
+    return dcoDecodeList(raw)
+        .map(dco_decode_simple_struct_twin_rust_async)
+        .toList();
   }
 
   @protected

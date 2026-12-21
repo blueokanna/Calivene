@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'raw_string_twin_sse.dart';
@@ -9,6 +9,7 @@ part of 'raw_string_twin_sse.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$RawStringItemEnumTwinSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringItemEnumTwinSse);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringItemEnumTwinSse);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'RawStringItemEnumTwinSse()';
+    return 'RawStringItemEnumTwinSse()';
 }
 
 
@@ -190,16 +191,18 @@ $RawStringItemEnumTwinSse_RegularCopyWith<RawStringItemEnumTwinSse_Regular> get 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringItemEnumTwinSse_Regular&&(identical(other.regular, regular) || other.regular == regular));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringItemEnumTwinSse_Regular&&(identical(other.regular, regular) || other.regular == regular));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,regular);
+int get hashCode {
+    return Object.hash(runtimeType,regular);
+}
 
 @override
 String toString() {
-  return 'RawStringItemEnumTwinSse.regular(regular: $regular)';
+    return 'RawStringItemEnumTwinSse.regular(regular: $regular)';
 }
 
 
@@ -256,16 +259,18 @@ $RawStringItemEnumTwinSse_RawCopyWith<RawStringItemEnumTwinSse_Raw> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringItemEnumTwinSse_Raw&&(identical(other.type, type) || other.type == type));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RawStringItemEnumTwinSse_Raw&&(identical(other.type, type) || other.type == type));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,type);
+int get hashCode {
+    return Object.hash(runtimeType,type);
+}
 
 @override
 String toString() {
-  return 'RawStringItemEnumTwinSse.raw(type: $type)';
+    return 'RawStringItemEnumTwinSse.raw(type: $type)';
 }
 
 

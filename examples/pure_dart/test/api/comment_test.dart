@@ -18,9 +18,8 @@ Future<void> main({bool skipRustLibInit = false}) async {
       functionWithCommentsTripleSlashSingleLineTwinNormal(),
     );
     await futurizeVoidTwinNormal(
-      StructWithCommentsTwinNormal(
-        fieldWithComments: 42,
-      ).instanceMethodTwinNormal(),
+      StructWithCommentsTwinNormal(fieldWithComments: 42)
+          .instanceMethodTwinNormal(),
     );
     await futurizeVoidTwinNormal(
       StructWithCommentsTwinNormal.staticMethodTwinNormal(),

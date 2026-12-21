@@ -29,6 +29,11 @@ impl EnumRefApiDartGenerator<'_> {
             .collect_vec()
             .join("\n");
         let name = &self.mir.ident.0.name;
+        let private_constructor = if src.variants().len() == 1 && extra_body.trim().is_empty() {
+            String::new()
+        } else {
+            format!("const {name}._();")
+        };
         let sealed = if self.context.config.dart3 {
             "sealed"
         } else {
@@ -46,7 +51,7 @@ impl EnumRefApiDartGenerator<'_> {
             code: format!(
                 "@freezed
                 {sealed} class {name} with _${name} {maybe_implements_exception} {{
-                    const {name}._();
+                    {private_constructor}
 
                     {variants}
 

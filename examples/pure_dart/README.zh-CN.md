@@ -36,7 +36,7 @@ cargo build --release --manifest-path rust/Cargo.toml --features internal_featur
 [calivene.yaml](calivene.yaml) 启用了 `full_dep`、常量解析和生命周期支持。以加法函数为例，[生成的 Dart 代码](lib/src/rust/frb_generated.dart) 使用 CST 编码参数，调用专用的 FFI 函数，再用 DCO 解码结果。可与 [pure_dart_pde](../pure_dart_pde/README.zh-CN.md) 中的同一调用对照。
 
 1. 在 [rust/src/api](rust/src/api) 或 [test/api](test/api) 中修改原始用例。如果改动影响自动生成的变体，请在**仓库根目录**通过 Bash 运行 `bash ./calivene_dev generate-internal-frb-example-pure-dart`。[用例生成器](../../tools/dev/lib/src/frb_example_pure_dart_generator/generator.dart) 会更新两个包和各自的测试入口。它需要 Dart 3.13 或更高的 3.x 版本，以及 `nightly-2025-02-01` 工具链的 rustfmt。
-2. 如果从头生成绑定，请先生成 [native_symbol_prefix](../native_symbol_prefix/README.zh-CN.md) 的绑定。准备好 `cargo-expand`、rustfmt 和 LLVM/libclang 后，回到当前目录执行以下命令。仓库内的生成器会调用 `ffigen`，并通过 `build_runner` 生成 Freezed 和 JSON 模型代码。
+2. 如果从头生成绑定，请先生成 [native_symbol_prefix](../native_symbol_prefix/README.zh-CN.md) 的绑定。准备好 `cargo-expand`、rustfmt 和 LLVM/libclang 后，回到当前目录执行以下命令。仓库内的生成器会调用 `ffigen`，并通过 `build_runner` 生成 Freezed 和 JSON 模型代码。示例使用 Freezed 4，确保生成的构造器能在 Dart 3.13 及更高版本编译。
 
 ```sh
 dart pub get

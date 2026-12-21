@@ -97,40 +97,36 @@ Future<void> main({bool skipRustLibInit = false}) async {
       ]);
     });
 
-    test(
-      'dispose ownedStruct - dispose typeWithLifetime - dispose nestedTypeWithLifetime',
-      () async {
-        final simpleLogger = SimpleLogger();
-        final ownedStruct =
-            await LtOwnedStructTwinSync.createWithLoggerTwinSync(
-              value: 'a',
-              logger: simpleLogger,
-            );
-        final typeWithLifetime = await ownedStruct
-            .computeTypeWithLifetimeTwinSync();
-        final nestedTypeWithLifetime = await typeWithLifetime
-            .computeNestedTypeWithLifetimeTwinSync();
+    test('dispose ownedStruct - dispose typeWithLifetime - dispose nestedTypeWithLifetime', () async {
+      final simpleLogger = SimpleLogger();
+      final ownedStruct = await LtOwnedStructTwinSync.createWithLoggerTwinSync(
+        value: 'a',
+        logger: simpleLogger,
+      );
+      final typeWithLifetime = await ownedStruct
+          .computeTypeWithLifetimeTwinSync();
+      final nestedTypeWithLifetime = await typeWithLifetime
+          .computeNestedTypeWithLifetimeTwinSync();
 
-        ownedStruct.dispose();
-        expect(simpleLogger.getAndReset(), <String>[
-          // Do *not* really dispose
-        ]);
+      ownedStruct.dispose();
+      expect(simpleLogger.getAndReset(), <String>[
+        // Do *not* really dispose
+      ]);
 
-        typeWithLifetime.dispose();
-        expect(simpleLogger.getAndReset(), <String>[
-          // Do *not* really dispose
-        ]);
+      typeWithLifetime.dispose();
+      expect(simpleLogger.getAndReset(), <String>[
+        // Do *not* really dispose
+      ]);
 
-        nestedTypeWithLifetime.dispose();
-        expect(simpleLogger.getAndReset(), <String>[
-          // NOTE the order
-          'LtNestedTypeWithLifetimeTwinSync.drop',
-          'LtTypeWithLifetimeTwinSync.drop',
-          'LtOwnedStructTwinSync.drop',
-          'LtOwnedSubStructTwinSync.drop',
-        ]);
-      },
-    );
+      nestedTypeWithLifetime.dispose();
+      expect(simpleLogger.getAndReset(), <String>[
+        // NOTE the order
+        'LtNestedTypeWithLifetimeTwinSync.drop',
+        'LtTypeWithLifetimeTwinSync.drop',
+        'LtOwnedStructTwinSync.drop',
+        'LtOwnedSubStructTwinSync.drop',
+      ]);
+    });
   });
 
   group('features', () {

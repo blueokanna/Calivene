@@ -1,7 +1,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdlib.h>
-typedef struct _Dart_Handle* Dart_Handle;
+typedef struct _Dart_Handle *Dart_Handle;
 #include "dart_api.h"
 #include "dart_native_api.h"
 
@@ -16,10 +16,8 @@ typedef int64_t MessagePort;
 
 typedef Dart_CObject *WireSyncRust2DartDco;
 
-void frb_pde_ffi_dispatcher_primary(int32_t func_id,
-                                    int64_t port_,
-                                    uint8_t *ptr_,
-                                    int32_t rust_vec_len_,
+void frb_pde_ffi_dispatcher_primary(int32_t func_id, int64_t port_,
+                                    uint8_t *ptr_, int32_t rust_vec_len_,
                                     int32_t data_len_);
 
 struct WireSyncRust2DartSse frb_pde_ffi_dispatcher_sync(int32_t func_id,
@@ -27,10 +25,8 @@ struct WireSyncRust2DartSse frb_pde_ffi_dispatcher_sync(int32_t func_id,
                                                         int32_t rust_vec_len_,
                                                         int32_t data_len_);
 
-void frb_dart_fn_deliver_output(int32_t call_id,
-                                uint8_t *ptr_,
-                                int32_t rust_vec_len_,
-                                int32_t data_len_);
+void frb_dart_fn_deliver_output(int32_t call_id, uint8_t *ptr_,
+                                int32_t rust_vec_len_, int32_t data_len_);
 
 int32_t frb_get_rust_content_hash(void);
 
@@ -78,4 +74,4 @@ void frb_free_wire_sync_rust2dart_sse(struct WireSyncRust2DartSse value);
  *
  * This function should never be called manually.
  */
-void (*frb_create_shutdown_callback(void))(void*);
+void (*frb_create_shutdown_callback(void))(void *);

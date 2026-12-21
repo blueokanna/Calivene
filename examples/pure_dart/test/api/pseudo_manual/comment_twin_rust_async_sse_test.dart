@@ -24,9 +24,8 @@ Future<void> main({bool skipRustLibInit = false}) async {
       functionWithCommentsTripleSlashSingleLineTwinRustAsyncSse(),
     );
     await futurizeVoidTwinRustAsyncSse(
-      StructWithCommentsTwinRustAsyncSse(
-        fieldWithComments: 42,
-      ).instanceMethodTwinRustAsyncSse(),
+      StructWithCommentsTwinRustAsyncSse(fieldWithComments: 42)
+          .instanceMethodTwinRustAsyncSse(),
     );
     await futurizeVoidTwinRustAsyncSse(
       StructWithCommentsTwinRustAsyncSse.staticMethodTwinRustAsyncSse(),

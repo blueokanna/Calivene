@@ -4,7 +4,7 @@
 
 // FRB_INTERNAL_GENERATOR: {"forbiddenDuplicatorModes": ["sync", "rustAsync", "sync sse", "rustAsync sse"]}
 
-use calivene::{DartOpaque};
+use calivene::DartOpaque;
 
 #[cfg_attr(frb_expand, allow(reason = "frb: sync"))]
 #[cfg_attr(frb_expand, allow(reason = "frb: serialize"))]

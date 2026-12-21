@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'misc_example_twin_sync_sse.dart';
@@ -9,6 +9,7 @@ part of 'misc_example_twin_sync_sse.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,16 +21,21 @@ mixin _$AbcTwinSyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as AbcTwinSyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as AbcTwinSyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'AbcTwinSyncSse(field0: $field0)';
+  final _this = this as AbcTwinSyncSse;
+  return 'AbcTwinSyncSse(field0: ${_this.field0})';
 }
 
 
@@ -202,16 +208,18 @@ $AbcTwinSyncSse_ACopyWith<AbcTwinSyncSse_A> get copyWith => _$AbcTwinSyncSse_ACo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_A&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_A&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinSyncSse.a(field0: $field0)';
+    return 'AbcTwinSyncSse.a(field0: $field0)';
 }
 
 
@@ -268,16 +276,18 @@ $AbcTwinSyncSse_BCopyWith<AbcTwinSyncSse_B> get copyWith => _$AbcTwinSyncSse_BCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_B&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_B&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinSyncSse.b(field0: $field0)';
+    return 'AbcTwinSyncSse.b(field0: $field0)';
 }
 
 
@@ -334,16 +344,18 @@ $AbcTwinSyncSse_CCopyWith<AbcTwinSyncSse_C> get copyWith => _$AbcTwinSyncSse_CCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_C&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_C&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinSyncSse.c(field0: $field0)';
+    return 'AbcTwinSyncSse.c(field0: $field0)';
 }
 
 
@@ -400,16 +412,18 @@ $AbcTwinSyncSse_JustIntCopyWith<AbcTwinSyncSse_JustInt> get copyWith => _$AbcTwi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_JustInt&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinSyncSse_JustInt&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinSyncSse.justInt(field0: $field0)';
+    return 'AbcTwinSyncSse.justInt(field0: $field0)';
 }
 
 

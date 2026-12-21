@@ -1,7 +1,7 @@
 use crate::frb_generated::StreamSink;
 use crate::frb_generated::CALIVENE_HANDLER;
 use calivene::for_generated::BaseThreadPool;
-use calivene::{transfer};
+use calivene::transfer;
 
 #[derive(Debug, Clone)]
 pub struct Log2TwinNormal {

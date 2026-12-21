@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'basic_twin_sync.dart';
@@ -9,6 +9,7 @@ part of 'basic_twin_sync.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$BasicGeneralEnumTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BasicGeneralEnumTwinSync);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BasicGeneralEnumTwinSync);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'BasicGeneralEnumTwinSync()';
+    return 'BasicGeneralEnumTwinSync()';
 }
 
 
@@ -190,16 +191,18 @@ $BasicGeneralEnumTwinSync_AppleCopyWith<BasicGeneralEnumTwinSync_Apple> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BasicGeneralEnumTwinSync_Apple&&(identical(other.field, field) || other.field == field));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BasicGeneralEnumTwinSync_Apple&&(identical(other.field, field) || other.field == field));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field);
+int get hashCode {
+    return Object.hash(runtimeType,field);
+}
 
 @override
 String toString() {
-  return 'BasicGeneralEnumTwinSync.apple(field: $field)';
+    return 'BasicGeneralEnumTwinSync.apple(field: $field)';
 }
 
 
@@ -251,7 +254,7 @@ class BasicGeneralEnumTwinSync_Orange extends BasicGeneralEnumTwinSync {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BasicGeneralEnumTwinSync_Orange);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BasicGeneralEnumTwinSync_Orange);
 }
 
 
@@ -260,7 +263,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'BasicGeneralEnumTwinSync.orange()';
+    return 'BasicGeneralEnumTwinSync.orange()';
 }
 
 

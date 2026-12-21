@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'rust_opaque.dart';
@@ -9,6 +9,7 @@ part of 'rust_opaque.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$EnumOpaqueTwinNormal {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal()';
+    return 'EnumOpaqueTwinNormal()';
 }
 
 
@@ -214,16 +215,18 @@ $EnumOpaqueTwinNormal_StructCopyWith<EnumOpaqueTwinNormal_Struct> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Struct&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Struct&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal.struct(field0: $field0)';
+    return 'EnumOpaqueTwinNormal.struct(field0: $field0)';
 }
 
 
@@ -280,16 +283,18 @@ $EnumOpaqueTwinNormal_PrimitiveCopyWith<EnumOpaqueTwinNormal_Primitive> get copy
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Primitive&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Primitive&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal.primitive(field0: $field0)';
+    return 'EnumOpaqueTwinNormal.primitive(field0: $field0)';
 }
 
 
@@ -346,16 +351,18 @@ $EnumOpaqueTwinNormal_TraitObjCopyWith<EnumOpaqueTwinNormal_TraitObj> get copyWi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_TraitObj&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_TraitObj&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal.traitObj(field0: $field0)';
+    return 'EnumOpaqueTwinNormal.traitObj(field0: $field0)';
 }
 
 
@@ -412,16 +419,18 @@ $EnumOpaqueTwinNormal_MutexCopyWith<EnumOpaqueTwinNormal_Mutex> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Mutex&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Mutex&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal.mutex(field0: $field0)';
+    return 'EnumOpaqueTwinNormal.mutex(field0: $field0)';
 }
 
 
@@ -478,16 +487,18 @@ $EnumOpaqueTwinNormal_RwLockCopyWith<EnumOpaqueTwinNormal_RwLock> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_RwLock&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_RwLock&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal.rwLock(field0: $field0)';
+    return 'EnumOpaqueTwinNormal.rwLock(field0: $field0)';
 }
 
 
@@ -539,7 +550,7 @@ class EnumOpaqueTwinNormal_Nothing extends EnumOpaqueTwinNormal {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Nothing);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is EnumOpaqueTwinNormal_Nothing);
 }
 
 
@@ -548,7 +559,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'EnumOpaqueTwinNormal.nothing()';
+    return 'EnumOpaqueTwinNormal.nothing()';
 }
 
 

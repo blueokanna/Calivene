@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'exception_twin_rust_async_sse.dart';
@@ -9,6 +9,7 @@ part of 'exception_twin_rust_async_sse.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $CustomEnumErrorTwinRustAsyncSseCopyWith<CustomEnumErrorTwinRustAsyncSse> get co
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.message, message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+  final _this = this as CustomEnumErrorTwinRustAsyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.message, _this.message)&&(identical(other.backtrace, _this.backtrace) || other.backtrace == _this.backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(message),backtrace);
+int get hashCode {
+  final _this = this as CustomEnumErrorTwinRustAsyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.message),_this.backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomEnumErrorTwinRustAsyncSse(message: $message, backtrace: $backtrace)';
+  final _this = this as CustomEnumErrorTwinRustAsyncSse;
+  return 'CustomEnumErrorTwinRustAsyncSse(message: ${_this.message}, backtrace: ${_this.backtrace})';
 }
 
 
@@ -222,16 +228,18 @@ $CustomEnumErrorTwinRustAsyncSse_OneCopyWith<CustomEnumErrorTwinRustAsyncSse_One
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinRustAsyncSse_One&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinRustAsyncSse_One&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,message,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomEnumErrorTwinRustAsyncSse.one(message: $message, backtrace: $backtrace)';
+    return 'CustomEnumErrorTwinRustAsyncSse.one(message: $message, backtrace: $backtrace)';
 }
 
 
@@ -290,16 +298,18 @@ $CustomEnumErrorTwinRustAsyncSse_TwoCopyWith<CustomEnumErrorTwinRustAsyncSse_Two
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinRustAsyncSse_Two&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomEnumErrorTwinRustAsyncSse_Two&&(identical(other.message, message) || other.message == message)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,message,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomEnumErrorTwinRustAsyncSse.two(message: $message, backtrace: $backtrace)';
+    return 'CustomEnumErrorTwinRustAsyncSse.two(message: $message, backtrace: $backtrace)';
 }
 
 
@@ -352,16 +362,21 @@ $CustomErrorTwinRustAsyncSseCopyWith<CustomErrorTwinRustAsyncSse> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.e, e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+  final _this = this as CustomErrorTwinRustAsyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.e, _this.e)&&(identical(other.backtrace, _this.backtrace) || other.backtrace == _this.backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(e),backtrace);
+int get hashCode {
+  final _this = this as CustomErrorTwinRustAsyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.e),_this.backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomErrorTwinRustAsyncSse(e: $e, backtrace: $backtrace)';
+  final _this = this as CustomErrorTwinRustAsyncSse;
+  return 'CustomErrorTwinRustAsyncSse(e: ${_this.e}, backtrace: ${_this.backtrace})';
 }
 
 
@@ -549,16 +564,18 @@ $CustomErrorTwinRustAsyncSse_Error0CopyWith<CustomErrorTwinRustAsyncSse_Error0> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinRustAsyncSse_Error0&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinRustAsyncSse_Error0&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,e,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,e,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomErrorTwinRustAsyncSse.error0(e: $e, backtrace: $backtrace)';
+    return 'CustomErrorTwinRustAsyncSse.error0(e: $e, backtrace: $backtrace)';
 }
 
 
@@ -617,16 +634,18 @@ $CustomErrorTwinRustAsyncSse_Error1CopyWith<CustomErrorTwinRustAsyncSse_Error1> 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinRustAsyncSse_Error1&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomErrorTwinRustAsyncSse_Error1&&(identical(other.e, e) || other.e == e)&&(identical(other.backtrace, backtrace) || other.backtrace == backtrace));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,e,backtrace);
+int get hashCode {
+    return Object.hash(runtimeType,e,backtrace);
+}
 
 @override
 String toString() {
-  return 'CustomErrorTwinRustAsyncSse.error1(e: $e, backtrace: $backtrace)';
+    return 'CustomErrorTwinRustAsyncSse.error1(e: $e, backtrace: $backtrace)';
 }
 
 
@@ -674,16 +693,21 @@ mixin _$CustomNestedError1TwinRustAsyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedError1TwinRustAsyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedError1TwinRustAsyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedError1TwinRustAsyncSse(field0: $field0)';
+  final _this = this as CustomNestedError1TwinRustAsyncSse;
+  return 'CustomNestedError1TwinRustAsyncSse(field0: ${_this.field0})';
 }
 
 
@@ -844,16 +868,18 @@ $CustomNestedError1TwinRustAsyncSse_CustomNested1CopyWith<CustomNestedError1Twin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinRustAsyncSse_CustomNested1&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinRustAsyncSse_CustomNested1&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError1TwinRustAsyncSse.customNested1(field0: $field0)';
+    return 'CustomNestedError1TwinRustAsyncSse.customNested1(field0: $field0)';
 }
 
 
@@ -910,16 +936,18 @@ $CustomNestedError1TwinRustAsyncSse_ErrorNestedCopyWith<CustomNestedError1TwinRu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinRustAsyncSse_ErrorNested&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError1TwinRustAsyncSse_ErrorNested&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError1TwinRustAsyncSse.errorNested(field0: $field0)';
+    return 'CustomNestedError1TwinRustAsyncSse.errorNested(field0: $field0)';
 }
 
 
@@ -975,16 +1003,21 @@ mixin _$CustomNestedError2TwinRustAsyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedError2TwinRustAsyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedError2TwinRustAsyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedError2TwinRustAsyncSse(field0: $field0)';
+  final _this = this as CustomNestedError2TwinRustAsyncSse;
+  return 'CustomNestedError2TwinRustAsyncSse(field0: ${_this.field0})';
 }
 
 
@@ -1145,16 +1178,18 @@ $CustomNestedError2TwinRustAsyncSse_CustomNested2CopyWith<CustomNestedError2Twin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinRustAsyncSse_CustomNested2&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinRustAsyncSse_CustomNested2&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError2TwinRustAsyncSse.customNested2(field0: $field0)';
+    return 'CustomNestedError2TwinRustAsyncSse.customNested2(field0: $field0)';
 }
 
 
@@ -1211,16 +1246,18 @@ $CustomNestedError2TwinRustAsyncSse_CustomNested2NumberCopyWith<CustomNestedErro
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinRustAsyncSse_CustomNested2Number&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedError2TwinRustAsyncSse_CustomNested2Number&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedError2TwinRustAsyncSse.customNested2Number(field0: $field0)';
+    return 'CustomNestedError2TwinRustAsyncSse.customNested2Number(field0: $field0)';
 }
 
 
@@ -1267,16 +1304,21 @@ mixin _$CustomNestedErrorInnerTwinRustAsyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedErrorInnerTwinRustAsyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedErrorInnerTwinRustAsyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorInnerTwinRustAsyncSse(field0: $field0)';
+  final _this = this as CustomNestedErrorInnerTwinRustAsyncSse;
+  return 'CustomNestedErrorInnerTwinRustAsyncSse(field0: ${_this.field0})';
 }
 
 
@@ -1437,16 +1479,18 @@ $CustomNestedErrorInnerTwinRustAsyncSse_ThreeCopyWith<CustomNestedErrorInnerTwin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinRustAsyncSse_Three&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinRustAsyncSse_Three&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorInnerTwinRustAsyncSse.three(field0: $field0)';
+    return 'CustomNestedErrorInnerTwinRustAsyncSse.three(field0: $field0)';
 }
 
 
@@ -1503,16 +1547,18 @@ $CustomNestedErrorInnerTwinRustAsyncSse_FourCopyWith<CustomNestedErrorInnerTwinR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinRustAsyncSse_Four&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorInnerTwinRustAsyncSse_Four&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorInnerTwinRustAsyncSse.four(field0: $field0)';
+    return 'CustomNestedErrorInnerTwinRustAsyncSse.four(field0: $field0)';
 }
 
 
@@ -1559,16 +1605,21 @@ mixin _$CustomNestedErrorOuterTwinRustAsyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as CustomNestedErrorOuterTwinRustAsyncSse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinRustAsyncSse&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as CustomNestedErrorOuterTwinRustAsyncSse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorOuterTwinRustAsyncSse(field0: $field0)';
+  final _this = this as CustomNestedErrorOuterTwinRustAsyncSse;
+  return 'CustomNestedErrorOuterTwinRustAsyncSse(field0: ${_this.field0})';
 }
 
 
@@ -1729,16 +1780,18 @@ $CustomNestedErrorOuterTwinRustAsyncSse_OneCopyWith<CustomNestedErrorOuterTwinRu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinRustAsyncSse_One&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinRustAsyncSse_One&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorOuterTwinRustAsyncSse.one(field0: $field0)';
+    return 'CustomNestedErrorOuterTwinRustAsyncSse.one(field0: $field0)';
 }
 
 
@@ -1795,16 +1848,18 @@ $CustomNestedErrorOuterTwinRustAsyncSse_TwoCopyWith<CustomNestedErrorOuterTwinRu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinRustAsyncSse_Two&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CustomNestedErrorOuterTwinRustAsyncSse_Two&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'CustomNestedErrorOuterTwinRustAsyncSse.two(field0: $field0)';
+    return 'CustomNestedErrorOuterTwinRustAsyncSse.two(field0: $field0)';
 }
 
 

@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../frb_generated.dart';
 import 'misc_no_twin_example_a.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 
 Future<void> sameFunctionNameInDifferentFiles() => RustLib.instance.api

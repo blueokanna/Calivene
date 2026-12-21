@@ -9,6 +9,7 @@ import '../../auxiliary/new_module_system/sub_module.dart';
 import '../../auxiliary/old_module_system/sub_module.dart';
 import '../../auxiliary/sample_types.dart';
 import '../../frb_generated.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 
 Future<bool> useImportedStructTwinRustAsync({

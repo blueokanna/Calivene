@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../../frb_generated.dart';
 import 'basic_twin_sync_sse.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 
 Int8List exampleBasicListTypeI8TwinSyncSse({required List<int> arg}) => RustLib

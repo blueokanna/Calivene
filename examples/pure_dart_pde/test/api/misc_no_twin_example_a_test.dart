@@ -57,6 +57,15 @@ Future<void> main({bool skipRustLibInit = false}) async {
     expect(constArrayTwinNormal.inner, [1.5, 3.0, 6.0]);
   });
 
+  test('copyWith preserves the single enum variant', () {
+    const original = MyEnumWithoutFnWithUnignoreTwinNormal.one('before');
+    expect(
+      original.copyWith(field0: 'after'),
+      const MyEnumWithoutFnWithUnignoreTwinNormal.one('after'),
+    );
+    expect(original.field0, 'before');
+  });
+
   test('MyEnumWithJsonSerializableTwinNormal', () async {
     final dict = {'runtimeType': 'apple', 'field0': 'hi'};
     final obj = MyEnumWithJsonSerializableTwinNormal.fromJson(dict);

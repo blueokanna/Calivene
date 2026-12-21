@@ -7,6 +7,7 @@ import 'dart:io';
 
 import '../../frb_generated.dart';
 import 'basic_twin_rust_async_sse.dart';
+
 import 'package:calivene/calivene_for_generated.dart';
 
 Future<int?> exampleBasicOptionalTypeI8TwinRustAsyncSse({int? arg}) => RustLib

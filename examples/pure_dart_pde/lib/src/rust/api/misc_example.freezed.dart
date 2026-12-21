@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'misc_example.dart';
@@ -9,6 +9,7 @@ part of 'misc_example.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,16 +21,21 @@ mixin _$AbcTwinNormal {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal&&const DeepCollectionEquality().equals(other.field0, field0));
+  final _this = this as AbcTwinNormal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal&&const DeepCollectionEquality().equals(other.field0, _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(field0));
+int get hashCode {
+  final _this = this as AbcTwinNormal;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.field0));
+}
 
 @override
 String toString() {
-  return 'AbcTwinNormal(field0: $field0)';
+  final _this = this as AbcTwinNormal;
+  return 'AbcTwinNormal(field0: ${_this.field0})';
 }
 
 
@@ -202,16 +208,18 @@ $AbcTwinNormal_ACopyWith<AbcTwinNormal_A> get copyWith => _$AbcTwinNormal_ACopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_A&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_A&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinNormal.a(field0: $field0)';
+    return 'AbcTwinNormal.a(field0: $field0)';
 }
 
 
@@ -268,16 +276,18 @@ $AbcTwinNormal_BCopyWith<AbcTwinNormal_B> get copyWith => _$AbcTwinNormal_BCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_B&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_B&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinNormal.b(field0: $field0)';
+    return 'AbcTwinNormal.b(field0: $field0)';
 }
 
 
@@ -334,16 +344,18 @@ $AbcTwinNormal_CCopyWith<AbcTwinNormal_C> get copyWith => _$AbcTwinNormal_CCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_C&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_C&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinNormal.c(field0: $field0)';
+    return 'AbcTwinNormal.c(field0: $field0)';
 }
 
 
@@ -400,16 +412,18 @@ $AbcTwinNormal_JustIntCopyWith<AbcTwinNormal_JustInt> get copyWith => _$AbcTwinN
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_JustInt&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is AbcTwinNormal_JustInt&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'AbcTwinNormal.justInt(field0: $field0)';
+    return 'AbcTwinNormal.justInt(field0: $field0)';
 }
 
 

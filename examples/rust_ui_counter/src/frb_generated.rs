@@ -257,13 +257,16 @@ calivene::frb_generated_moi_arc_impl_value!(
 // Section: extra_from_parser
 
 #[cfg_attr(frb_expand, allow(reason = "frb: opaque"))]
-#[cfg_attr(frb_expand, allow(reason = r##"frb: dart_code = r#"
+#[cfg_attr(
+    frb_expand,
+    allow(reason = r##"frb: dart_code = r#"
     factory BaseRustState({required void Function() onMutate}) {
         final object = BaseRustState.empty();
         object.createNotifyUiStream().listen((_) => onMutate());
         return object;
     }
-"#"##))]
+"#"##)
+)]
 #[derive(Default)]
 pub struct BaseRustState {
     notify_ui: Option<StreamSink<()>>,

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'method_twin_sync_sse.dart';
@@ -9,6 +9,7 @@ part of 'method_twin_sync_sse.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$SimpleEnumTwinSyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimpleEnumTwinSyncSse);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SimpleEnumTwinSyncSse);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SimpleEnumTwinSyncSse()';
+    return 'SimpleEnumTwinSyncSse()';
 }
 
 
@@ -185,7 +186,7 @@ class SimpleEnumTwinSyncSse_First extends SimpleEnumTwinSyncSse {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimpleEnumTwinSyncSse_First);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SimpleEnumTwinSyncSse_First);
 }
 
 
@@ -194,7 +195,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'SimpleEnumTwinSyncSse.first()';
+    return 'SimpleEnumTwinSyncSse.first()';
 }
 
 
@@ -222,16 +223,18 @@ $SimpleEnumTwinSyncSse_SecondCopyWith<SimpleEnumTwinSyncSse_Second> get copyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SimpleEnumTwinSyncSse_Second&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SimpleEnumTwinSyncSse_Second&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'SimpleEnumTwinSyncSse.second(field0: $field0)';
+    return 'SimpleEnumTwinSyncSse.second(field0: $field0)';
 }
 
 

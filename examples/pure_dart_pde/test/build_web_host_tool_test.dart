@@ -23,9 +23,8 @@ edition = "2021"
 
 [workspace]
 ''');
-      await File(
-        '${source.path}/src/main.rs',
-      ).writeAsString('fn main() { println!("host-tool-ready"); }');
+      await File('${source.path}/src/main.rs')
+          .writeAsString('fn main() { println!("host-tool-ready"); }');
 
       var installed = false;
       await executeBuildWeb(

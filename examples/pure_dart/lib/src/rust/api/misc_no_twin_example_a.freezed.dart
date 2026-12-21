@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'misc_no_twin_example_a.dart';
@@ -9,6 +9,7 @@ part of 'misc_no_twin_example_a.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 MyEnumWithJsonSerializableTwinNormal _$MyEnumWithJsonSerializableTwinNormalFromJson(
@@ -46,7 +47,7 @@ mixin _$MyEnumWithJsonSerializableTwinNormal {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithJsonSerializableTwinNormal);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithJsonSerializableTwinNormal);
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -55,7 +56,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'MyEnumWithJsonSerializableTwinNormal()';
+    return 'MyEnumWithJsonSerializableTwinNormal()';
 }
 
 
@@ -201,7 +202,7 @@ return orange(_that.a);case _:
 @JsonSerializable()
 
 class MyEnumWithJsonSerializableTwinNormal_Apple extends MyEnumWithJsonSerializableTwinNormal {
-  const MyEnumWithJsonSerializableTwinNormal_Apple(this.field0, {final  String? $type}): $type = $type ?? 'apple',super._();
+  const MyEnumWithJsonSerializableTwinNormal_Apple(this.field0, { String? $type}): $type = $type ?? 'apple',super._();
   factory MyEnumWithJsonSerializableTwinNormal_Apple.fromJson(Map<String, dynamic> json) => _$MyEnumWithJsonSerializableTwinNormal_AppleFromJson(json);
 
  final  String field0;
@@ -223,16 +224,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithJsonSerializableTwinNormal_Apple&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithJsonSerializableTwinNormal_Apple&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'MyEnumWithJsonSerializableTwinNormal.apple(field0: $field0)';
+    return 'MyEnumWithJsonSerializableTwinNormal.apple(field0: $field0)';
 }
 
 
@@ -274,7 +277,7 @@ as String,
 @JsonSerializable()
 
 class MyEnumWithJsonSerializableTwinNormal_Orange extends MyEnumWithJsonSerializableTwinNormal {
-  const MyEnumWithJsonSerializableTwinNormal_Orange({required this.a, final  String? $type}): $type = $type ?? 'orange',super._();
+  const MyEnumWithJsonSerializableTwinNormal_Orange({required this.a,  String? $type}): $type = $type ?? 'orange',super._();
   factory MyEnumWithJsonSerializableTwinNormal_Orange.fromJson(Map<String, dynamic> json) => _$MyEnumWithJsonSerializableTwinNormal_OrangeFromJson(json);
 
  final  int a;
@@ -296,16 +299,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithJsonSerializableTwinNormal_Orange&&(identical(other.a, a) || other.a == a));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithJsonSerializableTwinNormal_Orange&&(identical(other.a, a) || other.a == a));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,a);
+int get hashCode {
+    return Object.hash(runtimeType,a);
+}
 
 @override
 String toString() {
-  return 'MyEnumWithJsonSerializableTwinNormal.orange(a: $a)';
+    return 'MyEnumWithJsonSerializableTwinNormal.orange(a: $a)';
 }
 
 
@@ -357,16 +362,21 @@ $MyEnumWithoutFnWithUnignoreTwinNormalCopyWith<MyEnumWithoutFnWithUnignoreTwinNo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithoutFnWithUnignoreTwinNormal&&(identical(other.field0, field0) || other.field0 == field0));
+  final _this = this as MyEnumWithoutFnWithUnignoreTwinNormal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithoutFnWithUnignoreTwinNormal&&(identical(other.field0, _this.field0) || other.field0 == _this.field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+  final _this = this as MyEnumWithoutFnWithUnignoreTwinNormal;
+  return Object.hash(runtimeType,_this.field0);
+}
 
 @override
 String toString() {
-  return 'MyEnumWithoutFnWithUnignoreTwinNormal(field0: $field0)';
+  final _this = this as MyEnumWithoutFnWithUnignoreTwinNormal;
+  return 'MyEnumWithoutFnWithUnignoreTwinNormal(field0: ${_this.field0})';
 }
 
 
@@ -395,8 +405,8 @@ class _$MyEnumWithoutFnWithUnignoreTwinNormalCopyWithImpl<$Res>
 /// Create a copy of MyEnumWithoutFnWithUnignoreTwinNormal
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? field0 = null,}) {
-  return _then(_self.copyWith(
-field0: null == field0 ? _self.field0 : field0 // ignore: cast_nullable_to_non_nullable
+  return _then(MyEnumWithoutFnWithUnignoreTwinNormal.one(
+null == field0 ? _self.field0 : field0 // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -531,8 +541,8 @@ return one(_that.field0);case _:
 /// @nodoc
 
 
-class MyEnumWithoutFnWithUnignoreTwinNormal_One extends MyEnumWithoutFnWithUnignoreTwinNormal {
-  const MyEnumWithoutFnWithUnignoreTwinNormal_One(this.field0): super._();
+class MyEnumWithoutFnWithUnignoreTwinNormal_One implements MyEnumWithoutFnWithUnignoreTwinNormal {
+  const MyEnumWithoutFnWithUnignoreTwinNormal_One(this.field0);
   
 
 @override final  String field0;
@@ -547,16 +557,18 @@ $MyEnumWithoutFnWithUnignoreTwinNormal_OneCopyWith<MyEnumWithoutFnWithUnignoreTw
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithoutFnWithUnignoreTwinNormal_One&&(identical(other.field0, field0) || other.field0 == field0));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MyEnumWithoutFnWithUnignoreTwinNormal_One&&(identical(other.field0, field0) || other.field0 == field0));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,field0);
+int get hashCode {
+    return Object.hash(runtimeType,field0);
+}
 
 @override
 String toString() {
-  return 'MyEnumWithoutFnWithUnignoreTwinNormal.one(field0: $field0)';
+    return 'MyEnumWithoutFnWithUnignoreTwinNormal.one(field0: $field0)';
 }
 
 
@@ -611,16 +623,21 @@ $MyStructWithJsonSerializableTwinNormalCopyWith<MyStructWithJsonSerializableTwin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyStructWithJsonSerializableTwinNormal&&(identical(other.fieldOne, fieldOne) || other.fieldOne == fieldOne));
+  final _this = this as MyStructWithJsonSerializableTwinNormal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyStructWithJsonSerializableTwinNormal&&(identical(other.fieldOne, _this.fieldOne) || other.fieldOne == _this.fieldOne));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldOne);
+int get hashCode {
+  final _this = this as MyStructWithJsonSerializableTwinNormal;
+  return Object.hash(runtimeType,_this.fieldOne);
+}
 
 @override
 String toString() {
-  return 'MyStructWithJsonSerializableTwinNormal(fieldOne: $fieldOne)';
+  final _this = this as MyStructWithJsonSerializableTwinNormal;
+  return 'MyStructWithJsonSerializableTwinNormal(fieldOne: ${_this.fieldOne})';
 }
 
 
@@ -649,7 +666,7 @@ class _$MyStructWithJsonSerializableTwinNormalCopyWithImpl<$Res>
 /// Create a copy of MyStructWithJsonSerializableTwinNormal
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? fieldOne = null,}) {
-  return _then(_self.copyWith(
+  return _then(MyStructWithJsonSerializableTwinNormal(
 fieldOne: null == fieldOne ? _self.fieldOne : fieldOne // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -804,16 +821,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyStructWithJsonSerializableTwinNormal&&(identical(other.fieldOne, fieldOne) || other.fieldOne == fieldOne));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyStructWithJsonSerializableTwinNormal&&(identical(other.fieldOne, fieldOne) || other.fieldOne == fieldOne));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,fieldOne);
+int get hashCode {
+    return Object.hash(runtimeType,fieldOne);
+}
 
 @override
 String toString() {
-  return 'MyStructWithJsonSerializableTwinNormal(fieldOne: $fieldOne)';
+    return 'MyStructWithJsonSerializableTwinNormal(fieldOne: $fieldOne)';
 }
 
 
@@ -868,16 +887,21 @@ $MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormalCopyWith<MyStructWit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal&&(identical(other.a, a) || other.a == a));
+  final _this = this as MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal&&(identical(other.a, _this.a) || other.a == _this.a));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,a);
+int get hashCode {
+  final _this = this as MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal;
+  return Object.hash(runtimeType,_this.a);
+}
 
 @override
 String toString() {
-  return 'MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal(a: $a)';
+  final _this = this as MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal;
+  return 'MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal(a: ${_this.a})';
 }
 
 
@@ -906,7 +930,7 @@ class _$MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormalCopyWithImpl<
 /// Create a copy of MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? a = null,}) {
-  return _then(_self.copyWith(
+  return _then(MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal(
 a: null == a ? _self.a : a // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -1061,16 +1085,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal&&(identical(other.a, a) || other.a == a));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal&&(identical(other.a, a) || other.a == a));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,a);
+int get hashCode {
+    return Object.hash(runtimeType,a);
+}
 
 @override
 String toString() {
-  return 'MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal(a: $a)';
+    return 'MyStructWithoutFnWithUnignoreWithJsonSerializableTwinNormal(a: $a)';
 }
 
 
