@@ -1,0 +1,201 @@
+import 'dart:io';
+
+import 'package:path/path.dart' as path;
+
+// Mirrors Cargokit's handling in codegen's Rust integrator:
+// skip VCS/docs/test files, add the copied-file prelude, and keep scripts executable.
+//
+// Do not list `flutter_via_create`, `flutter_via_integrate`, `flutter_package`,
+// or their native-assets variants here; the integrate generation CI already
+// recreates those examples from templates.
+const _kCargokitAppTemplatePath =
+    'codegen/assets/integration_template/cargokit/app/rust_builder/cargokit';
+
+const _kCargokitCopyMappings = [
+  _CargokitCopyMapping(
+    source: _kCargokitAppTemplatePath,
+    target: 'examples/gallery/rust_builder/cargokit',
+  ),
+  _CargokitCopyMapping(
+    source: _kCargokitAppTemplatePath,
+    target: 'examples/integrate_third_party/rust_builder/cargokit',
+  ),
+  _CargokitCopyMapping(
+    source: _kCargokitAppTemplatePath,
+    target: 'examples/rust_ui_counter/ui/rust_builder/cargokit',
+  ),
+  _CargokitCopyMapping(
+    source: _kCargokitAppTemplatePath,
+    target: 'examples/rust_ui_todo_list/ui/rust_builder/cargokit',
+  ),
+];
+
+const _kSkippedCargokitNames = {
+  '.cxx',
+  '.dart_tool',
+  '.git',
+  '.github',
+  'build',
+  'coverage',
+  'docs',
+  'target',
+  'test',
+};
+
+const _kExecutableRelativePaths = [
+  'build_pod.sh',
+  'run_build_tool.sh',
+  'run_build_tool.cmd',
+];
+
+const _kCargokitPrelude = [
+  'This is copied from Cargokit (which is the official way to use it currently)',
+  'Details: https://github.com/blueokanna/Calivene/blob/main/website/docs/manual/integrate/02-builtin.md',
+];
+
+Future<void> syncCargokitCopies() async {
+  final repoRoot = _findRepoRoot();
+
+  for (final mapping in _kCargokitCopyMappings) {
+    final source = Directory(path.join(repoRoot.path, mapping.source));
+    final target = Directory(path.join(repoRoot.path, mapping.target));
+
+    if (!source.existsSync()) {
+      throw Exception(
+        'Cargokit source `${mapping.source}` does not exist. '
+        'Run `git submodule update --init --recursive` first.',
+      );
+    }
+
+    if (target.existsSync()) {
+      target.deleteSync(recursive: true);
+    }
+    target.createSync(recursive: true);
+
+    await _copyCargokitDirectory(source: source, target: target);
+    await _makeScriptsExecutable(target);
+    await _formatDartFiles(target);
+
+    stdout.writeln('Synced ${mapping.source} -> ${mapping.target}');
+  }
+}
+
+Future<void> _copyCargokitDirectory({
+  required Directory source,
+  required Directory target,
+}) async {
+  for (final entity in source.listSync()) {
+    final name = path.basename(entity.path);
+    if (_kSkippedCargokitNames.contains(name)) continue;
+
+    final targetPath = path.join(target.path, name);
+    if (entity is Directory) {
+      final targetDirectory = Directory(targetPath)
+        ..createSync(recursive: true);
+      await _copyCargokitDirectory(source: entity, target: targetDirectory);
+    } else if (entity is File) {
+      await _copyCargokitFile(source: entity, targetPath: targetPath);
+    }
+  }
+}
+
+Future<void> _copyCargokitFile({
+  required File source,
+  required String targetPath,
+}) async {
+  final target = File(targetPath);
+  target.parent.createSync(recursive: true);
+
+  final prelude = _computeCargokitPrelude(targetPath);
+  if (prelude.isEmpty) {
+    await source.copy(targetPath);
+  } else {
+    await target.writeAsBytes(prelude);
+    await target.writeAsBytes(
+      await source.readAsBytes(),
+      mode: FileMode.append,
+    );
+  }
+}
+
+Directory _findRepoRoot() {
+  var directory = Directory.current.absolute;
+  while (true) {
+    if (File(path.join(directory.path, 'calivene_dev')).existsSync() &&
+        Directory(path.join(directory.path, 'tools', 'dev')).existsSync()) {
+      return directory;
+    }
+
+    final parent = directory.parent;
+    if (parent.path == directory.path) {
+      throw Exception('Could not find calivene repository root.');
+    }
+    directory = parent;
+  }
+}
+
+List<int> _computeCargokitPrelude(String targetPath) {
+  final basename = path.basename(targetPath);
+  if (basename == '.gitignore' ||
+      path.split(targetPath).contains('calivene_config')) {
+    return const [];
+  }
+
+  final commentLeading = switch (path.extension(targetPath)) {
+    '.dart' => '//',
+    '.gradle' || '' => '///',
+    '.md' => null,
+    '.yaml' || '.toml' => '#',
+    '.lock' || '.cmake' || '.sh' || '.ps1' || '.cmd' || '.wasm' => null,
+    final extension => throw Exception(
+      'Unexpected Cargokit file extension `$extension` for `$targetPath`.',
+    ),
+  };
+
+  if (commentLeading == null) return const [];
+
+  return '${_kCargokitPrelude.map((line) => '$commentLeading $line').join('\n')}\n\n'
+      .codeUnits;
+}
+
+Future<void> _makeScriptsExecutable(Directory target) async {
+  if (Platform.isWindows) return;
+
+  for (final relativePath in _kExecutableRelativePaths) {
+    final file = File(path.join(target.path, relativePath));
+    if (!file.existsSync()) continue;
+    final result = await Process.run('chmod', ['+x', file.path]);
+    if (result.exitCode != 0) {
+      throw Exception('Failed to chmod +x `${file.path}`: ${result.stderr}');
+    }
+  }
+}
+
+Future<void> _formatDartFiles(Directory target) async {
+  final buildTool = Directory(path.join(target.path, 'build_tool'));
+  if (!buildTool.existsSync()) return;
+
+  for (final command in const [
+    ['pub', 'get'],
+    ['format', '.'],
+  ]) {
+    final result = await Process.run(
+      'dart',
+      command,
+      workingDirectory: buildTool.path,
+    );
+    if (result.exitCode != 0) {
+      throw Exception(
+        'Failed to run `dart ${command.join(' ')}` in `${buildTool.path}`: '
+        '${result.stderr}',
+      );
+    }
+  }
+}
+
+class _CargokitCopyMapping {
+  final String source;
+  final String target;
+
+  const _CargokitCopyMapping({required this.source, required this.target});
+}
