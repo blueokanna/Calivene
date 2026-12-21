@@ -39,6 +39,10 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 
 符合触发条件的推送和拉取请求会运行 [Docker 工作流](../.github/workflows/publish_dev_docker.yaml)，构建 AMD64 和 ARM64 镜像并进行冒烟测试，无需 Docker Hub 凭据。要发布镜像，请配置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN` 两个 Actions 密钥，再从 `main` 的最新提交手动运行工作流并勾选 `publish`。
 
+## Android CI 依赖解析
+
+Android CI 构建和模拟器测试共用 [Gradle 重试脚本](../.github/scripts/retry-android-build.sh)。Maven Central 返回 HTTP 429 后，下一次构建会通过 Google 托管的镜像解析插件类路径和已声明的 Central 仓库，覆盖 Flutter 的 Gradle 包含构建。脚本退出时清理临时 Gradle 配置，并保留构建的最终退出状态。
+
 ## Web 构建与浏览器测试
 
 在仓库根目录执行 `build-flutter --target web` 可将 Dart 编译为 JavaScript，使用 `--target web-wasm` 则编译为 Wasm。两种目标均先构建 Rust Wasm 资源，再构建 Flutter 应用。对于插件示例，Rust 资源在插件目录构建，Flutter 则构建插件的示例应用。

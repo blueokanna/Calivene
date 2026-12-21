@@ -39,6 +39,10 @@ Run `./calivene_dev lint-dart` for formatting, analysis and package checks. The 
 
 The [Docker workflow](../.github/workflows/publish_dev_docker.yaml) builds and smoke tests AMD64 and ARM64 images on matching pushes and pull requests without Docker Hub credentials. To publish, set the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets, then run the workflow manually from the latest `main` commit with `publish` checked.
 
+## Android CI dependency resolution
+
+Android CI builds and emulator tests use the [Gradle retry script](../.github/scripts/retry-android-build.sh). After Maven Central returns HTTP 429, the next attempt uses its Google-hosted mirror for plugin classpaths and declared Central repositories, including those in Flutter's included Gradle build. The script removes the temporary Gradle configuration when it exits and preserves the build's final status.
+
 ## Web builds and browser tests
 
 From the repository root, use `build-flutter --target web` for JavaScript Dart output or `--target web-wasm` for Dart Wasm output. Both build the Rust Wasm assets before Flutter. For plugin fixtures, Rust assets are built in the plugin and Flutter builds the example app.

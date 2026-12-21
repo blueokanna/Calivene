@@ -1,0 +1,29 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+def mirrorUrl = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def centralUrls = ['https://repo.maven.apache.org/maven2', 'https://repo1.maven.org/maven2']
+def mirrorMavenCentral = { repositories ->
+    repositories.withType(MavenArtifactRepository).configureEach { repository ->
+        if (repository.url?.toString()?.replaceAll('/+$', '') in centralUrls) {
+            repository.setUrl(mirrorUrl)
+        }
+    }
+}
+
+gradle.beforeSettings { settings ->
+    def pluginRepositories = settings.pluginManagement.repositories
+    // The Plugin Portal redirects Central artifacts, including plugin classpath dependencies.
+    pluginRepositories.maven {
+        name = 'ciMavenCentralMirror'
+        url = mirrorUrl
+    }
+    pluginRepositories.gradlePluginPortal()
+
+    mirrorMavenCentral(settings.buildscript.repositories)
+    mirrorMavenCentral(settings.dependencyResolutionManagement.repositories)
+}
+
+gradle.beforeProject { project ->
+    mirrorMavenCentral(project.buildscript.repositories)
+    mirrorMavenCentral(project.repositories)
+}
