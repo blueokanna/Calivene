@@ -15,7 +15,7 @@ part 'context.freezed.dart';
 
 // These functions are ignored because they have generic arguments: `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data_sync`, `decode_audio_data`, `decode_audio_data`, `decode_audio_data`, `decode_audio_data`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`, `set_onstatechange`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[calivene(unignore)]`: `AudioNodeId`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `drop`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `hash`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[calivene]` on it to unignore): `clone`, `clone`, `drop`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `hash`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `base`
 
 // Rust type: RustOpaqueMoi<calivene::for_generated::RustAutoOpaqueInner<AudioContext>>

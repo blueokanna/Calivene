@@ -33,7 +33,7 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 
 [测试指南](dev/test/README.zh-CN.md)介绍了测试发现规则、测试数据和单独运行的集成测试。运行代码生成、自动修复或发布命令前，请先查看[命令实现](dev/lib/src/makefile_dart/)。这些命令可能改写工作区文件、提交或推送代码，甚至发布软件包。
 
-运行 `./calivene_dev lint-dart` 可检查格式、静态分析和包质量。格式检查读取 Git 已跟踪及可加入版本控制的 Dart 文件，包括已提交的生成绑定。只有使用 `--fix` 才会写入格式化结果并应用分析器修复。
+运行 `./calivene_dev lint-dart` 可检查格式、静态分析和包质量。格式检查读取 Git 已跟踪及可加入版本控制的 Dart 文件，包括已提交的生成绑定。只有使用 `--fix` 才会写入格式化结果并应用分析器修复。包评分固定 Pana 和独立 dartdoc 的版本，以支持 Pana 使用的 HTML 清理与输出大小限制参数。
 
 ## CI 开发镜像
 

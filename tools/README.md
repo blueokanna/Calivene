@@ -33,7 +33,7 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 
 See the [test guide](dev/test/README.md) for discovery, fixtures and the separate integration test. Browse the [command implementations](dev/lib/src/makefile_dart/) before running generation, autofix or release commands. They can rewrite the checkout, commit, push or publish packages.
 
-Run `./calivene_dev lint-dart` for formatting, analysis and package checks. The format check reads Dart files tracked by Git or eligible to be added, including checked-in generated bindings. Use `--fix` to write formatting and apply analyzer fixes.
+Run `./calivene_dev lint-dart` for formatting, analysis and package checks. The format check reads Dart files tracked by Git or eligible to be added, including checked-in generated bindings. Use `--fix` to write formatting and apply analyzer fixes. Package scoring uses pinned Pana and standalone dartdoc releases so Pana can pass its HTML sanitization and output size options.
 
 ## CI development image
 

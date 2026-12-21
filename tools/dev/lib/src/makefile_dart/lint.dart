@@ -222,13 +222,12 @@ Future<void> lintDartAnalyze(LintConfig config) async {
 }
 
 Future<void> lintDartPana(LintConfig config) async {
-  await exec('flutter pub global activate pana');
+  await exec('dart pub global activate pana 0.23.20');
   for (final package in kDartPublishedPackages) {
     final exitCodeThreshold = kDartPanaExitCodeThresholdByPackage[package]!;
     await exec(
       'dart pub global run pana '
-      '--no-warning '
-      '--dartdoc-version sdk '
+      '--dartdoc-version 10.0.0 '
       '--exit-code-threshold $exitCodeThreshold',
       relativePwd: package,
     );

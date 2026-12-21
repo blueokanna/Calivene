@@ -31,9 +31,22 @@ fn parse_functions(
     trait_def_name: &Option<String>,
 ) -> Vec<HirFlatFunction> {
     let attrs_item_impl = item_impl.attrs;
+    let automatically_derived = attrs_item_impl
+        .iter()
+        .any(|attribute| attribute.path().is_ident("automatically_derived"));
 
     (item_impl.items.into_iter())
         .filter_map(|item| if_then_some!(let ImplItem::Fn(impl_item_fn) = item, impl_item_fn))
+        // Compiler-generated helpers can change names between Rust releases.
+        .filter(|method| {
+            !automatically_derived
+                || !method.attrs.iter().any(|attribute| {
+                    attribute.path().is_ident("doc")
+                        && attribute
+                            .parse_args::<syn::Ident>()
+                            .is_ok_and(|arg| arg == "hidden")
+                })
+        })
         .map(|impl_item_fn| HirFlatFunction {
             namespace: meta.namespace.clone(),
             owner: HirFlatFunctionOwner::StructOrEnum {
@@ -102,6 +115,42 @@ mod tests {
                 .to_string(),
             "# [calivene (opaque)]"
         );
+    }
+
+    #[test]
+    fn skips_hidden_derive_helpers_and_preserves_trait_implementation() {
+        let meta = HirNaiveFlatItemMeta {
+            namespace: Namespace::new_raw("crate::api".to_owned()),
+            sources: vec![HirGenerationSource::Normal],
+            is_module_public: true,
+        };
+        let mut pack = HirFlatPack::default();
+        parse_syn_item_impl(
+            &mut pack,
+            parse_quote!(
+                #[automatically_derived]
+                impl Eq for Widget {
+                    #[doc(hidden)]
+                    fn assert_receiver_is_total_eq(&self) {}
+                }
+            ),
+            &meta,
+        );
+        parse_syn_item_impl(
+            &mut pack,
+            parse_quote!(
+                impl Widget {
+                    #[doc(hidden)]
+                    pub fn internal_api(&self) {}
+                }
+            ),
+            &meta,
+        );
+
+        assert_eq!(pack.trait_impls.len(), 1);
+        assert_eq!(pack.trait_impls[0].trait_name, "Eq");
+        assert_eq!(pack.functions.len(), 1);
+        assert_eq!(pack.functions[0].item_fn.name(), "internal_api");
     }
 
     /// Keeps inherent methods without recording a trait implementation.

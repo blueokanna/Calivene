@@ -17,8 +17,8 @@ for attempt in 1 2 3; do
   if [[ -z $mirror_init ]]; then
     init_dir="${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
     mkdir -p -- "$init_dir" || exit "$status"
-    mirror_init=$(mktemp "$init_dir/calivene-kotlin-bom-XXXXXX.gradle") || exit "$status"
-    cp -- "${BASH_SOURCE[0]%/*}/kotlin-bom-mirror.gradle" "$mirror_init" || exit "$status"
+    mirror_init=$(mktemp "$init_dir/calivene-kotlin-mirror-XXXXXX.gradle") || exit "$status"
+    cp -- "${BASH_SOURCE[0]%/*}/kotlin-maven-mirror.gradle" "$mirror_init" || exit "$status"
   fi
   delay=$((30 * attempt))
   echo "Dependency server returned HTTP 429. Retrying in $delay seconds."

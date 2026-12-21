@@ -1,20 +1,20 @@
-def addKotlinBomMirror = { repositories ->
+def addKotlinMirror = { repositories ->
     repositories.maven {
-        name = 'ciKotlinBomMirror'
+        name = 'ciKotlinMirror'
         url = 'https://maven-central.storage-download.googleapis.com/maven2/'
         content {
-            includeModule('org.jetbrains.kotlin', 'kotlin-gradle-plugins-bom')
+            includeGroup('org.jetbrains.kotlin')
         }
     }
 }
 
 gradle.beforeSettings { settings ->
     def pluginRepositories = settings.pluginManagement.repositories
-    addKotlinBomMirror(pluginRepositories)
+    addKotlinMirror(pluginRepositories)
     pluginRepositories.gradlePluginPortal()
-    addKotlinBomMirror(settings.buildscript.repositories)
+    addKotlinMirror(settings.buildscript.repositories)
 }
 
 gradle.beforeProject { project ->
-    addKotlinBomMirror(project.buildscript.repositories)
+    addKotlinMirror(project.buildscript.repositories)
 }
