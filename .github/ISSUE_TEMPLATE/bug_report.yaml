@@ -13,9 +13,9 @@ body:
   - type: textarea
     attributes:
       label: Steps to reproduce
-      description: A simple way to reproduce is to clone and modify the https://github.com/blueokanna/Calivene/tree/main/frb_example/dart_minimal example package according to your needs.
+      description: A simple way to reproduce is to clone and modify the https://github.com/blueokanna/Calivene/tree/main/examples/dart_minimal example package according to your needs.
       value: |
-        Hint: A simple way to reproduce is to clone and modify the https://github.com/blueokanna/Calivene/tree/main/frb_example/dart_minimal example package according to your needs.
+        Hint: A simple way to reproduce is to clone and modify the https://github.com/blueokanna/Calivene/tree/main/examples/dart_minimal example package according to your needs.
         1. ...
         2. ...
         3. ...

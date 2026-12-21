@@ -1,4 +1,4 @@
-#[path = "../../../../frb_codegen/src/library/utils/project_yaml.rs"]
+#[path = "../../../../codegen/src/library/utils/project_yaml.rs"]
 mod project_yaml;
 
 use nextjson::Value;

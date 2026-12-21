@@ -7,13 +7,13 @@ Verify that a pull request with the `ci-manual-dispatch` label avoids the automa
 This test specifically exercises one Linux Dart native matrix item:
 
 ```text
-test_dart_native[image=ubuntu-24.04,package=frb_example--dart_minimal]
+test_dart_native[image=ubuntu-24.04,package=examples--dart_minimal]
 ```
 
 ## Source
 
 - Context: Manual coverage for the focused CI filtering workflow added to `.github/workflows/ci.yaml`.
-- Related docs or skills: `.claude/skills/frb-ci-filter/SKILL.md`, `.github/workflows/ci.yaml`, `tools/frb_internal/lib/src/makefile_dart/ci_plan/`.
+- Related docs or skills: `.claude/skills/frb-ci-filter/SKILL.md`, `.github/workflows/ci.yaml`, `tools/dev/lib/src/makefile_dart/ci_plan/`.
 
 ## When To Run
 
@@ -30,7 +30,7 @@ Run this after changing CI planning, `ci_filter` parsing, workflow dispatch wiri
 
 - OS: macOS, Linux, or Windows with Git and GitHub CLI.
 - Flutter: not required locally.
-- Dart: not required locally if Docker-based `./frb_internal` execution is available; record the local or container Dart version if used for smoke checks.
+- Dart: not required locally if Docker-based `./calivene_dev` execution is available; record the local or container Dart version if used for smoke checks.
 - Rust: not required locally.
 - Device or simulator: none.
 - Browser or external service: GitHub Actions.
@@ -50,7 +50,7 @@ If the local environment does not have the FRB toolchain, run the smoke check th
 
 ```bash
 .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- \
-  bash -lc "./frb_internal plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=frb_example--dart_minimal]'"
+  bash -lc "./calivene_dev plan-ci --filter 'test_dart_native[image=ubuntu-24.04,package=examples--dart_minimal]'"
 ```
 
 ## Test Data
@@ -101,7 +101,7 @@ If the local environment does not have the FRB toolchain, run the smoke check th
    gh workflow run ci.yaml \
      --repo blueokanna/Calivene \
      --ref codex/ci-filter-dummy-YYYYMMDD-HHMMSS \
-     -f 'ci_filter=test_dart_native[image=ubuntu-24.04,package=frb_example--dart_minimal]'
+     -f 'ci_filter=test_dart_native[image=ubuntu-24.04,package=examples--dart_minimal]'
    ```
 
 5. Identify the workflow dispatch run and watch its jobs.
@@ -121,14 +121,14 @@ The manual test passes when all of the following are true:
 - The workflow dispatch run is named with the selected filter.
 - The `Plan :: CI` job succeeds and prints a plan where `test_dart_native.enable` is `true`.
 - The `Plan :: CI` job posts a PR comment for the manual dispatch, including the exact `ci_filter`, the workflow run link, and a reminder that it is not the normal automatic PR CI surface.
-- Exactly one `Test :: Dart :: Native` matrix job is scheduled for `ubuntu-24.04` and `frb_example--dart_minimal`.
+- Exactly one `Test :: Dart :: Native` matrix job is scheduled for `ubuntu-24.04` and `examples--dart_minimal`.
 - Unselected CI jobs are skipped or absent from the scheduled job set.
 - The selected matrix job exits successfully.
 
 Expected selected job name:
 
 ```text
-Test :: Dart :: Native (ubuntu-24.04, frb_example--dart_minimal)
+Test :: Dart :: Native (ubuntu-24.04, examples--dart_minimal)
 ```
 
 ## Failure Criteria
@@ -138,7 +138,7 @@ The test fails if any of the following happens:
 - The filter is accepted locally but rejected by the `Plan :: CI` job.
 - The workflow dispatch run schedules more than the selected `test_dart_native` matrix item, excluding lightweight planner/status jobs.
 - The automatic PR CI runs the full heavy CI surface while `ci-manual-dispatch` is present.
-- The selected `Test :: Dart :: Native (ubuntu-24.04, frb_example--dart_minimal)` job is missing.
+- The selected `Test :: Dart :: Native (ubuntu-24.04, examples--dart_minimal)` job is missing.
 - The selected matrix job fails for a reason attributable to CI planning or filtering.
 
 Mark the run as blocked, not failed, if GitHub Actions capacity prevents the selected job from starting before the observation timeout.
@@ -159,7 +159,7 @@ Mark the run as blocked, not failed, if GitHub Actions capacity prevents the sel
 
 - If the PR starts full CI before the label is visible, add the label, cancel stale full runs, and record the race in the execution result.
 - If `gh workflow run` cannot find `ci.yaml`, verify the branch contains the workflow changes and use `--ref` with the pushed branch name.
-- If the filter matches no entries, run `./frb_internal plan-ci --filter '<FILTER>'` locally and compare the matrix keys with `.github/workflows/ci.yaml`.
+- If the filter matches no entries, run `./calivene_dev plan-ci --filter '<FILTER>'` locally and compare the matrix keys with `.github/workflows/ci.yaml`.
 - If jobs remain queued because of GitHub Actions capacity, record the queued state and rerun or continue watching later.
 
 ## Cleanup

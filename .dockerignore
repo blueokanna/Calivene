@@ -2,18 +2,18 @@
 *
 
 # Allow files and directories
-!/frb_codegen
-!/frb_rust/src
-!/frb_rust/tests
+!/codegen
+!/runtime/src
+!/runtime/tests
 !/build.rs
-!/frb_example/pure_dart/rust/Cargo.toml
-!/frb_example/pure_dart/rust/src
-!/frb_example/pure_dart/rust/example_external_lib/Cargo.toml
-!/frb_example/pure_dart/rust/example_external_lib/src
-!/frb_example/pure_dart_pde/rust/Cargo.toml
-!/frb_example/pure_dart_pde/rust/src
-!/frb_example/pure_dart_pde/rust/example_external_lib/Cargo.toml
-!/frb_example/pure_dart_pde/rust/example_external_lib/src
+!/examples/pure_dart/rust/Cargo.toml
+!/examples/pure_dart/rust/src
+!/examples/pure_dart/rust/example_external_lib/Cargo.toml
+!/examples/pure_dart/rust/example_external_lib/src
+!/examples/pure_dart_pde/rust/Cargo.toml
+!/examples/pure_dart_pde/rust/src
+!/examples/pure_dart_pde/rust/example_external_lib/Cargo.toml
+!/examples/pure_dart_pde/rust/example_external_lib/src
 !/Cargo.toml
 !/Cargo.lock
 !/LICENSE

@@ -1366,7 +1366,7 @@ def exec_command_in_guest(
 
 def test_flutter_windows(
     *,
-    package: str = "frb_example/flutter_via_create",
+    package: str = "examples/flutter_via_create",
 ) -> None:
     """Run a focused Flutter Windows native test inside the guest."""
     context = build_context()
@@ -1567,7 +1567,7 @@ def build_parser() -> argparse.ArgumentParser:
     exec_parser.add_argument("args", nargs=argparse.REMAINDER)
 
     test_parser = subparsers.add_parser("test-flutter-windows", help="Run a focused Flutter Windows native test.")
-    test_parser.add_argument("--package", default="frb_example/flutter_via_create")
+    test_parser.add_argument("--package", default="examples/flutter_via_create")
 
     subparsers.add_parser("self-test", help="Run dependency-free helper self-tests.")
 

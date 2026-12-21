@@ -115,14 +115,14 @@ calivene_vm exec -- powershell -NoProfile -Command 'dart --version'
 
 ```zsh
 calivene_vm upload &&
-  calivene_vm test-flutter-windows --package frb_example/flutter_via_create
+  calivene_vm test-flutter-windows --package examples/flutter_via_create
 ```
 
-辅助脚本在来宾系统的工作树中调用 `test-flutter-native`，传入 `--device-id windows`。请从 Flutter 输出中确认[集成测试](../../frb_example/flutter_via_create/integration_test/simple_test.dart)确实通过。如果 PowerShell 无法识别省略扩展名的启动脚本，或测试需要交互式桌面，请在 Windows 桌面中打开 PowerShell，明确指定批处理文件。
+辅助脚本在来宾系统的工作树中调用 `test-flutter-native`，传入 `--device-id windows`。请从 Flutter 输出中确认[集成测试](../../examples/flutter_via_create/integration_test/simple_test.dart)确实通过。如果 PowerShell 无法识别省略扩展名的启动脚本，或测试需要交互式桌面，请在 Windows 桌面中打开 PowerShell，明确指定批处理文件。
 
 ```powershell
 Set-Location C:\frb\worktree
-.\frb_internal.bat test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id windows'
+.\calivene_dev.bat test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id windows'
 ```
 
 测试结束后，回到 Mac 上执行 `calivene_vm stop`。`calivene_vm destroy` 会删除当前工作树对应的虚拟机及其内部的本地改动。如需执行，请先用 `calivene_vm info` 核对目标。

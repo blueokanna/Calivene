@@ -37,4 +37,4 @@ impl Counter {
 }
 ```
 
-See the [Rust UI counter](https://github.com/blueokanna/Calivene/tree/main/frb_example/rust_ui_counter) for the complete example.
+See the [Rust UI counter](https://github.com/blueokanna/Calivene/tree/main/examples/rust_ui_counter) for the complete example.

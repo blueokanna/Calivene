@@ -10,12 +10,9 @@ For common development workflows, see the skills in `.claude/skills/`.
 
 Optionally, you can use Docker and/or devcontainer to quickly get a standardized development environment. The related code is in `.devcontainer`. For daily use, manual Docker commands, Apple Silicon notes, and publishing the dev Docker image, see `.claude/skills/frb-docker/SKILL.md`.
 
-### The `./frb_internal`
+### Developer launcher
 
-The `./frb_internal whatever-command` (or `./frb_internal.bat`) delegates to the `./tools/frb_internal` dart package.
-It contains all scripts to work on calivene development.
-It as a similar role as [justfile](https://github.com/casey/just/blob/master/justfile), makefile, etc.
-For example, `./frb_internal precommit --mode fast` (or `--mode slow`) runs code generator, formatter, etc for you.
+Run `./calivene_dev` from the checkout root, or `.\calivene_dev.bat` on Windows. The launchers run the unpublished `calivene_internal` package in `tools/dev` with Dart 3.13 or later. The `precommit --mode fast` command runs the fast generation and formatting checks. Use `--mode slow` for the full checks.
 
 ### CI autofix for generated changes
 
@@ -44,24 +41,20 @@ So you can look at the source code and modify to suit your needs.
 To execute it:
 
 ```shell
-./frb_internal bench-flamegraph-compile
-./frb_internal bench-flamegraph-run --filter 'VoidFunction.*FrbCstSse.*false' --loop-count 10000000
+./calivene_dev bench-flamegraph-compile
+./calivene_dev bench-flamegraph-run --filter 'VoidFunction.*FrbCstSse.*false' --loop-count 10000000
 ```
 
 ## Debug in Safari (or other browsers)
 
-Given [this Flutter issue](https://github.com/flutter/flutter/issues/55323),
-it seems that we cannot use things similar to `flutter run -d chrome` for Safari.
-Here is a brief command to achieve similar results.
+Use the repository server to test a built Flutter web app in Safari or another browser. From the checkout root, build the app and pass the output directory as an absolute path.
 
-Note that we need `--profile` to get stack traces.
-
-```shell
-(cd frb_example/flutter_via_create && just codegen build-web && flutter build web --profile)
-(cd frb_utils && dart run calivene_utils serve-web --web-root ../frb_example/flutter_via_create/build/web)
+```sh
+./calivene_dev build-flutter --target web --package examples/flutter_via_create
+./calivene_dev serve-web --web-root "$PWD/target/build_flutter_output" --no-open
 ```
 
-For the native-assets backend, replace `frb_example/flutter_via_create` with `frb_example/flutter_via_create_native_assets`.
+Open `http://localhost:8080` in the browser. Use `--target web-wasm` to compile Dart to Wasm, or `--package examples/flutter_via_create_native_assets` for the Native Assets example. The build command produces the Rust Wasm assets before the Flutter build. Both targets need cross-origin isolation to share WebAssembly memory. The built-in server sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`.
 
 ## Print missing stack traces
 

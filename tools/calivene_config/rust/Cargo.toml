@@ -11,7 +11,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-nextjson = { version = "=0.1.6", default-features = false }
+nextjson = { version = "0.1.6", default-features = false }
 
 [profile.release]
 opt-level = "s"

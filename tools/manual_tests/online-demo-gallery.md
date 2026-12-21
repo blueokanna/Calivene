@@ -11,7 +11,7 @@ Verify that the published calivene website demo at `$CALIVENE_SITE/Calivene/demo
 
 ## When To Run
 
-Run this before publishing or announcing a release, after changing the website demo page, after changing `frb_example/gallery`, after changing web build/deployment logic, and when validating that the already-published documentation site is healthy.
+Run this before publishing or announcing a release, after changing the website demo page, after changing `examples/gallery`, after changing web build/deployment logic, and when validating that the already-published documentation site is healthy.
 
 ## Preconditions
 

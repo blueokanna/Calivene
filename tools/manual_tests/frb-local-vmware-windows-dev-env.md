@@ -77,7 +77,7 @@ tools/vmware_windows/run_packer_build.zsh \
 
 ## Test Data
 
-- Input files, API examples, account fixtures, or generated assets: checked-in package `frb_example/flutter_via_create`.
+- Input files, API examples, account fixtures, or generated assets: checked-in package `examples/flutter_via_create`.
 - Reset procedure before each run: return to a clean checkout or record intentional local changes in the execution record.
 
 ## Steps
@@ -103,7 +103,7 @@ tools/vmware_windows/run_packer_build.zsh \
 4. Run a focused Windows Flutter native test.
 
    ```bash
-   tools/vmware_windows/frb_vmware_windows_env.py test-flutter-windows --package frb_example/flutter_via_create
+   tools/vmware_windows/frb_vmware_windows_env.py test-flutter-windows --package examples/flutter_via_create
    ```
 
 5. Confirm the host checkout did not gain unexpected generated or cache files.

@@ -1,5 +1,5 @@
 #[cfg(feature = "codegen")]
-#[path = "frb_codegen/build.rs"]
+#[path = "codegen/build.rs"]
 mod codegen;
 
 fn main() {

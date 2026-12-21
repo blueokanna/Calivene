@@ -1,0 +1,16 @@
+publish_to: none
+name: flutter_package_native_assets
+description: "A new Dart FFI package project."
+version: 0.0.1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  calivene:
+    path: ../../dart
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter

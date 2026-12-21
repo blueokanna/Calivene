@@ -6,7 +6,7 @@ It does not replace the core bridge code generator.
 
 :::info
 The calivene Native Assets backend is available through `--integration-backend native-assets`.
-Install the generator as shown in the [quickstart](../../quickstart.md) and use a Flutter/Dart SDK that supports build hooks and code assets.
+Install the generator as shown in the [quickstart](../../quickstart.md). The `calivene` Dart package requires Dart 3.10.0 or later. Use a Flutter/Dart SDK that supports build hooks and code assets and meets your project’s SDK constraint.
 :::
 
 ## Usage
@@ -23,10 +23,9 @@ Or integrate into an existing project with:
 calivene_codegen integrate --integration-backend native-assets
 ```
 
-The generated `hook/build.dart` uses `calivene_hooks`.
-That package currently wraps [`native_toolchain_rust`](https://pub.dev/packages/native_toolchain_rust), which compiles the Rust crate with Cargo and registers the result as a Dart/Flutter code asset.
+The generated `hook/build.dart` imports `package:calivene/native_assets.dart` and uses `CaliveneNativeAssetsBuilder` from the `calivene` Dart package. The builder compiles the Rust crate with Cargo and registers the result as a Dart/Flutter code asset. On platforms supported by [`native_toolchain_rust`](https://pub.dev/packages/native_toolchain_rust), it delegates compilation to that toolchain.
 
-If the project already has `hook/build.dart`, `integrate` preserves it and prints a warning instead of modifying it. Add `CaliveneNativeAssetsBuilder` to the existing hook manually; see the generated hook from a new Native Assets project for the required call.
+If the project already has `hook/build.dart`, `integrate` preserves it and prints a warning. Add `CaliveneNativeAssetsBuilder` to the existing hook using the generated hook from a new Native Assets project as a reference. To migrate a hook that already uses `calivene_hooks`, replace its import with `package:calivene/native_assets.dart` and remove `calivene_hooks` from `pubspec.yaml`. Keep the `calivene` dependency.
 
 For existing projects that already use Cargokit, see [Migrate from Cargokit to Native Assets](migrate-cargokit-to-native-assets).
 

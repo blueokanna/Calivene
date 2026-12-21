@@ -11,16 +11,16 @@ Calivene 1.0.0 为 Rust 库生成 Dart 绑定，支持同步调用、异步任�
 
 ## 从源码构建
 
-根目录的 `calivene` crate 采用 Rust Edition 2024，最低版本为 Rust 1.88。Dart 运行时要求 Dart 3.9.2 或更高版本。生成绑定需要 `cargo-expand`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令和可供 Dart `ffigen` 使用的 Clang 环境。
+根目录的 `calivene` crate 采用 Rust Edition 2024，最低版本为 Rust 1.88。`calivene` Dart 包包含运行时和 Native Assets 构建钩子，要求 Dart 3.10.0 或更高版本。生成绑定需要 `cargo-expand`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令和可供 Dart `ffigen` 使用的 Clang 环境。
 
-CargoKit 要求构建机使用 Dart 3.11 或更高版本，Native Assets 构建钩子要求 Dart 3.10 或更高版本。生成器通过 NextJson 解析 JSON、YAML 和 TOML。CargoKit 随附 [NextJson WebAssembly 模块](tools/README.zh-CN.md#配置编解码)，无需安装 Rust 或 Node.js 即可读取配置并选择预编译库。从源码构建原生库仍需 Rust 工具链。
+CargoKit 要求构建机使用 Dart 3.11 或更高版本。生成器通过 NextJson 解析 JSON、YAML 和 TOML。CargoKit 随附 [NextJson WebAssembly 模块](tools/README.zh-CN.md#配置编解码)，无需安装 Rust 或 Node.js 即可读取配置并选择预编译库。从源码构建原生库仍需 Rust 工具链。
 
 ```sh
 cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 calivene_codegen --version
 ```
 
-在 `frb_example` 目录执行 `calivene_codegen create my_app --local`，可创建依赖当前检出源码的应用。`calivene_codegen generate` 读取 `calivene.yaml` 并生成 Rust 与 Dart 绑定。
+在 `examples` 目录执行 `calivene_codegen create my_app --local`，可创建依赖当前检出源码的应用。生成的应用及其集成后端可能需要更新版本的 Dart SDK。`calivene_codegen generate` 读取 `calivene.yaml` 并生成 Rust 与 Dart 绑定。
 
 旧版 Rust 依赖和 `#[frb(...)]` 标记的迁移步骤见[单一 Rust crate 迁移指南（英文）](website/docs/guides/miscellaneous/upgrade/single-crate.md)。
 
@@ -31,7 +31,7 @@ calivene_codegen --version
 ```sh
 export RUSTUP_TOOLCHAIN=1.88.0
 rustup target add aarch64-unknown-linux-ohos x86_64-unknown-linux-ohos
-cd frb_example/flutter_via_create
+cd examples/flutter_via_create
 flutter pub get
 flutter build hap --release --target-platform ohos-arm64 --no-codesign --target ohos/ohos_device_smoke_main.dart
 ```
@@ -42,22 +42,21 @@ CargoKit 与 Native Assets 均已在 Flutter `3.41.9+ohos-1.0.4` 上生成 ARM64
 
 已验证的 Native Assets 配置使用 `code_assets` 1.2.1、`hooks` 2.0.2 和 `native_toolchain_rust` 1.0.4+0，兼容 OHOS Flutter SDK 固定使用的 `meta` 1.17.0。每个 Native Assets HAP 包含目标 ABI 的 Rust 库。两个 CargoKit HAP 均额外包含另一 ABI 的 Rust 库。
 
-[Rust UI 计数器](frb_example/rust_ui_counter/README.zh-CN.md)也已通过 ARM64 未签名发布版 HAP 核验。其集成测试覆盖状态更新和句柄释放。打包验证无法确认真机上的运行表现。
+[Rust UI 计数器](examples/rust_ui_counter/README.zh-CN.md)也已通过 ARM64 未签名发布版 HAP 核验。其集成测试覆盖状态更新和句柄释放。打包验证无法确认真机上的运行表现。
 
 ## WebAssembly
 
 Dart 可编译为 JavaScript 或 WebAssembly。两种模式都通过支持多线程的 WebAssembly 模块运行 Rust 代码。安装 `wasm-pack`，为 Rust nightly 安装 `rust-src` 和 `wasm32-unknown-unknown` 目标，使用 `CALIVENE_WASM_TOOLCHAIN` 选择编译器。部署时需启用跨源隔离，允许浏览器共享 WebAssembly 内存。
 
-[最小浏览器测试](frb_example/dart_minimal/README.zh-CN.md#浏览器测试)覆盖初始化和 Rust 调用。[完整 FFI](frb_example/pure_dart/README.zh-CN.md) 和 [PDE](frb_example/pure_dart_pde/README.zh-CN.md) 两套测试均覆盖时间与 JSON 转换。
+[最小浏览器测试](examples/dart_minimal/README.zh-CN.md#浏览器测试)覆盖初始化和 Rust 调用。[完整 FFI](examples/pure_dart/README.zh-CN.md) 和 [PDE](examples/pure_dart_pde/README.zh-CN.md) 两套测试均覆盖时间与 JSON 转换。
 
 ## 运行时与数据契约
 
 | 组件 | 职责 |
 | --- | --- |
 | `calivene` Rust crate | 默认启用 `runtime`，提供 FFI、任务执行、流和平台传输。启用 `codegen` 后可使用 `calivene::codegen` 和 `calivene_codegen` 命令。 |
-| [`calivene::wire`](calivene_core/README.zh-CN.md) | 提供可用于 `no_std` 与 `alloc` 环境的 Tzcraft 时间转换以及带限额的 NextJson 和 RustBinary 编解码器。关闭默认 feature 后仍可使用。 |
-| `calivene` Dart 包 | 为生成的绑定提供 Dart 运行时。 |
-| `calivene_hooks` | 提供 Dart Native Assets 构建集成。 |
+| [`calivene::wire`](runtime/WIRE.zh-CN.md) | 提供可用于 `no_std` 与 `alloc` 环境的 Tzcraft 时间转换以及带限额的 NextJson 和 RustBinary 编解码器。关闭默认 feature 后仍可使用。 |
+| [`calivene` Dart 包](dart/README.zh-CN.md) | 为生成的绑定提供 Dart 运行时，并通过 `package:calivene/native_assets.dart` 提供 Native Assets 构建钩子。 |
 
 时间类型使用 `calivene::tzcraft::{Ticks, Date, CivilDateTime, Duration}`，JSON 值使用 `calivene::nextjson::Value`。更新包名和 Rust 签名后重新生成绑定。Dart 的时间戳使用 UTC，在展示时可调用 `toLocal()`。
 
@@ -80,7 +79,7 @@ cargo +1.88.0 install cbindgen --version 0.29.4 --locked
 cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
 cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
-cd frb_dart
+cd dart
 dart pub get
 dart test
 ```

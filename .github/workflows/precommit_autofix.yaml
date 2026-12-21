@@ -35,13 +35,13 @@ jobs:
           sdk: 3.14.0
           architecture: x64
 
-      - name: Run precommit autofix via frb_internal
+      - name: Run precommit autofix via calivene_dev
         id: autofix
         shell: bash
         run: |
           set -euo pipefail
 
-          ./frb_internal precommit-autofix-in-dev-container --mode slow --build-if-missing
+          ./calivene_dev precommit-autofix-in-dev-container --mode slow --build-if-missing
 
       - name: Upload patch artifact
         if: ${{ steps.autofix.outputs.has_patch == 'true' }}

@@ -115,14 +115,14 @@ calivene_vm exec -- powershell -NoProfile -Command 'dart --version'
 
 ```zsh
 calivene_vm upload &&
-  calivene_vm test-flutter-windows --package frb_example/flutter_via_create
+  calivene_vm test-flutter-windows --package examples/flutter_via_create
 ```
 
-The helper invokes `test-flutter-native` with `--device-id windows` in the guest checkout. Confirm the [integration test](../../frb_example/flutter_via_create/integration_test/simple_test.dart) passes in the Flutter output. If PowerShell cannot resolve the extensionless launcher or the test needs an interactive desktop, open PowerShell on the Windows desktop and run the batch file explicitly.
+The helper invokes `test-flutter-native` with `--device-id windows` in the guest checkout. Confirm the [integration test](../../examples/flutter_via_create/integration_test/simple_test.dart) passes in the Flutter output. If PowerShell cannot resolve the extensionless launcher or the test needs an interactive desktop, open PowerShell on the Windows desktop and run the batch file explicitly.
 
 ```powershell
 Set-Location C:\frb\worktree
-.\frb_internal.bat test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id windows'
+.\calivene_dev.bat test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id windows'
 ```
 
 Back on the Mac, use `calivene_vm stop` when finished. `calivene_vm destroy` removes the worktree VM and its local changes. Verify the target with `calivene_vm info` before choosing that operation.

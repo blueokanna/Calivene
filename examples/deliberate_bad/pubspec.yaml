@@ -1,0 +1,16 @@
+name: frb_example_deliberate_bad
+description: Calivene example
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+dependencies:
+  lints: ^6.1.0
+  calivene:
+    path: ../../dart
+  calivene_internal:
+    path: ../../tools/dev
+dev_dependencies:
+  test: ^1.34.0
+  build_runner: ^2.17.2
+  ffigen: ^23.0.0

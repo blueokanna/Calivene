@@ -13,6 +13,8 @@ cargo install calivene --locked --no-default-features --features codegen --bin c
 
 ## 2. Create new projects / Add to existing projects
 
+The default CargoKit backend requires Dart 3.11 or later on the build host.
+
 <Tabs>
 
 <TabItem value="Create new">
@@ -38,7 +40,7 @@ calivene_codegen integrate
 
 <TabItem value="Native assets">
 
-Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. Use a Flutter/Dart SDK that supports build hooks and code assets.
+Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. The `calivene` Dart package requires Dart 3.10.0 or later. Use a Flutter/Dart SDK that supports build hooks and code assets and meets the generated project’s SDK constraint.
 
 ```shell
 calivene_codegen create my_app --integration-backend native-assets

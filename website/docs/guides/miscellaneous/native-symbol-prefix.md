@@ -25,7 +25,7 @@ exports, the native linker can omit them. In that case, `RustLib.init()` can fai
 with `Failed to lookup symbol 'package_a_frb_get_rust_content_hash'`.
 
 Keep the exports reachable from the final binary and visible to Dart. For
-example, the [`native_symbol_prefix` fixture](https://github.com/blueokanna/Calivene/blob/main/frb_example/native_symbol_prefix/rust/src/lib.rs)
+example, the [`native_symbol_prefix` fixture](https://github.com/blueokanna/Calivene/blob/main/examples/native_symbol_prefix/rust/src/lib.rs)
 provides a `link_bridge()` function that passes references to its four exports
 through `std::hint::black_box`. Call such a function from Rust code that is
 retained in the final binary. Alternatively, use your linker's retention options,

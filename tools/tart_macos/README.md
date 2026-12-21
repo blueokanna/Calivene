@@ -112,10 +112,10 @@ tart clone "${base:-frb-tart-base}" frb-tart-worktree-1 &&
   tart run frb-tart-worktree-1
 ```
 
-Create a separate Calivene checkout in the worktree VM. Packer does not transfer source files. From that checkout's root, run a [macOS integration test](../../frb_example/flutter_via_create/integration_test/simple_test.dart) or use the [simulator lookup script](../find_ios_simulator_udid.py) to select an installed device for iOS.
+Create a separate Calivene checkout in the worktree VM. Packer does not transfer source files. From that checkout's root, run a [macOS integration test](../../examples/flutter_via_create/integration_test/simple_test.dart) or use the [simulator lookup script](../find_ios_simulator_udid.py) to select an installed device for iOS.
 
 ```bash
-bash ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id macos'
+bash ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id macos'
 ```
 
 For iOS, substitute an available simulator label and check the selected runtime before testing.
@@ -123,7 +123,7 @@ For iOS, substitute an available simulator label and check the selected runtime 
 ```bash
 udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 16 Pro Simulator (18.1)') &&
   xcrun simctl bootstatus "$udid" -b &&
-  bash ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args "--device-id $udid"
+  bash ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args "--device-id $udid"
 ```
 
 Use the [manual test plan](../manual_tests/frb-local-tart-apple-dev-env.md) for expected results and evidence. Its separate VM management helper is outside this checkout. The commands here use Tart directly.

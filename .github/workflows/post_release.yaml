@@ -69,4 +69,4 @@ jobs:
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./frb_internal post-release-mimic-quickstart --codegen-install-mode ${{ matrix.codegen_install_mode }} --release-channel ${{ matrix.release_channel }} --integration-backend ${{ matrix.integration_backend }}
+      - run: ./calivene_dev post-release-mimic-quickstart --codegen-install-mode ${{ matrix.codegen_install_mode }} --release-channel ${{ matrix.release_channel }} --integration-backend ${{ matrix.integration_backend }}

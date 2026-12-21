@@ -112,10 +112,10 @@ tart clone "${base:-frb-tart-base}" frb-tart-worktree-1 &&
   tart run frb-tart-worktree-1
 ```
 
-请在工作树对应的虚拟机中单独检出 Calivene。Packer 不会传输源码。在虚拟机内的仓库根目录运行 [macOS 集成测试](../../frb_example/flutter_via_create/integration_test/simple_test.dart)，或使用[模拟器查询脚本](../find_ios_simulator_udid.py)选择已安装的设备进行 iOS 测试。
+请在工作树对应的虚拟机中单独检出 Calivene。Packer 不会传输源码。在虚拟机内的仓库根目录运行 [macOS 集成测试](../../examples/flutter_via_create/integration_test/simple_test.dart)，或使用[模拟器查询脚本](../find_ios_simulator_udid.py)选择已安装的设备进行 iOS 测试。
 
 ```bash
-bash ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id macos'
+bash ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id macos'
 ```
 
 iOS 测试请换成可用的模拟器标签，并在测试前确认所选的运行时版本。
@@ -123,7 +123,7 @@ iOS 测试请换成可用的模拟器标签，并在测试前确认所选的运�
 ```bash
 udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 16 Pro Simulator (18.1)') &&
   xcrun simctl bootstatus "$udid" -b &&
-  bash ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args "--device-id $udid"
+  bash ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args "--device-id $udid"
 ```
 
 预期结果和需要记录的信息见[手动测试方案](../manual_tests/frb-local-tart-apple-dev-env.md)。该方案提到的虚拟机管理脚本未随仓库提供，本文直接使用 Tart。

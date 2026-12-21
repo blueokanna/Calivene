@@ -11,53 +11,53 @@ categories = ["development-tools::ffi"]
 readme = "README.md"
 include = [
     "/build.rs", "/LICENSE", "/README.md", "/README.zh-CN.md",
-    "/frb_rust/src/", "/frb_rust/tests/",
-    "/frb_codegen/src/", "/frb_codegen/tests/", "/frb_codegen/build.rs",
-    "/frb_codegen/LICENSE-MIT", "/frb_codegen/assets/",
+    "/runtime/src/", "/runtime/tests/",
+    "/codegen/src/", "/codegen/tests/", "/codegen/build.rs",
+    "/codegen/LICENSE-MIT", "/codegen/assets/",
     "!**/.dart_tool/", "!**/.cxx/", "!**/.gradle/", "!**/build/", "!**/target/",
 ]
 
 [lib]
-path = "frb_rust/src/lib.rs"
+path = "runtime/src/lib.rs"
 
 [[bin]]
 name = "calivene_codegen"
-path = "frb_codegen/src/main.rs"
+path = "codegen/src/main.rs"
 required-features = ["codegen"]
 
 [[test]]
 name = "cargokit_submodule_guard"
-path = "frb_codegen/tests/cargokit_submodule_guard.rs"
+path = "codegen/tests/cargokit_submodule_guard.rs"
 required-features = ["codegen"]
 
 [[test]]
 name = "frb_logging_test"
-path = "frb_rust/tests/frb_logging_test.rs"
+path = "runtime/tests/frb_logging_test.rs"
 required-features = ["runtime"]
 
 [[test]]
 name = "native_symbol_prefix_test"
-path = "frb_rust/tests/native_symbol_prefix_test.rs"
+path = "runtime/tests/native_symbol_prefix_test.rs"
 required-features = ["runtime"]
 
 [workspace]
 exclude = [
-    "frb_example/dart_minimal/rust",
-    "frb_example/native_symbol_prefix/rust",
-    "frb_example/deliberate_bad/rust",
-    "frb_example/flutter_via_create/rust",
-    "frb_example/flutter_via_integrate/rust",
-    "frb_example/flutter_package/rust",
-    "frb_example/flutter_via_create_native_assets/rust",
-    "frb_example/flutter_via_integrate_native_assets/rust",
-    "frb_example/flutter_package_native_assets/rust",
-    "frb_example/dart_build_rs/rust",
-    "frb_example/gallery/rust",
-    "frb_example/pure_dart/rust",
-    "frb_example/pure_dart_pde/rust",
-    "frb_example/integrate_third_party/rust",
-    "frb_example/rust_ui_counter",
-    "frb_example/rust_ui_todo_list",
+    "examples/dart_minimal/rust",
+    "examples/native_symbol_prefix/rust",
+    "examples/deliberate_bad/rust",
+    "examples/flutter_via_create/rust",
+    "examples/flutter_via_integrate/rust",
+    "examples/flutter_package/rust",
+    "examples/flutter_via_create_native_assets/rust",
+    "examples/flutter_via_integrate_native_assets/rust",
+    "examples/flutter_package_native_assets/rust",
+    "examples/dart_build_rs/rust",
+    "examples/gallery/rust",
+    "examples/pure_dart/rust",
+    "examples/pure_dart_pde/rust",
+    "examples/integrate_third_party/rust",
+    "examples/rust_ui_counter",
+    "examples/rust_ui_todo_list",
 ]
 resolver = "3"
 

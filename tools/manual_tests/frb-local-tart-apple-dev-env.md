@@ -48,16 +48,16 @@ tart --version
 Confirm the VM can see the mounted worktree and prepare the VM-local copy used for heavy Apple builds.
 
 ```bash
-.claude/skills/frb-dev-env/frb_dev_env.py tart exec -- bash -lc 'pwd && git status --short && ./frb_internal --help'
+.claude/skills/frb-dev-env/frb_dev_env.py tart exec -- bash -lc 'pwd && git status --short && ./calivene_dev --help'
 .claude/skills/frb-dev-env/frb_dev_env.py tart upload
 .claude/skills/frb-dev-env/frb_dev_env.py tart exec -- bash -lc 'set -euo pipefail; flutter config --no-version-check; git -C /Users/admin/flutter remote set-url origin file:///Users/admin/flutter; git -C /Users/admin/flutter remote -v'
 ```
 
-The Flutter remote override is VM-local and prevents `flutter doctor -v`, which is invoked by `./frb_internal test-flutter-native`, from blocking on remote upstream checks when the local validation host has restricted network access. Record the resulting `origin file:///Users/admin/flutter` evidence in the execution result.
+The Flutter remote override is VM-local and prevents `flutter doctor -v`, which is invoked by `./calivene_dev test-flutter-native`, from blocking on remote upstream checks when the local validation host has restricted network access. Record the resulting `origin file:///Users/admin/flutter` evidence in the execution result.
 
 ## Test Data
 
-- Input files, API examples, account fixtures, or generated assets: checked-in package `frb_example/flutter_via_create`.
+- Input files, API examples, account fixtures, or generated assets: checked-in package `examples/flutter_via_create`.
 - Reset procedure before each run: return to a clean checkout or record intentional local changes in the execution record. Reuse the VM-local uploaded copy unless the run intentionally deletes it.
 
 ## Steps
@@ -80,7 +80,7 @@ The Flutter remote override is VM-local and prevents `flutter doctor -v`, which 
 2. Run the macOS Flutter native integration test from the VM-local copy.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id macos'
+   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id macos'
    ```
 
 3. List available iOS simulators and choose one bootable UDID. Record the chosen simulator name, runtime, and UDID in the execution result.
@@ -99,14 +99,14 @@ The Flutter remote override is VM-local and prevents `flutter doctor -v`, which 
 5. Run the iOS Flutter native integration test from the VM-local copy.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id <UDID>'
+   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id <UDID>'
    ```
 
 6. Smoke-test Apple release build commands from the VM-local copy.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./frb_internal build-flutter --target macos
-   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./frb_internal build-flutter --target ios
+   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./calivene_dev build-flutter --target macos
+   .claude/skills/frb-dev-env/frb_dev_env.py tart exec --sync-code -- ./calivene_dev build-flutter --target ios
    ```
 
 7. Confirm the host checkout did not gain unexpected generated or cache files.
@@ -120,10 +120,10 @@ The Flutter remote override is VM-local and prevents `flutter doctor -v`, which 
 The Tart Apple environment coverage test passes when every command exits successfully, the macOS and iOS native test commands complete against the requested devices, and the Apple build smoke commands copy release artifacts into `target/build_flutter_output` inside the VM-local uploaded copy.
 
 ```text
-./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id macos'
-./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id <UDID>'
-./frb_internal build-flutter --target macos
-./frb_internal build-flutter --target ios
+./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id macos'
+./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id <UDID>'
+./calivene_dev build-flutter --target macos
+./calivene_dev build-flutter --target ios
 ```
 
 ## Failure Criteria

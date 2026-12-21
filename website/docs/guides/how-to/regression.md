@@ -5,7 +5,7 @@ so things are usually stable.
 
 However, if you want to be 100% sure that your own use case will work forever,
 feel free to make a PR to add some tests for your scenario
-(mainly located in `frb_example/pure_dart/`).
+(mainly located in `examples/pure_dart/`).
 
 This is in similar spirit as [rfw](https://pub.dev/packages/rfw),
 a package published by Flutter itself,

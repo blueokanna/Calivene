@@ -1,6 +1,6 @@
 {
   pkgs ? import <nixpkgs> { },
-  bundlePath ? ../../frb_example/flutter_via_create/build/linux/x64/debug/bundle,
+  bundlePath ? ../../examples/flutter_via_create/build/linux/x64/debug/bundle,
 }:
 
 let

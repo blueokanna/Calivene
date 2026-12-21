@@ -7,7 +7,7 @@ Verify that `--skip-tool-install` stops `calivene_codegen` from running `cargo i
 ## Source
 
 - Context: upstream issue #3468 (opt out of automatic tool installation), upstream PR #3476
-- Related docs or skills: `website/docs/quickstart.md`, `frb_codegen/src/library/commands/cargo_expand/real.rs`, `frb_dart/lib/src/cli/build_web/executor.dart`
+- Related docs or skills: `website/docs/quickstart.md`, `codegen/src/library/commands/cargo_expand/real.rs`, `dart/lib/src/cli/build_web/executor.dart`
 
 ## When To Run
 
@@ -35,14 +35,14 @@ Run this after changing tool detection or auto-install logic for `cargo-expand`,
 ```bash
 git submodule update --init --recursive
 cargo build --locked --no-default-features --features codegen --bin calivene_codegen
-(cd frb_example/dart_minimal && dart pub get)
+(cd examples/dart_minimal && dart pub get)
 ```
 
 Run all commands from the repository root.
 
 ## Test Data
 
-- Input files, API examples, account fixtures, or generated assets: `frb_example/dart_minimal`, unchanged.
+- Input files, API examples, account fixtures, or generated assets: `examples/dart_minimal`, unchanged.
 - Reset procedure before each run: run Cleanup, then confirm `git status --short` prints nothing.
 
 ## Steps
@@ -67,7 +67,7 @@ Run all commands from the repository root.
 2. Run `generate` with the flag.
 
    ```bash
-   (cd frb_example/dart_minimal && cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate --skip-tool-install); echo "exit=$?"
+   (cd examples/dart_minimal && cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- generate --skip-tool-install); echo "exit=$?"
    ```
 
 3. Confirm that `generate` did not install `cargo-expand`.
@@ -80,7 +80,7 @@ Run all commands from the repository root.
 4. Run `build-web` with the flag.
 
    ```bash
-   (cd frb_example/dart_minimal && cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- build-web --skip-tool-install); echo "exit=$?"
+   (cd examples/dart_minimal && cargo run --manifest-path ../../Cargo.toml --locked --no-default-features --features codegen --bin calivene_codegen -- build-web --skip-tool-install); echo "exit=$?"
    ```
 
 5. Confirm that `build-web` did not install `wasm-pack`.
@@ -130,8 +130,8 @@ The test fails if any of the following happens:
 ## Troubleshooting
 
 - If step 1 prints a tool path instead of `all tools hidden`, the tool exists in more than one `PATH` directory. Rerun step 1 until `all tools hidden` is printed; each rerun appends the next location to `paths.txt`.
-- If step 2 fails with `Could not find Cargo.toml` or similar, check that the command runs inside `frb_example/dart_minimal`.
-- If step 4 fails because `dart run` cannot find `calivene`, rerun `(cd frb_example/dart_minimal && dart pub get)`.
+- If step 2 fails with `Could not find Cargo.toml` or similar, check that the command runs inside `examples/dart_minimal`.
+- If step 4 fails because `dart run` cannot find `calivene`, rerun `(cd examples/dart_minimal && dart pub get)`.
 - If steps fail to compile on macOS with linker errors such as `unknown architecture`, the Xcode and Command Line Tools SDK versions may not match; record the error and mark the run as blocked.
 
 ## Cleanup

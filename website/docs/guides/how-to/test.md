@@ -16,7 +16,7 @@ It is designed such that all generated functions must eventually call methods in
 Or, think of it like a "central dispatcher".
 Therefore, as long as you mocked this class, everything related to the Rust side is under your mock.
 
-Please refer to [this file](https://github.com/blueokanna/Calivene/blob/main/frb_example/pure_dart/test/mockability_test.dart)
+Please refer to [this file](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/test/mockability_test.dart)
 for an example (and it is tested on the CI).
 The code may look like:
 
@@ -48,7 +48,7 @@ For example, [the Rust book](https://doc.rust-lang.org/book/ch11-00-testing.html
 ## Testing Dart code and Rust code
 
 Similarly, just use standard Flutter/Dart testing techniques.
-If you want examples, have a look at various packages in `frb_example`.
+If you want examples, have a look at various packages in `examples`.
 Our CI runs the tests on every commit.
 
 By default, the Rust compilation and Rust library loading should be done

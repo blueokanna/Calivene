@@ -44,4 +44,4 @@ or when you hot-restart the Dart side.
 ## Remarks
 
 The test is
-in https://github.com/blueokanna/Calivene/blob/main/frb_example/pure_dart/rust/src/api/custom_handler.rs.
+in https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/rust/src/api/custom_handler.rs.

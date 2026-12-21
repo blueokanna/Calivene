@@ -29,10 +29,10 @@ mkdir .cargokit-guard-check || exit 1
 test_dir="$PWD/.cargokit-guard-check"
 git clone --quiet --shared . "$test_dir/checkout"
 cp build.rs "$test_dir/checkout/build.rs"
-cp frb_codegen/build.rs "$test_dir/checkout/frb_codegen/build.rs"
+cp codegen/build.rs "$test_dir/checkout/codegen/build.rs"
 cd "$test_dir/checkout" || exit 1
-app_cargokit=frb_codegen/assets/integration_template/cargokit/app/rust_builder/cargokit
-plugin_cargokit=frb_codegen/assets/integration_template/cargokit/plugin/cargokit
+app_cargokit=codegen/assets/integration_template/cargokit/app/rust_builder/cargokit
+plugin_cargokit=codegen/assets/integration_template/cargokit/plugin/cargokit
 mv "$app_cargokit" "$test_dir/app-cargokit"
 mv "$plugin_cargokit" "$test_dir/plugin-cargokit"
 ```
@@ -63,7 +63,7 @@ Before the first build, confirm that neither template path contains `run_build_t
 
 ## Expected Result
 
-- The first check exits nonzero with `Cargokit git submodules are missing or empty`, lists `frb_codegen/assets/integration_template/cargokit/app/rust_builder/cargokit` and `frb_codegen/assets/integration_template/cargokit/plugin/cargokit`, and prints `git submodule update --init --recursive` in the diagnostic.
+- The first check exits nonzero with `Cargokit git submodules are missing or empty`, lists `codegen/assets/integration_template/cargokit/app/rust_builder/cargokit` and `codegen/assets/integration_template/cargokit/plugin/cargokit`, and prints `git submodule update --init --recursive` in the diagnostic.
 - The second check exits zero after both vendored trees are restored.
 
 ## Failure Criteria

@@ -53,7 +53,7 @@ Prepare the SDK packages and AVD using `.claude/skills/frb-android-emulator-prep
 
 ## Test Data
 
-- Input files, API examples, account fixtures, or generated assets: checked-in package `frb_example/flutter_via_create`.
+- Input files, API examples, account fixtures, or generated assets: checked-in package `examples/flutter_via_create`.
 - Reset procedure before each run: return to a clean checkout or record intentional local changes in the execution record. Use a single Android target when possible.
 
 ## Steps
@@ -86,7 +86,7 @@ Prepare the SDK packages and AVD using `.claude/skills/frb-android-emulator-prep
 
    ```bash
    .claude/skills/frb-dev-env/frb_dev_env.py docker exec --android-emulator-adb -- \
-     bash -lc './frb_internal test-flutter-native --package frb_example--flutter_via_create --flutter-test-args "--device-id host.docker.internal:5555"'
+     bash -lc './calivene_dev test-flutter-native --package examples--flutter_via_create --flutter-test-args "--device-id host.docker.internal:5555"'
    ```
 5. Confirm the host checkout did not gain unexpected generated or cache files.
 
@@ -101,7 +101,7 @@ The Android host runtime coverage test passes when host ADB sees the emulator, D
 ```text
 adb devices -l
 .claude/skills/frb-dev-env/frb_dev_env.py docker exec --android-emulator-adb -- adb devices -l
-./frb_internal test-flutter-native --package frb_example--flutter_via_create --flutter-test-args "--device-id host.docker.internal:5555"
+./calivene_dev test-flutter-native --package examples--flutter_via_create --flutter-test-args "--device-id host.docker.internal:5555"
 ```
 
 ## Failure Criteria

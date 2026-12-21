@@ -2,37 +2,32 @@ version: 2
 enable-beta-ecosystems: true
 updates:
 - package-ecosystem: cargo
-  directory: "/frb_codegen"
+  directory: "/"
   schedule:
     interval: daily
   open-pull-requests-limit: 0
 - package-ecosystem: cargo
-  directory: "/frb_rust"
+  directory: "/examples/pure_dart/rust"
   schedule:
     interval: daily
   open-pull-requests-limit: 0
 - package-ecosystem: cargo
-  directory: "/frb_example/pure_dart/rust"
-  schedule:
-    interval: daily
-  open-pull-requests-limit: 0
-- package-ecosystem: cargo
-  directory: "/frb_example/with_flutter/rust"
+  directory: "/examples/flutter_via_create/rust"
   schedule:
     interval: daily
   open-pull-requests-limit: 0
 - package-ecosystem: "pub"
-  directory: "/frb_dart"
+  directory: "/dart"
   schedule:
     interval: "daily"
   open-pull-requests-limit: 0
 - package-ecosystem: "pub"
-  directory: "/frb_example/pure_dart/dart"
+  directory: "/examples/pure_dart"
   schedule:
     interval: "daily"
   open-pull-requests-limit: 0
 - package-ecosystem: "pub"
-  directory: "/frb_example/with_flutter"
+  directory: "/examples/flutter_via_create"
   schedule:
     interval: "daily"
   open-pull-requests-limit: 0

@@ -48,7 +48,7 @@ docker version
 Confirm the container can run commands at the host-like worktree path.
 
 ```bash
-.claude/skills/frb-dev-env/frb_dev_env.py docker exec -- bash -lc 'pwd && ./frb_internal --help'
+.claude/skills/frb-dev-env/frb_dev_env.py docker exec -- bash -lc 'pwd && ./calivene_dev --help'
 ```
 
 Verify the Docker image already contains the pinned nightly Rust toolchain components needed by the Flutter web coverage step.
@@ -66,7 +66,7 @@ rustup component list --toolchain "${nightly_toolchain}" --installed | grep llvm
 
 ## Test Data
 
-- Input files, API examples, account fixtures, or generated assets: checked-in packages `frb_rust`, `frb_dart`, `frb_example/pure_dart`, and `frb_example/flutter_via_create`.
+- Input files, API examples, account fixtures, or generated assets: the root `calivene` Rust crate and the checked-in Dart projects `dart`, `examples/pure_dart`, and `examples/flutter_via_create`.
 - Reset procedure before each run: return to a clean checkout or record intentional local changes in the execution record.
 
 ## Steps
@@ -93,25 +93,25 @@ rustup component list --toolchain "${nightly_toolchain}" --installed | grep llvm
 1. Run a focused Rust package test in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal test-rust-package --package frb_rust
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev test-rust-package --package .
    ```
 
 1. Run a focused Dart native test in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal test-dart-native --package frb_dart
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev test-dart-native --package dart
    ```
 
 1. Run a focused Dart web JavaScript test in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal test-dart-web --package frb_example/pure_dart
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev test-dart-web --package examples/pure_dart
    ```
 
 1. Run the Dart web dart2wasm browser test command in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal test-dart-web --package frb_dart --wasm
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev test-dart-web --package dart --wasm
    ```
 
 1. Start the headless WebDriver service used by Flutter web drive commands.
@@ -134,25 +134,25 @@ rustup component list --toolchain "${nightly_toolchain}" --installed | grep llvm
 1. Run the Flutter web JavaScript coverage command in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal test-flutter-web --package frb_example/flutter_via_create --coverage
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev test-flutter-web --package examples/flutter_via_create --coverage
    ```
 
 1. Run the Flutter web dart2wasm coverage command in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal test-flutter-web --package frb_example/flutter_via_create --coverage --wasm
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev test-flutter-web --package examples/flutter_via_create --coverage --wasm
    ```
 
 1. Run a focused Linux Flutter native integration test in Docker through a headless display.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- xvfb-run -a ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id linux'
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- xvfb-run -a ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id linux'
    ```
 
 1. Smoke-test the Linux Flutter release build command in Docker.
 
    ```bash
-   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./frb_internal build-flutter --target linux
+   .claude/skills/frb-dev-env/frb_dev_env.py docker exec -- ./calivene_dev build-flutter --target linux
    ```
 
 1. Confirm the checkout did not gain unexpected generated or cache files.
@@ -166,14 +166,14 @@ rustup component list --toolchain "${nightly_toolchain}" --installed | grep llvm
 The Docker environment coverage test passes when every command exits successfully and the terminal log shows that the commands ran inside the per-worktree container. The web step must run through a headless browser without requiring a visible GUI session. The Linux Flutter native step must run against Flutter's `linux` device through a headless display, and the Linux build step must copy release artifacts into `target/build_flutter_output`.
 
 ```text
-./frb_internal test-rust-package --package frb_rust
-./frb_internal test-dart-native --package frb_dart
-./frb_internal test-dart-web --package frb_example/pure_dart
-./frb_internal test-dart-web --package frb_dart --wasm
-./frb_internal test-flutter-web --package frb_example/flutter_via_create --coverage
-./frb_internal test-flutter-web --package frb_example/flutter_via_create --coverage --wasm
-xvfb-run -a ./frb_internal test-flutter-native --package frb_example/flutter_via_create --flutter-test-args '--device-id linux'
-./frb_internal build-flutter --target linux
+./calivene_dev test-rust-package --package .
+./calivene_dev test-dart-native --package dart
+./calivene_dev test-dart-web --package examples/pure_dart
+./calivene_dev test-dart-web --package dart --wasm
+./calivene_dev test-flutter-web --package examples/flutter_via_create --coverage
+./calivene_dev test-flutter-web --package examples/flutter_via_create --coverage --wasm
+xvfb-run -a ./calivene_dev test-flutter-native --package examples/flutter_via_create --flutter-test-args '--device-id linux'
+./calivene_dev build-flutter --target linux
 ```
 
 ## Failure Criteria

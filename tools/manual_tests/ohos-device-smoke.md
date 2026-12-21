@@ -24,7 +24,7 @@ entrypoint. Run before claiming real-device coverage in a PR or release.
 - Repository: `blueokanna/Calivene`
 - Required checkout state: dependencies resolved and the dedicated entrypoint
   present at
-  `frb_example/flutter_via_create/ohos/ohos_device_smoke_main.dart`.
+  `examples/flutter_via_create/ohos/ohos_device_smoke_main.dart`.
 - Required credentials or account state: local debug signing capability; never
   commit the keystore, certificate, provisioning profile, or passwords.
 - Required device or simulator state: exactly one target visible through `hdc`,
@@ -35,7 +35,7 @@ entrypoint. Run before claiming real-device coverage in a PR or release.
 - OS: macOS, Linux, or Windows supported by the selected OHOS Flutter SDK.
 - Flutter: an OHOS-enabled Flutter version compatible with this checkout.
 - Dart: the version bundled with that Flutter SDK for Flutter commands; Dart
-  3.13 or newer for repository `frb_internal` commands.
+  3.13 or newer for repository `calivene_dev` commands.
 - Rust: stable with the `aarch64-unknown-linux-ohos` target installed.
 - Device or simulator: arm64 OHOS/HarmonyOS device reachable through `hdc`.
 - Browser or external service: not required.
@@ -49,12 +49,12 @@ rustup target add aarch64-unknown-linux-ohos
 ```
 
 Set `OHOS_SDK_HOME` to the installed native SDK directory. Configure a dedicated
-bundle name in `frb_example/flutter_via_create/ohos/AppScope/app.json5`, then
+bundle name in `examples/flutter_via_create/ohos/AppScope/app.json5`, then
 configure local debug signing without committing the signing material.
 
 If the OHOS Flutter fork bundles an older Dart SDK, put a Dart 3.13 or newer
 executable directory earlier on `PATH` than the OHOS Flutter SDK's `bin`
-directory for repository `frb_internal` commands.
+directory for repository `calivene_dev` commands.
 
 Use the Hvigor wrapper and Node runtime from the same DevEco Studio installation
 for the build. Put that Hvigor directory before any standalone command-line-tools
@@ -68,7 +68,7 @@ export PATH="$HVIGOR_HOME/bin:$NODE_HOME/bin:$PATH"
 
 ## Test Data
 
-- Input: the signed debug HAP built from `frb_example/flutter_via_create`.
+- Input: the signed debug HAP built from `examples/flutter_via_create`.
 - Reset: uninstall the dedicated bundle before the run if it belongs to an
   earlier test; never remove an unrelated or user-owned application.
 
@@ -77,7 +77,7 @@ export PATH="$HVIGOR_HOME/bin:$NODE_HOME/bin:$PATH"
 1. Build the dedicated smoke entrypoint.
 
    ```bash
-   cd frb_example/flutter_via_create
+   cd examples/flutter_via_create
    flutter build hap --debug \
      --target ohos/ohos_device_smoke_main.dart
    ```
@@ -94,7 +94,7 @@ export PATH="$HVIGOR_HOME/bin:$NODE_HOME/bin:$PATH"
    bundle recorded in the HAP metadata.
 
    ```bash
-   ./frb_internal ohos-device-smoke \
+   ./calivene_dev ohos-device-smoke \
      --hap /absolute/path/to/entry-default-signed.hap \
      --bundle com.example.frb_ohos_smoke \
      --ability EntryAbility

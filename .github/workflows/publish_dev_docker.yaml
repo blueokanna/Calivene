@@ -149,7 +149,7 @@ jobs:
             chromedriver --version
             rustup target list --toolchain nightly-${{ needs.metadata.outputs.rust_nightly_version }} --installed | grep wasm32-unknown-unknown
             rustup show | grep "nightly-${{ needs.metadata.outputs.rust_nightly_version }}"
-            ./frb_internal --help
+            ./calivene_dev --help
           '
 
       - name: Log in to Docker Hub

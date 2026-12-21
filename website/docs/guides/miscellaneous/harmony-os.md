@@ -44,10 +44,11 @@ Its build tool requires Dart 3.11 or later and ships with the NextJson Wasm
 module for reading project settings. Keep `build_tool/calivene_config` with
 CargoKit when copying the tooling into a project.
 Native Assets also works with forks that pass the OHOS SDK compiler to build
-hooks and package bundled code assets into a HAP. The Dart runtime package
-requires Dart 3.9.2 or later. `calivene_hooks` and `calivene_utils` require
-Dart 3.10 or later. The Native Assets example apps use Dart 3.11 or later,
-including the Dart 3.11.5 SDK bundled with Flutter `3.41.9+ohos-1.0.4`.
+hooks and package bundled code assets into a HAP. The `calivene` Dart package
+includes the runtime and the Native Assets hook and requires Dart 3.10.0 or
+later. The Native Assets example apps use Dart 3.11 or later, including the
+Dart 3.11.5 SDK bundled with Flutter `3.41.9+ohos-1.0.4`. Use Dart 3.13 or later
+for the repository’s `calivene_dev` commands.
 
 | Flutter target | HAP directory | Rust target |
 |---|---|---|
@@ -70,7 +71,7 @@ engine, the compiled app and an AArch64 Rust library with the bridge exports.
 
 ## Example applications and plugins
 
-Start in the Flutter host directory below, relative to [frb_example](https://github.com/blueokanna/Calivene/tree/main/frb_example).
+Start in the Flutter host directory below, relative to [examples](https://github.com/blueokanna/Calivene/tree/main/examples).
 Use the OHOS Flutter fork to create the app runner with `flutter create --platforms=ohos .`
 only if the host has no `ohos/` directory. The `ohos/` directory inside a
 CargoKit plugin builds a native module and does not supply the app runner.
@@ -149,7 +150,7 @@ and selected native SDK path.
 The OHOS Flutter fork may ship an older Dart SDK than the repository's internal
 development tools. Keep the OHOS Flutter executable first on `PATH` for Flutter
 builds, and put a Dart 3.13 or newer executable directory earlier on `PATH`
-than the fork's `bin` directory when running `frb_internal` commands.
+than the fork's `bin` directory when running `calivene_dev` commands.
 
 When DevEco Studio is installed on macOS, use its bundled Hvigor wrapper and
 Node runtime for Hvigor and `ohpm`. Put the matching Hvigor directory before a
@@ -308,7 +309,7 @@ Build the quickstart with the dedicated smoke entrypoint, then sign the HAP
 through your normal secure signing workflow:
 
 ```shell
-cd frb_example/flutter_via_create
+cd examples/flutter_via_create
 flutter build hap --debug \
   --target ohos/ohos_device_smoke_main.dart
 ```
@@ -317,7 +318,7 @@ Connect exactly one development device, confirm it is visible, and run:
 
 ```shell
 hdc list targets
-./frb_internal ohos-device-smoke \
+./calivene_dev ohos-device-smoke \
   --hap /absolute/path/to/entry-default-signed.hap \
   --bundle com.example.flutter_via_create \
   --ability EntryAbility
@@ -326,7 +327,7 @@ hdc list targets
 When more than one device is connected, select one explicitly:
 
 ```shell
-./frb_internal ohos-device-smoke \
+./calivene_dev ohos-device-smoke \
   --hap /absolute/path/to/entry-default-signed.hap \
   --bundle com.example.flutter_via_create \
   --device-id DEVICE_UDID
@@ -352,8 +353,8 @@ Rust library. To build another supported target, set
 `FRB_OHOS_TARGET_PLATFORM` before running the repository build command:
 
 ```shell
-FRB_OHOS_TARGET_PLATFORM=ohos-x64 ./frb_internal build-flutter \
-  --package frb_example/flutter_via_create \
+FRB_OHOS_TARGET_PLATFORM=ohos-x64 ./calivene_dev build-flutter \
+  --package examples/flutter_via_create \
   --target ohos
 ```
 
@@ -364,8 +365,8 @@ checks against a different Flutter mode, set `FRB_OHOS_BUILD_MODE` to `debug`,
 `profile`, or `release`:
 
 ```shell
-FRB_OHOS_BUILD_MODE=profile ./frb_internal build-flutter \
-  --package frb_example/flutter_via_create \
+FRB_OHOS_BUILD_MODE=profile ./calivene_dev build-flutter \
+  --package examples/flutter_via_create \
   --target ohos
 ```
 

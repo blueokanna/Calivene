@@ -25,11 +25,11 @@ There are two phases:
 1. **Code generation**:
 When user runs `calivene_codegen generate`,
 inputs are parsed and Rust/Dart code are automatically generated.
-   * Corresponding components: `frb_codegen`
+   * Corresponding components: `codegen`
 2. **Running**:
 When user runs the app,
 the generated code works together with runtime code.
-   * Corresponding components: `frb_dart`, `frb_rust`
+   * Corresponding components: `dart`, `runtime`
 
 ## Directory structure
 
@@ -40,17 +40,16 @@ There is no need to read it word by word, since it serves as a reference to find
 :::
 
 - The root `Cargo.toml` defines the production `calivene` package. It enables `runtime` by default. The `codegen` feature exposes `calivene::codegen` and builds the `calivene_codegen` binary.
-- `frb_codegen` holds generator source and integration templates.
-- `frb_example` contains examples and test projects with independent manifests.
+- `codegen` holds generator source and integration templates.
+- `examples` contains examples and test projects with independent manifests.
     - `pure_dart`: A pure-Dart example + contains most tests.
     - `dart_minimal`: Minimalist pure-Dart example. Suitable as a playground.
     - `flutter_via_create` / `flutter_via_integrate` / `flutter_package`: Checked-in examples generated via `calivene_codegen create/integrate` with the default integration backend.
     - `flutter_via_create_native_assets` / `flutter_via_integrate_native_assets` / `flutter_package_native_assets`: Checked-in examples generated via `calivene_codegen create/integrate` with the native-assets integration backend.
     - `deliberate_bad`: Deliberately buggy code to check sanitizers catch them.
-- `frb_dart` (`calivene` Dart package): Support library for Dart - to be imported by users.
-- `frb_rust` holds the Rust library source, including the bridge runtime and portable wire APIs.
-- `frb_utils`: Utilities that may be published later.
-- `tools/frb_internal`: Internal utilities for development of this library.
+- `dart` contains the published `calivene` Dart package, including the runtime and the Native Assets build hook.
+- `runtime` holds the Rust library source, including the bridge runtime and portable wire APIs.
+- `tools/dev` contains `calivene_internal`, the unpublished package for repository build, test, and release tooling. Run its CLI from the repository root with `./calivene_dev` or `calivene_dev.bat`.
 - `website`: The documentation.
 - `.github`: GitHub-related.
     - `workflows/ci.yaml`: Definition of CI workflows.
@@ -59,7 +58,7 @@ There is no need to read it word by word, since it serves as a reference to find
 
 :::tip
 
-There seems to be a lot of files in `frb_codegen`,
+There seems to be a lot of files in `codegen`,
 but that is because I choose to modularize and keep each file focused and minimal.
 
 :::
@@ -83,7 +82,7 @@ IR -- Generator --> rust_dart[Rust and Dart output]
 The **generator** part is naturally splitted into:
 
 * `api_dart`: Generate direct user-facing files,
-like [this one](https://github.com/blueokanna/Calivene/blob/main/frb_example/flutter_via_create/lib/src/rust/api/simple.dart).
+like [this one](https://github.com/blueokanna/Calivene/blob/main/examples/flutter_via_create/lib/src/rust/api/simple.dart).
 It is very thin, and forwards all function calls to the wire.
 * `wire/rust`, `wire/dart`, `wire/c`: Generate the actual work to communicate between Rust and Dart,
 i.e. `frb_generated*.dart` and `frb_generated*.rs`.
@@ -92,7 +91,7 @@ i.e. `frb_generated*.dart` and `frb_generated*.rs`.
 
 :::info Hint
 
-The `frb_example/dart_minimal` sample is useful when you want to look at the generated code,
+The `examples/dart_minimal` sample is useful when you want to look at the generated code,
 since it only has one function so the generated code is very short.
 
 :::

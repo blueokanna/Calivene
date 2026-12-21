@@ -11,7 +11,7 @@ Makefile
 coverage/
 lcov.info
 temp.txt
-frb_example/my_app
+examples/my_app
 
 # FVM Version Cache
 .fvm/

@@ -19,5 +19,4 @@ cargo:
 to fulfill the need of using nightly Rust.
 
 If the project was generated with `--integration-backend native-assets`,
-Rust compilation is driven by the generated Dart build hook and `calivene_hooks`.
-In that case, configure Rust through `rust-toolchain.toml`, Cargo features, and the options exposed by the hook package.
+The generated Dart build hook imports `package:calivene/native_assets.dart`. Configure Rust through `rust-toolchain.toml`, Cargo features, and the options exposed by `CaliveneNativeAssetsBuilder`.

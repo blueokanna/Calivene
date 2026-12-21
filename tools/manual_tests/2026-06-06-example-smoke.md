@@ -59,7 +59,7 @@ Run preparation commands from the repository root of the checkout being tested.
 3. Confirm the internal FRB development entrypoint starts.
 
    ```bash
-   ./frb_internal --help
+   ./calivene_dev --help
    ```
 
 ## Expected Result
@@ -68,7 +68,7 @@ The smoke test passes when:
 
 - `git status --short` prints no output, or only intentional local changes recorded by the executor.
 - `git submodule status --recursive` prints initialized submodule entries and no entry starts with `-`.
-- `./frb_internal --help` exits successfully and prints usage or command help text.
+- `./calivene_dev --help` exits successfully and prints usage or command help text.
 
 ## Failure Criteria
 
@@ -76,8 +76,8 @@ The test fails if any of the following happens:
 
 - The checkout has unexpected local changes.
 - Any submodule entry is uninitialized.
-- `./frb_internal --help` exits non-zero.
-- `./frb_internal --help` does not print recognizable usage or command help text.
+- `./calivene_dev --help` exits non-zero.
+- `./calivene_dev --help` does not print recognizable usage or command help text.
 
 ## Results To Capture
 
@@ -88,7 +88,7 @@ The test fails if any of the following happens:
 ## Troubleshooting
 
 - If submodules are uninitialized, rerun `git submodule update --init --recursive` and record the output.
-- If `./frb_internal --help` fails because toolchains are missing, record the missing command or error text and the local setup state.
+- If `./calivene_dev --help` fails because toolchains are missing, record the missing command or error text and the local setup state.
 - If the checkout is intentionally dirty, record the exact `git status --short` output and why it is expected.
 
 ## Cleanup

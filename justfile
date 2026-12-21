@@ -1,7 +1,7 @@
 default:
-    @echo 'Please use ./frb_internal (or ./frb_internal.bat) instead.'
+    @echo 'Please use ./calivene_dev (or ./calivene_dev.bat) instead.'
 
-# Please put most scripts in `frb_internal`.
+# Please put most scripts in `calivene_dev`.
 # here are only some ad-hoc scripts, seldomly executed ones,
 # or lightweight scripts that is much easier to implement with justfile
 

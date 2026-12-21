@@ -10,4 +10,4 @@ You can also call the generator from your project's `build.rs` so Cargo runs it 
 calivene = { version = "1", default-features = false, features = ["codegen"] }
 ```
 
-Use `calivene::codegen` from the build script. To configure generator logging, import `calivene::utils::logs::configure_opinionated_logging`. [Build script example](https://github.com/blueokanna/Calivene/blob/main/frb_example/dart_build_rs/rust/build.rs)
+Use `calivene::codegen` from the build script. To configure generator logging, import `calivene::utils::logs::configure_opinionated_logging`. [Build script example](https://github.com/blueokanna/Calivene/blob/main/examples/dart_build_rs/rust/build.rs)

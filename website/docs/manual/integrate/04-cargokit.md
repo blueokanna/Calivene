@@ -3,7 +3,7 @@
 calivene uses Cargokit for seamless integration of cargo build
 with flutter applications and packages.
 
-Cargokit remains the default `calivene_codegen create/integrate` backend for compatibility with existing projects and older Flutter/Dart SDKs.
+CargoKit is the default backend for `calivene_codegen create` and `calivene_codegen integrate`. Its build tool requires Dart 3.11 or later on the build host.
 The [Native Assets](native-assets) backend is available through `--integration-backend native-assets`.
 
 ## Cargokit Details

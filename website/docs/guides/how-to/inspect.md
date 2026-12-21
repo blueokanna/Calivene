@@ -21,4 +21,4 @@ await RustLib.init(handler: YourCustomHandler());
 ```
 
 For a working example (and is tested continuously in CI), please refer to
-[this file](https://github.com/blueokanna/Calivene/blob/main/frb_example/pure_dart/test/custom_handler_test.dart).
+[this file](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/test/custom_handler_test.dart).

@@ -43,7 +43,7 @@ import FrbExampleGallery from "@site/src/components/FrbExampleGallery";
 
 <FrbExampleGallery />
 
-All source code can be found in `frb_example/gallery.`
+All source code can be found in `examples/gallery.`
 Remember to ignore all `ignore_me` folders, which contain code unrelated to the purpose of the demos.
 
 <small>

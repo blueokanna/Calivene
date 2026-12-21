@@ -1,5 +1,7 @@
 # Rust Opaque
 
+The listings record the original `RustOpaque` design and its fixture paths. Current coverage lives in the [Rust opaque tests](https://github.com/blueokanna/Calivene/blob/main/examples/pure_dart/test/api/rust_opaque_test.dart).
+
 ## Design
 
 We try our best to achieve the following:

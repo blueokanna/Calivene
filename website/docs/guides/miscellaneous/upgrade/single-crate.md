@@ -1,6 +1,6 @@
 # Migrate to the single Rust crate
 
-Calivene's production Rust package is `calivene`, defined by the repository's root `Cargo.toml`. The `frb_rust` and `frb_codegen` directories hold source and assets. Sample applications and test fixtures retain their own manifests.
+Calivene's production Rust package is `calivene`, defined by the repository's root `Cargo.toml`. The `runtime` and `codegen` directories hold source and assets. Sample applications and test fixtures retain their own manifests.
 
 ## Update Cargo dependencies
 
@@ -33,6 +33,12 @@ To install from a local checkout, run this command from the repository root.
 ```sh
 cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
 ```
+
+## Update Dart dependencies
+
+The `calivene` Dart package includes the runtime and the Native Assets build hook. It requires Dart 3.10.0 or later. If your project depends on `calivene_hooks`, remove that dependency and import `package:calivene/native_assets.dart` from `hook/build.dart`. In local checkouts, point Dart path dependencies for `calivene` to `dart/`. CargoKit builds require Dart 3.11 or later on the build host.
+
+Regenerate the bindings with the matching `calivene_codegen` executable. Keep the generated `frb_generated.*` filenames and symbols, including asset paths that refer to them.
 
 ## Migrate annotations
 

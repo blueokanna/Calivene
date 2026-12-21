@@ -1,27 +1,11 @@
 # Pure Dart
 
-This page discusses scenarios when you want to use Rust with Dart (without Flutter).
-It is totally supported to use Dart without Flutter,
-because calivene does not require anything specific to Flutter.
+The `calivene` runtime supports Dart without Flutter and requires Dart 3.10.0 or later. To try a working bridge, clone the repository and run the [minimal example](https://github.com/blueokanna/Calivene/tree/main/examples/dart_minimal). The checkout example requires Dart 3.13 or later for its development tooling.
 
-As a quickstart,
-one way is to clone calivene, and start with
-[this minimal example](https://github.com/blueokanna/Calivene/tree/main/frb_example/dart_minimal),
-and modify according to your needs.
-More specifically, to run the demo, you can run
-
-```shell
-dart --enable-experiment=native-assets run lib/main.dart
+```sh
+cd examples/dart_minimal
+dart pub get
+dart run lib/main.dart
 ```
 
-in the folder `frb_example/dart_minimal`.
-The `--enable-experiment=native-assets` is temporarily needed, but is to be removed when Dart release later versions.
-
-By the way,
-[this example](https://github.com/blueokanna/Calivene/tree/main/frb_example/pure_dart)
-is also pure-Dart (without Flutter),
-and contains a lot of tests of this library.
-
-This example currently uses some glue of internal frb_utils to build Rust code.
-However, this is just temporary before [the official toolchain](https://github.com/dart-lang/native/issues/883) is released.
-Therefore, those temporary glue are not made as a publishable package.
+The [pure Dart test suite](https://github.com/blueokanna/Calivene/tree/main/examples/pure_dart) also runs without Flutter. These examples use the unpublished `calivene_internal` helpers from `tools/dev`. For a project that uses Dart build hooks, the published `calivene` package exposes `CaliveneNativeAssetsBuilder` through `package:calivene/native_assets.dart`. [Native Assets setup](../../manual/integrate/03-native-assets.md)

@@ -2,15 +2,13 @@ name: calivene_workspace
 repository: https://github.com/blueokanna/Calivene
 
 packages:
-  - frb_dart
-  - frb_hooks
-  - frb_example/*
-  - frb_example/*/example
-  - frb_example/*/rust_builder
-  - frb_example/*/ui
-  - frb_example/*/ui/rust_builder
-  - frb_utils
-  - tools/frb_internal
+  - dart
+  - examples/*
+  - examples/*/example
+  - examples/*/rust_builder
+  - examples/*/ui
+  - examples/*/ui/rust_builder
+  - tools/dev
 
 ide:
   intellij:

@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       ci_filter:
-        description: 'CI filter, e.g. test_dart_web[package=frb_dart], or full'
+        description: 'CI filter, e.g. test_dart_web[package=dart], or full'
         required: true
         default: full
         type: string
@@ -62,7 +62,7 @@ jobs:
         env:
           CI_FILTER: ${{ inputs.ci_filter || 'full' }}
         run: |-
-          ./frb_internal plan-ci \
+          ./calivene_dev plan-ci \
             --filter "$CI_FILTER" \
             --automatic-ci-disabled=${{ github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'ci-manual-dispatch') }} \
             --github-output "$GITHUB_OUTPUT"
@@ -190,7 +190,7 @@ jobs:
         run: cargo install mdbook-mermaid --version 0.17.1 --locked
 
       # execute
-      - run: ./frb_internal generate-website
+      - run: ./calivene_dev generate-website
       - name: Include benchmark results
         if: needs.bench_upload.outputs.artifact_id != ''
         uses: actions/download-artifact@v5
@@ -254,7 +254,7 @@ jobs:
           rustup target add wasm32-unknown-unknown
 
       # execute
-      - run: ./frb_internal lint-rust
+      - run: ./calivene_dev lint-rust
         env:
           RUSTUP_TOOLCHAIN: ${{ env.FRB_MAIN_RUST_VERSION }}
 
@@ -275,7 +275,7 @@ jobs:
           version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
 
       # execute
-      - run: ./frb_internal lint-dart
+      - run: ./calivene_dev lint-dart
 
   lint_rust_feature_flag:
     needs: plan_ci
@@ -304,7 +304,7 @@ jobs:
 
       # execute
       - run: cargo check --locked --no-default-features --target thumbv6m-none-eabi
-      - run: ./frb_internal lint-rust-feature-flag
+      - run: ./calivene_dev lint-rust-feature-flag
 
   # ----------------------------------- codegen -----------------------------------
 
@@ -336,7 +336,7 @@ jobs:
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./frb_internal generate-run-frb-codegen-command-generate --set-exit-if-changed --package ${{ matrix.package }} --coverage
+      - run: ./calivene_dev generate-run-frb-codegen-command-generate --set-exit-if-changed --package ${{ matrix.package }} --coverage
 
       # report
       - uses: actions/upload-artifact@v4
@@ -365,7 +365,7 @@ jobs:
           version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
 
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./frb_internal generate-run-frb-codegen-command-generate-from-scratch
+      - run: ./calivene_dev generate-run-frb-codegen-command-generate-from-scratch
 
   generate_run_frb_codegen_command_integrate:
     needs: plan_ci
@@ -426,7 +426,7 @@ jobs:
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./frb_internal generate-run-frb-codegen-command-integrate --set-exit-if-changed --package ${{ matrix.package }} --coverage ${{ matrix.platforms == 'ohos' && '--include-ohos' || '' }}
+      - run: ./calivene_dev generate-run-frb-codegen-command-integrate --set-exit-if-changed --package ${{ matrix.package }} --coverage ${{ matrix.platforms == 'ohos' && '--include-ohos' || '' }}
 
       # report
       - uses: actions/upload-artifact@v4
@@ -457,7 +457,7 @@ jobs:
           version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
 
       # execute
-      - run: ./frb_internal generate-apple-scaffold
+      - run: ./calivene_dev generate-apple-scaffold
 
   generate_internal:
     needs: plan_ci
@@ -485,7 +485,7 @@ jobs:
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./frb_internal generate-internal --set-exit-if-changed --coverage
+      - run: ./calivene_dev generate-internal --set-exit-if-changed --coverage
 
       # report
       - uses: actions/upload-artifact@v4
@@ -520,12 +520,12 @@ jobs:
           architecture: x64
 
       # execute
-      - run: ./frb_internal bench-dart-native
+      - run: ./calivene_dev bench-dart-native
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ github.job }}--${{ matrix.image }}--benchmark
-          path: frb_example/pure_dart/build/simple_benchmark/benchmark_result.json
+          path: examples/pure_dart/build/simple_benchmark/benchmark_result.json
 
   bench_upload:
     name: 'Bench :: Upload'
@@ -559,7 +559,7 @@ jobs:
           sdk: ${{ env.FRB_MAIN_DART_VERSION }}
           architecture: x64
 
-      - run: ./frb_internal bench-merge
+      - run: ./calivene_dev bench-merge
         if: steps.results.outputs.available == 'true'
 
       - name: Upload merged benchmarks
@@ -635,13 +635,13 @@ jobs:
         run: rustup toolchain install ${{ env.FRB_RUSTFMT_NIGHTLY_VERSION }} --profile minimal --component rustfmt
       - if: matrix.info.prepare_ohos_package != null
         name: Generate OHOS scaffold for integration scenario
-        run: ./frb_internal generate-run-frb-codegen-command-integrate --package ${{ matrix.info.prepare_ohos_package }} --include-ohos
+        run: ./calivene_dev generate-run-frb-codegen-command-integrate --package ${{ matrix.info.prepare_ohos_package }} --include-ohos
       - if: ${{ !startsWith(matrix.info.target, 'android-') }}
-        run: ./frb_internal build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
+        run: ./calivene_dev build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
       - if: startsWith(matrix.info.target, 'android-')
         name: Build Flutter for Android
         shell: bash
-        run: bash .github/scripts/retry-android-build.sh ./frb_internal build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
+        run: bash .github/scripts/retry-android-build.sh ./calivene_dev build-flutter --package ${{ matrix.info.package }} --target ${{ matrix.info.target }}
 
       # report
       - uses: actions/upload-artifact@v4
@@ -672,7 +672,7 @@ jobs:
           architecture: x64
 
       # execute
-      - run: ./frb_internal test-build-runner-preservation
+      - run: ./calivene_dev test-build-runner-preservation
 
   test_mimic_quickstart:
     needs: plan_ci
@@ -703,7 +703,7 @@ jobs:
         uses: pyvista/setup-headless-display-action@v4
 
       # execute
-      - run: ./frb_internal test-mimic-quickstart --integration-backend ${{ matrix.integration_backend }}
+      - run: ./calivene_dev test-mimic-quickstart --integration-backend ${{ matrix.integration_backend }}
 
   # TODO re-enable after next release (since need old_version != new_version)
   # test_upgrade:
@@ -739,7 +739,7 @@ jobs:
   #     - uses: taiki-e/install-action@cargo-llvm-cov
 
   #     # execute
-  #     - run: ./frb_internal test-upgrade
+  #     - run: ./calivene_dev test-upgrade
 
   #     # report
   #     - uses: actions/upload-artifact@v4
@@ -778,7 +778,7 @@ jobs:
 
       # execute
       - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./frb_internal test-rust --coverage
+      - run: ./calivene_dev test-rust --coverage
 
       # report
       - uses: actions/upload-artifact@v4
@@ -812,18 +812,18 @@ jobs:
       - run: cargo install cargo-llvm-cov --version 0.6.24 --locked
 
       - name: Shorten Windows build-script paths
-        if: runner.os == 'Windows' && matrix.package == 'frb_example--dart_build_rs'
+        if: runner.os == 'Windows' && matrix.package == 'examples--dart_build_rs'
         shell: pwsh
         run: |
           $buildDir = (Join-Path $env:RUNNER_TEMP 'frb-cargo/{workspace-path-hash}').Replace('\', '/')
           "NIX_FRB_SIMPLE_BUILD_CARGO_EXTRA_ARGS=--config build.build-dir='$buildDir'" >> $env:GITHUB_ENV
 
       - name: Allow Chrome sandbox user namespaces
-        if: runner.os == 'Linux' && matrix.package == 'frb_utils'
+        if: runner.os == 'Linux' && matrix.package == 'tools--dev'
         run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
 
       # execute
-      - run: ./frb_internal test-dart-native --package ${{ matrix.package }} --coverage
+      - run: ./calivene_dev test-dart-native --package ${{ matrix.package }} --coverage
 
       # report
       - uses: actions/upload-artifact@v4
@@ -909,7 +909,7 @@ jobs:
         with:
           toolchain: ${{ env.FRB_MAIN_RUST_VERSION }}
       - name: Install threaded WebAssembly toolchain
-        if: matrix.package != 'frb_dart'
+        if: matrix.package != 'dart'
         run: rustup toolchain install "$FRB_WASM_NIGHTLY_VERSION" --profile minimal --component rust-src --target wasm32-unknown-unknown
       - name: Cache dependencies
         id: test-cache
@@ -921,11 +921,11 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             target
-            frb_example--pure_dart/rust/target/
-            frb_example--pure_dart/.local-chromium
+            examples/pure_dart/rust/target/
+            examples/pure_dart/.local-chromium
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
       - name: Install web crates
-        if: matrix.package != 'frb_dart'
+        if: matrix.package != 'dart'
         env:
           FRB_WEB_PACKAGE: ${{ matrix.package }}
         run: |
@@ -953,17 +953,17 @@ jobs:
             args+=(--wasm)
           fi
           log="$RUNNER_TEMP/dart-browser-tests.log"
-          if ./frb_internal test-dart-web "${args[@]}" 2>&1 | tee "$log"; then
+          if ./calivene_dev test-dart-web "${args[@]}" 2>&1 | tee "$log"; then
             exit 0
           else
             status=$?
           fi
-          if [[ $PACKAGE != frb_example--pure_dart && $PACKAGE != frb_example--pure_dart_pde ]] ||
+          if [[ $PACKAGE != examples--pure_dart && $PACKAGE != examples--pure_dart_pde ]] ||
              ! grep -Fq 'TimeoutException after' "$log"; then
             exit "$status"
           fi
           echo 'The browser suite timed out. Retrying the full suite once.'
-          ./frb_internal test-dart-web "${args[@]}"
+          ./calivene_dev test-dart-web "${args[@]}"
 
   test_dart_valgrind:
     needs: plan_ci
@@ -990,7 +990,7 @@ jobs:
       - run: sudo apt-get update
 
       # execute
-      - run: ./frb_internal test-dart-valgrind --package ${{ matrix.package }}
+      - run: ./calivene_dev test-dart-valgrind --package ${{ matrix.package }}
         env:
           CARGO_PROFILE_RELEASE_DEBUG: '1'
           CARGO_PROFILE_RELEASE_STRIP: none
@@ -1026,7 +1026,7 @@ jobs:
           /usr/bin/llvm-symbolizer-21 --version
 
       # execute
-      - run: ./frb_internal test-dart-sanitizer --package ${{ matrix.package }} --sanitizer ${{ matrix.sanitizer }}
+      - run: ./calivene_dev test-dart-sanitizer --package ${{ matrix.package }} --sanitizer ${{ matrix.sanitizer }}
         env:
           ASAN_SYMBOLIZER_PATH: /usr/bin/llvm-symbolizer-21
           LSAN_SYMBOLIZER_PATH: /usr/bin/llvm-symbolizer-21
@@ -1089,7 +1089,7 @@ jobs:
           # emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           arch: x86_64
           profile: ${{ matrix.device }}
-          script: bash .github/scripts/retry-android-build.sh ./frb_internal test-flutter-native --flutter-test-args '--device-id emulator-5554' --package ${{ matrix.package }}
+          script: bash .github/scripts/retry-android-build.sh ./calivene_dev test-flutter-native --flutter-test-args '--device-id emulator-5554' --package ${{ matrix.package }}
 
   # ref https://medium.com/flutter-community/run-flutter-driver-tests-on-github-actions-13c639c7e4ab
   test_flutter_native_ios:
@@ -1118,7 +1118,7 @@ jobs:
           version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
 
       # execute
-      - run: ./frb_internal test-flutter-native --package ${{ matrix.package }}
+      - run: ./calivene_dev test-flutter-native --package ${{ matrix.package }}
 
   test_flutter_native_desktop:
     needs: plan_ci
@@ -1149,7 +1149,7 @@ jobs:
           version: ${{ env.FRB_MAIN_FLUTTER_VERSION }}
 
       # execute
-      - run: ./frb_internal test-flutter-native --flutter-test-args '--device-id ${{ matrix.info.platform }}' --package ${{ matrix.info.package }}
+      - run: ./calivene_dev test-flutter-native --flutter-test-args '--device-id ${{ matrix.info.platform }}' --package ${{ matrix.info.package }}
 
   test_flutter_web:
     needs: plan_ci
@@ -1201,7 +1201,7 @@ jobs:
           lsof -i :4444
 
       # execute
-      - run: ./frb_internal test-flutter-web --package ${{ matrix.package }} --coverage ${{ matrix.wasm && '--wasm' || '' }}
+      - run: ./calivene_dev test-flutter-web --package ${{ matrix.package }} --coverage ${{ matrix.wasm && '--wasm' || '' }}
         env:
           CALIVENE_WASM_TOOLCHAIN: ${{ env.FRB_WASM_NIGHTLY_VERSION }}
 
@@ -1307,7 +1307,7 @@ jobs:
           api-level: ${{ matrix.info.api-level }}
           arch: x86_64
           profile: ${{ matrix.info.device }}
-          script: bash .github/scripts/retry-android-build.sh ./frb_internal test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target android --device-id emulator-5554
+          script: bash .github/scripts/retry-android-build.sh ./calivene_dev test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target android --device-id emulator-5554
       - if: ${{ matrix.info.platform == 'nixos' }}
         shell: bash
         run: |-
@@ -1330,7 +1330,7 @@ jobs:
             --out-link "${{ matrix.info.package_path }}/target/nixos_quickstart_smoke"
       - if: ${{ matrix.info.target != 'android' && matrix.info.platform != 'nixos' }}
         shell: bash
-        run: ./frb_internal test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target ${{ matrix.info.target }} --device-id "${QUICKSTART_SMOKE_DEVICE_ID:-${{ matrix.info.device }}}"
+        run: ./calivene_dev test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target ${{ matrix.info.target }} --device-id "${QUICKSTART_SMOKE_DEVICE_ID:-${{ matrix.info.device }}}"
 
       # report
       - uses: actions/upload-artifact@v4
@@ -1379,9 +1379,9 @@ jobs:
       - run: tree downloaded-artifacts
       - name: Preaggregate Rust coverage
         run: |-
-          cd tools/frb_internal
+          cd tools/dev
           dart pub get
-          dart run bin/calivene_internal.dart codecov-preaggregate \
+          dart run calivene_internal:calivene_dev codecov-preaggregate \
             --input-dir ../../downloaded-artifacts \
             --output ../../downloaded-artifacts/preaggregated/rust/codecov.json
           find ../../downloaded-artifacts -name codecov.json ! -path '../../downloaded-artifacts/preaggregated/rust/codecov.json' -delete
