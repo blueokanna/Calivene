@@ -22,6 +22,8 @@ pub fn flutter_create(
         "flutter".to_owned(),
         "create".to_owned(),
         name.to_owned(),
+        // Integration resolves packages after adding the Calivene dependencies.
+        "--no-pub".to_owned(),
     ]);
     if let Some(o) = org {
         full_args.extend(["--org".to_owned(), o.to_owned()]);

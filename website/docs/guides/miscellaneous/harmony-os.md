@@ -192,33 +192,31 @@ Flutter releases by default. Without `--skip-fvm-install`, FVM may try to fetch
 an official Flutter SDK, which can get stuck or leave the OHOS project unable to
 run.
 
-After the HarmonyOS toolchain is ready, create the project with OHOS enabled:
+After the HarmonyOS toolchain is ready, run the source-checkout command from `Calivene/examples/` to create a project with OHOS enabled. [Install the generator](../../quickstart.md#1-install)
 
 ```shell
-calivene_codegen create my_app --platforms ohos --skip-fvm-install
+calivene_codegen create my_app --local --platforms ohos --skip-fvm-install
 ```
 
 If you also want the usual Flutter mobile platforms, include them explicitly:
 
 ```shell
-calivene_codegen create my_app --platforms android,ios,ohos --skip-fvm-install
+calivene_codegen create my_app --local --platforms android,ios,ohos --skip-fvm-install
 ```
 
-Use the same flag when integrating calivene into an existing OHOS
-project:
+For an existing OHOS project directly under `Calivene/examples/`, run the integration command from its root.
 
 ```shell
-calivene_codegen integrate --platforms ohos --skip-fvm-install
+calivene_codegen integrate --local --platforms ohos --skip-fvm-install
 ```
 
 ### Native Assets applications
 
-To use Native Assets, choose one of the following commands. Use `create` for a
-new app or run `integrate` from an existing app with an `ohos` directory.
+To use Native Assets, run `create` from `Calivene/examples/`, or run `integrate` from an app directly under that directory that already has an `ohos` directory.
 
 ```shell
-calivene_codegen create my_app --platforms ohos --integration-backend native-assets --skip-fvm-install
-calivene_codegen integrate --platforms ohos --integration-backend native-assets --skip-fvm-install
+calivene_codegen create my_app --local --platforms ohos --integration-backend native-assets --skip-fvm-install
+calivene_codegen integrate --local --platforms ohos --integration-backend native-assets --skip-fvm-install
 ```
 
 For a checked-in Native Assets app without an `ohos` directory, run

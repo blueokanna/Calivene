@@ -11,16 +11,16 @@ Install the generator as shown in the [quickstart](../../quickstart.md). The `ca
 
 ## Usage
 
-Generate a project with:
+From `Calivene/examples/`, generate a project using the local checkout.
 
 ```bash
-calivene_codegen create my_app --integration-backend native-assets
+calivene_codegen create my_app --local --skip-fvm-install --integration-backend native-assets
 ```
 
-Or integrate into an existing project with:
+For an existing project directly under `Calivene/examples/`, integrate from the project root.
 
 ```bash
-calivene_codegen integrate --integration-backend native-assets
+calivene_codegen integrate --local --skip-fvm-install --integration-backend native-assets
 ```
 
 The generated `hook/build.dart` imports `package:calivene/native_assets.dart` and uses `CaliveneNativeAssetsBuilder` from the `calivene` Dart package. The builder compiles the Rust crate with Cargo and registers the result as a Dart/Flutter code asset. On platforms supported by [`native_toolchain_rust`](https://pub.dev/packages/native_toolchain_rust), it delegates compilation to that toolchain.

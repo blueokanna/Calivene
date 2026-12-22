@@ -9,6 +9,45 @@
 
 Calivene 为 Dart 和 Flutter 应用使用的 Rust 库生成 Dart 绑定。生成的 API 支持同步调用、异步调用、流以及 Dart 与 Rust 之间的类型转换。原生构建使用 FFI，浏览器构建以多线程 WebAssembly 模块加载 Rust 代码。
 
+## 快速入门
+
+安装 Git、Rust 1.88 或更高版本，以及自带 Dart 3.11 或更高版本的 Flutter。配置一个 Flutter 原生目标，并用 `flutter doctor` 和 `flutter devices` 检查环境。Rust crate 和 Dart 包都叫 `calivene`，创建项目、生成绑定的命令行工具叫 `calivene_codegen`。
+
+从源码安装命令行工具，再创建使用 CargoKit 的 Flutter 应用。
+
+```sh
+git clone https://github.com/blueokanna/Calivene.git
+cd Calivene
+rustup component add rustfmt
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
+calivene_codegen --version
+
+cd examples
+calivene_codegen create my_app --local --skip-fvm-install
+cd my_app
+flutter run
+```
+
+`--local` 让应用依赖当前检出的 Rust 和 Dart 源码。按此方式创建的应用应直接放在 `Calivene/examples/` 下。`--skip-fvm-install` 跳过通过 FVM 安装 SDK 的步骤。Flutter 提示选择设备时，选择一个原生目标。在 Windows 上也可以运行 `flutter run -d windows`。应用会调用 Rust 并显示 `Hello, Tom!`。
+
+在 Windows 上，可从应用根目录运行 `flutter test integration_test/simple_test.dart -d windows`，验证生成的应用。
+
+<details>
+<summary>修改 Rust 问候语并重新构建</summary>
+
+先停止应用。在 `rust/src/api/simple.rs` 中，把 `Hello, {name}!` 改成 `Hi, {name}!`，然后在应用根目录执行以下命令。
+
+```sh
+calivene_codegen generate --skip-fvm-install
+flutter run
+```
+
+应用会显示 `Hi, Tom!`。重新测试时，同步修改 `integration_test/simple_test.dart` 中的预期问候语。在 `lib/main.dart` 中调用 Rust 前，先执行 `RustLib.init()`。新增或修改公开 Rust API 后，在包含 `calivene.yaml` 的目录重新运行 `generate`，更新两侧绑定。代码生成使用 `cargo-expand`，缺少时可以自动安装。启用 `full_dep: true` 的项目还需要 `cbindgen` 和支持 `ffigen` 的 Clang。
+
+</details>
+
+为 `create` 添加 `--integration-backend native-assets` 可选择 Native Assets。对于直接放在 `Calivene/examples/` 下的现有 Flutter 应用，可在应用根目录运行 `calivene_codegen integrate --local --skip-fvm-install`。[快速入门指南](website/docs/quickstart.md)
+
 ## 项目组成
 
 | 包 | 职责 | 最低 SDK 要求 |
@@ -20,31 +59,11 @@ Calivene 为 Dart 和 Flutter 应用使用的 Rust 库生成 Dart 绑定。生�
 
 从旧版桥接符号和文件名迁移时，需要重新生成 Rust 和 Dart 两侧绑定，更新导入和输出路径，并随 Dart 应用重新构建原生库和 WebAssembly 模块。[迁移指南](website/docs/guides/miscellaneous/upgrade/single-crate.md)
 
-## 从源码安装
-
-在仓库根目录构建命令行工具并检查版本。
-
-```sh
-cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
-calivene_codegen --version
-```
-
-生成绑定需要安装 `cargo-expand` 和 `rustfmt`。启用 `full_dep: true` 的项目还需要 `cbindgen` 命令以及 Dart 的 `ffigen` 可用的 Clang 环境。修改 Rust API 后，在 Flutter 或 Dart 项目根目录运行 `calivene_codegen generate`，读取 `calivene.yaml` 并更新 Rust 与 Dart 绑定。[快速入门](website/docs/quickstart.md)
-
 ## 原生集成
 
 - **Dart VM** 通过生成的绑定加载 Rust 原生库。最小示例使用 Dart 构建钩子编译原生库，测试通过同一套绑定调用 Rust。[最小 Dart 示例](examples/dart_minimal/README.zh-CN.md)
 - **Flutter 与 CargoKit** 通过平台构建脚本编译并打包 Rust 库。CargoKit 是默认后端，要求构建机使用 Dart 3.11 或更高版本。随附的 NextJson WebAssembly 模块读取构建配置并选择预编译库。从 Rust 源码构建需要 Cargo 和目标平台工具链。[CargoKit 指南](website/docs/manual/integrate/04-cargokit.md)
 - **Flutter 与 Native Assets** 通过 `hook/build.dart` 调用 Cargo 编译 Rust crate，并将原生库注册为代码资产。Flutter SDK 须支持构建钩子和代码资产，并满足应用的 SDK 约束。在 Rust crate 的 `rust-toolchain.toml` 中固定工具链版本。[Native Assets 指南](website/docs/manual/integrate/03-native-assets.md)
-
-安装 Flutter 后，从 `examples/` 目录创建示例应用，`--local` 会让应用依赖当前检出的源码。为 `create` 添加 `--integration-backend native-assets` 可选择 Native Assets。对于现有 Flutter 应用，在应用根目录运行 `calivene_codegen integrate`，并按需传入同一后端选项。
-
-```sh
-cd examples
-calivene_codegen create my_app --local --skip-fvm-install
-cd my_app
-flutter run
-```
 
 ### HarmonyOS / OpenHarmony
 

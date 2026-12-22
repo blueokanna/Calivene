@@ -16,6 +16,45 @@ hide_title: true
 
 Calivene generates Dart bindings for Rust libraries used by Dart and Flutter applications. Generated APIs support synchronous calls, asynchronous calls, streams, and typed values across the Dart–Rust boundary. Native builds use FFI. Browser builds load Rust as threaded WebAssembly.
 
+## Quickstart
+
+Install Git, Rust 1.88 or later, and Flutter with Dart 3.11 or later. Set up a native Flutter target and check it with `flutter doctor` and `flutter devices`. The Rust crate and Dart package are both named `calivene`. The CLI that creates projects and generates bindings is `calivene_codegen`.
+
+Install the CLI from source and create a Flutter app with CargoKit.
+
+```sh
+git clone https://github.com/blueokanna/Calivene.git
+cd Calivene
+rustup component add rustfmt
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
+calivene_codegen --version
+
+cd examples
+calivene_codegen create my_app --local --skip-fvm-install
+cd my_app
+flutter run
+```
+
+`--local` points the app at the Rust and Dart packages in the checkout. For this layout, create the app directly under `Calivene/examples/`. `--skip-fvm-install` skips SDK installation through FVM. Select a native target when Flutter prompts, or specify one with `flutter run -d windows` on Windows. The app calls Rust and displays `Hello, Tom!`.
+
+To check the generated app on Windows, run `flutter test integration_test/simple_test.dart -d windows` from the app root.
+
+<details>
+<summary>Change the Rust greeting and rebuild</summary>
+
+Stop the app. In `rust/src/api/simple.rs`, change `Hello, {name}!` to `Hi, {name}!`. From the app root, regenerate the bindings and run the app again.
+
+```sh
+calivene_codegen generate --skip-fvm-install
+flutter run
+```
+
+The app now displays `Hi, Tom!`. Update the expected greeting in `integration_test/simple_test.dart` if you rerun the test. Keep `RustLib.init()` before Rust calls in `lib/main.dart`. When you add or change a public Rust API, rerun `generate` from the directory containing `calivene.yaml` to update both sides of the bridge. Code generation uses `cargo-expand` and can install it when missing. Projects with `full_dep: true` also need `cbindgen` and Clang for `ffigen`.
+
+</details>
+
+Add `--integration-backend native-assets` to `create` to use Native Assets. To add Calivene to an existing Flutter app directly under `Calivene/examples/`, run `calivene_codegen integrate --local --skip-fvm-install` from that app’s root. [Quickstart guide](./quickstart.md)
+
 ## Packages
 
 | Package | Role | Minimum SDK |
@@ -27,31 +66,11 @@ Use the generator and both runtimes from the same Calivene release. The [example
 
 Projects using the previous bridge symbol and file names must regenerate both bindings, update their imports and output paths, and rebuild the native and WebAssembly libraries with the Dart application. [Migration guide](./guides/miscellaneous/upgrade/single-crate.md)
 
-## Install from source
-
-From the repository root, build the CLI and check its version.
-
-```sh
-cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
-calivene_codegen --version
-```
-
-Install `cargo-expand` and `rustfmt` to generate bindings. Projects with `full_dep: true` also need the `cbindgen` executable and Clang available to Dart's `ffigen`. From the Flutter or Dart project root, run `calivene_codegen generate` to read `calivene.yaml` and update the Rust and Dart bindings after changing the Rust API. [Quickstart](./quickstart.md)
-
 ## Native integration
 
 - **Dart VM** uses the generated bindings to load a native Rust library. The minimal example builds the library with a Dart build hook, and its test calls Rust through the same bindings. [Minimal Dart example](https://github.com/blueokanna/Calivene/blob/main/examples/dart_minimal/README.md)
 - **Flutter with CargoKit** uses platform build scripts to compile and bundle the Rust library. CargoKit is the default backend and needs Dart 3.11 or later on the build host. Its bundled NextJson WebAssembly module reads build configuration and selects precompiled libraries. Builds from Rust source require Cargo and the target platform toolchain. [CargoKit guide](./manual/integrate/04-cargokit.md)
 - **Flutter with Native Assets** uses `hook/build.dart` to compile the Rust crate with Cargo and register the library as a code asset. Use a Flutter SDK with build-hook and code-asset support that meets the app's SDK constraint, and pin the Rust toolchain in the crate's `rust-toolchain.toml`. [Native Assets guide](./manual/integrate/03-native-assets.md)
-
-With Flutter installed, create a sample app from `examples/` so `--local` uses this checkout. Add `--integration-backend native-assets` to `create` to select Native Assets. For an existing Flutter app, use `calivene_codegen integrate` from its root and pass the same backend option if needed.
-
-```sh
-cd examples
-calivene_codegen create my_app --local --skip-fvm-install
-cd my_app
-flutter run
-```
 
 ### HarmonyOS / OpenHarmony
 

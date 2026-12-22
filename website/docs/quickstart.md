@@ -5,35 +5,42 @@ import TabItem from '@theme/TabItem';
 
 ## 1. Install
 
-Install [Flutter](https://docs.flutter.dev/get-started/install) and [Rust](https://www.rust-lang.org/tools/install). Then install the generator from the `calivene` Rust crate.
+Install Git, Rust 1.88 or later, and Flutter with Dart 3.11 or later for the default CargoKit backend. Use `flutter doctor` and `flutter devices` to check that a native target is ready. [Install Flutter](https://docs.flutter.dev/get-started/install) · [Install Rust](https://www.rust-lang.org/tools/install)
+
+Clone Calivene and install its `calivene_codegen` executable from the `calivene` Rust crate.
 
 ```sh
-cargo install calivene --locked --no-default-features --features codegen --bin calivene_codegen
+git clone https://github.com/blueokanna/Calivene.git
+cd Calivene
+rustup component add rustfmt
+cargo install --path . --locked --no-default-features --features codegen --bin calivene_codegen
+calivene_codegen --version
 ```
 
 ## 2. Create new projects / Add to existing projects
 
-The default CargoKit backend requires Dart 3.11 or later on the build host.
+The source-checkout commands use `--local` to resolve both Calivene dependencies from this checkout. Keep the app or package directly under `Calivene/examples/`. `--skip-fvm-install` skips SDK installation through FVM.
 
 <Tabs>
 
 <TabItem value="Create new">
 
-Suppose your app is to be named `my_app`, then execute this. <small>(Use `--help` to see more options, e.g. package
-name)</small>
+From the checkout root, create a Flutter app and enter its directory.
 
 ```shell
-calivene_codegen create my_app
+cd examples
+calivene_codegen create my_app --local --skip-fvm-install
+cd my_app
 ```
 
 </TabItem>
 
 <TabItem value="Add to existing">
 
-Execute the following in the root folder of your Flutter project:
+From the root of an existing Flutter app directly under `Calivene/examples/`, run the integration command.
 
 ```shell
-calivene_codegen integrate
+calivene_codegen integrate --local --skip-fvm-install
 ```
 
 </TabItem>
@@ -43,13 +50,15 @@ calivene_codegen integrate
 Use the Native Assets backend when you want Dart/Flutter build hooks to build and bundle the Rust library. The `calivene` Dart package requires Dart 3.10.0 or later. Use a Flutter/Dart SDK that supports build hooks and code assets and meets the generated project’s SDK constraint.
 
 ```shell
-calivene_codegen create my_app --integration-backend native-assets
+cd examples
+calivene_codegen create my_app --local --skip-fvm-install --integration-backend native-assets
+cd my_app
 ```
 
-Or, in the root folder of an existing Flutter project:
+For an existing Flutter app directly under `Calivene/examples/`, use the integration command from that app’s root.
 
 ```shell
-calivene_codegen integrate --integration-backend native-assets
+calivene_codegen integrate --local --skip-fvm-install --integration-backend native-assets
 ```
 
 </TabItem>
@@ -62,10 +71,12 @@ Please refer to [this page](guides/miscellaneous/pure-dart).
 
 <TabItem value="Flutter Package">
 
-Execute the following command to create a shareable Flutter package that can be used across multiple Flutter applictions:
+From the checkout root, create a Flutter plugin backed by the same Calivene checkout.
 
 ```shell
-calivene_codegen create my_package --template plugin
+cd examples
+calivene_codegen create my_package --local --skip-fvm-install --template plugin
+cd my_package/example
 ```
 
 </TabItem>
@@ -93,9 +104,7 @@ For more details, please see [this page](guides/miscellaneous/directory).
 
 <TabItem value="Default">
 
-Use your favorite method to run the app ([Flutter official doc](https://docs.flutter.dev/get-started/test-drive)),
-as if it is just a *normal* Flutter project.
-For example:
+Run the app from its root and select a native device if Flutter prompts. On Windows you can use `flutter run -d windows` directly. [Run a Flutter app](https://docs.flutter.dev/get-started/test-drive)
 
 ```shell
 flutter run
@@ -105,13 +114,11 @@ flutter run
 
 <TabItem value="Web">
 
-P.S. The `build-web` command: Because Flutter Web does not have a build hook yet
-([corresponding issue](https://github.com/flutter/flutter/issues/138992)).
+Build the Rust WebAssembly module before launching the Flutter app in Chrome. See the WebAssembly toolchain setup before running the first command. [WebAssembly toolchain](./index.md#threaded-webassembly)
 
 ```shell
-calivene_codegen build-web
-# ... or any other standard Flutter ways
-flutter run --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
+calivene_codegen build-web --skip-fvm-install
+flutter run -d chrome --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
 ```
 
 For Dart WebAssembly, add `--wasm` to `flutter run` or `flutter build web`.
@@ -120,37 +127,21 @@ For Dart WebAssembly, add `--wasm` to `flutter run` or `flutter build web`.
 
 </Tabs>
 
-Then, you will see a greeting from Rust, displayed in Flutter (Dart).
+The app calls Rust and displays `Hello, Tom!`. For a generated app on Windows, run `flutter test integration_test/simple_test.dart -d windows` from the app root to check the greeting.
 
 ## 4. Modify it
 
-Suppose we add a *super*-simple Rust function in `rust/src/api/simple.rs`
-(see [next chapter](guides) for all features):
-
-```rust
-pub fn hello(a: String) -> String { a.repeat(2) }
-```
-
-With all glue code automatically generated, we can call it in Dart (`lib/main.dart`):
-
-```dart
-var result = await hello(a: "Hi");
-```
-
-<details>
-<summary>Explain the Dart code</summary>
-
-* The `await` is for asynchronous code, a very frequently used feature in Dart.
-* To display the result on the screen, a bit of standard Flutter knowledge may be needed.
-  See the existing code for an example how a String can be shown.
-
-</details>
-
-We need to execute the code generator whenever the Rust code is changed,
-or use `--watch` to automatically re-generate when code changes:
+Stop the app, change `Hello, {name}!` to `Hi, {name}!` in `rust/src/api/simple.rs`, and run the generator from the app root containing `calivene.yaml`.
 
 ```shell
-calivene_codegen generate --watch
+calivene_codegen generate --skip-fvm-install
+flutter run
+```
+
+The app now displays `Hi, Tom!`. Update the expected greeting in `integration_test/simple_test.dart` if you rerun the test. The generated Dart API is imported in `lib/main.dart`, which calls `await RustLib.init()` before calling `greet`. When adding or changing a public Rust API, run `generate` to update both sides of the bridge. Add `--watch` to regenerate as you edit.
+
+```shell
+calivene_codegen generate --skip-fvm-install --watch
 ```
 
 ## What's next

@@ -11,11 +11,17 @@ as is [suggested officially](https://matejknopp.com/post/flutter_plugin_in_rust_
 The `create` and `integrate` commands accept `--integration-backend <BACKEND>`.
 The default backend is `cargokit`.
 The `native-assets` backend uses Dart/Flutter build hooks and `package:calivene/native_assets.dart` to build Rust as a bundled code asset.
+For the source checkout, run one of the following from `Calivene/examples/`.
 
 ```bash
-calivene_codegen create my_app --integration-backend cargokit
-calivene_codegen create my_app --integration-backend native-assets
-calivene_codegen integrate --integration-backend native-assets
+calivene_codegen create my_app --local --skip-fvm-install --integration-backend cargokit
+calivene_codegen create my_app --local --skip-fvm-install --integration-backend native-assets
+```
+
+For an existing Flutter app directly under `Calivene/examples/`, run the command from the app root.
+
+```bash
+calivene_codegen integrate --local --skip-fvm-install --integration-backend native-assets
 ```
 
 CargoKit requires Dart 3.11 or later on the build host. Native Assets requires Dart 3.10.0 or later and a Flutter/Dart SDK that supports build hooks and code assets. Check the SDK constraints of the generated project as well.
