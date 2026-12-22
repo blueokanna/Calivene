@@ -12,6 +12,13 @@ def mirrorMavenCentral = { repositories ->
 
 gradle.beforeSettings { settings ->
     def pluginRepositories = settings.pluginManagement.repositories
+    // Android plugin markers and implementations are published to Google Maven.
+    pluginRepositories.google {
+        name = 'ciGoogleAndroid'
+        content {
+            includeGroupByRegex('com\\.android(\\..*)?')
+        }
+    }
     // The Plugin Portal redirects Central artifacts, including plugin classpath dependencies.
     pluginRepositories.maven {
         name = 'ciMavenCentralMirror'
