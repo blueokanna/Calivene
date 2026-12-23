@@ -10,10 +10,11 @@ keywords = ["flutter", "dart", "ffi", "code-generation", "bindings"]
 categories = ["development-tools::ffi"]
 readme = "README.md"
 include = [
-    "/build.rs", "/LICENSE", "/README.md", "/README.zh-CN.md",
-    "/runtime/src/", "/runtime/tests/",
+    "/build.rs", "/LICENSE", "/README.md", "/README.zh-CN.md", "/CHANGELOG.md",
+    "/runtime/src/", "/runtime/tests/", "/runtime/LICENSE", "/runtime/WIRE*.md",
     "/codegen/src/", "/codegen/tests/", "/codegen/build.rs",
     "/codegen/LICENSE-MIT", "/codegen/assets/",
+    "/website/misc/logo.png", "/website/misc/logo_dark.png",
     "!**/.dart_tool/", "!**/.cxx/", "!**/.gradle/", "!**/build/", "!**/target/",
 ]
 

@@ -7,11 +7,11 @@
 
 [简体中文](README.zh-CN.md)
 
-Calivene generates Dart bindings for Rust libraries used by Dart and Flutter applications. Generated APIs support synchronous calls, asynchronous calls, streams, and typed values across the Dart–Rust boundary. Native builds use FFI. Browser builds load Rust as threaded WebAssembly.
+Calivene generates typed Dart bindings from Rust APIs for Dart and Flutter applications. The bridge supports synchronous calls, futures, and streams. Native applications load Rust through FFI. Browser applications run Rust in a threaded WebAssembly module.
 
 ## Quickstart
 
-Install Git, Rust 1.88 or later, and Flutter with Dart 3.11 or later. Set up a native Flutter target and check it with `flutter doctor` and `flutter devices`. The Rust crate and Dart package are both named `calivene`. The CLI that creates projects and generates bindings is `calivene_codegen`.
+The CargoKit quickstart requires Git, Rust 1.88 or later, and a Flutter SDK with Dart 3.11 or later. Use `flutter doctor` to verify the toolchain and `flutter devices` to find a native target. The `calivene` Rust crate provides the `calivene_codegen` executable.
 
 Install the CLI from source and create a Flutter app with CargoKit.
 
@@ -28,7 +28,7 @@ cd my_app
 flutter run
 ```
 
-`--local` points the app at the Rust and Dart packages in the checkout. For this layout, create the app directly under `Calivene/examples/`. `--skip-fvm-install` skips SDK installation through FVM. Select a native target when Flutter prompts, or specify one with `flutter run -d windows` on Windows. The app calls Rust and displays `Hello, Tom!`.
+Create the app directly under `Calivene/examples/` so `--local` resolves both packages from the checkout. `--skip-fvm-install` skips SDK installation through FVM. Select a native device or run `flutter run -d windows` on Windows. The application displays `Hello, Tom!`, returned by Rust.
 
 To check the generated app on Windows, run `flutter test integration_test/simple_test.dart -d windows` from the app root.
 
@@ -42,7 +42,7 @@ calivene_codegen generate --skip-fvm-install
 flutter run
 ```
 
-The app now displays `Hi, Tom!`. Update the expected greeting in `integration_test/simple_test.dart` if you rerun the test. Keep `RustLib.init()` before Rust calls in `lib/main.dart`. When you add or change a public Rust API, rerun `generate` from the directory containing `calivene.yaml` to update both sides of the bridge. Code generation uses `cargo-expand` and can install it when missing. Projects with `full_dep: true` also need `cbindgen` and Clang for `ffigen`.
+The app displays `Hi, Tom!`. Update the assertion in `integration_test/simple_test.dart` before rerunning the test. Keep `await RustLib.init()` before the first Rust call. After editing a public Rust signature, regenerate the bindings from the directory containing `calivene.yaml`. The generator can install `cargo-expand` when needed. Projects with `full_dep: true` also require `cbindgen` and Clang for `ffigen`.
 
 </details>
 
@@ -55,7 +55,7 @@ Add `--integration-backend native-assets` to `create` to use Native Assets. To a
 | [`calivene` Rust crate](Cargo.toml) | The single production Rust crate. Default features include the `runtime` feature for FFI, task execution, streams, and platform transport. Enable `codegen` for the `calivene::codegen` API and `calivene_codegen` CLI. | Rust 1.88, Edition 2024 |
 | [`calivene` Dart package](dart/README.md) | Runtime for generated Dart bindings and the Native Assets builder at `package:calivene/native_assets.dart`. | Dart 3.10 |
 
-Use the generator and both runtimes from the same Calivene release. The [examples](examples/README.md) are separate projects with local dependencies on this checkout.
+Keep the generator, Rust crate, and Dart runtime on the same Calivene release. The example projects use path dependencies to exercise the checkout directly. [Examples](examples/README.md)
 
 Projects using the previous bridge symbol and file names must regenerate both bindings, update their imports and output paths, and rebuild the native and WebAssembly libraries with the Dart application. [Migration guide](website/docs/guides/miscellaneous/upgrade/single-crate.md)
 
@@ -93,7 +93,7 @@ calivene_codegen build-web
 flutter run -d chrome --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
 ```
 
-Serve deployed builds with cross-origin isolation so workers can share WebAssembly memory. [Server headers](website/docs/manual/miscellaneous/02-web-cross-origin.md) · [Browser tests](examples/dart_minimal/README.md#browser-tests)
+Deploy the generated JavaScript and Rust WebAssembly artifacts from the same build. Configure cross-origin isolation so workers can share WebAssembly memory. Stream events and completion are delivered in sequence for each Rust sink, including when its clones send from different workers. [Server headers](website/docs/manual/miscellaneous/02-web-cross-origin.md) · [Browser tests](examples/dart_minimal/README.md#browser-tests)
 
 ## Data contracts
 
@@ -112,6 +112,12 @@ cargo install cbindgen --version 0.29.4 --locked
 cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
 cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+```
+
+To verify a crates.io release archive, package the crate and compile its included sources with Rust 1.88.
+
+```sh
+cargo +1.88.0 package --locked --all-features
 ```
 
 From the repository root, run the Dart runtime tests with a Dart SDK that meets the test dependencies' constraints.

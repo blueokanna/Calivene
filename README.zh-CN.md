@@ -7,11 +7,11 @@
 
 [English](README.md)
 
-Calivene 为 Dart 和 Flutter 应用使用的 Rust 库生成 Dart 绑定。生成的 API 支持同步调用、异步调用、流以及 Dart 与 Rust 之间的类型转换。原生构建使用 FFI，浏览器构建以多线程 WebAssembly 模块加载 Rust 代码。
+Calivene 从 Rust API 生成类型化的 Dart 绑定，供 Dart 和 Flutter 应用使用。桥接层支持同步调用、Future 和流。原生应用通过 FFI 加载 Rust 库，浏览器则以多线程 WebAssembly 运行 Rust 代码。
 
 ## 快速入门
 
-安装 Git、Rust 1.88 或更高版本，以及自带 Dart 3.11 或更高版本的 Flutter。配置一个 Flutter 原生目标，并用 `flutter doctor` 和 `flutter devices` 检查环境。Rust crate 和 Dart 包都叫 `calivene`，创建项目、生成绑定的命令行工具叫 `calivene_codegen`。
+CargoKit 快速入门需要 Git、Rust 1.88 或更高版本，以及内置 Dart 3.11 或更高版本的 Flutter SDK。使用 `flutter doctor` 检查工具链，再用 `flutter devices` 查看原生设备。`calivene` Rust crate 提供 `calivene_codegen` 命令行工具。
 
 从源码安装命令行工具，再创建使用 CargoKit 的 Flutter 应用。
 
@@ -28,7 +28,7 @@ cd my_app
 flutter run
 ```
 
-`--local` 让应用依赖当前检出的 Rust 和 Dart 源码。按此方式创建的应用应直接放在 `Calivene/examples/` 下。`--skip-fvm-install` 跳过通过 FVM 安装 SDK 的步骤。Flutter 提示选择设备时，选择一个原生目标。在 Windows 上也可以运行 `flutter run -d windows`。应用会调用 Rust 并显示 `Hello, Tom!`。
+在 `Calivene/examples/` 下直接创建应用，`--local` 会从当前检出解析 Rust 和 Dart 依赖。`--skip-fvm-install` 跳过通过 FVM 安装 SDK 的步骤。选择一个原生设备，或在 Windows 上执行 `flutter run -d windows`。应用会显示 Rust 返回的 `Hello, Tom!`。
 
 在 Windows 上，可从应用根目录运行 `flutter test integration_test/simple_test.dart -d windows`，验证生成的应用。
 
@@ -42,7 +42,7 @@ calivene_codegen generate --skip-fvm-install
 flutter run
 ```
 
-应用会显示 `Hi, Tom!`。重新测试时，同步修改 `integration_test/simple_test.dart` 中的预期问候语。在 `lib/main.dart` 中调用 Rust 前，先执行 `RustLib.init()`。新增或修改公开 Rust API 后，在包含 `calivene.yaml` 的目录重新运行 `generate`，更新两侧绑定。代码生成使用 `cargo-expand`，缺少时可以自动安装。启用 `full_dep: true` 的项目还需要 `cbindgen` 和支持 `ffigen` 的 Clang。
+应用会显示 `Hi, Tom!`。重新测试前，同步更新 `integration_test/simple_test.dart` 中的断言。首次调用 Rust 前须执行 `await RustLib.init()`。修改公开 Rust 函数签名后，在包含 `calivene.yaml` 的目录重新生成两侧绑定。生成器可按需安装 `cargo-expand`。启用 `full_dep: true` 的项目还需要 `cbindgen` 和供 `ffigen` 使用的 Clang。
 
 </details>
 
@@ -55,7 +55,7 @@ flutter run
 | [`calivene` Rust crate](Cargo.toml) | 唯一的生产 Rust crate。默认启用的功能包含 `runtime`，提供 FFI、任务执行、流和平台传输。启用 `codegen` 可使用 `calivene::codegen` API 和 `calivene_codegen` 命令行工具。 | Rust 1.88，Edition 2024 |
 | [`calivene` Dart 包](dart/README.zh-CN.md) | 为生成的 Dart 绑定提供运行时，并通过 `package:calivene/native_assets.dart` 提供 Native Assets 构建器。 | Dart 3.10 |
 
-生成器和两个运行时应使用同一 Calivene 版本。[示例](examples/README.zh-CN.md)是独立项目，通过本地路径依赖当前检出的源码。
+生成器、Rust crate 和 Dart 运行时须使用同一 Calivene 版本。示例项目通过路径依赖直接使用当前检出的源码。[示例](examples/README.zh-CN.md)
 
 从旧版桥接符号和文件名迁移时，需要重新生成 Rust 和 Dart 两侧绑定，更新导入和输出路径，并随 Dart 应用重新构建原生库和 WebAssembly 模块。[迁移指南](website/docs/guides/miscellaneous/upgrade/single-crate.md)
 
@@ -93,7 +93,7 @@ calivene_codegen build-web
 flutter run -d chrome --web-header=Cross-Origin-Opener-Policy=same-origin --web-header=Cross-Origin-Embedder-Policy=require-corp
 ```
 
-部署时启用跨源隔离，使浏览器工作线程能够共享 WebAssembly 内存。[服务器响应头](website/docs/manual/miscellaneous/02-web-cross-origin.md) · [浏览器测试](examples/dart_minimal/README.zh-CN.md#浏览器测试)
+部署时使用同一次构建产出的 JavaScript 和 Rust WebAssembly 文件，并配置跨源隔离，让浏览器工作线程能够共享 WebAssembly 内存。同一 Rust 流的多个副本即使从不同 worker 发送消息，Dart 也会按序交付数据和结束信号。[服务器响应头](website/docs/manual/miscellaneous/02-web-cross-origin.md) · [浏览器测试](examples/dart_minimal/README.zh-CN.md#浏览器测试)
 
 ## 数据契约
 
@@ -112,6 +112,12 @@ cargo install cbindgen --version 0.29.4 --locked
 cargo test --workspace --all-features --lib --locked
 rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
 cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+```
+
+在发布到 crates.io 前，打包并用 Rust 1.88 编译归档中的源码。
+
+```sh
+cargo +1.88.0 package --locked --all-features
 ```
 
 从仓库根目录开始，使用满足测试依赖版本约束的 Dart SDK 运行 Dart 运行时测试。

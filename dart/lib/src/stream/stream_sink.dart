@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:calivene/src/codec/base.dart';
+import 'package:calivene/src/consts.dart';
 import 'package:calivene/src/generalized_isolate/generalized_isolate.dart';
+import 'package:calivene/src/stream/web_stream_order.dart';
 import 'package:calivene/src/utils/port_generator.dart';
 import 'package:meta/meta.dart';
 
@@ -38,13 +40,19 @@ class _State<T> {
 
 _State<T> _setup<T>(BaseCodec<T, dynamic, dynamic> codec) {
   final portName = ExecuteStreamPortGenerator.create('RustStreamSink');
-  final receivePort = broadcastPort(portName);
+  final receivePort = broadcastPort(
+    kIsWeb ? '$webStreamProtocol:$portName' : portName,
+  );
+  final order = kIsWeb ? WebStreamOrder() : null;
   return _State(
     receivePort,
     _bindDecodedStream(
       codec.decodeObject,
-      receivePort,
-      closeSource: receivePort.close,
+      order == null ? receivePort : receivePort.expand(order.accept),
+      closeSource: () {
+        receivePort.close();
+        order?.clear();
+      },
     ),
   );
 }

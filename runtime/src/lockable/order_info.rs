@@ -17,7 +17,7 @@ impl LockableOrderInfo {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "rust-async"))]
 mod tests {
     use super::*;
     use crate::RustAutoOpaqueNom;

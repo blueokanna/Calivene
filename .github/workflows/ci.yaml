@@ -777,6 +777,9 @@ jobs:
       - run: cargo install cargo-llvm-cov --version ${{ matrix.info.version == 'nightly' && '0.8.6' || '0.6.24' }} --locked
 
       # execute
+      - name: Verify crates.io package on the minimum Rust version
+        if: runner.os == 'Linux' && matrix.info.version == '1.88.0'
+        run: cargo package --locked --all-features
       - run: cargo install cbindgen --version 0.29.4 --locked
       - run: ./calivene_dev test-rust --coverage
 
