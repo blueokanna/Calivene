@@ -8,6 +8,8 @@ import 'package:calivene/src/cli/run_command.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
 
+const _wasmPackVersion = '0.15.2';
+
 const _cargoLlvmCovEnvKeys = [
   'LLVM_PROFILE_FILE',
   '__CARGO_LLVM_COV_RUSTC_WRAPPER',
@@ -116,7 +118,11 @@ Future<void> executeBuildWeb(
   BuildWebArgs args, {
   @visibleForTesting BuildWebCommandRunner runCommandImpl = runCommand,
 }) async {
-  await _sanityChecks(args, runCommandImpl: runCommandImpl);
+  final wasmToolchain = resolveWasmToolchain(
+    args.wasmPackRustupToolchain,
+    Platform.environment,
+  );
+  await _sanityChecks(args, wasmToolchain, runCommandImpl: runCommandImpl);
 
   final rustCrateName = await _getRustCreateName(
     rustCrateDir: args.rustCrateDir,
@@ -126,6 +132,7 @@ Future<void> executeBuildWeb(
   await _executeWasmPack(
     args,
     rustCrateName: rustCrateName,
+    wasmToolchain: wasmToolchain,
     runCommandImpl: runCommandImpl,
   );
 
@@ -149,17 +156,23 @@ Future<void> executeBuildWeb(
 final _commandWhich = Platform.isWindows ? 'where.exe' : 'which';
 
 Future<void> _sanityChecks(
-  BuildWebArgs args, {
+  BuildWebArgs args,
+  String wasmToolchain, {
   required BuildWebCommandRunner runCommandImpl,
 }) async {
   await _ensurePackageInstalled(
     binaryName: 'wasm-pack',
-    install: () async =>
-        await runCommandImpl('cargo', ['install', 'wasm-pack']),
+    install: () async => await runCommandImpl(
+      'cargo',
+      ['install', 'wasm-pack', '--version', _wasmPackVersion, '--locked'],
+      env: {'RUSTUP_TOOLCHAIN': wasmToolchain},
+      removedParentEnvKeys: computeWasmPackRemovedParentEnvKeys(
+        Platform.environment,
+      ),
+    ),
     hint:
-        'wasm-pack is required, but not found in the path.\n'
-        'Please install wasm-pack by following the instructions at https://rustwasm.github.io/wasm-pack/\n'
-        'or running `cargo install wasm-pack`.',
+        'wasm-pack is required on PATH. Run '
+        '`cargo +$wasmToolchain install wasm-pack --version $_wasmPackVersion --locked`.',
     skipInstall: args.skipToolInstall,
     runCommandImpl: runCommandImpl,
   );
@@ -241,6 +254,7 @@ Future<String> _getRustCreateName({
 Future<void> _executeWasmPack(
   BuildWebArgs args, {
   required String rustCrateName,
+  required String wasmToolchain,
   required BuildWebCommandRunner runCommandImpl,
 }) async {
   final rustflagsResolution = computeWasmPackRustflagsResolution(
@@ -273,10 +287,7 @@ Future<void> _executeWasmPack(
       // if (config.cliOpts.features != null) '--features=${config.cliOpts.features}'
     ],
     env: {
-      'RUSTUP_TOOLCHAIN': resolveWasmToolchain(
-        args.wasmPackRustupToolchain,
-        Platform.environment,
-      ),
+      'RUSTUP_TOOLCHAIN': wasmToolchain,
       'CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUSTFLAGS':
           rustflagsResolution.rustflags,
       if (stdout.supportsAnsiEscapes) 'CARGO_TERM_COLOR': 'always',

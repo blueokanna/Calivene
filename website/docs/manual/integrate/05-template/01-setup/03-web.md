@@ -13,7 +13,7 @@ rustup +nightly component add rust-src
 rustup +nightly target add wasm32-unknown-unknown
 # either of these
 curl https://wasm-bindgen.github.io/wasm-pack/installer/init.sh -sSf | sh
-cargo install wasm-pack
+cargo +nightly install wasm-pack --version 0.15.2 --locked
 ```
 
 Optionally (but highly recommended), install `calivene_serve`

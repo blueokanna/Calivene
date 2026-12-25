@@ -174,7 +174,7 @@ jobs:
           version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: nightly
+          toolchain: ${{ env.CALIVENE_WASM_NIGHTLY_VERSION }}
           target: wasm32-unknown-unknown
           components: rust-src,rustfmt
       - uses: actions/setup-node@v6
@@ -191,6 +191,8 @@ jobs:
 
       # execute
       - run: ./calivene_dev generate-website
+        env:
+          CALIVENE_WASM_TOOLCHAIN: ${{ env.CALIVENE_WASM_NIGHTLY_VERSION }}
       - name: Include benchmark results
         if: needs.bench_upload.outputs.artifact_id != ''
         uses: actions/download-artifact@v5
@@ -933,7 +935,6 @@ jobs:
           CALIVENE_WEB_PACKAGE: ${{ matrix.package }}
         run: |
           set -euo pipefail
-          command -v wasm-pack || cargo "+$CALIVENE_MAIN_RUST_VERSION" install wasm-pack --locked
           package_dir="${CALIVENE_WEB_PACKAGE//--//}"
           wasm_bindgen_version="$(
             cargo "+$CALIVENE_MAIN_RUST_VERSION" metadata --locked --format-version 1 --manifest-path "$package_dir/rust/Cargo.toml" |
@@ -1252,11 +1253,8 @@ jobs:
         with:
           toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
       - if: ${{ matrix.info.target == 'web' }}
-        run: rustup target add wasm32-unknown-unknown
-      - if: ${{ matrix.info.target == 'web' }}
-        run: |-
-          rustup toolchain install nightly
-          rustup component add rust-src --toolchain nightly-x86_64-unknown-linux-gnu
+        name: Install threaded WebAssembly toolchain
+        run: rustup toolchain install "$CALIVENE_WASM_NIGHTLY_VERSION" --profile minimal --component rust-src --target wasm32-unknown-unknown
       - if: ${{ matrix.info.target == 'android' }}
         uses: actions/setup-java@v4
         with:
@@ -1333,6 +1331,8 @@ jobs:
             --out-link "${{ matrix.info.package_path }}/target/nixos_quickstart_smoke"
       - if: ${{ matrix.info.target != 'android' && matrix.info.platform != 'nixos' }}
         shell: bash
+        env:
+          CALIVENE_WASM_TOOLCHAIN: ${{ env.CALIVENE_WASM_NIGHTLY_VERSION }}
         run: ./calivene_dev test-flutter-quickstart-smoke --package ${{ matrix.info.package }} --target ${{ matrix.info.target }} --device-id "${QUICKSTART_SMOKE_DEVICE_ID:-${{ matrix.info.device }}}"
 
       # report

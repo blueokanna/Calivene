@@ -132,7 +132,7 @@ void main() {
   );
 
   test(
-    'executeBuildWeb compiles configured Dart JavaScript and wasm outputs',
+    'executeBuildWeb installs locked wasm-pack and compiles both Dart outputs',
     () async {
       final crateDir = await Directory.systemTemp.createTemp(
         'calivene_build_web_test_',
@@ -144,6 +144,7 @@ void main() {
       });
       await File('${crateDir.path}/Cargo.toml').writeAsString('[package]\n');
       final calls = <_CommandCall>[];
+      const wasmToolchain = 'nightly-2026-11-08';
 
       await executeBuildWeb(
         BuildWebArgs(
@@ -153,7 +154,7 @@ void main() {
           rustCrateDir: crateDir.path,
           cargoBuildArgs: const ['--features', 'demo_feature'],
           wasmBindgenArgs: const [],
-          wasmPackRustupToolchain: null,
+          wasmPackRustupToolchain: wasmToolchain,
           wasmPackRustflags: null,
           dartCompileJsEntrypoint: 'web/main.dart',
           dartCompileWasmEntrypoint: 'web/main.dart',
@@ -181,6 +182,10 @@ void main() {
                   removedParentEnvKeys: removedParentEnvKeys,
                 ),
               );
+              if (calls.length == 1) {
+                expect(arguments, ['wasm-pack']);
+                throw const ProcessException('which', ['wasm-pack']);
+              }
               if (command == 'cargo' && arguments.first == 'read-manifest') {
                 return RunCommandOutput(
                   stdout: jsonEncode({
@@ -206,10 +211,24 @@ void main() {
       expect(calls.map((call) => call.command), [
         isNotEmpty,
         'cargo',
+        isNotEmpty,
+        'cargo',
         'wasm-pack',
         'dart',
         'dart',
       ]);
+      expect(calls[1].arguments, [
+        'install',
+        'wasm-pack',
+        '--version',
+        '0.15.2',
+        '--locked',
+      ]);
+      expect(calls[1].env, containsPair('RUSTUP_TOOLCHAIN', wasmToolchain));
+      expect(
+        calls[1].removedParentEnvKeys,
+        computeWasmPackRemovedParentEnvKeys(Platform.environment),
+      );
 
       final wasmPack = calls.singleWhere((call) => call.command == 'wasm-pack');
       expect(
@@ -224,13 +243,7 @@ void main() {
         containsAllInOrder(['--out-name', 'demo_crate']),
       );
       expect(wasmPack.arguments, containsAll(['--features', 'demo_feature']));
-      expect(
-        wasmPack.env,
-        containsPair(
-          'RUSTUP_TOOLCHAIN',
-          resolveWasmToolchain(null, Platform.environment),
-        ),
-      );
+      expect(wasmPack.env, containsPair('RUSTUP_TOOLCHAIN', wasmToolchain));
       expect(
         wasmPack.env,
         containsPair(
