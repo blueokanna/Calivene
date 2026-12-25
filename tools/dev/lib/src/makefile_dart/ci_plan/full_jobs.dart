@@ -337,8 +337,6 @@ List<Map<String, Object?>> _quickstartSmokeEntries(String package) {
         'package_path': packagePath,
       },
     {
-      // Homebrew builds no bottles for Intel macOS, and the OCR tools this
-      // target installs through it fail to compile from source there.
       'image': 'macos-15',
       'platform': 'macos',
       'target': 'desktop',

@@ -848,7 +848,7 @@ plain
 
   test('quickstart smoke OCR accepts hello tom text', () {
     expect(
-      () => checkQuickstartSmokeOcrTextForTesting('Result: `Hello, Tom!`'),
+      () => checkQuickstartSmokeOcrTextForTesting('Result: `Hello,\nTom!`'),
       returnsNormally,
     );
   });
@@ -1000,6 +1000,15 @@ plain
           contains('Hello, Tom'),
         ),
       ),
+    );
+  });
+
+  test('quickstart smoke OCR rejects separate greeting and action text', () {
+    expect(
+      () => checkQuickstartSmokeOcrTextForTesting(
+        'Hello from Flutter\nAction: Call Rust `greet("Tom")`',
+      ),
+      throwsException,
     );
   });
 

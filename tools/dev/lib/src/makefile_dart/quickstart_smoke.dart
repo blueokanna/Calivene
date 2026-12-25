@@ -1,6 +1,7 @@
 // ignore_for_file: avoid_print
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
@@ -25,32 +26,37 @@ Future<void> runFlutterViaCreateQuickstartSmokeTest({
   );
   print('Quickstart smoke artifacts: ${context.absoluteArtifactDir.path}');
 
-  _QuickstartSmokeFlutterRun? flutterRun;
   try {
-    flutterRun = await _startQuickstartSmokeFlutterRun(context);
-    final activeFlutterRun = flutterRun;
-    final readyForScreenshot = await _waitForQuickstartSmokeFlutterRunReady(
-      context: context,
-      flutterRun: activeFlutterRun,
-    );
-    final screenshotEvidence = await _captureQuickstartSmokeEvidence(
-      context: context,
-      readyForScreenshot: readyForScreenshot,
-      flutterRun: activeFlutterRun,
-    );
-    final exitStatus = await _stopQuickstartSmokeFlutterRun(
-      flutterRun: activeFlutterRun,
-    );
-    await activeFlutterRun.closeLog();
-    _printQuickstartSmokeEvidence(context);
+    final flutterRun = await _startQuickstartSmokeFlutterRun(context);
+    final _QuickstartSmokeScreenshotEvidence screenshotEvidence;
+    final _QuickstartSmokeExitStatus exitStatus;
+    try {
+      final readyForScreenshot = await _waitForQuickstartSmokeFlutterRunReady(
+        context: context,
+        flutterRun: flutterRun,
+      );
+      screenshotEvidence = await _captureQuickstartSmokeEvidence(
+        context: context,
+        readyForScreenshot: readyForScreenshot,
+        flutterRun: flutterRun,
+      );
+    } finally {
+      try {
+        exitStatus = await _stopQuickstartSmokeFlutterRun(
+          flutterRun: flutterRun,
+        );
+      } finally {
+        await flutterRun.closeLog();
+        _printQuickstartSmokeEvidence(context);
+      }
+    }
     _validateQuickstartSmokeResult(
       context: context,
-      combinedOutput: activeFlutterRun.combinedOutput,
+      combinedOutput: flutterRun.combinedOutput,
       screenshotEvidence: screenshotEvidence,
       exitStatus: exitStatus,
     );
   } finally {
-    await flutterRun?.closeLog();
     context.deleteTemporaryFiles();
   }
 }
@@ -384,16 +390,16 @@ Future<bool> _waitForQuickstartSmokeFlutterRunReady({
       print('Observed early flutter run failure pattern: $failurePattern');
       return false;
     }
-    if (quickstartSmokeFlutterRunIsReadyForTesting(output)) {
-      print('Observed flutter run readiness; screenshot capture can start');
-      return true;
-    }
     if (flutterRun.observedExitCode != null) {
       print(
         'flutter run exited before readiness '
         '(exitCode=${flutterRun.observedExitCode})',
       );
       return false;
+    }
+    if (quickstartSmokeFlutterRunIsReadyForTesting(output)) {
+      print('Observed flutter run readiness; screenshot capture can start');
+      return true;
     }
   }
 
@@ -408,7 +414,15 @@ Future<_QuickstartSmokeScreenshotEvidence> _captureQuickstartSmokeEvidence({
 }) async {
   if (!readyForScreenshot) {
     print('Capturing one diagnostic screenshot before failing readiness check');
-    await _captureAndOcrQuickstartSmokeScreenshotFromContext(context);
+    try {
+      await _captureQuickstartSmokeScreenshot(
+        target: context.target,
+        deviceId: context.resolvedDeviceId,
+        screenshotFile: context.screenshotFile,
+      );
+    } on Exception catch (exception) {
+      print('Diagnostic screenshot failed: $exception');
+    }
     return _QuickstartSmokeScreenshotEvidence(
       readyForScreenshot: readyForScreenshot,
       ocrMatched: false,
@@ -428,6 +442,12 @@ Future<_QuickstartSmokeScreenshotEvidence> _captureQuickstartSmokeEvidence({
   Exception? lastOcrException;
   var attempt = 0;
   do {
+    if (flutterRun.observedExitCode != null) {
+      throw StateError(
+        'flutter run exited before OCR confirmed the greeting '
+        '(exitCode=${flutterRun.observedExitCode})',
+      );
+    }
     attempt++;
     print('Capturing quickstart screenshot/OCR attempt #$attempt');
     await _captureAndOcrQuickstartSmokeScreenshotFromContext(context);
@@ -461,7 +481,7 @@ Future<_QuickstartSmokeExitStatus> _stopQuickstartSmokeFlutterRun({
 }) async {
   final killedBySmoke = flutterRun.observedExitCode == null;
   if (killedBySmoke) {
-    print('Terminating flutter run after successful evidence capture');
+    print('Terminating flutter run');
     await _terminateQuickstartSmokeProcess(flutterRun.process);
   }
 
@@ -502,18 +522,18 @@ void _validateQuickstartSmokeResult({
     );
   }
 
+  if (!screenshotEvidence.readyForScreenshot) {
+    throw Exception(
+      '${context.package} ${context.targetName} quickstart smoke test did not '
+      'observe Flutter run readiness before screenshot capture',
+    );
+  }
+
   if (!context.screenshotFile.existsSync() ||
       context.screenshotFile.lengthSync() == 0) {
     throw Exception(
       '${context.package} ${context.targetName} quickstart smoke test failed '
       'to capture a screenshot at `${context.screenshotFile.path}`',
-    );
-  }
-
-  if (!screenshotEvidence.readyForScreenshot) {
-    throw Exception(
-      '${context.package} ${context.targetName} quickstart smoke test did not '
-      'observe Flutter run readiness before screenshot capture',
     );
   }
 
@@ -533,6 +553,9 @@ void _validateQuickstartSmokeResult({
     );
   }
 
+  if (exitStatus.exitCode == null) {
+    throw StateError('flutter run did not exit after termination');
+  }
   if (!exitStatus.killedBySmoke && exitStatus.exitCode != 0) {
     throw Exception(
       '${context.package} ${context.targetName} quickstart smoke test failed '
@@ -611,6 +634,11 @@ Future<void> _captureAndOcrQuickstartSmokeScreenshot({
     deviceId: deviceId,
     screenshotFile: screenshotFile,
   );
+  if (Platform.isMacOS) {
+    await _runAppleQuickstartSmokeOcr(screenshotFile, ocrOutputFile);
+    return;
+  }
+
   await _preprocessQuickstartSmokeScreenshot(
     screenshotFile: screenshotFile,
     preprocessedScreenshotFile: preprocessedScreenshotFile,
@@ -781,6 +809,23 @@ Future<void> _preprocessQuickstartSmokeScreenshot({
   }
 }
 
+Future<void> _runAppleQuickstartSmokeOcr(File image, File output) async {
+  final script = File('${exec.pwd}tools/quickstart_smoke_ocr.swift').absolute;
+  final result = await Process.run(
+    'xcrun',
+    ['swift', script.path, image.path],
+    stdoutEncoding: utf8,
+    stderrEncoding: utf8,
+  );
+  if (result.exitCode != 0) {
+    throw Exception(
+      'Apple Vision OCR failed (exitCode=${result.exitCode}, '
+      'stderr=${result.stderr})',
+    );
+  }
+  await output.writeAsString(result.stdout as String);
+}
+
 Future<void> _runQuickstartSmokeOcr({
   required File imageFile,
   required File ocrOutputFile,
@@ -809,8 +854,7 @@ String normalizeQuickstartSmokeOcrTextForTesting(String text) => text
 void checkQuickstartSmokeOcrTextForTesting(String text, {String? package}) {
   final subject = package ?? 'quickstart smoke test';
   final normalized = normalizeQuickstartSmokeOcrTextForTesting(text);
-  final hasExpectedText =
-      normalized.contains('hello') && normalized.contains('tom');
+  final hasExpectedText = RegExp(r'\bhello tom\b').hasMatch(normalized);
   if (!hasExpectedText) {
     throw Exception(
       '$subject screenshot OCR did not '

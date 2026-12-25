@@ -82,4 +82,14 @@ Run each example from the repository root on the indicated host.
 
 The simulator script also accepts `--simctl-json PATH` after the label for saved `xcrun simctl list devices available -j` output. If the requested runtime is missing, it warns and tries the newest runtime with that device name. It requires exactly one match and prints only the UDID to stdout.
 
+The Apple quickstart check uses Xcode and macOS Vision to read the greeting from the screenshot. From the repository root on a Mac with Flutter and Xcode, run the same check as CI. Use a simulator name installed in Xcode.
+
+```sh
+udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 17 Pro Max Simulator (26.5)')
+xcrun simctl bootstatus "$udid" -b
+./calivene_dev test-flutter-quickstart-smoke --package examples--flutter_via_create --target ios --device-id "$udid"
+```
+
+The Flutter log, screenshot, and recognized text are written to `examples/flutter_via_create/target/quickstart_smoke/`.
+
 [Manual test plans](manual_tests/) describe checks and evidence to collect. Some assume local helpers outside this checkout. Use the linked VM guides for current commands. The [LSan](dart_lsan_cst.supp), [TSan for pure Dart](dart_tsan_pure.supp), [TSan for PDE](dart_tsan_pde.supp) and [Valgrind](dart_valgrind.supp) files are suppression rules for the corresponding test runners.

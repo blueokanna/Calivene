@@ -1110,18 +1110,20 @@ jobs:
         with:
           submodules: recursive
       - name: "Start Simulator"
+        timeout-minutes: 5
+        env:
+          SIMULATOR_LABEL: ${{ matrix.device }}
         run: |
-          xcrun xctrace list devices
-          UDID=$(/usr/bin/python3 tools/find_ios_simulator_udid.py '${{ matrix.device }}')
-          echo UDID=$UDID
-          xcrun simctl boot "${UDID:?No Simulator with this name found}"
+          udid=$(/usr/bin/python3 tools/find_ios_simulator_udid.py "$SIMULATOR_LABEL")
+          xcrun simctl bootstatus "${udid:?No simulator with this name found}" -b
+          echo "IOS_TEST_DEVICE_ID=$udid" >> "$GITHUB_ENV"
       - uses: ./.github/actions/setup-flutter
         with:
           cache: true
           version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
 
       # execute
-      - run: ./calivene_dev test-flutter-native --package ${{ matrix.package }}
+      - run: ./calivene_dev test-flutter-native --package ${{ matrix.package }} --flutter-test-args "--device-id $IOS_TEST_DEVICE_ID"
 
   test_flutter_native_desktop:
     needs: plan_ci
@@ -1285,19 +1287,17 @@ jobs:
           script: echo "Generated AVD snapshot for caching."
       - if: ${{ matrix.info.target == 'ios' }}
         name: Start Simulator
+        timeout-minutes: 5
+        env:
+          SIMULATOR_LABEL: ${{ matrix.info.device }}
         run: |
-          xcrun xctrace list devices
-          UDID=$(/usr/bin/python3 tools/find_ios_simulator_udid.py '${{ matrix.info.device }}')
-          echo UDID=$UDID
-          echo "UDID=$UDID" >> "$GITHUB_ENV"
-          echo "QUICKSTART_SMOKE_DEVICE_ID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl boot "${UDID:?No Simulator with this name found}"
+          udid=$(/usr/bin/python3 tools/find_ios_simulator_udid.py "$SIMULATOR_LABEL")
+          xcrun simctl bootstatus "${udid:?No simulator with this name found}" -b
+          echo "QUICKSTART_SMOKE_DEVICE_ID=$udid" >> "$GITHUB_ENV"
       - if: ${{ runner.os == 'Linux' && matrix.info.platform != 'nixos' }}
         run: sudo apt-get update && sudo apt-get install -y clang cmake git ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev imagemagick tesseract-ocr
       - if: ${{ matrix.info.target == 'web' || matrix.info.platform == 'linux' }}
         uses: pyvista/setup-headless-display-action@v4
-      - if: ${{ runner.os == 'macOS' }}
-        run: HOMEBREW_NO_AUTO_UPDATE=1 brew install imagemagick tesseract
       - if: ${{ runner.os == 'Windows' }}
         run: |-
           choco install imagemagick.app tesseract -y

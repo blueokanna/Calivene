@@ -82,4 +82,14 @@ dart tools/calivene_config/rebuild.dart --check
 
 模拟器脚本还支持在设备标签后加上 `--simctl-json PATH`，读取事先保存的 `xcrun simctl list devices available -j` 输出。如果指定的运行时不可用，脚本会发出警告，改用包含同名设备的最新运行时。最终必须恰好匹配一台设备，标准输出中只有 UDID。
 
+Apple 平台的快速入门测试使用 Xcode 和 macOS Vision，通过截图核对界面上的问候语。在装有 Flutter 和 Xcode 的 Mac 上，从仓库根目录运行以下命令。设备名称须与 Xcode 中已安装的模拟器一致。
+
+```sh
+udid=$(python3 tools/find_ios_simulator_udid.py 'iPhone 17 Pro Max Simulator (26.5)')
+xcrun simctl bootstatus "$udid" -b
+./calivene_dev test-flutter-quickstart-smoke --package examples--flutter_via_create --target ios --device-id "$udid"
+```
+
+Flutter 日志、截图和识别文本会写入 `examples/flutter_via_create/target/quickstart_smoke/`。
+
 [手动测试方案](manual_tests/)列出了检查步骤和需要记录的结果。部分方案依赖仓库之外的本地工具，虚拟机命令请以本页链接的指南为准。[LSan](dart_lsan_cst.supp)、[纯 Dart 的 TSan](dart_tsan_pure.supp)、[PDE 的 TSan](dart_tsan_pde.supp) 和 [Valgrind](dart_valgrind.supp) 文件供对应的测试工具读取，用来抑制已知的诊断信息。
