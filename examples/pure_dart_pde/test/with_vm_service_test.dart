@@ -108,14 +108,14 @@ Future<void> main() async {
   group('Rust object is dropped', () {
     for (final dropApproach in _DropApproach.values) {
       group('dropApproach=$dropApproach', () {
-        Future<void> _core({
-          Future<void> Function(DroppableTwinNormal)? extra,
-        }) async {
+        Future<void> _core({bool withStream = false}) async {
           DroppableTwinNormal? object =
               await DroppableTwinNormal.newTwinNormal();
           final weakRef = WeakReference(object);
 
-          await extra?.call(object);
+          final streamClosed = withStream
+              ? object.createStream().drain<void>()
+              : null;
 
           final oldDropCount =
               await DroppableTwinNormal.getDropCountTwinNormal();
@@ -129,9 +129,12 @@ Future<void> main() async {
 
             case _DropApproach.manual:
               object.dispose();
-              expect(object, isNotNull);
+              expect(object.isDisposed, isTrue);
           }
 
+          // The stream setup task can still own an Arc after Dart releases its
+          // handle. Rust drops the stored sink after incrementing DROP_COUNT.
+          if (streamClosed != null) await streamClosed;
           expect(
             await DroppableTwinNormal.getDropCountTwinNormal(),
             oldDropCount + 1,
@@ -144,9 +147,7 @@ Future<void> main() async {
 
         // #1723
         test('when holds StreamSink, Rust object should be dropped', () async {
-          await _core(
-            extra: (object) async => object.createStream().listen((_) {}),
-          );
+          await _core(withStream: true);
         });
       });
     }
