@@ -46,7 +46,9 @@ Each job installs the CLI in a temporary directory, creates a Flutter app, adds 
 ./calivene_dev post-release-mimic-quickstart --codegen-install-mode cargo-install --release-channel stable --release-version 1.0.0 --integration-backend cargokit
 ```
 
-[Release](../.github/workflows/release.yaml) builds the Rust CLI archives. Leave `publish_tag` blank for a build that stores only Actions artifacts. Publishing a GitHub Release or entering its existing `vX.Y.Z` tag attaches the binaries and SHA-256 files, then calls Post-Release for that version. A published GitHub Release enables `cargo binstall` checks. Select `require_binaries` to fail if the release is missing. Publish the Rust and Dart packages separately before publishing the GitHub Release.
+[Release](../.github/workflows/release.yaml) builds the Rust CLI archives. Leave `publish_tag` blank for a build that stores only Actions artifacts. Each runner downloads its archive, checks the SHA-256 digest and unpacks the executable. Native builds also check the extracted CLI version against `Cargo.toml`.
+
+Publish the Rust and Dart packages separately before publishing the GitHub Release. Publishing a GitHub Release or entering its existing `vX.Y.Z` tag attaches the binaries and SHA-256 files, then calls Post-Release for that version. A published GitHub Release enables `cargo binstall` checks. Select `require_binaries` to fail if the release is missing.
 
 **No Response** checks issues labeled `await response` after 21 days of inactivity. **Remove labels** clears that label when the author replies. **Close stale issues and PRs** marks inactive items after 60 days and closes them after 7 more days. It exempts `pinned`, `security`, `await response` and draft PRs. Manual maintenance runs default to `dry_run`.
 

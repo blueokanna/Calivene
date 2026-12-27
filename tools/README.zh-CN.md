@@ -50,7 +50,9 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 ./calivene_dev post-release-mimic-quickstart --codegen-install-mode cargo-install --release-channel stable --release-version 1.0.0 --integration-backend cargokit
 ```
 
-[Release](../.github/workflows/release.yaml) 构建 Rust 命令行工具。手动运行时将 `publish_tag` 留空，构建产物只保存在 Actions。先分别发布 Rust 和 Dart 包，再发布对应的 GitHub Release。发布 GitHub Release 或手动指定已发布的 `vX.Y.Z` 标签时，工作流会上传二进制压缩包及 SHA-256 校验文件，再调用 Post-Release 复验同一版本。存在对应的 GitHub Release 时会增加 `cargo binstall` 安装测试。勾选 `require_binaries` 可要求在缺少 GitHub Release 时直接报错。
+[Release](../.github/workflows/release.yaml) 构建 Rust 命令行工具。手动运行时将 `publish_tag` 留空，构建产物只保存在 Actions。每个运行器都会重新下载压缩包，校验 SHA-256 并解包检查可执行文件。原生构建还会运行解包后的 CLI，核对其版本与 `Cargo.toml` 是否一致。
+
+先分别发布 Rust 和 Dart 包，再发布对应的 GitHub Release。发布 GitHub Release 或手动指定已发布的 `vX.Y.Z` 标签时，工作流会上传二进制压缩包及 SHA-256 校验文件，再调用 Post-Release 复验同一版本。存在对应的 GitHub Release 时会增加 `cargo binstall` 安装测试。勾选 `require_binaries` 可要求在缺少 GitHub Release 时直接报错。
 
 **No Response** 检查带 `await response` 标签且连续 21 天没有活动的议题。作者回复后，**Remove labels** 会移除该标签。**Close stale issues and PRs** 在 60 天没有活动后发出提醒，再过 7 天仍无活动便关闭。带 `pinned`、`security`、`await response` 标签的条目和草稿 PR 豁免。手动运行清理任务时默认启用 `dry_run` 预览。
 

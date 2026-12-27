@@ -28,6 +28,7 @@ jobs:
       sha: ${{ steps.source.outputs.sha }}
       tag: ${{ steps.source.outputs.tag }}
       publish: ${{ steps.source.outputs.publish }}
+      version: ${{ steps.package.outputs.version }}
     steps:
       - id: source
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
@@ -58,6 +59,7 @@ jobs:
           ref: ${{ steps.source.outputs.sha }}
           persist-credentials: false
       - name: Check Cargo and Dart package versions
+        id: package
         env:
           RELEASE_TAG: ${{ steps.source.outputs.tag }}
         run: |
@@ -71,6 +73,8 @@ jobs:
           tag = os.environ['RELEASE_TAG']
           if tag and tag != 'v' + version:
               raise SystemExit(f'Tag {tag} does not match Cargo.toml {version}')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print(f'version={version}', file=output)
           print('Building calivene_codegen', version)
           PY
 
@@ -120,12 +124,8 @@ jobs:
             --no-default-features --features codegen --bin calivene_codegen
           out="target/$TARGET/release"
           if [[ "$RUNNER_OS" == Windows ]]; then
-            "$out/calivene_codegen.exe" --version
             (cd "$out" && 7z a "../../../$ARCHIVE" calivene_codegen.exe)
           else
-            if [[ "$builder" == cargo ]]; then
-              "$out/calivene_codegen" --version
-            fi
             tar -czf "$ARCHIVE" -C "$out" calivene_codegen
           fi
           openssl dgst -sha256 -r "$ARCHIVE" > "$ARCHIVE.sha256"
@@ -137,6 +137,31 @@ jobs:
             ${{ env.ARCHIVE }}.sha256
           if-no-files-found: error
           overwrite: true
+      - name: Download the packaged generator for verification
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: ${{ env.ARCHIVE }}
+          path: verify-archive
+      - name: Verify the downloaded checksum, layout and native CLI version
+        working-directory: verify-archive
+        shell: bash
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          openssl dgst -sha256 -r "$ARCHIVE" | diff - "$ARCHIVE.sha256"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            7z x "$ARCHIVE"
+            cli=calivene_codegen.exe
+          else
+            tar -xzf "$ARCHIVE"
+            cli=calivene_codegen
+          fi
+          test -s "$cli"
+          test -x "$cli"
+          if [[ "$RUNNER_OS" != Linux || "$TARGET" == x86_64-unknown-linux-gnu ]]; then
+            "./$cli" --version | tr -d '\r' | grep -Fx "calivene_codegen $VERSION"
+          fi
 
   upload-artifacts:
     name: Attach verified archives to the published release
