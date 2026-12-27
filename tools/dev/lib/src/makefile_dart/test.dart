@@ -219,8 +219,8 @@ class MimicQuickstartTester {
   final bool coverage;
   final IntegrateExampleBackend integrationBackend;
   final String? installedRoot;
-  final String _packageName =
-      'my_app_${pid}_${DateTime.now().microsecondsSinceEpoch}';
+  // CargoKit repeats the app name three times in the MSVC linker path.
+  final String _packageName = 'app_${pid.toRadixString(36)}';
 
   MimicQuickstartTester({
     this.coverage = false,
