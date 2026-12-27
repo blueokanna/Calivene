@@ -60,6 +60,8 @@ Android CI builds and emulator tests use the [Gradle retry script](../.github/sc
 
 ## Web builds and browser tests
 
+[CI](../.github/workflows/ci.yaml) checks the home page, Flutter demo and v1 manual after building the website. On `main`, download the `github-pages` artifact from the workflow run. When GitHub Pages is enabled with **Settings → Pages → Source → GitHub Actions**, CI also deploys that artifact. A failed configuration check or deployment fails the run.
+
 From the repository root, use `build-flutter --target web` for JavaScript Dart output or `--target web-wasm` for Dart Wasm output. Both build the Rust Wasm assets before Flutter. For plugin fixtures, Rust assets are built in the plugin and Flutter builds the example app.
 
 ```sh

@@ -60,6 +60,8 @@ Android CI 构建和模拟器测试共用 [Gradle 重试脚本](../.github/scrip
 
 ## Web 构建与浏览器测试
 
+[CI](../.github/workflows/ci.yaml) 构建网站后会检查首页、Flutter 演示页和 v1 手册。`main` 分支的运行页面提供 `github-pages` 产物下载。在 **Settings → Pages → Source** 选择 **GitHub Actions** 启用 Pages 后，CI 还会部署这份产物。配置检查或部署出错时，工作流会报告失败。
+
 在仓库根目录执行 `build-flutter --target web` 可将 Dart 编译为 JavaScript，使用 `--target web-wasm` 则编译为 Wasm。两种目标均先构建 Rust Wasm 资源，再构建 Flutter 应用。对于插件示例，Rust 资源在插件目录构建，Flutter 则构建插件的示例应用。
 
 ```sh

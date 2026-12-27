@@ -162,6 +162,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
 
     steps:
       # setup
@@ -200,15 +202,35 @@ jobs:
           artifact-ids: ${{ needs.bench_upload.outputs.artifact_id }}
           path: ./website/merged_target/Calivene/dev/bench
 
+      - name: Verify site entry points
+        working-directory: website/merged_target/Calivene
+        run: |
+          test -s index.html
+          test -s demo/index.html
+          test -s v1/index.html
       - name: Upload Pages artifact
         if: ${{ github.ref == 'refs/heads/main' }}
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ./website/merged_target/Calivene
+      - name: Check whether GitHub Pages is enabled
+        id: pages
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          enabled=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.has_pages')
+          case "$enabled" in
+            true)  echo 'GitHub Pages is enabled. Deployment will follow.' >> "$GITHUB_STEP_SUMMARY" ;;
+            false) echo 'GitHub Pages is disabled. The verified site is available in the `github-pages` artifact.' >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo '::error::GitHub did not report a valid has_pages setting.' >&2; exit 1 ;;
+          esac
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
 
   publish_website:
     needs: deploy_website
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.deploy_website.outputs.pages_enabled == 'true'
     name: 'Deploy :: Website'
     runs-on: ubuntu-latest
     permissions:
@@ -220,14 +242,11 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
-      - name: Check GitHub Pages configuration
-        id: pages
-        uses: actions/configure-pages@v5
-        continue-on-error: true
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Deploy
-        if: steps.pages.outcome == 'success'
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   # ----------------------------------- lint -----------------------------------
 
