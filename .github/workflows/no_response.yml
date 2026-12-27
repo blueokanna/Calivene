@@ -1,38 +1,55 @@
-# reference https://github.com/flutter/flutter/blob/4ad8c15f34b319cb3fef89918ed5b0be87df884f/.github/workflows/no-response.yaml
 name: No Response
 
-# Both `issue_comment` and `scheduled` event types are required for this Action
-# to work properly.
 on:
-  issue_comment:
-    types: [created]
   schedule:
-    # Schedule for five minutes after the hour, every hour
-    - cron: "5 * * * *"
+    - cron: '41 2 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report candidates without closing issues'
+        type: boolean
+        default: true
 
-# By specifying the access of one of the scopes, all of those that are not
-# specified are set to 'none'.
 permissions:
   issues: write
 
+concurrency:
+  group: no-response
+  cancel-in-progress: false
+
 jobs:
   noResponse:
-    if: github.repository_owner == 'fzyzcjy'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: lee-dohm/no-response@9bb0a4b5e6a45046f00353d5de7d90fb8bd773bb
+      - name: Check issues awaiting a reply for 21 days
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
         with:
-          token: ${{ github.token }}
-          # Comment to post when closing an Issue for lack of response. Set to `false` to disable
-          closeComment: >
-            Without additional information, we are unfortunately not sure how to
-            resolve this issue. We are therefore reluctantly going to close this
-            bug for now.
-            If you find this problem please file a new issue. All system setups
-            can be slightly different so it's always better to open new issues
-            and reference the related ones.
-            Thanks for your contribution.
-          # Number of days of inactivity before an issue is closed for lack of response.
-          daysUntilClose: 21
-          # Label requiring a response.
-          responseRequiredLabel: "await response"
+          script: |
+            const label = 'await response';
+            const cutoff = Date.now() - 21 * 86400000;
+            const candidates = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo, state: 'open', labels: label, per_page: 100,
+            });
+            function eligible(issue) {
+              const labels = issue.labels.map(item => item.name);
+              return issue.state === 'open' && !issue.pull_request && !issue.locked &&
+                labels.includes(label) && !labels.some(name => ['pinned', 'security'].includes(name)) &&
+                Date.parse(issue.updated_at) < cutoff;
+            }
+            const pending = candidates.filter(eligible);
+            core.info(`${pending.length} inactive issues with the '${label}' label`);
+            for (const issue of pending) {
+              const params = {...context.repo, issue_number: issue.number};
+              const {data: current} = await github.rest.issues.get(params);
+              if (!eligible(current)) continue;
+              core.info(`Issue #${current.number} last updated ${current.updated_at}`);
+              if (process.env.DRY_RUN === 'true') continue;
+              await github.rest.issues.update({...params, state: 'closed', state_reason: 'not_planned'});
+              await github.rest.issues.createComment({
+                ...params,
+                body: 'We closed this issue after 21 days without the requested information. If you can share the missing details, please reply here so we can continue the investigation.',
+              });
+            }

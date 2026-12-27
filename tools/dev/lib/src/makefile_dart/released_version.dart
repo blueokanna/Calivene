@@ -9,6 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:calivene_config/calivene_config.dart';
+import 'package:retry/retry.dart';
 
 part 'released_version.g.dart';
 
@@ -69,7 +70,7 @@ typedef DartPackageManifestFetcher = String Function(String package);
 
 Future<List<ReleasePackageStatus>> fetchReleasePackageStatuses({
   String? targetVersion,
-  ReleaseMetadataFetcher fetcher = _defaultReleaseMetadataFetcher,
+  ReleaseMetadataFetcher fetcher = fetchReleaseMetadata,
   DartPackageManifestFetcher dartPackageManifestFetcher =
       _defaultDartPackageManifestFetcher,
 }) async {
@@ -112,7 +113,7 @@ Map<String, Object?> buildReleasePackageStatusOutput(
 
 Future<String?> fetchCratesIoReleasedVersion(
   String package, {
-  ReleaseMetadataFetcher fetcher = _defaultReleaseMetadataFetcher,
+  ReleaseMetadataFetcher fetcher = fetchReleaseMetadata,
 }) async {
   final json = await fetcher(Uri.https('crates.io', '/api/v1/crates/$package'));
   return parseCratesIoReleasedVersion(json);
@@ -124,7 +125,7 @@ String? parseCratesIoReleasedVersion(Map<String, dynamic> json) =>
 Future<String?> fetchPubDevReleasedVersion(
   String package, {
   String? targetVersion,
-  ReleaseMetadataFetcher fetcher = _defaultReleaseMetadataFetcher,
+  ReleaseMetadataFetcher fetcher = fetchReleaseMetadata,
 }) async {
   final json = await fetcher(Uri.https('pub.dev', '/api/packages/$package'));
   return parsePubDevReleasedVersion(json, targetVersion: targetVersion);
@@ -144,6 +145,7 @@ String? parsePubDevReleasedVersion(
 Set<String> pubDevVersions(Map<String, dynamic> json) =>
     ((json['versions'] as List<dynamic>?) ?? [])
         .whereType<Map<String, dynamic>>()
+        .where((version) => version['retracted'] != true)
         .map((version) => version['version'])
         .whereType<String>()
         .toSet();
@@ -156,8 +158,30 @@ Set<String> pubDevVersions(Map<String, dynamic> json) =>
 String _defaultDartPackageManifestFetcher(String package) =>
     File('${exec.pwd}$package/pubspec.yaml').readAsStringSync();
 
-Future<Map<String, dynamic>> _defaultReleaseMetadataFetcher(Uri uri) async {
-  final response = await Dio().getUri<Map<String, dynamic>>(uri);
+Future<Map<String, dynamic>> fetchReleaseMetadata(Uri uri) async {
+  final client = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 15),
+      receiveTimeout: const Duration(seconds: 25),
+      followRedirects: false,
+      headers: {
+        if (uri.host == 'api.github.com' &&
+            Platform.environment['GH_TOKEN'] != null)
+          'Authorization': 'Bearer ${Platform.environment['GH_TOKEN']}',
+        'User-Agent':
+            'Calivene release checks (+https://github.com/blueokanna/Calivene)',
+      },
+    ),
+  );
+  final response = await retry(
+    () => client.getUri<Map<String, dynamic>>(uri),
+    maxAttempts: 3,
+    retryIf: (error) {
+      if (error is! DioException) return false;
+      final status = error.response?.statusCode;
+      return status == null || status == 429 || status >= 500;
+    },
+  ).whenComplete(() => client.close(force: true));
   final data = response.data;
   if (data == null) {
     throw Exception('No release metadata returned from $uri');

@@ -35,6 +35,21 @@ See the [test guide](dev/test/README.md) for discovery, fixtures and the separat
 
 Run `./calivene_dev lint-dart` for formatting, analysis and package checks. The format check reads Dart files tracked by Git or eligible to be added, including checked-in generated bindings. Use `--fix` to write formatting and apply analyzer fixes. Package scoring uses pinned Pana and standalone dartdoc releases so Pana can pass its HTML sanitization and output size options.
 
+## Release verification
+
+[Post-Release](../.github/workflows/post_release.yaml) runs daily at 03:17 UTC. In **Actions → Post-Release → Run workflow**, select `main` and enter an exact version such as `1.0.0` or `v1.0.0`. A blank version checks the latest stable generator and any newer prerelease. The plan requires the same version on crates.io and pub.dev. A yanked crate or a retracted Dart package is ineligible.
+
+Each job installs the CLI in a temporary directory, creates a Flutter app, adds a Rust function, regenerates the bindings and runs a desktop integration test. It verifies the registry sources and versions in both lockfiles. CargoKit runs on Linux, Windows and Intel macOS. Native Assets runs on Linux and Windows. Run these commands from the repository root to inspect the plan and reproduce one check.
+
+```sh
+./calivene_dev post-release-plan
+./calivene_dev post-release-mimic-quickstart --codegen-install-mode cargo-install --release-channel stable --release-version 1.0.0 --integration-backend cargokit
+```
+
+[Release](../.github/workflows/release.yaml) builds the Rust CLI archives. Leave `publish_tag` blank for a build that stores only Actions artifacts. Publishing a GitHub Release or entering its existing `vX.Y.Z` tag attaches the binaries and SHA-256 files, then calls Post-Release for that version. A published GitHub Release enables `cargo binstall` checks. Select `require_binaries` to fail if the release is missing. Publish the Rust and Dart packages separately before publishing the GitHub Release.
+
+**No Response** checks issues labeled `await response` after 21 days of inactivity. **Remove labels** clears that label when the author replies. **Close stale issues and PRs** marks inactive items after 60 days and closes them after 7 more days. It exempts `pinned`, `security`, `await response` and draft PRs. Manual maintenance runs default to `dry_run`.
+
 ## CI development image
 
 The [Docker workflow](../.github/workflows/publish_dev_docker.yaml) builds and smoke tests AMD64 and ARM64 images on matching pushes and pull requests without Docker Hub credentials. To publish, set the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` Actions secrets, then run the workflow manually from the latest `main` commit with `publish` checked.

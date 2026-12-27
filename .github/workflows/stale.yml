@@ -1,22 +1,42 @@
-name: 'Close stale issues and PRs'
+name: Close stale issues and PRs
+
 on:
-  workflow_dispatch: { }
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview stale items without changing issues or pull requests'
+        type: boolean
+        default: true
   schedule:
     - cron: '30 1 * * *'
 
+permissions:
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: stale
+  cancel-in-progress: false
+
 jobs:
   stale:
-    if: github.repository_owner == 'fzyzcjy'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/stale@v10
+      - uses: actions/stale@1e223db275d687790206a7acac4d1a11bd6fe629 # v10
         with:
+          debug-only: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           days-before-stale: 60
           days-before-close: 7
-          stale-issue-label: 'wontfix'
-          exempt-issue-labels: 'pinned,security'
+          stale-issue-label: 'stale'
+          stale-pr-label: 'stale'
+          exempt-issue-labels: 'pinned,security,await response'
+          exempt-pr-labels: 'pinned,security,await response'
+          exempt-draft-pr: true
+          remove-stale-when-updated: true
           stale-issue-message: >
-            This issue has been automatically marked as stale because it has not had
-            recent activity. It will be closed if no further activity occurs. Thank you
-            for your contributions.
-          close-issue-message: false
+            This issue has been inactive for 60 days. Please add a current
+            reproduction or an update within 7 days to keep it open.
+          stale-pr-message: >
+            This pull request has been inactive for 60 days. Please update it
+            or leave a comment within 7 days to keep it open.

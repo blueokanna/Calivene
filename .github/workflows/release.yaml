@@ -4,118 +4,185 @@ on:
   workflow_dispatch:
     inputs:
       publish_tag:
-        description: 'The tag of the release the artifacts will be published to'
-        required: false
+        description: 'Existing published GitHub Release (vX.Y.Z). Blank builds workflow artifacts only.'
         type: string
   release:
     types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.publish_tag || github.ref }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  prepare:
+    name: Verify release and source revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+      tag: ${{ steps.source.outputs.tag }}
+      publish: ${{ steps.source.outputs.publish }}
+    steps:
+      - id: source
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        env:
+          TAG: ${{ github.event.release.tag_name || inputs.publish_tag }}
+        with:
+          script: |
+            const tag = process.env.TAG;
+            if (!tag) {
+              core.setOutput('sha', context.sha);
+              core.setOutput('publish', 'false');
+              return;
+            }
+            if (!/^v\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.test(tag)) {
+              throw new Error('Expected a published vX.Y.Z tag, optionally with a prerelease suffix');
+            }
+            const {data: release} = await github.rest.repos.getReleaseByTag({...context.repo, tag});
+            if (release.draft || release.tag_name !== tag) throw new Error('Expected a published release');
+            const {data: commit} = await github.rest.repos.getCommit({...context.repo, ref: `refs/tags/${tag}`});
+            if (context.eventName === 'release' && commit.sha !== context.sha) {
+              throw new Error(`Tag ${tag} moved after publication`);
+            }
+            core.setOutput('sha', commit.sha);
+            core.setOutput('tag', tag);
+            core.setOutput('publish', 'true');
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
+      - name: Check Cargo and Dart package versions
+        env:
+          RELEASE_TAG: ${{ steps.source.outputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, re, tomllib
+          manifest = tomllib.loads(pathlib.Path('Cargo.toml').read_text())['package']
+          version = manifest['version']
+          dart = pathlib.Path('dart/pubspec.yaml').read_text()
+          if manifest['name'] != 'calivene' or not re.search(r'^version:\s*' + re.escape(version) + r'\s*$', dart, re.M):
+              raise SystemExit('Cargo.toml and dart/pubspec.yaml must describe the same Calivene release')
+          tag = os.environ['RELEASE_TAG']
+          if tag and tag != 'v' + version:
+              raise SystemExit(f'Tag {tag} does not match Cargo.toml {version}')
+          print('Building calivene_codegen', version)
+          PY
+
   build-upload:
-    name: Build and Upload Binaries
+    name: Build ${{ matrix.target }}
+    needs: prepare
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - target: x86_64-unknown-linux-gnu
-            os: ubuntu-latest
-            name: calivene_codegen-x86_64-unknown-linux-gnu-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: x86_64-unknown-linux-musl
-            os: ubuntu-latest
-            name: calivene_codegen-x86_64-unknown-linux-musl-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: i686-unknown-linux-musl
-            os: ubuntu-latest
-            name: calivene_codegen-i686-unknown-linux-musl-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: aarch64-unknown-linux-musl
-            os: ubuntu-latest
-            name: calivene_codegen-aarch64-unknown-linux-musl-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: arm-unknown-linux-musleabihf
-            os: ubuntu-latest
-            name: calivene_codegen-arm-unknown-linux-musleabihf-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: x86_64-apple-darwin
-            os: macos-latest
-            name: calivene_codegen-x86_64-apple-darwin-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: aarch64-apple-darwin
-            os: macos-latest
-            name: calivene_codegen-aarch64-apple-darwin-${{ inputs.publish_tag || github.ref_name }}.tgz
-          - target: x86_64-pc-windows-msvc
-            os: windows-latest
-            name: calivene_codegen-x86_64-pc-windows-msvc-${{ inputs.publish_tag || github.ref_name }}.zip
-          - target: i686-pc-windows-msvc
-            os: windows-latest
-            name: calivene_codegen-i686-pc-windows-msvc-${{ inputs.publish_tag || github.ref_name }}.zip
-          - target: x86_64-unknown-freebsd
-            os: ubuntu-latest
-            name: calivene_codegen-x86_64-unknown-freebsd-${{ inputs.publish_tag || github.ref_name }}.tgz
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-24.04 }
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-24.04 }
+          - { target: i686-unknown-linux-musl, os: ubuntu-24.04 }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04 }
+          - { target: arm-unknown-linux-musleabihf, os: ubuntu-24.04 }
+          - { target: x86_64-apple-darwin, os: macos-15-intel }
+          - { target: aarch64-apple-darwin, os: macos-15 }
+          - { target: x86_64-pc-windows-msvc, os: windows-2025 }
+          - { target: i686-pc-windows-msvc, os: windows-2025 }
+          - { target: x86_64-unknown-freebsd, os: ubuntu-24.04 }
+    env:
+      TARGET: ${{ matrix.target }}
+      ARCHIVE: calivene_codegen-${{ matrix.target }}-${{ needs.prepare.outputs.tag || github.sha }}${{ endsWith(matrix.target, 'msvc') && '.zip' || '.tgz' }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ inputs.publish_tag || github.ref }}
+          ref: ${{ needs.prepare.outputs.sha }}
           submodules: recursive
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
-          toolchain: stable
-          target: ${{ matrix.target }}
-      - name: Install cross
-        if: runner.os == 'Linux'
-        uses: taiki-e/install-action@cross
-      - name: Build
-        run: >-
-          ${{ runner.os == 'Linux' && 'cross' || 'cargo' }} build --release --locked
-          --target ${{ matrix.target }} --no-default-features --features codegen --bin calivene_codegen
-      - name: Post-build (Windows)
-        if: matrix.os == 'windows-latest'
+          toolchain: 1.93.1
+          targets: ${{ matrix.target }}
+      - if: runner.os == 'Linux' && matrix.target != 'x86_64-unknown-linux-gnu'
+        uses: taiki-e/install-action@ce14abdb58c41e0e5344dda420d29524fa86d70c # cross
+      - name: Build and package the generator
+        shell: bash
         run: |
-          cd target/${{ matrix.target }}/release
-          7z a ../../../${{ matrix.name }} calivene_codegen.exe
-          cd -
-      - name: Post-build (*nix)
-        if: matrix.os != 'windows-latest'
-        run: |
-          cd target/${{ matrix.target }}/release
-          tar czvf ../../../${{ matrix.name }} calivene_codegen
-          cd -
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+          set -euo pipefail
+          builder=cargo
+          if [[ "$RUNNER_OS" == Linux && "$TARGET" != x86_64-unknown-linux-gnu ]]; then
+            builder=cross
+          fi
+          "$builder" build --release --locked --target "$TARGET" \
+            --no-default-features --features codegen --bin calivene_codegen
+          out="target/$TARGET/release"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            "$out/calivene_codegen.exe" --version
+            (cd "$out" && 7z a "../../../$ARCHIVE" calivene_codegen.exe)
+          else
+            if [[ "$builder" == cargo ]]; then
+              "$out/calivene_codegen" --version
+            fi
+            tar -czf "$ARCHIVE" -C "$out" calivene_codegen
+          fi
+          openssl dgst -sha256 -r "$ARCHIVE" > "$ARCHIVE.sha256"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: ${{ matrix.name }}
-          path: ${{ matrix.name }}
+          name: ${{ env.ARCHIVE }}
+          path: |
+            ${{ env.ARCHIVE }}
+            ${{ env.ARCHIVE }}.sha256
           if-no-files-found: error
+          overwrite: true
+
   upload-artifacts:
-    name: Add Build Artifacts to Release
-    needs: build-upload
-    runs-on: ubuntu-latest
+    name: Attach verified archives to the published release
+    needs: [prepare, build-upload]
+    if: needs.prepare.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - name: Download artifacts
-        uses: actions/download-artifact@v5
-      - name: Generate checksums
-        run: |
-          for file in calivene_codegen-*/calivene_codegen-*; do
-            openssl dgst -sha256 -r "$file" | awk '{print $1}' > "${file}.sha256";
-          done
-      - name: Add Artifacts
-        uses: softprops/action-gh-release@v2
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
-          files: calivene_codegen-*/calivene_codegen-*
-          tag_name: ${{ github.event_name == 'workflow_dispatch' && (inputs.publish_tag != '' && inputs.publish_tag) || github.ref_name }}
+          pattern: calivene_codegen-*
+          merge-multiple: true
+      - name: Verify digests, recheck the tag and upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          EXPECTED_SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          set -euo pipefail
+          sha256sum --check --strict calivene_codegen-*.sha256
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$EXPECTED_SHA"
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+          gh release upload "$TAG" calivene_codegen-* --repo "$GITHUB_REPOSITORY"
+
+  verify-release:
+    needs: [prepare, upload-artifacts]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/post_release.yaml
+    with:
+      version: ${{ needs.prepare.outputs.tag }}
+      require_binaries: true
+
   refresh-homebrew:
     name: Refresh Homebrew formula
-    if: ${{ vars.ENABLE_HOMEBREW_RELEASE == 'true' }}
-    runs-on: ubuntu-latest
-    needs: upload-artifacts
+    if: vars.ENABLE_HOMEBREW_RELEASE == 'true' && vars.HOMEBREW_TAP != ''
+    needs: [prepare, verify-release]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: mislav/bump-homebrew-formula-action@v3
+      - uses: mislav/bump-homebrew-formula-action@56a283fa15557e9abaa4bdb63b8212abc68e655c # v3
         with:
           formula-name: calivene_codegen
-          homebrew-tap: Desdaemon/homebrew-repo
-          tag-name: ${{ github.ref_name }}
+          homebrew-tap: ${{ vars.HOMEBREW_TAP }}
+          tag-name: ${{ needs.prepare.outputs.tag }}
         env:
           COMMITTER_TOKEN: ${{ secrets.GH_PAT }}

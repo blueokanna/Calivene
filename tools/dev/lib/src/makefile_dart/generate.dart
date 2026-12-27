@@ -616,17 +616,22 @@ Future<RunCommandOutput> executeCaliveneCodegen(
   String cmd, {
   required String relativePwd,
   required bool coverage,
-  bool postRelease = false,
+  String? installedRoot,
   required String coverageName,
   String? toolchain,
   Map<String, String>? extraEnv,
 }) async {
-  if (postRelease) {
+  if (installedRoot != null) {
     assert(!coverage);
-    return await exec(
-      'calivene_codegen $cmd',
-      relativePwd: relativePwd,
-      extraEnv: extraEnv,
+    final executable = Platform.isWindows
+        ? 'calivene_codegen.exe'
+        : 'calivene_codegen';
+    return await runCommand(
+      path.join(installedRoot, 'bin', executable),
+      cmd.split(' '),
+      pwd: path.join(exec.pwd!, relativePwd),
+      env: extraEnv,
+      shell: false,
     );
   } else {
     final outputCodecovPath = '${getCoverageDir(coverageName)}/codecov.json';

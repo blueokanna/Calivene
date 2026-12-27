@@ -1,55 +1,74 @@
-# NOTE: Please keep in sync with `ci.yaml`
-#
-# Ensure doc's steps can work correctly, where users use the released versions
-# instead of the code on main
 name: Post-Release
 
 on:
-  workflow_dispatch: { }
   schedule:
-    - cron: "0,30 * * * *"
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Exact version (e.g. 1.0.0). Blank checks stable and any newer prerelease.'
+        type: string
+      require_binaries:
+        description: 'Require a published GitHub Release and verify its binary archives'
+        default: false
+        type: boolean
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+      require_binaries:
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post-release-${{ github.event_name }}-${{ inputs.version || github.ref }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
   CALIVENE_MAIN_RUST_VERSION: 1.93.1
-  CALIVENE_MAIN_DART_VERSION: 3.14.0
   CALIVENE_MAIN_FLUTTER_VERSION: 3.50.0
 
 jobs:
+  plan:
+    name: Resolve crates.io and pub.dev versions
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+        with:
+          sdk: 3.14.0
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CALIVENE_RELEASE_VERSION: ${{ inputs.version }}
+          CALIVENE_REQUIRE_BINARIES: ${{ inputs.require_binaries || false }}
+        run: ./calivene_dev post-release-plan
+
   test_mimic_quickstart:
-    name: 'Test :: MimicQuickstart'
+    name: ${{ matrix.version }} / ${{ matrix.image }} / ${{ matrix.integration_backend }} / ${{ matrix.codegen_install_mode }}
+    needs: plan
     runs-on: ${{ matrix.image }}
-    if: github.repository_owner == 'fzyzcjy'
+    timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix:
-        image:
-          - windows-2022
-          # need macos-"13" because upstream issue #1225
-          - macos-15-intel
-          - ubuntu-latest
-        codegen_install_mode:
-          - cargo-install
-          - cargo-binstall
-          # - scoop # TODO re-enable after configured
-          # - homebrew # TODO re-enable after configured
-        release_channel:
-          - stable
-          - unstable
-        integration_backend:
-          - cargokit
-          - native-assets
-        exclude:
-          - { image: macos-15-intel, integration_backend: native-assets }
-          # Remove after a stable release includes the native-assets backend flag.
-          - { release_channel: stable, integration_backend: native-assets }
-
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      # setup
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           submodules: recursive
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           toolchain: ${{ env.CALIVENE_MAIN_RUST_VERSION }}
           components: rustfmt
@@ -58,15 +77,26 @@ jobs:
           cache: true
           version: ${{ env.CALIVENE_MAIN_FLUTTER_VERSION }}
       - if: matrix.codegen_install_mode == 'cargo-binstall'
-        uses: cargo-bins/cargo-binstall@main
-      - if: runner.os == 'Windows' && matrix.codegen_install_mode == 'scoop'
-        uses: MinoruSekine/setup-scoop@main
-      # https://docs.flutter.dev/get-started/install/linux#linux-prerequisites
+        uses: taiki-e/install-action@98fed1457a97915c7e17a7f60c93159d3bb42c05 # cargo-binstall
+        with:
+          tool: cargo-binstall@1.31.0
       - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install clang cmake git ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev
+        name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
       - if: runner.os == 'Linux'
-        uses: pyvista/setup-headless-display-action@v4
-
-      # execute
-      - run: cargo install cbindgen --version 0.29.4 --locked
-      - run: ./calivene_dev post-release-mimic-quickstart --codegen-install-mode ${{ matrix.codegen_install_mode }} --release-channel ${{ matrix.release_channel }} --integration-backend ${{ matrix.integration_backend }}
+        uses: pyvista/setup-headless-display-action@5bc8de3bc71fcda7a96439571287a554901541a0 # v4
+      - name: Install cbindgen
+        run: cargo install cbindgen --version 0.29.4 --locked
+      - name: Create an app, regenerate bindings and call Rust from Flutter
+        env:
+          RELEASE_VERSION: ${{ matrix.version }}
+          RELEASE_CHANNEL: ${{ matrix.release_channel }}
+          INSTALL_MODE: ${{ matrix.codegen_install_mode }}
+          BACKEND: ${{ matrix.integration_backend }}
+        shell: bash
+        run: |
+          ./calivene_dev post-release-mimic-quickstart \
+            --release-version "$RELEASE_VERSION" --release-channel "$RELEASE_CHANNEL" \
+            --codegen-install-mode "$INSTALL_MODE" --integration-backend "$BACKEND"

@@ -29,6 +29,7 @@ PostReleaseConfig _$parsePostReleaseConfigResult(ArgResults result) =>
         _$ReleaseChannelEnumMapBuildCli,
         result['release-channel'] as String,
       ),
+      releaseVersion: result['release-version'] as String?,
       integrationBackend: _$enumValueHelper(
         _$IntegrateExampleBackendEnumMapBuildCli,
         result['integration-backend'] as String,
@@ -38,8 +39,6 @@ PostReleaseConfig _$parsePostReleaseConfigResult(ArgResults result) =>
 const _$CodegenInstallModeEnumMapBuildCli = <CodegenInstallMode, String>{
   CodegenInstallMode.cargoInstall: 'cargo-install',
   CodegenInstallMode.cargoBinstall: 'cargo-binstall',
-  CodegenInstallMode.scoop: 'scoop',
-  CodegenInstallMode.homebrew: 'homebrew',
 };
 
 const _$ReleaseChannelEnumMapBuildCli = <ReleaseChannel, String>{
@@ -56,9 +55,10 @@ const _$IntegrateExampleBackendEnumMapBuildCli =
 ArgParser _$populatePostReleaseConfigParser(ArgParser parser) => parser
   ..addOption(
     'codegen-install-mode',
-    allowed: ['cargo-install', 'cargo-binstall', 'scoop', 'homebrew'],
+    allowed: ['cargo-install', 'cargo-binstall'],
   )
   ..addOption('release-channel', allowed: ['stable', 'unstable'])
+  ..addOption('release-version')
   ..addOption(
     'integration-backend',
     defaultsTo: 'cargokit',

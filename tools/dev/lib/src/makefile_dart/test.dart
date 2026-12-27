@@ -1,5 +1,6 @@
 // ignore_for_file: avoid_print
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:args/command_runner.dart';
@@ -212,60 +213,67 @@ class TestFlutterQuickstartSmokeConfig {
 }
 
 Future<void> testMimicQuickstart(TestMimicQuickstartConfig config) =>
-    MimicQuickstartTester(
-      postRelease: false,
-      integrationBackend: config.integrationBackend,
-    ).test();
+    MimicQuickstartTester(integrationBackend: config.integrationBackend).test();
 
 class MimicQuickstartTester {
-  final bool postRelease;
   final bool coverage;
   final IntegrateExampleBackend integrationBackend;
+  final String? installedRoot;
+  final String _packageName =
+      'my_app_${pid}_${DateTime.now().microsecondsSinceEpoch}';
 
-  const MimicQuickstartTester({
-    required this.postRelease,
+  MimicQuickstartTester({
     this.coverage = false,
     this.integrationBackend = IntegrateExampleBackend.cargokit,
+    this.installedRoot,
   });
 
-  Future<void> test() async {
+  Future<void> test({String? expectedVersion}) async {
     _prepareDir();
-
-    await _quickstartStepCreate();
-
-    // Since we will run after modify and generate, there is no need to run (again) here.
-    // await _quickstartStepRun();
-
-    await _quickstartStepModify();
-
-    await _quickstartStepGenerate();
-
-    // Run again after modification
-    await _quickstartStepRun();
+    try {
+      await _quickstartStepCreate(codegenRoot: installedRoot);
+      await _quickstartStepModify();
+      await _quickstartStepGenerate();
+      if (expectedVersion != null) {
+        await verifyQuickstartDependencies(
+          Directory(_baseDir),
+          expectedVersion,
+        );
+      }
+      await _quickstartStepRun();
+    } finally {
+      await _cleanup();
+    }
   }
 
-  static void _prepareDir() {
+  void _prepareDir() {
     Directory('${exec.pwd}examples').createSync(recursive: true);
-    final targetDir = Directory(_baseDir);
-    if (targetDir.existsSync()) targetDir.deleteSync(recursive: true);
+    if (FileSystemEntity.typeSync(_baseDir, followLinks: false) !=
+        FileSystemEntityType.notFound) {
+      throw StateError('Quickstart project already exists at $_baseDir');
+    }
   }
 
-  static const _kMimicQuickstartPackageName = 'my_app';
+  Future<void> _cleanup() async {
+    final project = Directory(_baseDir);
+    if (await project.exists()) await project.delete(recursive: true);
+  }
 
-  static String get _baseDir =>
-      '${exec.pwd}examples/$_kMimicQuickstartPackageName/';
+  String get _relativeDir => 'examples/$_packageName';
+  String get _baseDir => '${exec.pwd}$_relativeDir/';
 
-  Future<void> _quickstartStepCreate() async {
+  Future<void> _quickstartStepCreate({required String? codegenRoot}) async {
     await executeCaliveneCodegen(
       [
         'create',
-        _kMimicQuickstartPackageName,
-        if (!postRelease) '--local',
+        _packageName,
+        '--skip-fvm-install',
+        if (codegenRoot == null) '--local',
         if (_mimicQuickstartBackendArg.isNotEmpty) _mimicQuickstartBackendArg,
       ].join(' '),
       relativePwd: 'examples',
       coverage: coverage,
-      postRelease: postRelease,
+      installedRoot: codegenRoot,
       coverageName: 'MimicQuickstartStepCreate',
     );
 
@@ -291,16 +299,16 @@ class MimicQuickstartTester {
 
     await flutterIntegrationTestRaw(
       flutterTestArgs: '--device-id $deviceId',
-      relativePwd: 'examples/$_kMimicQuickstartPackageName',
+      relativePwd: _relativeDir,
     );
   }
 
   Future<void> _quickstartStepModify() async {
     const kExtraRustSrc =
         '''pub fn hello(a: String) -> String { a.repeat(2) }''';
-    const kExtraDartTestPrelude =
+    final extraDartTestPrelude =
         '''
-    import 'package:$_kMimicQuickstartPackageName/src/rust/api/simple.dart';
+    import 'package:$_packageName/src/rust/api/simple.dart';
     ''';
     const kExtraDartTestBody = '''
   testWidgets('Can call the new function', (WidgetTester tester) async {
@@ -309,13 +317,11 @@ class MimicQuickstartTester {
   });
   ''';
 
-    final pathRustSrc =
-        '${exec.pwd}examples/$_kMimicQuickstartPackageName/rust/src/api/simple.rs';
-    final pathDartTest =
-        '${exec.pwd}examples/$_kMimicQuickstartPackageName/integration_test/simple_test.dart';
+    final pathRustSrc = '${_baseDir}rust/src/api/simple.rs';
+    final pathDartTest = '${_baseDir}integration_test/simple_test.dart';
 
     simpleActFile(pathRustSrc, (x) => x + kExtraRustSrc);
-    simpleActFile(pathDartTest, (x) => kExtraDartTestPrelude + x);
+    simpleActFile(pathDartTest, (x) => extraDartTestPrelude + x);
     simpleReplaceFile(
       pathDartTest,
       'testWidgets(',
@@ -329,11 +335,11 @@ class MimicQuickstartTester {
 
   Future<void> _quickstartStepGenerate() async {
     await executeCaliveneCodegen(
-      'generate',
-      relativePwd: 'examples/$_kMimicQuickstartPackageName',
+      'generate --skip-fvm-install',
+      relativePwd: _relativeDir,
       coverage: coverage,
       coverageName: 'MimicQuickstartStepGenerate',
-      postRelease: postRelease,
+      installedRoot: installedRoot,
     );
   }
 
@@ -346,6 +352,51 @@ class MimicQuickstartTester {
   }
 }
 
+Future<void> verifyQuickstartDependencies(
+  Directory project,
+  String version,
+) async {
+  final pub = decodeYaml(
+    File('${project.path}/pubspec.lock').readAsStringSync(),
+  );
+  final dart = pub['packages'][kRustPackageName];
+  if (dart == null ||
+      dart['source'] != 'hosted' ||
+      dart['description']['url'] != 'https://pub.dev' ||
+      dart['version'] != version) {
+    throw StateError(
+      'Expected hosted calivene $version in pubspec.lock, got $dart',
+    );
+  }
+  final args = ['metadata', '--format-version', '1', '--locked'];
+  final result = await Process.run(
+    'cargo',
+    args,
+    workingDirectory: '${project.path}/rust',
+  );
+  if (result.exitCode != 0) {
+    throw ProcessException(
+      'cargo',
+      args,
+      result.stderr.toString(),
+      result.exitCode,
+    );
+  }
+  final cargo = jsonDecode(result.stdout as String) as Map<String, dynamic>;
+  final packages = (cargo['packages'] as List).where(
+    (p) => p['name'] == kRustPackageName,
+  );
+  if (packages.length != 1 ||
+      packages.single['version'] != version ||
+      packages.single['source'] !=
+          'registry+https://github.com/rust-lang/crates.io-index') {
+    throw StateError(
+      'Expected crates.io calivene $version in Cargo.lock, got $packages',
+    );
+  }
+  print('Verified calivene $version in Cargo.lock and pubspec.lock');
+}
+
 Future<void> testBuildRunnerPreservation() async {
   await runPubGetIfNotRunYet('tools/dev');
   await exec(
@@ -355,10 +406,11 @@ Future<void> testBuildRunnerPreservation() async {
 }
 
 Future<void> testUpgrade() async {
+  final tester = MimicQuickstartTester(coverage: true);
   void checkVersion({required String expectVersion}) {
     print('checkVersion expectVersion=$expectVersion');
 
-    final baseDir = MimicQuickstartTester._baseDir;
+    final baseDir = tester._baseDir;
 
     final pubspecYaml = decodeYaml(
       File('${baseDir}pubspec.yaml').readAsStringSync(),
@@ -388,21 +440,20 @@ Future<void> testUpgrade() async {
     return;
   }
 
-  await quickstartStepInstall(
+  tester._prepareDir();
+  final install = await quickstartStepInstall(
     CodegenInstallMode.cargoInstall,
     versionConstraint: '=$oldVersion',
   );
-
-  MimicQuickstartTester._prepareDir();
-
-  await const MimicQuickstartTester(postRelease: true)._quickstartStepCreate();
-  checkVersion(expectVersion: oldVersion);
-
-  await const MimicQuickstartTester(
-    postRelease: false,
-    coverage: true,
-  )._quickstartStepGenerate();
-  checkVersion(expectVersion: newVersion);
+  try {
+    await tester._quickstartStepCreate(codegenRoot: install.path);
+    checkVersion(expectVersion: oldVersion);
+    await tester._quickstartStepGenerate();
+    checkVersion(expectVersion: newVersion);
+  } finally {
+    await install.delete(recursive: true);
+    await tester._cleanup();
+  }
 }
 
 Future<void> testRust(TestRustConfig config) async {

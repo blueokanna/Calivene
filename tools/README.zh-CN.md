@@ -39,6 +39,21 @@ dart test test/ci_plan_test.dart -n 'CI filter planning'
 
 符合触发条件的推送和拉取请求会运行 [Docker 工作流](../.github/workflows/publish_dev_docker.yaml)，构建 AMD64 和 ARM64 镜像并进行冒烟测试，无需 Docker Hub 凭据。要发布镜像，请配置 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN` 两个 Actions 密钥，再从 `main` 的最新提交手动运行工作流并勾选 `publish`。
 
+## 发布后验证
+
+[Post-Release](../.github/workflows/post_release.yaml) 每天在 UTC 03:17（北京时间 11:17）运行。在 **Actions → Post-Release → Run workflow** 中选择 `main`，填写 `1.0.0` 或 `v1.0.0` 即可复验指定版本。留空时检查最新稳定版，以及比它更新的预发布版。工作流会核对 crates.io 和 pub.dev 上的同版发布记录，排除已撤回的版本。
+
+每个任务在临时目录安装生成器，创建 Flutter 应用，添加 Rust 函数，重新生成绑定，再运行桌面集成测试。测试还会核对两份锁文件中的依赖来源和版本。CargoKit 覆盖 Linux、Windows 和 Intel macOS，Native Assets 覆盖 Linux 和 Windows。在仓库根目录运行以下命令可查看测试矩阵并复现单项检查。
+
+```sh
+./calivene_dev post-release-plan
+./calivene_dev post-release-mimic-quickstart --codegen-install-mode cargo-install --release-channel stable --release-version 1.0.0 --integration-backend cargokit
+```
+
+[Release](../.github/workflows/release.yaml) 构建 Rust 命令行工具。手动运行时将 `publish_tag` 留空，构建产物只保存在 Actions。先分别发布 Rust 和 Dart 包，再发布对应的 GitHub Release。发布 GitHub Release 或手动指定已发布的 `vX.Y.Z` 标签时，工作流会上传二进制压缩包及 SHA-256 校验文件，再调用 Post-Release 复验同一版本。存在对应的 GitHub Release 时会增加 `cargo binstall` 安装测试。勾选 `require_binaries` 可要求在缺少 GitHub Release 时直接报错。
+
+**No Response** 检查带 `await response` 标签且连续 21 天没有活动的议题。作者回复后，**Remove labels** 会移除该标签。**Close stale issues and PRs** 在 60 天没有活动后发出提醒，再过 7 天仍无活动便关闭。带 `pinned`、`security`、`await response` 标签的条目和草稿 PR 豁免。手动运行清理任务时默认启用 `dry_run` 预览。
+
 ## Android CI 依赖解析
 
 Android CI 构建和模拟器测试共用 [Gradle 重试脚本](../.github/scripts/retry-android-build.sh)。Maven Central 返回 HTTP 429 后，下一次构建会通过 Google 托管的镜像解析插件类路径和已声明的 Central 仓库，覆盖 Flutter 的 Gradle 包含构建。脚本退出时清理临时 Gradle 配置，并保留构建的最终退出状态。

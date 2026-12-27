@@ -1290,14 +1290,34 @@ version: 9.9.9
   });
 
   group('post-release config', () {
-    test('uses stable constraint without fetching crates.io', () async {
-      final requirement = await resolveCodegenVersionRequirement(
-        ReleaseChannel.stable,
-        fetcher: (_) => throw StateError('should not fetch'),
-      );
+    Map<String, dynamic> crate(String version, {bool yanked = false}) => {
+      'num': version,
+      'features': {'codegen': <String>[]},
+      'yanked': yanked,
+    };
 
-      expect(requirement, '^1.0.0');
-    });
+    test(
+      'pins the newest stable registry release with the codegen feature',
+      () async {
+        final requirement = await resolveCodegenVersionRequirement(
+          ReleaseChannel.stable,
+          fetcher: (_) async => {
+            'versions': [
+              crate('2.0.0', yanked: true),
+              crate('2.0.0-beta.2'),
+              {
+                'num': '1.9.0',
+                'features': {'runtime': []},
+              },
+              crate('1.2.0'),
+              crate('1.1.0'),
+            ],
+          },
+        );
+
+        expect(requirement, '=1.2.0');
+      },
+    );
 
     test('uses latest unstable exact constraint from crates.io', () async {
       final requirement = await resolveCodegenVersionRequirement(
@@ -1305,10 +1325,10 @@ version: 9.9.9
         fetcher: (_) async => {
           'crate': {'max_stable_version': '2.12.0'},
           'versions': [
-            {'num': '2.14.0-beta.1', 'yanked': true},
-            {'num': '2.13.0-alpha.1', 'yanked': false},
-            {'num': '2.13.0-beta.1', 'yanked': false},
-            {'num': '2.12.0', 'yanked': false},
+            crate('2.14.0-beta.1', yanked: true),
+            crate('2.13.0-alpha.1'),
+            crate('2.13.0-beta.1'),
+            crate('2.12.0'),
           ],
         },
       );
@@ -1321,15 +1341,82 @@ version: 9.9.9
         ReleaseChannel.unstable,
         fetcher: (_) async => {
           'crate': {'max_stable_version': '2.12.0'},
-          'versions': [
-            {'num': '2.12.0', 'yanked': false},
-            {'num': '2.0.0-dev.42', 'yanked': false},
-          ],
+          'versions': [crate('2.12.0'), crate('2.0.0-dev.42')],
         },
       );
 
       expect(requirement, isNull);
     });
+
+    test('requires the selected version in both registries', () {
+      final crates = {
+        'versions': [crate('1.2.0'), crate('1.3.0-beta.1'), crate('1.1.0')],
+      };
+      final pub = {
+        'versions': [
+          {'version': '1.1.0'},
+          {'version': '1.2.0'},
+          {'version': '1.3.0-beta.1', 'retracted': true},
+        ],
+      };
+      expect(
+        () => selectReleaseVersions(crates: crates, pub: pub),
+        throwsStateError,
+      );
+      expect(
+        selectReleaseVersions(crates: crates, pub: pub, requested: 'v1.1.0'),
+        ['1.1.0'],
+      );
+      expect(
+        () => selectReleaseVersions(
+          crates: crates,
+          pub: pub,
+          requested: 'v1.9.0',
+        ),
+        throwsStateError,
+      );
+      for (final version in [
+        'main',
+        'v',
+        '^1.0.0',
+        '1.0.0; command',
+        '1.0.0\nfoo=bar',
+      ]) {
+        expect(
+          () => selectReleaseVersions(
+            crates: crates,
+            pub: pub,
+            requested: version,
+          ),
+          throwsFormatException,
+        );
+      }
+    });
+
+    test(
+      'source installs cover desktop backends before binaries are published',
+      () {
+        final source = quickstartMatrix('1.0.0', binaries: false);
+        expect(source, hasLength(5));
+        expect(
+          source.map((job) => job['codegen_install_mode']),
+          everyElement('cargo-install'),
+        );
+        expect(
+          source.where((job) => job['integration_backend'] == 'native-assets'),
+          hasLength(2),
+        );
+        final full = quickstartMatrix('1.1.0-beta.1', binaries: true);
+        expect(
+          full.where((job) => job['codegen_install_mode'] == 'cargo-binstall'),
+          hasLength(3),
+        );
+        expect(
+          full.map((job) => job['release_channel']),
+          everyElement('unstable'),
+        );
+      },
+    );
 
     test('finds the newest stable codegen release below the target', () async {
       final version = await resolvePreviousCodegenVersion(
