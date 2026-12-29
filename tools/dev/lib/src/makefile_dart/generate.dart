@@ -306,7 +306,10 @@ String normalizeBookHelpForTesting(String text) {
 Future<void> generateInternalReadme(GenerateConfig config) async {
   await _wrapMaybeSetExitIfChanged(config, () async {
     final rootPath = exec.pwd;
-    final readmeText = File('${rootPath}README.md').readAsStringSync();
+    // The generated MDX prelude uses LF, including on CRLF checkouts.
+    final readmeText = File('${rootPath}README.md')
+        .readAsStringSync()
+        .replaceAll('\r\n', '\n');
 
     final changelogText = File('${rootPath}CHANGELOG.md').readAsStringSync();
     for (final package in kDartPublishedPackages) {

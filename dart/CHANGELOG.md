@@ -7,6 +7,7 @@
 - Share the MIR type index across validation and generation, index custom serializers and trait implementations, and report malformed codec declarations during generation.
 - Detect recursive aliases and bound generic type expansion before cloning replacement subtrees.
 - Decode asynchronous responses in the caller's zone on the first port event and propagate decoder errors with their original stack traces.
+- Remove pending Dart callbacks on Rust cancellation or rejected delivery, skip active IDs on wraparound, and wake waiting tasks outside the registry lock.
 - Detach small typed fields from large asynchronous buffers and limit out-of-order Web stream storage.
 - Write scalar fields directly into the Dart serializer buffer. Reject writes after disposal or ownership transfer, including in release builds.
 - Preserve application exports when generating a `full_dep` C header before the Rust module declaration exists.

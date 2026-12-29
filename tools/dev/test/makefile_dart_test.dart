@@ -762,6 +762,15 @@ plain
     },
   );
 
+  test('published Dart changelogs match the repository changelog', () {
+    String contents(String file) =>
+        File('../../$file').readAsStringSync().replaceAll('\r\n', '\n');
+    final expected = contents('CHANGELOG.md');
+    for (final package in kDartPublishedPackages) {
+      expect(contents('$package/CHANGELOG.md'), expected, reason: package);
+    }
+  });
+
   test('build_cli state is restored when internal generation fails', () async {
     final tempDir = await Directory.systemTemp.createTemp(
       'calivene_build_cli_',
