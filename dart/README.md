@@ -4,6 +4,12 @@
 
 The package requires Dart 3.10.0 or later. CargoKit builds require Dart 3.11 or later on the build host.
 
+## Upgrading to 1.1.0
+
+Use `calivene_codegen` 1.1.0 to regenerate both sides of the bridge, then rebuild the Rust library. Applications with `serde_json::Value` or `chrono::DateTime<chrono::Utc>` in their Rust signatures receive `Object?` or UTC `DateTime` through the generated Dart API. These conversions use the application's existing Rust dependencies.
+
+Asynchronous SSE lists can share the incoming message. The decoder copies unaligned fields and fields no larger than one sixteenth of a backing buffer of at least 64 KiB. Synchronous results own their data. Web streams terminate with `FormatException` if the reorder buffer exceeds its limits. [Wire contracts and resource limits](../runtime/WIRE.md)
+
 ## Native Assets
 
 Import `package:calivene/native_assets.dart` in `hook/build.dart`. `CaliveneNativeAssetsBuilder` runs Cargo and registers the resulting library as a code asset. Set `cratePath` to your Rust crate directory and pin an exact Rust version in that directory’s `rust-toolchain.toml` so Flutter’s hook runner uses the intended compiler. [Native Assets setup](../website/docs/manual/integrate/03-native-assets.md)

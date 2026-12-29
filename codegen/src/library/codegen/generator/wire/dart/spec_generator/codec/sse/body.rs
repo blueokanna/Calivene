@@ -21,10 +21,7 @@ pub(super) fn generate_encode_or_decode(
     types: &[MirType],
     mode: EncodeOrDecode,
 ) -> WireDartCodecOutputSpec {
-    let types = with_sse_extra_types(types);
-
-    let mut inner = Default::default();
-    inner += (types.iter())
+    let inner = with_sse_extra_types(types)
         .map(|ty| generate_encode_or_decode_for_type(ty, context, mode))
         .collect();
     WireDartCodecOutputSpec { inner }

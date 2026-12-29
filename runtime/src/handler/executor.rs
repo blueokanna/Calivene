@@ -1,6 +1,9 @@
 use crate::codec::BaseCodec;
-use crate::handler::handler::{TaskContext, TaskInfo, TaskRetFutTrait};
-use std::future::Future;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+use crate::handler::handler::TaskContext;
+use crate::handler::handler::TaskInfo;
+#[cfg(feature = "rust-async")]
+use crate::handler::handler::TaskRetFutTrait;
 
 /// An executor model for Rust functions.
 ///

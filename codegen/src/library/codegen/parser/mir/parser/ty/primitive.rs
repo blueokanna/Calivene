@@ -12,17 +12,10 @@ impl TypeParserWithContext<'_, '_, '_> {
         &mut self,
         last_segment: &SplayedSegment,
     ) -> anyhow::Result<Option<MirType>> {
-        Ok(Some(match last_segment {
-            // TODO: change to "if let guard" https://github.com/rust-lang/rust/issues/51114
-            (name, []) if matches!(parse_primitive(name, self.context), Some(..)) => {
-                parse_primitive(name, self.context).unwrap()
-            }
-            (name, []) if matches!(parse_big_primitive(name), Some(..)) => {
-                parse_big_primitive(name).unwrap()
-            }
-
-            _ => return Ok(None),
-        }))
+        Ok(match last_segment {
+            (name, []) => parse_primitive(name, self.context).or_else(|| parse_big_primitive(name)),
+            _ => None,
+        })
     }
 }
 

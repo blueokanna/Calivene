@@ -10,7 +10,7 @@ use crate::codegen::generator::misc::path_texts::PathTexts;
 use crate::codegen::generator::misc::target::Target;
 use crate::codegen::generator::wire::dart::spec_generator::base::WireDartGeneratorContext;
 use crate::codegen::generator::wire::rust::spec_generator::base::WireRustGeneratorContext;
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::MirAnalysis;
 use crate::codegen::misc::GeneratorProgressBarPack;
 use anyhow::Result;
 use itertools::Itertools;
@@ -21,13 +21,14 @@ pub(crate) struct GeneratorWireOutput {
 }
 
 pub(crate) fn generate(
-    mir_pack: &MirPack,
+    analysis: &MirAnalysis,
     config: &GeneratorWireInternalConfig,
     api_dart_config: &GeneratorApiDartInternalConfig,
     api_dart_actual_output_paths: &[PathBuf],
     dumper: &Dumper,
     progress_bar_pack: &GeneratorProgressBarPack,
 ) -> Result<GeneratorWireOutput> {
+    let mir_pack = &analysis.pack;
     let wire_rust_generator_context = WireRustGeneratorContext {
         mir_pack,
         config: &config.rust,
@@ -41,7 +42,7 @@ pub(crate) fn generate(
         api_dart_config,
     };
 
-    let rust_output = rust::generate(wire_rust_generator_context, dumper)?;
+    let rust_output = rust::generate(wire_rust_generator_context, &analysis.cache, dumper)?;
 
     let c_output = c::generate(
         &config.c,
@@ -57,6 +58,7 @@ pub(crate) fn generate(
 
     let dart_output = dart::generate(
         wire_dart_generator_context,
+        &analysis.cache,
         &c_output.c_file_content,
         api_dart_actual_output_paths,
         &rust_output.extern_funcs,

@@ -37,21 +37,21 @@ pub(crate) fn script_path() -> Option<String> {
     .as_string()
 }
 
-#[cfg(feature = "log")]
+#[cfg(all(feature = "log", feature = "user-utils"))]
 #[derive(Clone, Copy)]
 pub(crate) struct WebConsoleLogger;
 
-#[cfg(feature = "log")]
+#[cfg(all(feature = "log", feature = "user-utils"))]
 static WEB_CONSOLE_LOGGER: WebConsoleLogger = WebConsoleLogger;
 
-#[cfg(feature = "log")]
+#[cfg(all(feature = "log", feature = "user-utils"))]
 impl WebConsoleLogger {
     pub(crate) fn init(level: log::LevelFilter) -> Result<(), log::SetLoggerError> {
         log::set_logger(&WEB_CONSOLE_LOGGER).map(|()| log::set_max_level(level))
     }
 }
 
-#[cfg(feature = "log")]
+#[cfg(all(feature = "log", feature = "user-utils"))]
 impl log::Log for WebConsoleLogger {
     fn enabled(&self, _metadata: &log::Metadata) -> bool {
         true

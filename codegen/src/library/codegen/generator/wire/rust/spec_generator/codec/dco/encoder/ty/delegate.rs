@@ -6,7 +6,10 @@ use crate::codegen::generator::wire::rust::spec_generator::codec::dco::encoder::
 use crate::codegen::generator::wire::rust::spec_generator::codec::dco::encoder::ty::enumeration::{
     generate_enum_access_object_core, parse_wrapper_name_into_dart_name_and_self_path,
 };
-use crate::codegen::ir::mir::ty::delegate::{MirTypeDelegate, MirTypeDelegatePrimitiveEnum};
+use crate::codegen::ir::mir::ty::MirTypeTrait;
+use crate::codegen::ir::mir::ty::delegate::{
+    MirTypeDelegate, MirTypeDelegatePrimitiveEnum, MirTypeDelegateTime,
+};
 use itertools::Itertools;
 
 impl WireRustCodecDcoGeneratorEncoderTrait for DelegateWireRustCodecDcoGenerator<'_> {
@@ -44,19 +47,33 @@ impl WireRustCodecDcoGeneratorEncoderTrait for DelegateWireRustCodecDcoGenerator
                         + &generate_impl_into_into_dart(&src.name.rust_style(), &src.wrapper_name),
                 )
             }
+            MirTypeDelegate::Time(MirTypeDelegateTime::ChronoUtc) => Some(wrap_external(
+                &self.mir.rust_api_type(),
+                r#"match calivene::wire::TimeUnit::CST_DCO {
+                    calivene::wire::TimeUnit::Microseconds => self.0.timestamp_micros(),
+                    calivene::wire::TimeUnit::Milliseconds => self.0.timestamp_millis(),
+                }.into_dart()"#,
+            )),
+            MirTypeDelegate::SerdeJsonValue => Some(wrap_external(
+                &self.mir.rust_api_type(),
+                r#"serde_json::to_string(&self.0).expect("failed to serialize JSON value").into_dart()"#,
+            )),
             MirTypeDelegate::CustomSerDes(inner) => {
                 let name = inner.info.cleared_rust_api_type();
-                let wrapper_name = format!("CaliveneWrapper<{name}>");
                 let body = format!(
                     "{}(self.0).into_dart()",
                     inner.info.rust2dart.rust_function.rust_style()
                 );
-                Some(
-                    generate_impl_into_dart(&wrapper_name, &body)
-                        + &generate_impl_into_into_dart(&name, &Some(wrapper_name.clone())),
-                )
+                Some(wrap_external(&name, &body))
             }
             _ => None,
         }
     }
+}
+
+// Keep external dependencies in the application crate, where the local wrapper
+// also makes the conversion legal under Rust's orphan rules.
+fn wrap_external(name: &str, body: &str) -> String {
+    let wrapper = format!("CaliveneWrapper<{name}>");
+    generate_impl_into_dart(&wrapper, body) + &generate_impl_into_into_dart(name, &Some(wrapper))
 }

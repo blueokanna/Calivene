@@ -17,7 +17,10 @@ pub unsafe extern "C" fn calivene_init_calivene_dart_api_dl(data: *mut std::ffi:
     #[cfg(feature = "dart-opaque")]
     return unsafe { dart_sys::Dart_InitializeApiDL(data) };
     #[cfg(not(feature = "dart-opaque"))]
-    return 0;
+    {
+        let _ = data;
+        0
+    }
 }
 
 /// # Safety

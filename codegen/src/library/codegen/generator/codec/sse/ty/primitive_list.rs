@@ -25,15 +25,16 @@ impl CodecSseTyTrait for PrimitiveListCodecSseTy<'_> {
                     get_serializer_dart_postfix(&self.mir.primitive, true)
                 ))
             }
-            Lang::RustLang(_) => {
-                // TODO do not use naive loop
-                self.mir.strict_dart_type.then(|| {
+            Lang::RustLang(_) => self.mir.strict_dart_type.then(|| {
+                if uses_native_layout(&self.mir.primitive) {
+                    r#"serializer.write_primitive_list(&self).expect("invalid SSE primitive list");"#.to_owned()
+                } else {
                     general_list_generate_encode(
                         lang,
                         &MirType::Primitive(self.mir.primitive.clone()),
                     )
-                })
-            }
+                }
+            }),
         }
     }
 
@@ -46,18 +47,29 @@ impl CodecSseTyTrait for PrimitiveListCodecSseTy<'_> {
                 lang.call_decode(&LEN_TYPE),
                 get_serializer_dart_postfix(&self.mir.primitive, true)
             )),
-            Lang::RustLang(_) => {
-                // TODO do not use naive loop
-                self.mir.strict_dart_type.then(|| {
+            Lang::RustLang(_) => self.mir.strict_dart_type.then(|| {
+                if uses_native_layout(&self.mir.primitive) {
+                    r#"deserializer.read_primitive_list().expect("invalid SSE primitive list")"#
+                        .to_owned()
+                } else {
                     general_list_generate_decode(
                         lang,
                         &MirType::Primitive(self.mir.primitive.clone()),
                         self.context,
                     )
-                })
-            }
+                }
+            }),
         }
     }
+}
+
+// Pointer-sized integers occupy eight bytes on the wire even on 32-bit targets.
+fn uses_native_layout(primitive: &MirTypePrimitive) -> bool {
+    use MirTypePrimitive::*;
+    matches!(
+        primitive,
+        U8 | I8 | U16 | I16 | U32 | I32 | U64 | I64 | F32 | F64
+    )
 }
 
 #[cfg(test)]
@@ -130,7 +142,7 @@ mod tests {
         }
     }
 
-    /// Suppresses loose Rust lists and delegates strict Rust lists element by element.
+    /// Loose lists share the strict Rust implementation.
     #[test]
     fn rust_primitive_list_encode_and_decode_cover_strictness_matrix() {
         let pack = pack();
@@ -146,6 +158,35 @@ mod tests {
             );
             assert_eq!(generator.generate_encode(&lang).is_some(), strict);
             assert_eq!(generator.generate_decode(&lang).is_some(), strict);
+        }
+        for primitive in [
+            MirTypePrimitive::U8,
+            MirTypePrimitive::F64,
+            MirTypePrimitive::Usize,
+            MirTypePrimitive::Isize,
+        ] {
+            let bulk = uses_native_layout(&primitive);
+            let generator = PrimitiveListCodecSseTy::new(
+                MirTypePrimitiveList {
+                    primitive,
+                    strict_dart_type: true,
+                },
+                context(&pack, &config),
+            );
+            assert_eq!(
+                generator
+                    .generate_encode(&lang)
+                    .unwrap()
+                    .contains("write_primitive_list"),
+                bulk
+            );
+            assert_eq!(
+                generator
+                    .generate_decode(&lang)
+                    .unwrap()
+                    .contains("read_primitive_list"),
+                bulk
+            );
         }
     }
 }

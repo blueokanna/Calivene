@@ -18,7 +18,7 @@ macro_rules! transfer {
 
         #[cfg(target_family = "wasm")]
         {
-            $crate::for_generated::TransferClosure::new(vec![], vec![], move |_: &[wasm_bindgen::JsValue]| $block)
+            $crate::for_generated::TransferClosure::new(vec![], vec![], move |_: &[$crate::for_generated::wasm_bindgen::JsValue]| $block)
         }
     }};
     (|$($param:ident: $ty:ty),*| $block:block) => {{
@@ -29,9 +29,9 @@ macro_rules! transfer {
 
         #[cfg(target_family = "wasm")]
         {
-            use $crate::web_transfer::transfer::Transfer;
+            use $crate::for_generated::Transfer as _;
             #[allow(unused_variables)]
-            let worker = move |transfer: &[wasm_bindgen::JsValue]| {
+            let worker = move |transfer: &[$crate::for_generated::wasm_bindgen::JsValue]| {
                 let idx = 0;
                 $(
                     let $param = <$ty>::deserialize(&transfer[idx]);

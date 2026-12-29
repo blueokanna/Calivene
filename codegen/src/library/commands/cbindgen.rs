@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 const DART_HANDLE: &str = "typedef struct _Dart_Handle* Dart_Handle;";
 
 pub(crate) fn generate_header(
-    rust_crate_dir: &Path,
+    input: &Path,
     struct_names: Vec<String>,
     after_includes: &str,
 ) -> anyhow::Result<String> {
@@ -20,7 +20,7 @@ pub(crate) fn generate_header(
     let header = output.path().join("bindings.h");
     let mut config = CbindgenConfig::new(format!("{after_includes}{DART_HANDLE}"));
     config.export.include = struct_names;
-    generate_header_to_file(&config, rust_crate_dir, &header)?;
+    generate_header_to_file(&config, input, &header)?;
     Ok(fs::read_to_string(&header)?)
 }
 
@@ -74,7 +74,7 @@ impl CbindgenConfig {
 
 pub(crate) fn generate_header_to_file(
     config: &CbindgenConfig,
-    rust_crate_dir: &Path,
+    input: &Path,
     output: &Path,
 ) -> anyhow::Result<()> {
     let mut config_file = tempfile::NamedTempFile::new()?;
@@ -83,14 +83,14 @@ pub(crate) fn generate_header_to_file(
         .context("Cannot encode cbindgen configuration")?;
     config_file.write_all(&bytes)?;
     config_file.flush()?;
-    let crate_dir = rust_crate_dir.canonicalize()?;
-    let crate_dir = crate_dir.to_str().context("non-UTF-8 Cargo project path")?;
+    let input = input.canonicalize()?;
+    let input = input.to_str().context("non-UTF-8 cbindgen input path")?;
     let args = [
         PathBuf::from("--config"),
         config_file.path().to_owned(),
         PathBuf::from("--output"),
         output.to_owned(),
-        PathBuf::from(normalize_windows_unc_path(crate_dir)),
+        PathBuf::from(normalize_windows_unc_path(input)),
     ];
     let output = execute_command("cbindgen", &args, None, None)
         .context("could not run cbindgen; install it with `cargo install cbindgen --version 0.29.4 --locked`")?;
@@ -128,24 +128,20 @@ mod tests {
     }
 
     #[test]
-    fn generates_header_for_minimal_crate() -> anyhow::Result<()> {
-        let temp_dir = tempfile::tempdir()?;
-        let crate_dir = temp_dir.path();
-        fs::create_dir(crate_dir.join("src"))?;
-        fs::write(
-            crate_dir.join("Cargo.toml"),
-            "[package]\nname = \"cbindgen_test\"\nversion = \"0.1.0\"\nedition = \"2024\"\n",
-        )?;
-        fs::write(
-            crate_dir.join("src/lib.rs"),
-            "#[unsafe(no_mangle)]\npub extern \"C\" fn answer() -> i32 { 42 }\n",
-        )?;
-
-        let output = generate_header(crate_dir, vec![], "#include <dart_api.h>\n")?;
+    fn generates_header_before_module_is_declared_in_crate() -> anyhow::Result<()> {
+        let source = r#"mod io {
+            #[repr(C)] pub struct Buffer { pub len: i32 }
+            #[unsafe(no_mangle)] pub extern "C" fn answer() -> i32 { 42 }
+        }"#;
+        let temp = tempfile::tempdir()?;
+        let module = temp.path().join("bindings.rs");
+        fs::write(&module, source)?;
+        let output = generate_header(&module, vec!["Buffer".into()], "#include <dart_api.h>\n")?;
 
         assert!(output.contains("#include <dart_api.h>"));
         assert!(output.contains(DART_HANDLE));
         assert!(output.contains("int32_t answer(void);"));
+        assert!(output.contains("int32_t len;"));
         Ok(())
     }
 }

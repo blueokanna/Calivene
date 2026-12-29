@@ -28,19 +28,18 @@ pub(super) struct WireRustOutputSpec {
 
 pub(super) fn generate(
     context: WireRustGeneratorContext,
+    cache: &MirPackComputedCache,
     dumper: &Dumper,
 ) -> anyhow::Result<WireRustOutputSpec> {
-    let cache = MirPackComputedCache::compute(context.mir_pack);
-
     (dumper.with_content(GeneratorInfo))
-        .dump_lazy("wire_rust.json", || generate_dump_info(&cache, context))?;
+        .dump_lazy("wire_rust.json", || generate_dump_info(cache, context))?;
 
-    let dart2rust = WireRustCodecEntrypoint::generate_all(context, &cache, Decode);
-    let rust2dart = WireRustCodecEntrypoint::generate_all(context, &cache, Encode);
+    let dart2rust = WireRustCodecEntrypoint::generate_all(context, cache, Decode);
+    let rust2dart = WireRustCodecEntrypoint::generate_all(context, cache, Encode);
     let extern_struct_names = generate_extern_struct_names(&dart2rust, &rust2dart);
 
     Ok(WireRustOutputSpec {
-        misc: misc::generate(context, &cache)?,
+        misc: misc::generate(context, cache)?,
         dart2rust,
         rust2dart,
         extern_struct_names,

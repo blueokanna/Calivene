@@ -19,9 +19,10 @@ pub(crate) struct GeneratorWireRustOutput {
 
 pub(crate) fn generate(
     context: WireRustGeneratorContext,
+    cache: &MirPackComputedCache,
     dumper: &Dumper,
 ) -> anyhow::Result<GeneratorWireRustOutput> {
-    let spec = spec_generator::generate(context, dumper)?;
+    let spec = spec_generator::generate(context, cache, dumper)?;
     (dumper.with_content(ConfigDumpContent::GeneratorSpec)).dump("wire_rust.json", &spec)?;
 
     let text = text_generator::generate(&spec, context.config)?;

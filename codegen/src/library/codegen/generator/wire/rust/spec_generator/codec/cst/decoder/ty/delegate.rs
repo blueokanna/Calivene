@@ -43,6 +43,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                 }
                 let codegen_timestamp = "let calivene::for_generated::Timestamp { s, ns } = calivene::for_generated::decode_timestamp(self);";
                 let codegen_conversion = match mir {
+                    MirTypeDelegateTime::ChronoUtc => r#"chrono::DateTime::<chrono::Utc>::from_timestamp(s, ns).expect("invalid UTC timestamp")"#.to_owned(),
                     MirTypeDelegateTime::Date => r#"calivene::tzcraft::CivilDateTime::from_timestamp(s, ns).expect("invalid date").date()"#.to_owned(),
                     MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
                         format!(r#"calivene::tzcraft::{mir}::from_timestamp(s, ns).expect("invalid timestamp")"#)
@@ -68,10 +69,8 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                     "let single: Vec<u8> = self.cst_decode(); calivene::for_generated::decode_uuid(single)".into(),
                 ),
             ),
-            MirTypeDelegate::JsonValue => Acc::distribute(
-                Some(
-                    r#"let s: String = self.cst_decode(); calivene::nextjson::from_str(&s).expect("Failed to deserialize JSON value")"#.into(),
-                ),
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => Acc::distribute(
+                Some(format!(r#"let s: String = self.cst_decode(); {}::from_str(&s).expect("invalid JSON value")"#, self.mir.json_crate())),
             ),
             // MirTypeDelegate::Uuids => Acc::distribute(
             //     Some(
@@ -139,8 +138,8 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                 "self.unchecked_into::<calivene::for_generated::js_sys::Uint8Array>().to_vec().into_boxed_slice().cst_decode()"
                     .into()
             }
-            MirTypeDelegate::JsonValue => {
-                r#"calivene::nextjson::from_str(&CstDecode::<String>::cst_decode(self)).expect("Failed to deserialize JSON value")"#.into()
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => {
+                format!(r#"{}::from_str(&CstDecode::<String>::cst_decode(self)).expect("invalid JSON value")"#, self.mir.json_crate()).into()
             }
             MirTypeDelegate::Backtrace | MirTypeDelegate::AnyhowException | MirTypeDelegate::DynTrait(_) => "unimplemented!()".into(),
             MirTypeDelegate::Array(array) => generate_decode_array(array)

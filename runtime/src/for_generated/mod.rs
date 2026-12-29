@@ -5,7 +5,7 @@ mod boilerplate;
 mod boilerplate_io;
 mod boilerplate_web;
 mod cast;
-#[cfg(feature = "rust-async")]
+#[cfg(all(feature = "rust-async", feature = "dart-opaque"))]
 mod misc_rust_async;
 mod pointer;
 
@@ -65,6 +65,8 @@ pub use crate::rust2dart::action::Rust2DartAction;
 pub use crate::stream::stream_sink::StreamSinkBase;
 pub use crate::thread_pool::{BaseThreadPool, SimpleThreadPool};
 #[cfg(target_family = "wasm")]
+pub use crate::web_transfer::transfer::Transfer;
+#[cfg(target_family = "wasm")]
 pub use crate::web_transfer::transfer_closure::TransferClosure;
 #[cfg(feature = "anyhow")]
 pub use anyhow;
@@ -76,7 +78,7 @@ pub use futures;
 #[cfg(target_family = "wasm")]
 pub use js_sys;
 pub use lazy_static::lazy_static;
-#[cfg(feature = "rust-async")]
+#[cfg(all(feature = "rust-async", feature = "dart-opaque"))]
 pub use misc_rust_async::*;
 pub use pointer::*;
 #[cfg(target_family = "wasm")]

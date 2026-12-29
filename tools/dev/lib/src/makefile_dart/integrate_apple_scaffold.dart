@@ -56,6 +56,28 @@ Future<void> applyCheckedInAppleScaffoldSourceOfTruth({
   }
 }
 
+/// Flutter only adds these settings on hosts with CocoaPods. Keep the optional
+/// includes ahead of the generated Flutter settings in CargoKit fixtures.
+void ensureMacosPodIncludes(String appDir) {
+  for (final mode in ['Debug', 'Release']) {
+    final file = File(
+      path.join(appDir, 'macos', 'Flutter', 'Flutter-$mode.xcconfig'),
+    );
+    if (!file.existsSync()) continue;
+    final text = file.readAsStringSync();
+    final settings =
+        'Pods/Target Support Files/Pods-Runner/Pods-Runner.${mode.toLowerCase()}.xcconfig';
+    if (RegExp(
+      '^\\s*#include\\??[ \\t]+"${RegExp.escape(settings)}"',
+      multiLine: true,
+    ).hasMatch(text)) {
+      continue;
+    }
+    final newline = text.contains('\r\n') ? '\r\n' : '\n';
+    file.writeAsStringSync('#include? "$settings"$newline$text');
+  }
+}
+
 List<String> integrateAppleScaffoldSourceOfTruthPaths(String package) =>
     List.unmodifiable(
       _kIntegrateAppleScaffoldSourceOfTruthPaths[package] ?? const [],

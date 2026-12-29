@@ -46,7 +46,7 @@ pub(crate) mod generalized_arc;
 pub(crate) mod internal_generated;
 #[cfg(feature = "runtime")]
 pub(crate) mod lifetimeable;
-#[cfg(feature = "runtime")]
+#[cfg(feature = "rust-async")]
 pub(crate) mod lockable;
 #[doc(hidden)] // only to be used as `for_generated::rust_async`
 #[cfg(feature = "runtime")]

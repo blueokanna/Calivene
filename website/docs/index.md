@@ -64,6 +64,8 @@ Add `--integration-backend native-assets` to `create` to use Native Assets. To a
 
 Keep the generator, Rust crate, and Dart runtime on the same Calivene release. The example projects use path dependencies to exercise the checkout directly. [Examples](https://github.com/blueokanna/Calivene/blob/main/examples/README.md)
 
+For **1.1.0**, rebuild the CLI from this checkout, update both runtime dependencies, run `calivene_codegen generate` from the application root and rebuild the native or WebAssembly library. Generated SSE bindings now use bulk operations for fixed-width numeric vectors. The element count and byte order are unchanged. Review the [decoding and stream limits](https://github.com/blueokanna/Calivene/blob/main/runtime/WIRE.md) before upgrading applications that send large lists of empty records or reorder events across workers.
+
 Projects using the previous bridge symbol and file names must regenerate both bindings, update their imports and output paths, and rebuild the native and WebAssembly libraries with the Dart application. [Migration guide](./guides/miscellaneous/upgrade/single-crate.md)
 
 ## Native integration
@@ -104,6 +106,8 @@ Deploy the generated JavaScript and Rust WebAssembly artifacts from the same bui
 
 ## Data contracts
 
+- **Existing Rust APIs.** Qualified `serde_json::Value` and `chrono::DateTime<chrono::Utc>` signatures map to Dart `Object?` and UTC `DateTime`. The application supplies the corresponding Rust dependencies. Calivene also accepts `chrono::DateTime<Utc>` with `chrono::Utc` in scope. [Migration details](./guides/miscellaneous/upgrade/regular.md)
+- **Buffer ownership.** Synchronous SSE results copy typed lists before the native allocation is released. Asynchronous results can share aligned storage. Fields occupying at most one sixteenth of a backing buffer of 64 KiB or larger are copied to release the larger allocation sooner. [Measuring performance](./guides/performance/overview.md)
 - **Time.** `calivene::tzcraft::{Ticks, Date, CivilDateTime}` map to Dart `DateTime` in UTC. `Date` maps to midnight UTC and `Duration` maps to Dart `Duration`. Use `toLocal()` for display. Native codecs and SSE use microseconds, while web CST and DCO use milliseconds. [Time conversions](./guides/types/translatable/detailed/tzcraft.md)
 - **JSON.** `calivene::nextjson::Value` maps to Dart `Object?`. The bridge transfers JSON text, and numbers are subject to Dart's JSON number representation. [JSON values](./guides/types/translatable/detailed/nextjson.md)
 - **Portable codecs.** With default features disabled, `calivene::wire` provides time conversions and bounded codecs for `no_std` targets with `alloc`. `BinaryCodec` supports caller-owned buffers and borrowed decoding, with limits on bytes, collections, nesting, value count, and decode work. `JsonCodec` limits document size and decode depth. [Wire contracts](https://github.com/blueokanna/Calivene/blob/main/runtime/WIRE.md)

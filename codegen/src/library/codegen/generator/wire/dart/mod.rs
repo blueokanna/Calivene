@@ -3,6 +3,7 @@ use crate::codegen::dumper::internal_config::ConfigDumpContent;
 use crate::codegen::generator::misc::path_texts::PathTexts;
 use crate::codegen::generator::wire::dart::spec_generator::base::WireDartGeneratorContext;
 use crate::codegen::generator::wire::rust::spec_generator::extern_func::ExternFunc;
+use crate::codegen::ir::mir::pack::MirPackComputedCache;
 use crate::codegen::misc::GeneratorProgressBarPack;
 use std::path::PathBuf;
 
@@ -17,6 +18,7 @@ pub(crate) struct GeneratorWireDartOutput {
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn generate(
     context: WireDartGeneratorContext,
+    cache: &MirPackComputedCache,
     c_file_content: &str,
     api_dart_actual_output_paths: &[PathBuf],
     rust_extern_funcs: &[ExternFunc],
@@ -26,6 +28,7 @@ pub(crate) fn generate(
 ) -> anyhow::Result<GeneratorWireDartOutput> {
     let spec = spec_generator::generate(
         context,
+        cache,
         c_file_content,
         api_dart_actual_output_paths,
         rust_extern_funcs,

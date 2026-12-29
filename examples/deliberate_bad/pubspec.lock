@@ -111,21 +111,21 @@ packages:
       path: "../../dart"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "1.1.0"
   calivene_config:
     dependency: transitive
     description:
       path: "../../tools/calivene_config"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "1.1.0"
   calivene_internal:
     dependency: "direct main"
     description:
       path: "../../tools/dev"
       relative: true
     source: path
-    version: "1.0.0"
+    version: "1.1.0"
   checked_yaml:
     dependency: transitive
     description:

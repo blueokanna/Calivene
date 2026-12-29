@@ -128,6 +128,21 @@ class Uint64List extends TypedList<BigInt, int> {
 }
 
 /// {@macro calivene.internal}
+void byteDataSetInt64FromInt(
+  $data.ByteData data,
+  int offset,
+  int value,
+  $data.Endian endian,
+) => data.setInt64(offset, value, endian);
+
+/// {@macro calivene.internal}
+int byteDataGetInt64AsInt(
+  $data.ByteData data,
+  int offset,
+  $data.Endian endian,
+) => data.getInt64(offset, endian);
+
+/// {@macro calivene.internal}
 void byteDataSetUint64(
   $data.ByteData byteData,
   int byteOffset,

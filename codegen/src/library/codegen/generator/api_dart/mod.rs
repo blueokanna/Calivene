@@ -7,7 +7,7 @@ use crate::codegen::dumper::Dumper;
 use crate::codegen::dumper::internal_config::ConfigDumpContent;
 use crate::codegen::generator::api_dart::internal_config::GeneratorApiDartInternalConfig;
 use crate::codegen::generator::misc::path_texts::PathTexts;
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::MirAnalysis;
 use anyhow::Result;
 
 pub(crate) struct GeneratorApiDartOutput {
@@ -17,11 +17,11 @@ pub(crate) struct GeneratorApiDartOutput {
 }
 
 pub(crate) fn generate(
-    mir_pack: &MirPack,
+    analysis: &MirAnalysis,
     config: &GeneratorApiDartInternalConfig,
     dumper: &Dumper,
 ) -> Result<GeneratorApiDartOutput> {
-    let spec = spec_generator::generate(mir_pack, config, dumper)?;
+    let spec = spec_generator::generate(&analysis.pack, &analysis.cache, config, dumper)?;
 
     (dumper.with_content(ConfigDumpContent::GeneratorSpec)).dump("api_dart.json", &spec)?;
 

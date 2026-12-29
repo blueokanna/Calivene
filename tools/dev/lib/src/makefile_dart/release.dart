@@ -6,6 +6,7 @@ import 'package:args/command_runner.dart';
 import 'package:collection/collection.dart';
 import 'package:calivene_internal/src/makefile_dart/consts.dart';
 import 'package:calivene_internal/src/makefile_dart/misc.dart';
+import 'package:calivene_internal/src/makefile_dart/pubspec_normalizer.dart';
 import 'package:calivene_internal/src/utils/makefile_dart_infra.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
@@ -16,10 +17,7 @@ List<Command<void>> createCommands() {
     SimpleCommand('release', release),
     SimpleCommand('release-update-version', releaseUpdateVersion),
     SimpleCommand('release-update-code', releaseUpdateCode),
-    SimpleCommand(
-      'release-update-generated-versions',
-      () async => _updateVersionInText(),
-    ),
+    SimpleCommand('release-update-generated-versions', _updateVersionInText),
     SimpleCommand('release-update-scoop', releaseUpdateScoop),
     SimpleCommand('release-update-git', releaseUpdateGit),
     SimpleCommand('release-update-github', releaseUpdateGithub),
@@ -64,10 +62,91 @@ Future<void> releaseUpdateVersion() async {
       '\nversion: ${versionInfo.newVersion}\n',
     );
   }
+  for (final relative in await _trackedFiles()) {
+    if (!_workspaceManifest.hasMatch(relative)) continue;
+    simpleActFile(
+      path.join(exec.pwd!, relative),
+      (text) => updateWorkspaceVersion(relative, text, versionInfo),
+    );
+  }
+}
+
+// Avoid traversing build products, local applications and Flutter's recursive
+// plugin symlinks when synchronizing repository-owned files.
+Future<Iterable<String>> _trackedFiles() async {
+  final tracked = await exec('git ls-files -z', silent: true);
+  return tracked.stdout.split('\x00').where((name) => name.isNotEmpty);
+}
+
+final _workspaceManifest = RegExp(
+  r'^(?:pubspec\.yaml|Cargo\.lock|website/package\.json|'
+  r'(?:examples|tools/dev|tools/calivene_config|codegen/assets/integration_template)/'
+  r'(?:.*/)?(?:pubspec\.(?:yaml|lock)|Cargo\.(?:toml|lock)(?:\.template)?|'
+  r'[^/]+\.podspec|Runner\.rc|app\.json5|oh-package\.json5))$',
+);
+
+/// Updates repository-owned versions while preserving registry packages and
+/// dependency constraints. Flutter application manifests retain their build ID.
+String updateWorkspaceVersion(String relative, String text, VersionInfo info) {
+  if (!_workspaceManifest.hasMatch(relative)) return text;
+  final old = info.oldVersion;
+  final next = info.newVersion;
+  final escaped = RegExp.escape(old);
+  switch (path.posix.basename(relative)) {
+    case 'pubspec.yaml':
+      return text.replaceFirst(
+        RegExp('^version: $escaped(?=\\+|\\r?\$)', multiLine: true),
+        'version: $next',
+      );
+    case 'pubspec.lock':
+      return text.replaceAllMapped(
+        RegExp('(    source: path\\r?\\n    version: )"$escaped"'),
+        (match) => '${match[1]}"$next"',
+      );
+    case 'Cargo.toml':
+    case 'Cargo.toml.template':
+      return text.replaceFirst(
+        RegExp('^version = "$escaped"', multiLine: true),
+        'version = "$next"',
+      );
+    case 'Cargo.lock':
+    case 'Cargo.lock.template':
+      const section = '[[package]]';
+      return text
+          .split(section)
+          .map((entry) {
+            if (entry.contains('\nsource = ')) return entry;
+            return entry.replaceFirst('version = "$old"', 'version = "$next"');
+          })
+          .join(section);
+    case 'Runner.rc':
+      return text
+          .replaceFirst(
+            'VERSION_AS_NUMBER ${windowsVersionNumbers(old)}',
+            'VERSION_AS_NUMBER ${windowsVersionNumbers(next)}',
+          )
+          .replaceFirst(
+            'VERSION_AS_STRING "$old+1"',
+            'VERSION_AS_STRING "$next+1"',
+          );
+    case 'app.json5':
+      return text.replaceFirst(
+        '"versionName": "$old"',
+        '"versionName": "$next"',
+      );
+    case 'oh-package.json5':
+    case 'package.json':
+      return text.replaceFirst('"version": "$old"', '"version": "$next"');
+    default:
+      return text.replaceFirstMapped(
+        RegExp("(s\\.version += )'$escaped'"),
+        (match) => "${match[1]}'$next'",
+      );
+  }
 }
 
 Future<void> releaseUpdateCode() async {
-  _updateVersionInText();
+  await _updateVersionInText();
   await pubGetAll();
   await miscNormalizePubspec();
   await cargoFetchAll();
@@ -80,7 +159,7 @@ class CaliveneDartCodeVersionInfo {
       "const kCaliveneRuntimeVersion = '$version';";
 }
 
-void _updateVersionInText() {
+Future<void> _updateVersionInText() async {
   final versionInfo = computeVersionInfo();
 
   _updateVersionMarker(
@@ -95,52 +174,45 @@ void _updateVersionInText() {
     '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.newVersion}"',
   );
 
-  final sourceDirs = {
-    'codegen/assets/integration_template',
-    ...kDartExamplePackages.expand(
-      (x) => ['$x/lib', '$x/rust/src', '$x/src', '$x/../src'],
-    ),
-  }.map((entry) => path.normalize(path.join(exec.pwd!, entry))).toSet();
-  for (final sourcePath in sourceDirs) {
-    final sourceDir = Directory(sourcePath);
-    if (!sourceDir.existsSync()) continue;
-    for (final file in sourceDir.listSync(
-      recursive: true,
-      followLinks: false,
-    )) {
-      if (file is File &&
-          (file.path.endsWith('.dart') || file.path.endsWith('.rs'))) {
-        simpleReplaceFile(
-          file.path,
-          '@generated by `calivene`@ ${versionInfo.oldVersion}',
-          '@generated by `calivene`@ ${versionInfo.newVersion}',
-          expectReplaceCount: null,
-        );
-        simpleReplaceFile(
-          file.path,
-          "codegenVersion => '${versionInfo.oldVersion}'",
-          "codegenVersion => '${versionInfo.newVersion}'",
-          expectReplaceCount: null,
-        );
-        simpleReplaceFile(
-          file.path,
-          'CALIVENE_CODEGEN_VERSION: &str = "${versionInfo.oldVersion}";',
-          'CALIVENE_CODEGEN_VERSION: &str = "${versionInfo.newVersion}";',
-          expectReplaceCount: null,
-        );
-      }
+  for (final relative in await _trackedFiles()) {
+    if (!relative.startsWith('codegen/assets/integration_template/') &&
+        !relative.startsWith('examples/')) {
+      continue;
     }
+    if (!relative.endsWith('.dart') && !relative.endsWith('.rs')) continue;
+    simpleActFile(
+      path.join(exec.pwd!, relative),
+      (text) => updateGeneratedVersion(text, versionInfo),
+    );
   }
+}
+
+/// Update only bindings generated by this release, with a single file write.
+String updateGeneratedVersion(String text, VersionInfo info) {
+  const marker = '// @generated by `calivene`@ ';
+  final old = info.oldVersion;
+  final next = info.newVersion;
+  final header = '$marker$old.';
+  if (!text.contains(header)) return text;
+  final line = RegExp('^([ \\t]*)${RegExp.escape(header)}\$', multiLine: true);
+  if (!line.hasMatch(text)) return text;
+  return text
+      .replaceAllMapped(line, (match) => '${match[1]}$marker$next.')
+      .replaceAll("codegenVersion => '$old'", "codegenVersion => '$next'")
+      .replaceAll(
+        'CALIVENE_CODEGEN_VERSION: &str = "$old";',
+        'CALIVENE_CODEGEN_VERSION: &str = "$next";',
+      );
 }
 
 void _updateVersionMarker(String path, String previous, String current) {
   simpleActFile(path, (text) {
-    final lineEnding = text.contains('\r\n') ? '\r\n' : '\n';
-    final oldText = previous.replaceAll('\n', lineEnding);
-    final newText = current.replaceAll('\n', lineEnding);
-    return !text.contains(oldText) && text.contains(newText)
-        ? text
-        : simpleReplaceString(text, oldText, newText);
+    RegExp marker(String value) =>
+        RegExp(value.split('\n').map(RegExp.escape).join(r'\r?\n'));
+    final old = marker(previous);
+    if (!old.hasMatch(text) && marker(current).hasMatch(text)) return text;
+    final lineEnding = RegExp(r'\r?\n').firstMatch(text)?[0] ?? '\n';
+    return simpleReplaceString(text, old, current.replaceAll('\n', lineEnding));
   });
 }
 
@@ -263,10 +335,13 @@ VersionInfo computeVersionInfo() => _extractChangelog().$1;
       .nonNulls
       .toList();
 
+  if (versions.length < 2) {
+    throw FormatException('The changelog requires two release headings.');
+  }
   final newVersion = versions[0];
   final oldVersion = versions[1];
-  if (oldVersion == newVersion) {
-    throw Exception('version in changelog is weird');
+  if (oldVersion.$2 == newVersion.$2) {
+    throw FormatException('Duplicate release heading ${newVersion.$2}.');
   }
 
   return (
@@ -327,5 +402,7 @@ String simpleReplaceString(
 
 void simpleActFile(String path, String Function(String) replacer) {
   final file = File(path);
-  file.writeAsStringSync(replacer(file.readAsStringSync()));
+  final original = file.readAsStringSync();
+  final updated = replacer(original);
+  if (updated != original) file.writeAsStringSync(updated);
 }

@@ -2,13 +2,13 @@ use crate::codegen::generator::codec::structs::CodecMode;
 use crate::codegen::ir::hir::flat::function::HirFlatFunction;
 use crate::codegen::ir::mir::custom_ser_des::{MirCustomSerDes, MirCustomSerDesHalf};
 use crate::codegen::ir::mir::ty::MirType;
+use crate::codegen::ir::mir::ty::MirTypeTrait;
 use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
 use crate::codegen::parser::mir::ParseMode;
 use crate::codegen::parser::mir::parser::attribute::{CaliveneAttributeSerDes, CaliveneAttributes};
 use crate::codegen::parser::mir::parser::ty::{TypeParser, TypeParserParsingContext};
-use crate::if_then_some;
 use crate::utils::namespace::{Namespace, NamespacedName};
-use anyhow::ensure;
+use anyhow::{Context, bail, ensure};
 use itertools::Itertools;
 use syn::{FnArg, ReturnType};
 
@@ -26,19 +26,21 @@ pub(crate) fn parse(
     type_parser: &mut TypeParser,
     partial_context: &PartialContext,
 ) -> anyhow::Result<Vec<MirCustomSerDes>> {
-    let infos = (src_fns.iter())
-        .map(|f| parse_function(f, type_parser, partial_context))
-        .collect::<anyhow::Result<Vec<_>>>()?
+    let mut conversions = Vec::new();
+    for func in src_fns {
+        if let Some(info) = parse_function(func, type_parser, partial_context)? {
+            conversions.push(info);
+        }
+    }
+    conversions
         .into_iter()
-        .flatten();
-
-    let ans = infos
-        .into_group_map_by(|info| *info.rust_api_type.clone())
-        .into_values()
-        .map(merge_pair)
-        .collect_vec();
-
-    Ok(ans)
+        .into_group_map_by(|info| info.rust_api_type.rust_api_type())
+        .into_iter()
+        .sorted_unstable_by(|a, b| a.0.cmp(&b.0))
+        .map(|(ty, pair)| {
+            merge_pair(pair).with_context(|| format!("invalid custom conversion for `{ty}`"))
+        })
+        .collect()
 }
 
 fn parse_function(
@@ -49,6 +51,11 @@ fn parse_function(
     let attrs = CaliveneAttributes::parse(func.item_fn.attrs())?;
 
     if let Some(info) = attrs.dart2rust() {
+        ensure!(
+            attrs.rust2dart().is_none(),
+            "`{}` declares both conversion directions",
+            func.item_fn.name()
+        );
         return Ok(Some(parse_function_inner(
             func,
             info,
@@ -70,6 +77,19 @@ fn parse_function(
     Ok(None)
 }
 
+fn conversion_types(sig: &syn::Signature) -> anyhow::Result<(&syn::Type, &syn::Type)> {
+    let mut args = sig.inputs.iter();
+    let (Some(FnArg::Typed(input)), None, ReturnType::Type(_, output)) =
+        (args.next(), args.next(), &sig.output)
+    else {
+        bail!(
+            "custom conversion `{}` requires one typed parameter and an explicit return type",
+            sig.ident
+        );
+    };
+    Ok((&input.ty, output))
+}
+
 fn parse_function_inner(
     func: &HirFlatFunction,
     attr_ser_des: CaliveneAttributeSerDes,
@@ -77,11 +97,7 @@ fn parse_function_inner(
     type_parser: &mut TypeParser,
     partial_context: &PartialContext,
 ) -> anyhow::Result<Info> {
-    let sig = func.item_fn.sig();
-
-    ensure!(sig.inputs.len() == 1);
-    let input_ty = if_then_some!(let FnArg::Typed(pat_type) = sig.inputs.first().unwrap().clone(), *pat_type.ty).unwrap();
-    let output_ty = if_then_some!(let ReturnType::Type(_, ty) = sig.output.clone(), *ty).unwrap();
+    let (input_ty, output_ty) = conversion_types(func.item_fn.sig())?;
 
     let context = TypeParserParsingContext {
         initiated_namespace: func.namespace.clone(),
@@ -97,8 +113,8 @@ fn parse_function_inner(
         parse_mode: partial_context.parse_mode,
     };
 
-    let input_ty = Box::new(type_parser.parse_type(&input_ty, &context)?);
-    let output_ty = Box::new(type_parser.parse_type(&output_ty, &context)?);
+    let input_ty = Box::new(type_parser.parse_type(input_ty, &context)?);
+    let output_ty = Box::new(type_parser.parse_type(output_ty, &context)?);
 
     let (rust_api_type, inner_type) = match direction {
         Direction::Rust2Dart => (input_ty, output_ty),
@@ -117,22 +133,33 @@ fn parse_function_inner(
     })
 }
 
-fn merge_pair(pair: Vec<Info>) -> MirCustomSerDes {
-    let [a, b]: [Info; 2] = (pair.try_into())
-        .unwrap_or_else(|_| panic!("Expect a pair of serializer and deserializer"));
+fn merge_pair(pair: Vec<Info>) -> anyhow::Result<MirCustomSerDes> {
+    let [a, b]: [Info; 2] = (pair.try_into()).map_err(|_| {
+        anyhow::anyhow!("expected one serializer and one deserializer per Rust type")
+    })?;
+    ensure!(
+        a.direction != b.direction,
+        "duplicate conversion direction for a custom serializer"
+    );
+    ensure!(
+        a.rust_api_type == b.rust_api_type
+            && a.inner_type == b.inner_type
+            && a.dart_api_type == b.dart_api_type,
+        "custom serializer and deserializer must agree on the wire type and Dart type"
+    );
     let (dart2rust, rust2dart) = if a.direction == Direction::Dart2Rust {
         (a, b)
     } else {
         (b, a)
     };
 
-    MirCustomSerDes {
-        inner_type: dart2rust.inner_type.clone(),
-        rust_api_type: dart2rust.rust_api_type.clone(),
-        dart_api_type: dart2rust.dart_api_type.clone(),
+    Ok(MirCustomSerDes {
+        inner_type: dart2rust.inner_type,
+        rust_api_type: dart2rust.rust_api_type,
+        dart_api_type: dart2rust.dart_api_type,
         dart2rust: dart2rust.half,
         rust2dart: rust2dart.half,
-    }
+    })
 }
 
 struct Info {
@@ -147,4 +174,69 @@ struct Info {
 enum Direction {
     Rust2Dart,
     Dart2Rust,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
+
+    #[test]
+    fn conversion_signature_requires_one_typed_parameter_and_output() {
+        for sig in [
+            "fn convert() -> u8",
+            "fn convert(&self) -> u8",
+            "fn convert(a: u8)",
+            "fn convert(a: u8, b: u8) -> u8",
+        ] {
+            let sig = syn::parse_str(sig).unwrap();
+            assert!(
+                conversion_types(&sig)
+                    .unwrap_err()
+                    .to_string()
+                    .contains("`convert`")
+            );
+        }
+        conversion_types(&syn::parse_quote!(fn convert(a: u8) -> u16)).unwrap();
+    }
+
+    #[test]
+    fn conversions_require_one_matching_pair_in_either_order() {
+        let make = |direction| Info {
+            inner_type: Box::new(MirType::Primitive(MirTypePrimitive::U8)),
+            rust_api_type: Box::new(MirType::Primitive(MirTypePrimitive::U16)),
+            dart_api_type: "int".into(),
+            direction,
+            half: MirCustomSerDesHalf {
+                dart_code: String::new(),
+                rust_function: NamespacedName::new(Namespace::default(), "convert".into()),
+            },
+        };
+        let encode = || make(Direction::Rust2Dart);
+        let decode = || make(Direction::Dart2Rust);
+        assert!(merge_pair(vec![encode(), decode()]).is_ok());
+        assert!(merge_pair(vec![decode(), encode()]).is_ok());
+        assert!(merge_pair(vec![encode()]).is_err());
+        assert!(merge_pair(vec![encode(), encode()]).is_err());
+        assert!(
+            merge_pair(vec![
+                encode(),
+                Info {
+                    dart_api_type: "String".into(),
+                    ..decode()
+                }
+            ])
+            .is_err()
+        );
+        assert!(
+            merge_pair(vec![
+                encode(),
+                Info {
+                    inner_type: Box::new(MirType::Primitive(MirTypePrimitive::I8)),
+                    ..decode()
+                }
+            ])
+            .is_err()
+        );
+    }
 }

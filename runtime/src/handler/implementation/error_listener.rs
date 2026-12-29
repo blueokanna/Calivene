@@ -1,11 +1,5 @@
-use crate::codec::BaseCodec;
-use crate::codec::Rust2DartMessageTrait;
-use crate::generalized_isolate::Channel;
 use crate::handler::error::Error;
 use crate::handler::error_listener::ErrorListener;
-use crate::misc::panic_backtrace::CatchUnwindWithBacktrace;
-use crate::platform_types::MessagePort;
-use crate::rust2dart::sender::Rust2DartSender;
 
 /// The default one.
 #[derive(Clone, Copy)]
@@ -17,11 +11,16 @@ impl ErrorListener for NoOpErrorListener {
     }
 }
 
-pub(crate) fn handle_non_sync_panic_error<Rust2DartCodec: BaseCodec>(
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+pub(crate) fn handle_non_sync_panic_error<Rust2DartCodec: crate::BaseCodec>(
     error_listener: impl ErrorListener,
-    port: MessagePort,
-    error: CatchUnwindWithBacktrace,
+    port: crate::platform_types::MessagePort,
+    error: crate::CatchUnwindWithBacktrace,
 ) {
+    use crate::Rust2DartMessageTrait;
+    use crate::generalized_isolate::Channel;
+    use crate::rust2dart::sender::Rust2DartSender;
+
     let message = Rust2DartCodec::encode_panic(&error.err, &error.backtrace).into_dart_abi();
     error_listener.on_error(Error::Panic(error.err));
     Rust2DartSender::new(Channel::new(port)).send_or_warn(message);
@@ -42,7 +41,10 @@ mod tests {
         listener.on_error(Error::Panic(Box::new("panic")));
     }
 
-    #[cfg(not(target_family = "wasm"))]
+    #[cfg(all(
+        not(target_family = "wasm"),
+        any(feature = "rust-async", feature = "thread-pool")
+    ))]
     #[test]
     fn panic_delivery_without_a_dart_port_does_not_panic_again() {
         use super::handle_non_sync_panic_error;

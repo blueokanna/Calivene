@@ -12,6 +12,7 @@ pub type DartAbi = allo_isolate::ffi::DartCObject;
 
 pub type SendableMessagePortHandle = MessagePort;
 
+#[cfg(feature = "dart-opaque")]
 pub fn message_port_to_handle(port: &MessagePort) -> SendableMessagePortHandle {
     *port
 }

@@ -80,6 +80,51 @@ void main() {
   });
 
   test(
+    'Small fields detach from large backing buffers, including subviews',
+    () {
+      final bytes = Uint8List(1 << 20)..setAll(4, [12, 24]);
+      final small = SseDeserializer(
+        ByteData.sublistView(bytes, 4, 6),
+        copyLists: false,
+      ).buffer;
+      final id = small.getUint8List(2);
+      expect(id.buffer.lengthInBytes, 2);
+      final large = SseDeserializer(
+        ByteData.sublistView(bytes),
+        copyLists: false,
+      ).buffer;
+      expect(large.getUint8List(0).buffer.lengthInBytes, 0);
+      expect(large.getUint8List(65536).buffer.lengthInBytes, 65536);
+      final blob = large.getUint8List(65537);
+      bytes[4] = 99;
+      bytes[65536] = 42;
+      expect(id, [12, 24]);
+      expect(blob.first, 42);
+    },
+  );
+
+  test('General lists reject negative and excessively large counts', () {
+    for (final count in [-1, 65537, 0x7fffffff]) {
+      final bytes = ByteData(4)..setInt32(0, count, Endian.host);
+      expect(
+        SseDeserializer(bytes).buffer.getListLength,
+        throwsFormatException,
+      );
+    }
+    final bytes = ByteData(4)..setInt32(0, 65536, Endian.host);
+    expect(SseDeserializer(bytes).buffer.getListLength(), 65536);
+    final nested = SseDeserializer(
+      ByteData(8)
+        ..setInt32(0, 65536, Endian.host)
+        ..setInt32(4, 65536, Endian.host),
+    ).buffer;
+    expect(nested.getListLength(), 65536);
+    expect(nested.getListLength, throwsFormatException);
+    final large = ByteData(100004)..setInt32(0, 100000, Endian.host);
+    expect(SseDeserializer(large).buffer.getListLength(), 100000);
+  });
+
+  test(
     'Aligned 64-bit results share storage only when borrowing is enabled',
     () {
       final bytes = ByteData(16);

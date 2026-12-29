@@ -66,6 +66,7 @@ impl DartOpaque {
         }
     }
 
+    #[cfg(feature = "rust-async")]
     pub(crate) fn dart_handler_port(&self) -> &SendableMessagePortHandle {
         self.arc.dart_handler_port()
     }

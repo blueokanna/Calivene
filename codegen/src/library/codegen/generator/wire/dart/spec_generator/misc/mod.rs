@@ -1,5 +1,5 @@
 use crate::codegen::generator::acc::Acc;
-use crate::codegen::generator::api_dart::spec_generator::misc::generate_imports_which_types_and_funcs_use;
+use crate::codegen::generator::api_dart::spec_generator::misc::generate_imports_for_types;
 use crate::codegen::generator::misc::generate_code_header;
 use crate::codegen::generator::misc::target::{TargetOrCommon, TargetOrCommonMap};
 use crate::codegen::generator::wire::dart::internal_config::DartOutputClassNamePack;
@@ -103,10 +103,9 @@ fn generate_boilerplate(
         &context.config.dart_impl_output_path,
         api_dart_actual_output_paths,
     )?;
-    universal_imports += &generate_imports_which_types_and_funcs_use(
+    universal_imports += &generate_imports_for_types(
         &Namespace::new_self_crate(file_stem(&context.config.dart_impl_output_path.io)),
-        &Some(&cache.distinct_types.iter().collect_vec()),
-        &None,
+        &cache.distinct_types,
         context.as_api_dart_context(),
     )?;
     universal_imports += "

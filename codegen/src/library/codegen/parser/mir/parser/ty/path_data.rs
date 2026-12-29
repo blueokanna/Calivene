@@ -13,26 +13,10 @@ fn parse_path_segment(segment: &PathSegment) -> Result<NameComponent> {
     let ident = segment.ident.to_string();
     let args = match &segment.arguments {
         PathArguments::None => vec![],
-        PathArguments::AngleBracketed(args) => {
-            parse_angle_bracketed_generic_arguments(args)
-            // .with_context(|| {
-            //     // This will stop the whole generator and tell the users, so we do not care about testing it
-            //     // calivene-coverage:ignore-start
-            //     anyhow!("\"{ident}\" of \"{}\" is not valid", path.to_token_stream())
-            //     // calivene-coverage:ignore-end
-            // })?
+        PathArguments::AngleBracketed(args) => parse_angle_bracketed_generic_arguments(args),
+        PathArguments::Parenthesized(_) => {
+            anyhow::bail!("parenthesized arguments on `{ident}` are unsupported in this type path")
         }
-        // calivene-coverage:ignore-start
-        _ => unreachable!(),
-        // calivene-coverage:ignore-end
-
-        // not used yet (detected by codecov)
-        // syn doc says "The `(A, B) -> C` in `Fn(A, B) -> C`",
-        // thus it seems we will not use it here.
-        //
-        // PathArguments::Parenthesized(args) => Some(Args::Signature(
-        //     self.parse_parenthesized_generic_arguments(args)?,
-        // )),
     };
     Ok(NameComponent { ident, args })
 }
@@ -70,24 +54,15 @@ mod tests {
 
         assert!(extract_path_data(&path).unwrap()[0].args.is_empty());
     }
-}
 
-// not used yet
-// fn parse_parenthesized_generic_arguments(
-//     &mut self,
-//     args: &ParenthesizedGenericArguments,
-// ) -> Result<Vec<MirType>> {
-//     let input_types = args
-//         .inputs
-//         .iter()
-//         .map(|ty| self.parse_type(ty))
-//         .collect::<Result<Vec<_>>>()?;
-//
-//     let output_type = self.parse_return_type(&args.output)?;
-//
-//     Ok({
-//         let mut ans = vec![output_type];
-//         ans.extend(input_types);
-//         ans
-//     })
-// }
+    #[test]
+    fn reports_parenthesized_path_arguments() {
+        let bound: syn::TraitBound = parse_quote!(Fn(u8) -> bool);
+        assert!(
+            extract_path_data(&bound.path)
+                .unwrap_err()
+                .to_string()
+                .contains("`Fn`")
+        );
+    }
+}

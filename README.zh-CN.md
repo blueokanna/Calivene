@@ -57,6 +57,8 @@ flutter run
 
 生成器、Rust crate 和 Dart 运行时须使用同一 Calivene 版本。示例项目通过路径依赖直接使用当前检出的源码。[示例](examples/README.zh-CN.md)
 
+升级到 **1.1.0** 时，请从当前源码重新构建 CLI，更新两端运行时依赖，在应用根目录执行 `calivene_codegen generate`，然后重新构建原生库或 WebAssembly 模块。新生成的 SSE 绑定批量读写固定宽度数值向量，元素计数和字节序保持不变。应用如需传输大量空记录或跨工作线程重排事件，请先核对[解码和流重排限制](runtime/WIRE.zh-CN.md)。
+
 从旧版桥接符号和文件名迁移时，需要重新生成 Rust 和 Dart 两侧绑定，更新导入和输出路径，并随 Dart 应用重新构建原生库和 WebAssembly 模块。[迁移指南](website/docs/guides/miscellaneous/upgrade/single-crate.md)
 
 ## 原生集成
@@ -97,6 +99,8 @@ flutter run -d chrome --web-header=Cross-Origin-Opener-Policy=same-origin --web-
 
 ## 数据契约
 
+- **已有 Rust API。** 显式限定路径的 `serde_json::Value` 和 `chrono::DateTime<chrono::Utc>` 分别映射到 Dart 的 `Object?` 和 UTC `DateTime`。对应的 Rust 依赖由应用声明。作用域中已导入 `chrono::Utc` 时，也可使用 `chrono::DateTime<Utc>`。[迁移说明](runtime/WIRE.zh-CN.md)
+- **缓冲区所有权。** 同步 SSE 调用在释放原生内存前复制类型化列表。异步结果可以共享对齐的存储。当底层缓冲区至少为 64 KiB，且字段长度不超过其容量的十六分之一时，解码器会单独复制该字段，缩短大缓冲区的保留时间。[性能测量](runtime/WIRE.zh-CN.md)
 - **时间。** `calivene::tzcraft::{Ticks, Date, CivilDateTime}` 映射为 UTC 的 Dart `DateTime`。`Date` 对应 UTC 午夜，`Duration` 对应 Dart 的 `Duration`。以本地时间展示时可调用 `toLocal()`。原生编解码器及 SSE 使用微秒，Web 上的 CST 和 DCO 使用毫秒。[时间转换](website/docs/guides/types/translatable/detailed/tzcraft.md)
 - **JSON。** `calivene::nextjson::Value` 映射为 Dart 的 `Object?`。桥接层传输 JSON 文本，数值受 Dart 的 JSON 数字表示范围和精度约束。[JSON 值](website/docs/guides/types/translatable/detailed/nextjson.md)
 - **可移植编解码器。** 关闭默认功能后，`calivene::wire` 仍可在支持 `alloc` 的 `no_std` 目标上进行时间转换，并提供带限额的编解码器。`BinaryCodec` 支持由调用方提供缓冲区和借用式解码，可限制字节数、集合长度、嵌套深度、值数量和解码工作量。`JsonCodec` 限制文档大小和解码深度。[传输格式约定](runtime/WIRE.zh-CN.md)

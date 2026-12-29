@@ -6,8 +6,59 @@ const _kPubHostMirror = 'pub.flutter-io.cn';
 const _kPubHostCanonical = 'pub.dev';
 const _kPackagesUsingPrimarySdkFloor = {'tools/dev'};
 
-// Keep Flutter templates from raising checked-in app SDK floors.
-const _kTemplateDartVersions = ['3.12.0', '3.13.0', '3.14.0'];
+// Patch releases of Flutter also update the generated Dart SDK constraint.
+final _templateSdk = RegExp(r'^sdk: \^3\.(?:12|13|14)\.\d+$');
+
+/// Keeps generated repository fixtures aligned across the platform generators.
+void synchronizeExampleVersions({
+  required String packageRoot,
+  required bool isPlugin,
+  required String version,
+}) {
+  final app = isPlugin ? path.join(packageRoot, 'example') : packageRoot;
+  final manifestVersion = RegExp(r'^version: [^\r\n]+', multiLine: true);
+  for (final entry in {
+    if (isPlugin) packageRoot: version,
+    app: '$version+1',
+  }.entries) {
+    _normalizeFile(
+      path.join(entry.key, 'pubspec.yaml'),
+      (text) => text.replaceFirst(manifestVersion, 'version: ${entry.value}'),
+    );
+  }
+  _normalizeFile(
+    path.join(app, 'windows', 'runner', 'Runner.rc'),
+    (text) => text
+        .replaceFirst(
+          RegExp(r'#define VERSION_AS_NUMBER [\d,]+'),
+          '#define VERSION_AS_NUMBER ${windowsVersionNumbers(version)}',
+        )
+        .replaceFirst(
+          RegExp(r'#define VERSION_AS_STRING "[^"]+"'),
+          '#define VERSION_AS_STRING "$version+1"',
+        ),
+  );
+  _normalizeFile(
+    path.join(app, 'ohos', 'AppScope', 'app.json5'),
+    (text) => text.replaceFirst(
+      RegExp(r'"versionName": "[^"]+"'),
+      '"versionName": "$version"',
+    ),
+  );
+  for (final directory in ['', 'entry']) {
+    _normalizeFile(
+      path.join(app, 'ohos', directory, 'oh-package.json5'),
+      (text) => text.replaceFirst(
+        RegExp(r'"version": "[^"]+"'),
+        '"version": "$version"',
+      ),
+    );
+  }
+}
+
+/// Windows resource tuples contain four numbers, even for prereleases.
+String windowsVersionNumbers(String version) =>
+    '${version.split(RegExp(r'[-+]')).first.replaceAll('.', ',')},1';
 
 void normalizePubspecs({
   required String repoRootPath,
@@ -40,8 +91,6 @@ void normalizePubspecFiles({
 String normalizePubspecYamlText(String text) {
   final floor = _appSdkFloor(text);
   final versions = {
-    for (final version in _kTemplateDartVersions)
-      'sdk: ^$version': 'sdk: ^$floor',
     if (floor == '3.11.0' && text.contains('    sdk: flutter')) ...{
       'cupertino_icons: ^1.0.8': 'cupertino_icons: ^1.0.9',
       'cupertino_icons: ^2.0.0': 'cupertino_icons: ^1.0.9',
@@ -52,7 +101,11 @@ String normalizePubspecYamlText(String text) {
   };
   return text.replaceAllMapped(
     RegExp(r'^  (\w+: \^[\d.]+)(?=[ \t]*(?:#|\r?$))', multiLine: true),
-    (match) => '  ${versions[match[1]] ?? match[1]}',
+    (match) {
+      final constraint = match[1]!;
+      if (_templateSdk.hasMatch(constraint)) return '  sdk: ^$floor';
+      return '  ${versions[constraint] ?? constraint}';
+    },
   );
 }
 

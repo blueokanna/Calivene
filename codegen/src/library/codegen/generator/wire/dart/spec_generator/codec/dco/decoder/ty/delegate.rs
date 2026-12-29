@@ -64,7 +64,7 @@ impl WireDartCodecDcoGeneratorDecoderTrait for DelegateWireDartCodecDcoGenerator
             MirTypeDelegate::Uuid => {
                 "return UuidValue.fromByteList(dco_decode_list_prim_u_8_strict(raw));".to_owned()
             }
-            MirTypeDelegate::JsonValue => {
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => {
                 "return jsonDecode(dcoDecodeString(raw));".to_owned()
             }
             // MirTypeDelegate::Uuids => ...,

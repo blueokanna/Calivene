@@ -76,7 +76,7 @@ checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "calivene"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "allo-isolate",
  "android_logger",
@@ -179,7 +179,7 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "flutter_package_native_assets"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "calivene",
 ]

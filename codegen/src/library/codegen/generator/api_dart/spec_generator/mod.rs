@@ -51,21 +51,21 @@ pub(crate) struct ApiDartOutputSpecItem {
 
 pub(crate) fn generate(
     mir_pack: &MirPack,
+    cache: &MirPackComputedCache,
     config: &GeneratorApiDartInternalConfig,
     dumper: &Dumper,
 ) -> Result<ApiDartOutputSpec> {
-    let cache = MirPackComputedCache::compute(mir_pack);
     let context = ApiDartGeneratorContext { mir_pack, config };
 
     (dumper.with_content(GeneratorInfo))
-        .dump_lazy("api_dart.json", || generate_dump_info(&cache, context))?;
+        .dump_lazy("api_dart.json", || generate_dump_info(cache, context))?;
 
     let grouped_funcs = mir_pack
         .funcs_with_impl()
         .into_group_map_by(|x| x.namespace.clone());
     let grouped_namespaced_types = (cache.distinct_types.iter())
-        .filter(|x| x.self_namespace().is_some())
-        .into_group_map_by(|x| x.self_namespace().unwrap());
+        .filter_map(|ty| ty.self_namespace().map(|ns| (ns, ty)))
+        .into_group_map();
 
     let namespaces = (grouped_funcs.keys())
         .chain(grouped_namespaced_types.keys())

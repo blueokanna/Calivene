@@ -80,7 +80,8 @@ impl WireDartCodecCstGeneratorEncoderTrait for DelegateWireDartCodecCstGenerator
                 format!("return cst_encode_{}(raw.index);", repr.safe_ident()).into()
             }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::Ticks
+                MirTypeDelegateTime::ChronoUtc
+                | MirTypeDelegateTime::Ticks
                 | MirTypeDelegateTime::Date
                 | MirTypeDelegateTime::CivilDateTime => Acc {
                     io: Some("return cst_encode_i_64(raw.microsecondsSinceEpoch);".into()),
@@ -113,7 +114,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for DelegateWireDartCodecCstGenerator
             //     return cst_encode_{}(builder.toBytes());",
             //     uint8list_safe_ident()
             // ))),
-            MirTypeDelegate::JsonValue => Acc::distribute(Some(
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => Acc::distribute(Some(
                 "return cst_encode_String(jsonEncode(raw));".to_string(),
             )),
             MirTypeDelegate::Backtrace

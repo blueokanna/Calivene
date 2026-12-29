@@ -33,7 +33,7 @@ pub(super) fn general_list_generate_encode(lang: &Lang, mir_inner: &MirType) -> 
 pub(super) fn list_len_method(lang: &Lang) -> &'static str {
     match lang {
         Lang::DartLang(_) => "length",
-        Lang::RustLang(_) => "len() as _",
+        Lang::RustLang(_) => r#"len().try_into().expect("SSE list length exceeds i32")"#,
     }
 }
 
@@ -42,28 +42,28 @@ pub(super) fn general_list_generate_decode(
     mir_inner: &MirType,
     context: CodecSseTyContext,
 ) -> String {
-    let var_decl = lang.var_decl();
-
-    let init = match lang {
-        Lang::DartLang(_) => format!(
-            "<{}>[]",
-            ApiDartGenerator::new(mir_inner.clone(), context.as_api_dart_context()).dart_api_type()
+    let (header, list_push) = match lang {
+        Lang::DartLang(_) => (
+            format!(
+                "final len_ = deserializer.buffer.getListLength();\n        final ans_ = <{}>[];",
+                ApiDartGenerator::new(mir_inner.clone(), context.as_api_dart_context())
+                    .dart_api_type()
+            ),
+            "add",
         ),
-        Lang::RustLang(_) => "Vec::with_capacity(len_ as usize)".to_owned(),
-    };
-    let list_push = match lang {
-        Lang::DartLang(_) => "add",
-        Lang::RustLang(_) => "push",
+        Lang::RustLang(_) => (
+            r#"let (len_, mut ans_) = deserializer.read_list_header().expect("invalid SSE list");"#
+                .to_owned(),
+            "push",
+        ),
     };
 
     format!(
         "
-        {var_decl} len_ = {};
-        {var_decl} ans_ = {init};
+        {header}
         {}
         return ans_;
         ",
-        lang.call_decode(&LEN_TYPE),
         lang.for_range_loop(
             "idx_",
             "len_",
@@ -114,7 +114,7 @@ mod tests {
     #[test]
     fn list_length_method_matches_target_language_syntax() {
         assert_eq!(list_len_method(&Lang::DartLang(DartLang)), "length");
-        assert_eq!(list_len_method(&Lang::RustLang(RustLang)), "len() as _");
+        assert!(list_len_method(&Lang::RustLang(RustLang)).contains("try_into"));
     }
 
     /// Generates target-local length, iteration, and primitive inner codec calls.
@@ -127,7 +127,7 @@ mod tests {
         assert!(dart.contains("sse_encode_i_32(item, serializer)"));
 
         let rust = general_list_generate_encode(&Lang::RustLang(RustLang), &inner);
-        assert!(rust.contains("self.len() as _"));
+        assert!(rust.contains("self.len().try_into()"));
         assert!(rust.contains("for item in self"));
         assert!(rust.contains("<i32>::sse_encode(item, serializer)"));
     }
@@ -144,7 +144,8 @@ mod tests {
         assert!(dart.contains("ans_.add(sse_decode_i_32(deserializer))"));
 
         let rust = general_list_generate_decode(&Lang::RustLang(RustLang), &inner, context);
-        assert!(rust.contains("Vec::with_capacity(len_ as usize)"));
+        assert!(rust.contains("deserializer.read_list_header()"));
+        assert!(dart.contains("getListLength()"));
         assert!(rust.contains("ans_.push(<i32>::sse_decode(deserializer))"));
     }
 }

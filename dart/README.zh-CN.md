@@ -6,6 +6,12 @@
 
 此包要求 Dart 3.10.0 或更高版本。CargoKit 要求构建机使用 Dart 3.11 或更高版本。
 
+## 升级至 1.1.0
+
+使用 `calivene_codegen` 1.1.0 重新生成两端绑定，然后重新构建 Rust 库。Rust 函数签名中的 `serde_json::Value` 和 `chrono::DateTime<chrono::Utc>` 分别映射为 Dart 的 `Object?` 和 UTC `DateTime`。这些转换使用应用已有的 Rust 依赖。
+
+异步 SSE 列表可以共享接收消息的存储。解码器会复制未对齐的字段。底层缓冲区至少为 64 KiB 时，长度不超过缓冲区容量十六分之一的字段也会单独复制。同步结果拥有独立存储。Web 流的重排缓冲区超过限制时，流会报告 `FormatException` 并关闭。[传输约定和资源限制](../runtime/WIRE.zh-CN.md)
+
 ## Native Assets
 
 在 `hook/build.dart` 中导入 `package:calivene/native_assets.dart`。`CaliveneNativeAssetsBuilder` 调用 Cargo，并将生成的库注册为代码资源。将 `cratePath` 设为 Rust 包目录，并在该目录的 `rust-toolchain.toml` 中固定确切的 Rust 版本，以便 Flutter 的构建钩子使用指定的编译器。[Native Assets 配置](../website/docs/manual/integrate/03-native-assets.md)

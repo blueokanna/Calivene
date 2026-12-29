@@ -18,9 +18,22 @@ class ReadBuffer {
 
   /// The position to read next.
   int _position = 0;
+  int _listElementsRead = 0;
 
   /// Whether the buffer has data remaining to read.
   bool get hasRemaining => _position < data.lengthInBytes;
+
+  /// Validates variable-width lists, allowing a bounded number of empty values.
+  int getListLength() {
+    final count = getInt32();
+    if (count < 0 ||
+        count > data.lengthInBytes - _position + 65536 ||
+        count > data.lengthInBytes - _listElementsRead + 65536) {
+      throw const FormatException('Invalid SSE list length');
+    }
+    _listElementsRead += count;
+    return count;
+  }
 
   /// Reads a Uint8 from the buffer.
   int getUint8() {
@@ -76,7 +89,11 @@ class ReadBuffer {
   }
 
   /// Reads an Int64 from the buffer.
-  int getInt64({Endian? endian}) => getBigInt64(endian: endian).toInt();
+  int getInt64({Endian? endian}) {
+    final value = byteDataGetInt64AsInt(data, _position, endian ?? Endian.host);
+    _position += 8;
+    return value;
+  }
 
   /// Reads an Int64 from the buffer.
   BigInt getBigInt64({Endian? endian}) {
@@ -113,12 +130,16 @@ class ReadBuffer {
       (data.lengthInBytes - _position) ~/ elementSize,
       'length',
     );
-    final end = _position + length * elementSize;
+    final byteLength = length * elementSize;
+    final end = _position + byteLength;
     final view = Uint8List.sublistView(data, _position, end);
     _position = end;
-    // A synchronous FFI result is freed when the call returns. Asynchronous
-    // messages keep their buffer alive through the returned typed data view.
-    if (_copyLists || view.offsetInBytes % elementSize != 0) {
+    // Sync FFI storage expires when the call returns. Avoid retaining a large
+    // allocation through a small field, even if the input was itself a view.
+    final backing = data.buffer.lengthInBytes;
+    if (_copyLists ||
+        view.offsetInBytes % elementSize != 0 ||
+        (backing >= 65536 && byteLength * 16 <= backing)) {
       return Uint8List.fromList(view);
     }
     return view;

@@ -17,9 +17,6 @@ import 'package:calivene/src/generalized_uint8list/generalized_uint8list.dart';
 ///
 /// The byte order used is [Endian.host] throughout.
 class WriteBuffer {
-  // Buffer and payload lengths cross the native and Wasm FFI as signed i32.
-  static const _maxCapacity = 0x7fffffff;
-
   /// Creates an interface for incrementally building a [ByteData] instance.
   /// [startCapacity] determines the start size of the [WriteBuffer] in bytes.
   /// The closer that value is to the real size used, the better the
@@ -28,41 +25,40 @@ class WriteBuffer {
     int startCapacity = 8,
     required GeneralizedCaliveneRustBinding binding,
   }) {
-    RangeError.checkValueInInterval(
-      startCapacity,
-      1,
-      _maxCapacity,
-      'startCapacity',
-    );
-    final ByteData eightBytes = ByteData(8);
-    final Uint8List eightBytesAsList = eightBytes.buffer.asUint8List();
-    return WriteBuffer._(
-      PlatformGeneralizedUint8List(startCapacity, binding),
-      eightBytes,
-      eightBytesAsList,
-    );
+    if (startCapacity < 1) {
+      throw RangeError.range(
+        startCapacity,
+        1,
+        maxWireBufferLength,
+        'startCapacity',
+      );
+    }
+    return WriteBuffer._(PlatformGeneralizedUint8List(startCapacity, binding));
   }
 
-  WriteBuffer._(this._buffer, this._eightBytes, this._eightBytesAsList);
+  WriteBuffer._(this._buffer);
 
-  final BaseGeneralizedUint8List _buffer;
+  final PlatformGeneralizedUint8List _buffer;
   int _currentSize = 0;
   bool _isDone = false;
-  final ByteData _eightBytes;
-  final Uint8List _eightBytesAsList;
+  ByteData? _scalarView;
 
-  // static final Uint8List _zeroBuffer = Uint8List(8);
-
-  void _add(int byte) {
-    if (_currentSize == _buffer.length) {
-      _resize();
-    }
-    _buffer[_currentSize] = byte;
-    _currentSize += 1;
+  void _checkOpen() {
+    if (_isDone) throw StateError('The $runtimeType has released its buffer.');
   }
 
-  void _append(Uint8List data, [int? length]) {
-    final int newSize = _currentSize + (length ?? data.length);
+  // The underlying native pointer can move on growth. Acquire the view after
+  // reserving space and discard it before any operation that invalidates it.
+  ByteData _scalar(int width) {
+    _checkOpen();
+    final end = _currentSize + width;
+    if (end > _buffer.length) _resize(end);
+    return _scalarView ??= borrowBufferBytes(_buffer);
+  }
+
+  void _append(Uint8List data) {
+    _checkOpen();
+    final int newSize = _currentSize + data.length;
     if (newSize > _buffer.length) {
       _resize(newSize);
     }
@@ -70,46 +66,37 @@ class WriteBuffer {
     _currentSize = newSize;
   }
 
-  void _resize([int? requiredLength]) {
-    final minimum = requiredLength ?? _currentSize + 1;
-    RangeError.checkValueInInterval(minimum, 1, _maxCapacity, 'requiredLength');
-    final doubleLength = math.min(_buffer.length * 2, _maxCapacity);
+  void _resize(int minimum) {
+    final doubleLength = math.min(_buffer.length * 2, maxWireBufferLength);
     final newLength = math.max(minimum, doubleLength);
-    // NOTE MODIFIED Originally it creates a new list, but here we directly resize
-    // since Rust's Vec has good resize feature
+    _scalarView = null;
     _buffer.resize(newLength);
   }
 
   /// Write a Uint8 into the buffer.
   void putUint8(int byte) {
-    assert(!_isDone);
-    _add(byte);
+    _checkOpen();
+    if (_currentSize == _buffer.length) _resize(_currentSize + 1);
+    _buffer[_currentSize] = byte;
+    _currentSize++;
   }
 
   /// Write a Uint16 into the buffer.
   void putUint16(int value, {Endian? endian}) {
-    assert(!_isDone);
-    _eightBytes.setUint16(0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList, 2);
+    _scalar(2).setUint16(_currentSize, value, endian ?? Endian.host);
+    _currentSize += 2;
   }
 
   /// Write a Uint32 into the buffer.
   void putUint32(int value, {Endian? endian}) {
-    assert(!_isDone);
-    _eightBytes.setUint32(0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList, 4);
+    _scalar(4).setUint32(_currentSize, value, endian ?? Endian.host);
+    _currentSize += 4;
   }
-
-  // /// Write a Uint64 into the buffer.
-  // void putUint64(int value, {Endian? endian}) {
-  //   putBigUint64(BigInt.from(value), endian: endian);
-  // }
 
   /// Write a Uint64 into the buffer.
   void putBigUint64(BigInt value, {Endian? endian}) {
-    assert(!_isDone);
-    byteDataSetUint64(_eightBytes, 0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList);
+    byteDataSetUint64(_scalar(8), _currentSize, value, endian ?? Endian.host);
+    _currentSize += 8;
   }
 
   /// Write an Int8 into the buffer.
@@ -117,68 +104,63 @@ class WriteBuffer {
 
   /// Write an Int16 into the buffer.
   void putInt16(int value, {Endian? endian}) {
-    assert(!_isDone);
-    _eightBytes.setInt16(0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList, 2);
+    _scalar(2).setInt16(_currentSize, value, endian ?? Endian.host);
+    _currentSize += 2;
   }
 
   /// Write an Int32 into the buffer.
   void putInt32(int value, {Endian? endian}) {
-    assert(!_isDone);
-    _eightBytes.setInt32(0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList, 4);
+    _scalar(4).setInt32(_currentSize, value, endian ?? Endian.host);
+    _currentSize += 4;
   }
 
   /// Write an Int64 into the buffer.
   void putInt64(int value, {Endian? endian}) {
-    putBigInt64(BigInt.from(value), endian: endian);
+    byteDataSetInt64FromInt(
+      _scalar(8),
+      _currentSize,
+      value,
+      endian ?? Endian.host,
+    );
+    _currentSize += 8;
   }
 
   /// Write an Int64 into the buffer.
   void putBigInt64(BigInt value, {Endian? endian}) {
-    assert(!_isDone);
-    byteDataSetInt64(_eightBytes, 0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList);
+    byteDataSetInt64(_scalar(8), _currentSize, value, endian ?? Endian.host);
+    _currentSize += 8;
   }
 
-  // NOTE ADD by mimic the 64bit counterpart
-  /// Write an Float32 into the buffer.
+  /// Write a Float32 into the buffer.
   void putFloat32(double value, {Endian? endian}) {
-    assert(!_isDone);
-    // _alignTo(4);
-    _eightBytes.setFloat32(0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList, 4);
+    _scalar(4).setFloat32(_currentSize, value, endian ?? Endian.host);
+    _currentSize += 4;
   }
 
   /// Write an Float64 into the buffer.
   void putFloat64(double value, {Endian? endian}) {
-    assert(!_isDone);
-    // _alignTo(8);
-    _eightBytes.setFloat64(0, value, endian ?? Endian.host);
-    _append(_eightBytesAsList);
+    _scalar(8).setFloat64(_currentSize, value, endian ?? Endian.host);
+    _currentSize += 8;
   }
 
   /// Write all the values from a [Uint8List] into the buffer.
   void putUint8List(Uint8List list) {
-    assert(!_isDone);
     _append(list);
   }
 
   /// Write all the values from an [Uint16List] into the buffer.
   void putUint16List(Uint16List list) {
-    assert(!_isDone);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 2 * list.length));
+    _append(Uint8List.sublistView(list));
   }
 
   /// Write all the values from an [Uint32List] into the buffer.
   void putUint32List(Uint32List list) {
-    assert(!_isDone);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 4 * list.length));
+    _append(Uint8List.sublistView(list));
   }
 
   /// Write all the values from an [Uint64List] into the buffer.
   void putUint64List(Uint64List list) {
-    assert(!_isDone);
+    _checkOpen();
     final bytes = list.hostBytes;
     if (bytes != null) {
       _append(bytes);
@@ -191,26 +173,22 @@ class WriteBuffer {
 
   /// Write all the values from an [Int8List] into the buffer.
   void putInt8List(Int8List list) {
-    assert(!_isDone);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 1 * list.length));
+    _append(Uint8List.sublistView(list));
   }
 
   /// Write all the values from an [Int16List] into the buffer.
   void putInt16List(Int16List list) {
-    assert(!_isDone);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 2 * list.length));
+    _append(Uint8List.sublistView(list));
   }
 
   /// Write all the values from an [Int32List] into the buffer.
   void putInt32List(Int32List list) {
-    assert(!_isDone);
-    // _alignTo(4);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 4 * list.length));
+    _append(Uint8List.sublistView(list));
   }
 
   /// Write all the values from an [Int64List] into the buffer.
   void putInt64List(Int64List list) {
-    assert(!_isDone);
+    _checkOpen();
     final bytes = list.hostBytes;
     if (bytes != null) {
       _append(bytes);
@@ -223,26 +201,13 @@ class WriteBuffer {
 
   /// Write all the values from a [Float32List] into the buffer.
   void putFloat32List(Float32List list) {
-    assert(!_isDone);
-    // _alignTo(4);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 4 * list.length));
+    _append(Uint8List.sublistView(list));
   }
 
   /// Write all the values from a [Float64List] into the buffer.
   void putFloat64List(Float64List list) {
-    assert(!_isDone);
-    // _alignTo(8);
-    _append(list.buffer.asUint8List(list.offsetInBytes, 8 * list.length));
+    _append(Uint8List.sublistView(list));
   }
-
-  // NOTE MODIFIED try remove this to simplify rust side
-  // void _alignTo(int alignment) {
-  //   assert(!_isDone);
-  //   final int mod = _currentSize % alignment;
-  //   if (mod != 0) {
-  //     _addAll(_zeroBuffer, 0, alignment - mod);
-  //   }
-  // }
 
   /// NOTE: We do not call `resize()` to shrink the buffer (which makes the
   /// API nicer since there is no need to pass around the extra size variable).
@@ -256,22 +221,18 @@ class WriteBuffer {
   /// a memory copy. Other implementations may be faster, but still
   /// it is overhead.
   WriteBufferRaw intoRaw() {
-    if (_isDone) {
-      throw StateError(
-        'done() must not be called more than once on the same $runtimeType.',
-      );
-    }
-    _isDone = true;
+    _checkOpen();
+    _scalarView = null;
     final raw = _buffer.intoRaw();
+    _isDone = true;
     return (ptr: raw.ptr, rustVecLen: raw.length, dataLen: _currentSize);
   }
 
   /// Releases the buffer, rejecting repeated disposal or prior ownership transfer.
   void dispose() {
-    if (_isDone) {
-      throw StateError('The $runtimeType has already released its buffer.');
-    }
+    _checkOpen();
     _isDone = true;
+    _scalarView = null;
     _buffer.dispose();
   }
 }

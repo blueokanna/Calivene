@@ -123,11 +123,11 @@ impl Dart2RustMessageSse {
     }
 }
 
-// TODO maybe move
 pub struct SseDeserializer {
     // Only to be used for generated code
     pub cursor: Cursor<Vec<u8>>,
     data_len: i32,
+    list_elements_left: usize,
 }
 
 impl SseDeserializer {
@@ -139,11 +139,29 @@ impl SseDeserializer {
         Self {
             cursor: Cursor::new(data),
             data_len: message.data_len,
+            list_elements_left: data_len + 65_536,
         }
     }
 
     /// Borrows one SSE byte list or UTF-8 field. Invalid lengths leave the cursor unchanged.
     pub fn read_bytes(&mut self) -> Result<&[u8], &'static str> {
+        self.read_field(1)
+    }
+
+    /// SSE uses native endian and counts elements, including for unaligned fields.
+    /// Only fixed-width numeric types are emitted by the generator.
+    pub fn read_primitive_list<T: bytemuck::Pod>(&mut self) -> Result<Vec<T>, &'static str> {
+        let bytes = self.read_field(size_of::<T>())?;
+        Ok(match bytemuck::try_cast_slice(bytes) {
+            Ok(aligned) => aligned.to_vec(),
+            Err(_) => bytemuck::pod_collect_to_vec(bytes),
+        })
+    }
+
+    fn read_field(&mut self, width: usize) -> Result<&[u8], &'static str> {
+        if width == 0 {
+            return Err("zero-width SSE primitive");
+        }
         let pos = usize::try_from(self.cursor.position()).map_err(|_| "invalid SSE cursor")?;
         let (prefix, rest) = self
             .cursor
@@ -151,8 +169,10 @@ impl SseDeserializer {
             .get(pos..)
             .and_then(|bytes| bytes.split_first_chunk::<4>())
             .ok_or("missing SSE byte length")?;
-        let len =
-            usize::try_from(i32::from_ne_bytes(*prefix)).map_err(|_| "negative SSE byte length")?;
+        let len = usize::try_from(i32::from_ne_bytes(*prefix))
+            .map_err(|_| "negative SSE field length")?
+            .checked_mul(width)
+            .ok_or("SSE field length overflow")?;
         if len > rest.len() {
             return Err("SSE byte length exceeds remaining payload");
         }
@@ -160,6 +180,25 @@ impl SseDeserializer {
         let end = start + len;
         self.cursor.set_position(end as u64);
         Ok(&self.cursor.get_ref()[start..end])
+    }
+
+    /// A variable-width element can be empty. Limit speculative allocation and
+    /// the number of elements with no corresponding byte in this message.
+    pub fn read_list_header<T>(&mut self) -> Result<(usize, Vec<T>), &'static str> {
+        use byteorder::{NativeEndian, ReadBytesExt};
+        let count = self
+            .cursor
+            .read_i32::<NativeEndian>()
+            .map_err(|_| "missing SSE list length")?;
+        let count = usize::try_from(count).map_err(|_| "negative SSE list length")?;
+        let remaining = self.cursor.get_ref().len() - self.cursor.position() as usize;
+        if count > remaining.saturating_add(65_536) || count > self.list_elements_left {
+            return Err("SSE list length exceeds decoding budget");
+        }
+        // Nested lists must share the allowance for byte-free elements.
+        self.list_elements_left -= count;
+        let initial = count.min(65_536 / size_of::<T>().max(1));
+        Ok((count, Vec::with_capacity(initial)))
     }
 
     /// Parses JSON directly from the length-prefixed UTF-8 field.
@@ -199,8 +238,21 @@ impl SseSerializer {
 
     /// Appends one native-endian i32 length and the bytes in bulk.
     pub fn write_bytes(&mut self, bytes: &[u8]) -> Result<(), &'static str> {
+        self.write_primitive_list(bytes)
+    }
+
+    /// Appends a checked element count and the contiguous native-endian payload.
+    pub fn write_primitive_list<T: bytemuck::Pod>(
+        &mut self,
+        values: &[T],
+    ) -> Result<(), &'static str> {
+        if size_of::<T>() == 0 {
+            return Err("zero-width SSE primitive");
+        }
+        let bytes = bytemuck::cast_slice(values);
         self.append_field(
             bytes.len(),
+            size_of::<T>(),
             |err| err,
             |buf, _| {
                 buf.extend_from_slice(bytes);
@@ -214,7 +266,7 @@ impl SseSerializer {
         &mut self,
         value: &T,
     ) -> nextjson::Result<()> {
-        self.append_field(0, nextjson::Error::custom, |buf, limit| {
+        self.append_field(0, 1, nextjson::Error::custom, |buf, limit| {
             wire::JsonCodec::new(limit, nextjson::DecodeConfig::default().max_depth)
                 .encode_to(buf, value)?;
             Ok(())
@@ -228,7 +280,7 @@ impl SseSerializer {
         value: &T,
     ) -> wire::Result<()> {
         let size = codec.encoded_len(value)?;
-        self.append_field(size, wire::Error::InvalidFrame, |buf, _| {
+        self.append_field(size, 1, wire::Error::InvalidFrame, |buf, _| {
             let start = buf.len();
             buf.resize(start + size, 0);
             let written = codec.encode_into(&mut buf[start..], value)?;
@@ -241,6 +293,7 @@ impl SseSerializer {
     fn append_field<E>(
         &mut self,
         reserve: usize,
+        element_width: usize,
         invalid: fn(&'static str) -> E,
         encode: impl FnOnce(&mut Vec<u8>, usize) -> Result<(), E>,
     ) -> Result<(), E> {
@@ -262,7 +315,7 @@ impl SseSerializer {
             return Err(error);
         }
         let end = buf.len();
-        let len = (end - start - 4) as i32;
+        let len = ((end - start - 4) / element_width) as i32;
         buf[start..start + 4].copy_from_slice(&len.to_ne_bytes());
         self.cursor.set_position(end as u64);
         Ok(())
@@ -275,6 +328,75 @@ mod tests {
     use crate::codec::{BaseCodec, Rust2DartMessageTrait};
     use crate::for_generated::{Rust2DartAction, SseSerializer};
     use crate::wire::BinaryCodec;
+
+    fn reader(vec: Vec<u8>) -> SseDeserializer {
+        SseDeserializer::new(Dart2RustMessageSse {
+            data_len: vec.len() as i32,
+            vec,
+        })
+    }
+
+    #[test]
+    fn primitive_fields_preserve_wire_layout_at_every_alignment() {
+        let words = [i64::MIN, -1, 0, i64::MAX];
+        let floats = [f32::from_bits(0x7fc0_1234), -0.0, f32::INFINITY];
+        for offset in 0..8 {
+            let mut writer = SseSerializer::new();
+            writer.cursor.get_mut().resize(offset, 0);
+            writer.cursor.set_position(offset as u64);
+            writer.write_primitive_list(&words).unwrap();
+            writer.write_primitive_list(&floats).unwrap();
+            writer.write_primitive_list::<u16>(&[]).unwrap();
+            writer.write_bytes(&[42]).unwrap();
+            let frame = writer.cursor.into_inner();
+            assert_eq!(&frame[offset..offset + 4], &4_i32.to_ne_bytes());
+            assert_eq!(
+                &frame[offset + 4..offset + 36],
+                words.map(i64::to_ne_bytes).as_flattened()
+            );
+            let mut reader = reader(frame);
+            reader.cursor.set_position(offset as u64);
+            assert_eq!(reader.read_primitive_list::<i64>().unwrap(), words);
+            assert_eq!(
+                reader.read_primitive_list::<u32>().unwrap(),
+                floats.map(f32::to_bits)
+            );
+            assert!(reader.read_primitive_list::<u16>().unwrap().is_empty());
+            assert_eq!(reader.read_bytes().unwrap(), [42]);
+            reader.end();
+        }
+    }
+
+    #[test]
+    fn primitive_counts_are_checked_before_copying_or_advancing() {
+        for count in [-1_i32, 1, i32::MAX] {
+            let mut input = reader([count.to_ne_bytes(), [0; 4]].concat());
+            assert!(input.read_primitive_list::<u64>().is_err());
+            assert_eq!(input.cursor.position(), 0);
+        }
+        let mut input = reader(0_i32.to_ne_bytes().to_vec());
+        assert!(input.read_primitive_list::<()>().is_err());
+        assert!(SseSerializer::new().write_primitive_list(&[()]).is_err());
+    }
+
+    #[test]
+    fn general_lists_reject_hostile_counts_and_bound_eager_allocation() {
+        for count in [-1_i32, i32::MAX] {
+            let mut input = reader(count.to_ne_bytes().to_vec());
+            assert!(input.read_list_header::<String>().is_err());
+        }
+        let (len, values) = reader(65_536_i32.to_ne_bytes().to_vec())
+            .read_list_header::<[u8; 1024]>()
+            .unwrap();
+        assert_eq!(len, 65_536);
+        assert!(values.capacity() <= 64);
+        let mut nested = reader([65_536_i32.to_ne_bytes(), 65_536_i32.to_ne_bytes()].concat());
+        assert_eq!(nested.read_list_header::<()>().unwrap().0, 65_536);
+        assert!(nested.read_list_header::<()>().is_err());
+        let mut large = 100_000_i32.to_ne_bytes().to_vec();
+        large.resize(100_004, 0);
+        assert_eq!(reader(large).read_list_header::<u8>().unwrap().0, 100_000);
+    }
 
     #[test]
     fn fields_match_sse_layout_and_borrow_the_message() {

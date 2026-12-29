@@ -1,6 +1,6 @@
 [package]
 name = "calivene"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
@@ -73,6 +73,7 @@ log = { version = "0.4.35", optional = true }
 
 backtrace = { version = "0.3.77", optional = true }
 byteorder = { version = "1.5.1", optional = true }
+bytemuck = { version = "1.25.2", optional = true, features = ["extern_crate_alloc"] }
 delegate-attr = { version = "0.3.1", optional = true }
 futures = { version = "0.3.34", optional = true }
 portable-atomic = { version = "1.15.0", optional = true }
@@ -99,7 +100,7 @@ semver = { version = "1.0.28", optional = true }
 sha1 = { version = "0.11.0", optional = true }
 strum = { version = "0.28.0", optional = true }
 strum_macros = { version = "0.28.0", optional = true }
-syn = { version = "3.0.10", optional = true, features = ["full", "extra-traits", "visit-mut"] }
+syn = { version = "3.0.10", optional = true, features = ["full", "extra-traits", "visit", "visit-mut"] }
 tempfile = { version = "3.27.0", optional = true }
 topological-sort = { version = "0.3.1", optional = true }
 
@@ -110,7 +111,6 @@ threadpool = { version = "1.8.1", optional = true }
 tokio = { version = "1.54.2", optional = true, features = ["rt-multi-thread", "sync"] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
-bytemuck = { version = "1.25.2", optional = true }
 console_error_panic_hook = { version = "0.1.7", optional = true }
 js-sys = { version = "0.3.107", optional = true }
 tokio = { version = "1.54.2", optional = true, features = ["sync"] }

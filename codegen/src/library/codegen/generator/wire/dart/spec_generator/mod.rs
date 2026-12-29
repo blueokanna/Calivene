@@ -35,6 +35,7 @@ pub(crate) struct WireDartOutputSpec {
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn generate(
     context: WireDartGeneratorContext,
+    cache: &MirPackComputedCache,
     c_file_content: &str,
     api_dart_actual_output_paths: &[PathBuf],
     rust_extern_funcs: &[ExternFunc],
@@ -42,15 +43,13 @@ pub(crate) fn generate(
     dumper: &Dumper,
     progress_bar_pack: &GeneratorProgressBarPack,
 ) -> anyhow::Result<WireDartOutputSpec> {
-    let cache = MirPackComputedCache::compute(context.mir_pack);
-
     (dumper.with_content(GeneratorInfo))
-        .dump_lazy("wire_dart.json", || generate_dump_info(&cache, context))?;
+        .dump_lazy("wire_dart.json", || generate_dump_info(cache, context))?;
 
     Ok(WireDartOutputSpec {
         misc: misc::generate(
             context,
-            &cache,
+            cache,
             c_file_content,
             api_dart_actual_output_paths,
             rust_extern_funcs,
@@ -58,10 +57,10 @@ pub(crate) fn generate(
             progress_bar_pack,
         )?,
         rust2dart: auto_add_base_class_abstract_method(WireDartCodecEntrypoint::generate_all(
-            context, &cache, Decode,
+            context, cache, Decode,
         )),
         dart2rust: auto_add_base_class_abstract_method(WireDartCodecEntrypoint::generate_all(
-            context, &cache, Encode,
+            context, cache, Encode,
         )),
     })
 }

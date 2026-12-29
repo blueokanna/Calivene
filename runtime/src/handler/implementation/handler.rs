@@ -1,19 +1,24 @@
 use crate::codec::BaseCodec;
 use crate::codec::Rust2DartMessageTrait;
+#[cfg(all(feature = "rust-async", feature = "dart-opaque"))]
 use crate::codec::sse::Dart2RustMessageSse;
 use crate::handler::error::Error;
 use crate::handler::error_listener::ErrorListener;
 use crate::handler::executor::Executor;
-use crate::handler::handler::{Handler, TaskContext, TaskInfo, TaskRetFutTrait};
-use crate::handler::implementation::error_listener::{
-    NoOpErrorListener, handle_non_sync_panic_error,
-};
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+use crate::handler::handler::TaskContext;
+#[cfg(feature = "rust-async")]
+use crate::handler::handler::TaskRetFutTrait;
+use crate::handler::handler::{Handler, TaskInfo};
+use crate::handler::implementation::error_listener::NoOpErrorListener;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+use crate::handler::implementation::error_listener::handle_non_sync_panic_error;
 use crate::handler::implementation::executor::SimpleExecutor;
 use crate::misc::panic_backtrace::PanicBacktrace;
+#[cfg(all(feature = "rust-async", feature = "dart-opaque"))]
 use crate::platform_types::DartAbi;
 use crate::rust_async::SimpleAsyncRuntime;
 use crate::thread_pool::BaseThreadPool;
-use std::future::Future;
 use std::panic;
 use std::panic::AssertUnwindSafe;
 
@@ -147,6 +152,7 @@ impl<E: Executor, EL: ErrorListener> Handler for SimpleHandler<E, EL> {
     }
 }
 
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
 impl<E: Executor, EL: ErrorListener> SimpleHandler<E, EL> {
     fn wrap_normal_or_async<Rust2DartCodec, PrepareFn, TaskFn, TaskFnRet, ExecuteFn>(
         &self,
@@ -190,11 +196,14 @@ mod tests {
     use crate::handler::error::Error;
     use crate::handler::error_listener::ErrorListener;
     use crate::handler::executor::Executor;
-    use crate::handler::handler::{FfiCallMode, Handler, TaskContext, TaskInfo, TaskRetFutTrait};
+    #[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+    use crate::handler::handler::TaskContext;
+    #[cfg(feature = "rust-async")]
+    use crate::handler::handler::TaskRetFutTrait;
+    use crate::handler::handler::{FfiCallMode, Handler, TaskInfo};
     use crate::platform_types::DartAbi;
     use std::any::Any;
     use std::backtrace::Backtrace;
-    use std::future::Future;
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicUsize, Ordering};
 

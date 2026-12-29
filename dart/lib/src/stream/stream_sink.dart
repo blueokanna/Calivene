@@ -114,6 +114,7 @@ Stream<T> _bindDecodedStream<T>(
       if (!terminated) sourceSubscription!.resume();
     }
     ..onCancel = () {
+      if (terminated) return null;
       terminated = true;
       closeSource();
       return sourceSubscription!.cancel();

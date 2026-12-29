@@ -7,6 +7,8 @@ import 'package:build_cli_annotations/build_cli_annotations.dart';
 
 // ignore: implementation_imports
 import 'package:calivene/src/cli/run_command.dart';
+// ignore: implementation_imports
+import 'package:calivene/src/misc/version.dart';
 import 'package:calivene_internal/src/calivene_example_pure_dart_generator/generator.dart'
     as calivene_example_pure_dart_generator;
 import 'package:calivene_internal/src/makefile_dart/build_cli.dart';
@@ -519,6 +521,17 @@ Future<void> generateRunCaliveneCodegenCommandIntegrate(
         }
         final isPlugin = recipe.recipe == IntegrateExampleRecipe.createPlugin;
         final appDir = isPlugin ? path.join(dirPackage, 'example') : dirPackage;
+        if (!config.skipCheckedInAppleScaffold &&
+            recipe.backend == IntegrateExampleBackend.cargokit) {
+          ensureMacosPodIncludes(appDir);
+        }
+        // Flutter creates fresh manifests with its own default versions. This
+        // step only targets repository fixtures, never an integrated user app.
+        synchronizeExampleVersions(
+          packageRoot: dirPackage,
+          isPlugin: isPlugin,
+          version: kCaliveneRuntimeVersion,
+        );
         preserveOhosCompatibleDesign(
           package: isPlugin ? '${config.package}/example' : config.package,
           generatedPackageDir: appDir,

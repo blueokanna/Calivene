@@ -1,6 +1,6 @@
 use crate::codegen::ir::early_generator::pack::IrEarlyGeneratorPack;
 use crate::codegen::ir::early_generator::proxied_type::IrEarlyGeneratorProxiedType;
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::MirAnalysis;
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::delegate::{
     MirTypeDelegate, MirTypeDelegateProxyEnum, MirTypeDelegateProxyVariant,
@@ -10,33 +10,30 @@ use crate::codegen::parser::hir::flat::extra_code_injector::{
     InjectExtraCodeBlock, inject_extra_codes,
 };
 use crate::codegen::parser::mir::internal_config::ParserMirInternalConfig;
-use crate::if_then_some;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use crate::utils::namespace::Namespace;
 use itertools::Itertools;
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 
 pub(crate) fn generate(
     pack: &mut IrEarlyGeneratorPack,
-    tentative_mir_pack: &MirPack,
+    analysis: &MirAnalysis,
     config_mir: &ParserMirInternalConfig,
 ) -> anyhow::Result<()> {
-    let distinct_types = tentative_mir_pack.distinct_types(None);
-
-    let proxy_variants = (distinct_types.iter())
-        .filter_map(|ty| if_then_some!(let MirType::Delegate(MirTypeDelegate::ProxyVariant(inner)) = ty, inner.clone()))
-        .sorted_by_cached_key(|x| x.inner.safe_ident())
-        .collect_vec();
-
+    let mut proxy_variants_of_enum = BTreeMap::<_, Vec<_>>::new();
+    for ty in &analysis.cache.distinct_types {
+        if let MirType::Delegate(MirTypeDelegate::ProxyVariant(variant)) = ty {
+            proxy_variants_of_enum
+                .entry(variant.inner.safe_ident())
+                .or_default()
+                .push(variant);
+        }
+    }
     let output_namespace = &(config_mir.rust_input_namespace_pack).rust_output_path_namespace;
-
-    let proxy_variants_of_enum =
-        (proxy_variants.iter()).into_group_map_by(|ty| ty.inner.safe_ident());
 
     let proxied_types = compute_proxied_types(&proxy_variants_of_enum, output_namespace);
 
     let extra_codes = (proxy_variants_of_enum.values())
-        .sorted_by_cached_key(|x| x[0].inner.safe_ident())
         .map(|proxy_variants| generate_proxy_enum(proxy_variants))
         .collect::<anyhow::Result<Vec<_>>>()?
         .into_iter()
@@ -50,7 +47,7 @@ pub(crate) fn generate(
 }
 
 fn compute_proxied_types(
-    proxy_variants_of_enum: &HashMap<String, Vec<&MirTypeDelegateProxyVariant>>,
+    proxy_variants_of_enum: &BTreeMap<String, Vec<&MirTypeDelegateProxyVariant>>,
     proxy_enum_namespace: &Namespace,
 ) -> Vec<IrEarlyGeneratorProxiedType> {
     (proxy_variants_of_enum.values())
@@ -65,13 +62,9 @@ fn compute_proxied_types(
 fn generate_proxy_enum(
     proxy_variants: &[&MirTypeDelegateProxyVariant],
 ) -> anyhow::Result<Vec<InjectExtraCodeBlock>> {
-    let proxy_variants = (proxy_variants.iter())
-        .sorted_by_cached_key(|x| x.inner.safe_ident())
-        .collect_vec();
+    let proxy_enum_ty = proxy_variants[0].inner.as_ref();
 
-    let proxy_enum_ty = *proxy_variants[0].inner.clone();
-
-    let enum_name = MirTypeDelegateProxyEnum::delegate_enum_name_raw(&proxy_enum_ty);
+    let enum_name = MirTypeDelegateProxyEnum::delegate_enum_name_raw(proxy_enum_ty);
 
     let variants = (proxy_variants.iter().enumerate())
         .map(|(index, variant)| lockable::VariantInfo {
@@ -81,7 +74,7 @@ fn generate_proxy_enum(
         })
         .collect_vec();
 
-    let deref_target = compute_deref_target(&proxy_enum_ty);
+    let deref_target = compute_deref_target(proxy_enum_ty);
 
     lockable::generate(&enum_name, &deref_target, false, &variants)
 }

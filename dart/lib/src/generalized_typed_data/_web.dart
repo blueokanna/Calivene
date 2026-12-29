@@ -118,6 +118,18 @@ class _HostInt64View extends ListBase<BigInt> {
 }
 
 /// {@macro calivene.internal}
+void byteDataSetInt64FromInt(
+  ByteData data,
+  int offset,
+  int value,
+  Endian endian,
+) => byteDataSetInt64(data, offset, BigInt.from(value), endian);
+
+/// {@macro calivene.internal}
+int byteDataGetInt64AsInt(ByteData data, int offset, Endian endian) =>
+    byteDataGetInt64(data, offset, endian).toInt();
+
+/// {@macro calivene.internal}
 void byteDataSetUint64(
   ByteData byteData,
   int byteOffset,
@@ -163,10 +175,5 @@ BigInt byteDataGetUint64(ByteData byteData, int byteOffset, Endian endian) {
 
 /// {@macro calivene.internal}
 BigInt byteDataGetInt64(ByteData byteData, int byteOffset, Endian endian) {
-  // Just a quick hack, should improve if used frequently in the future
-  var ans = byteDataGetUint64(byteData, byteOffset, endian);
-  if ((ans & (BigInt.from(1) << 63)) != BigInt.from(0)) {
-    ans -= BigInt.from(1) << 64;
-  }
-  return ans;
+  return byteDataGetUint64(byteData, byteOffset, endian).toSigned(64);
 }

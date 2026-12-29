@@ -4,7 +4,7 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'rust_lib_calivene_example_rust_ui_todo_list'
-  s.version          = '0.0.1'
+  s.version          = '1.1.0'
   s.summary          = 'A new Flutter FFI plugin project.'
   s.description      = <<-DESC
 A new Flutter FFI plugin project.

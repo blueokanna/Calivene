@@ -49,6 +49,7 @@ impl DartOpaqueNonClone {
         (self.persistent_handle.as_ref().unwrap().as_ref()).create_dart_handle()
     }
 
+    #[cfg(feature = "rust-async")]
     pub(crate) fn dart_handler_port(&self) -> &SendableMessagePortHandle {
         &self.dart_handler_port
     }

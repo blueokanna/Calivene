@@ -1,6 +1,5 @@
 use crate::generalized_isolate::Channel;
 use crate::generalized_isolate::IntoDart;
-use crate::misc::logs::log_warn_or_println;
 use std::fmt;
 
 #[derive(Clone)]
@@ -23,10 +22,11 @@ impl Rust2DartSender {
 
     // the function signature is not covered while the whole body is covered - looks like a bug in coverage tool
     // calivene-coverage:ignore-start
+    #[cfg(any(feature = "rust-async", feature = "thread-pool"))]
     pub fn send_or_warn(&self, msg: impl IntoDart) {
         // calivene-coverage:ignore-end
         if let Err(e) = self.send(msg) {
-            log_warn_or_println(&format!("{e:?}"));
+            crate::misc::logs::log_warn_or_println(&format!("{e:?}"));
         }
     }
 }

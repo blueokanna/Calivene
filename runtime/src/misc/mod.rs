@@ -1,3 +1,4 @@
+#[cfg(any(test, feature = "rust-async"))]
 pub(crate) mod atomic;
 pub(crate) mod calivene_logging;
 pub(crate) mod dart_dynamic;

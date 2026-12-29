@@ -4,6 +4,7 @@ use crate::platform_types::DartAbi;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum DartHandlerPortAction {
     DartOpaqueDrop = 0,
+    #[cfg(feature = "rust-async")]
     DartFnInvoke = 1,
 }
 

@@ -11,15 +11,20 @@ import 'package:calivene/src/utils/single_complete_port.dart';
 class BaseHandler {
   /// Execute a normal ffi call. Usually called by generated code instead of manually called.
   Future<S> executeNormal<S, E extends Object>(NormalTask<S, E> task) {
-    final completer = Completer<dynamic>();
-    final responsePort = singleCompletePort(completer);
+    // Port messages arrive on a later event. Complete directly from that event
+    // to avoid a second future and an extra microtask for decoding.
+    final completer = Completer<S>.sync();
+    final responsePort = singleCompletePort<S, dynamic>(
+      completer,
+      decode: task.codec.decodeObject,
+    );
     try {
       task.callFfi(responsePort.sendPort.nativePort);
     } catch (_) {
       responsePort.close();
       rethrow;
     }
-    return completer.future.then(task.codec.decodeObject);
+    return completer.future;
   }
 
   /// Similar to [executeNormal], except that this will return synchronously

@@ -135,7 +135,7 @@ checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
 
 [[package]]
 name = "calivene"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "allo-isolate",
  "android_logger",
@@ -187,7 +187,7 @@ dependencies = [
 
 [[package]]
 name = "calivene_example_dart_build_rs"
-version = "0.1.0"
+version = "1.1.0"
 dependencies = [
  "anyhow",
  "calivene",

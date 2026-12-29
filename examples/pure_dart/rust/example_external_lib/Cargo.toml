@@ -1,6 +1,6 @@
 [package]
 name = "calivene_example_pure_dart_example_external_lib"
-version = "0.1.0"
+version = "1.1.0"
 
 [dependencies]
 

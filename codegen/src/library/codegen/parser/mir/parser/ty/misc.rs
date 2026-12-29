@@ -2,10 +2,13 @@ use crate::codegen::ir::mir::comment::MirComment;
 use syn::*;
 
 pub(crate) fn convert_ident_str(ty: &Type) -> Option<String> {
-    if let Type::Path(TypePath { path, .. }) = ty
-        && let Some(PathSegment { ident, .. }) = path.segments.first()
+    if let Type::Path(TypePath {
+        qself: None, path, ..
+    }) = ty
+        && path.leading_colon.is_none()
+        && path.segments.len() == 1
     {
-        return Some(ident.to_string());
+        return Some(path.segments[0].ident.to_string());
     }
 
     // Unhandled case, return None
@@ -47,12 +50,14 @@ mod tests {
     use super::*;
     use syn::parse_quote;
 
-    /// Returns the first path segment for simple and qualified path types.
+    /// A module name must never resolve as a local type alias.
     #[test]
-    fn convert_ident_str_uses_first_path_segment() {
+    fn convert_ident_str_only_accepts_local_aliases() {
+        assert_eq!(convert_ident_str(&parse_quote!(crate::model::Value)), None);
+        assert_eq!(convert_ident_str(&parse_quote!(::Value)), None);
         assert_eq!(
-            convert_ident_str(&parse_quote!(crate::model::Value)),
-            Some("crate".into())
+            convert_ident_str(&parse_quote!(Alias<u8>)),
+            Some("Alias".into())
         );
         assert_eq!(
             convert_ident_str(&parse_quote!(Value)),

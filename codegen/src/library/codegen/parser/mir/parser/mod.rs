@@ -10,7 +10,8 @@ pub(crate) mod ty;
 
 use crate::codegen::ir::early_generator::pack::IrEarlyGeneratorPack;
 use crate::codegen::ir::hir::flat::struct_or_enum::{HirFlatEnum, HirFlatStruct};
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::{MirAnalysis, MirPack, MirPackComputedCache};
+use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::misc::skip::{IrSkip, IrSkipReason};
 use crate::codegen::parser::mir::ParseMode;
 use crate::codegen::parser::mir::internal_config::{
@@ -26,7 +27,7 @@ pub(crate) fn parse(
     config: &ParserMirInternalConfig,
     ir_pack: &IrEarlyGeneratorPack,
     parse_mode: ParseMode,
-) -> anyhow::Result<MirPack> {
+) -> anyhow::Result<MirAnalysis> {
     let hir_flat = &ir_pack.hir_flat_pack;
     let structs_map = hir_flat.structs_map();
     let enums_map = hir_flat.enums_map();
@@ -49,9 +50,7 @@ pub(crate) fn parse(
             parse_mode,
         },
     )?;
-    type_parser
-        .custom_ser_des_infos
-        .extend(custom_ser_des_infos);
+    type_parser.register_custom_serializers(custom_ser_des_infos);
 
     let trait_impls = trait_impl::parse(
         &hir_flat.trait_impls,
@@ -98,8 +97,9 @@ pub(crate) fn parse(
         extra_dart_output_code: hir_flat.extra_dart_output_code.clone(),
     };
 
+    let cache = MirPackComputedCache::compute(&ans);
     ans.skips = compute_skips(
-        &ans,
+        &cache.distinct_types,
         ir_pack,
         structs_map,
         enums_map,
@@ -107,20 +107,21 @@ pub(crate) fn parse(
         funcs_skip,
     )?;
 
-    check_opaque_inside_translatable(&ans);
+    check_opaque_inside_translatable(&ans, &cache.distinct_types);
 
-    Ok(ans)
+    Ok(MirAnalysis { pack: ans, cache })
 }
 
 fn compute_skips(
-    pack: &MirPack,
+    types: &[MirType],
     ir_pack: &IrEarlyGeneratorPack,
     structs_map: HashMap<String, &HirFlatStruct>,
     enums_map: HashMap<String, &HirFlatEnum>,
     rust_input_namespace_pack: &RustInputNamespacePack,
     funcs_skip: Vec<IrSkip>,
 ) -> anyhow::Result<Vec<IrSkip>> {
-    let unused_types = get_unused_types(pack, &structs_map, &enums_map, rust_input_namespace_pack)?;
+    let unused_types =
+        get_unused_types(types, &structs_map, &enums_map, rust_input_namespace_pack)?;
     let unused_types_skip = (unused_types.into_iter())
         .map(|name| IrSkip {
             name: name.clone(),

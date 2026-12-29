@@ -44,13 +44,23 @@ fn auto_add_mod_to_lib_core(rust_crate_dir: &Path, rust_output_path: &Path) -> R
     let path_lib_rs = path_src_folder.join("lib.rs");
 
     let raw_content_lib_rs = fs::read_to_string(path_lib_rs.clone())?;
-    if !raw_content_lib_rs.contains(&expect_code) {
+    if !syn::parse_file(&raw_content_lib_rs)?
+        .items
+        .iter()
+        .any(|item| matches!(item, syn::Item::Mod(m) if m.ident == mod_name))
+    {
         info!("Inject `{expect_code}` into {path_lib_rs:?}");
 
         let comments = " /* AUTO INJECTED BY calivene. This line may not be accurate, and you can change it according to your needs. */";
-        let modified_content_lib_rs = format!("{expect_code}{comments}\n{raw_content_lib_rs}");
-
-        fs::write(&path_lib_rs, modified_content_lib_rs).unwrap();
+        // Preserve crate-level inner attributes, shebangs and inner doc comments.
+        let separator = if raw_content_lib_rs.is_empty() || raw_content_lib_rs.ends_with('\n') {
+            ""
+        } else {
+            "\n"
+        };
+        let modified_content_lib_rs =
+            format!("{raw_content_lib_rs}{separator}{expect_code}{comments}\n");
+        fs::write(&path_lib_rs, modified_content_lib_rs)?;
     }
 
     Ok(())
@@ -70,7 +80,10 @@ mod tests {
         let crate_dir = temp_dir.path().join("crate");
         let src_dir = crate_dir.join("src");
         fs::create_dir_all(&src_dir)?;
-        fs::write(src_dir.join("lib.rs"), "pub fn existing() {}\n")?;
+        fs::write(
+            src_dir.join("lib.rs"),
+            "#![allow(dead_code)]\n//! Docs\npub fn existing() {}",
+        )?;
         let output = src_dir.join("bridge.rs");
 
         auto_add_mod_to_lib_core(&crate_dir, &output)?;
@@ -78,6 +91,7 @@ mod tests {
 
         let content = fs::read_to_string(src_dir.join("lib.rs"))?;
         assert_eq!(content.matches("mod bridge;").count(), 1);
+        syn::parse_file(&content)?;
         Ok(())
     }
 

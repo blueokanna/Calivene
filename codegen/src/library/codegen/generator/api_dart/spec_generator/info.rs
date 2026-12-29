@@ -55,14 +55,15 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
                 ApiDartGenerator::new(MirType::EnumRef(mir.clone()), self.context).dart_api_type()
             }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::Ticks
+                MirTypeDelegateTime::ChronoUtc
+                | MirTypeDelegateTime::Ticks
                 | MirTypeDelegateTime::Date
                 | MirTypeDelegateTime::CivilDateTime => "DateTime".to_string(),
                 MirTypeDelegateTime::Duration => "Duration".to_string(),
             },
             MirTypeDelegate::Uuid => "UuidValue".to_owned(),
             // MirTypeDelegate::Uuids => "List<UuidValue>".to_owned(),
-            MirTypeDelegate::JsonValue => "Object?".to_owned(),
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => "Object?".to_owned(),
             MirTypeDelegate::Backtrace => "String".to_string(),
             MirTypeDelegate::AnyhowException => "AnyhowException".to_string(),
             MirTypeDelegate::Map(mir) => format!(
@@ -109,7 +110,7 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
             MirTypeDelegate::Uuid /*| MirTypeDelegate::Uuids*/ => {
                 Some("import 'package:uuid/uuid.dart';".to_owned())
             }
-            MirTypeDelegate::JsonValue => {
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => {
                 Some("import 'dart:convert';".to_owned())
             }
             _ => None,

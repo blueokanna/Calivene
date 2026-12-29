@@ -1,6 +1,6 @@
 [package]
 name = "rust_lib_flutter_via_create_native_assets"
-version = "0.1.0"
+version = "1.1.0"
 edition = "2024"
 rust-version = "1.88"
 

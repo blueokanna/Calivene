@@ -1,9 +1,10 @@
 use crate::codec::BaseCodec;
 use crate::codec::Rust2DartMessageTrait;
+#[cfg(all(feature = "rust-async", feature = "dart-opaque"))]
 use crate::codec::sse::Dart2RustMessageSse;
+#[cfg(all(feature = "rust-async", feature = "dart-opaque"))]
 use crate::platform_types::DartAbi;
 use crate::platform_types::MessagePort;
-use std::future::Future;
 
 /// Provide your own handler to customize how to execute your function calls, etc.
 ///

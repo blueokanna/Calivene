@@ -6,8 +6,9 @@ use crate::codegen::ir::mir::ty::structure::MirStruct;
 use itertools::Itertools;
 use log::info;
 
-pub(crate) fn check_opaque_inside_translatable(pack: &MirPack) {
-    let hint_names = (pack.distinct_types(None).into_iter())
+pub(crate) fn check_opaque_inside_translatable(pack: &MirPack, types: &[MirType]) {
+    let hint_names = types
+        .iter()
         .flat_map(|ty| handle_type(pack, ty))
         .collect_vec();
     if !hint_names.is_empty() {
@@ -20,7 +21,7 @@ pub(crate) fn check_opaque_inside_translatable(pack: &MirPack) {
     }
 }
 
-fn handle_type(pack: &MirPack, ty: MirType) -> Vec<String> {
+fn handle_type(pack: &MirPack, ty: &MirType) -> Vec<String> {
     match ty {
         MirType::StructRef(ty) => {
             let st = ty.get(pack);

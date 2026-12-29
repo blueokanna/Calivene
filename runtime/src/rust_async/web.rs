@@ -1,4 +1,6 @@
+#[cfg(feature = "thread-pool")]
 use crate::thread_pool::BaseThreadPool;
+#[cfg(feature = "thread-pool")]
 use crate::transfer;
 use futures::channel::oneshot;
 use std::future::Future;

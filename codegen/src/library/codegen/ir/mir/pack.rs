@@ -57,14 +57,20 @@ impl MirPack {
         filter: &Option<Box<dyn Fn(&CodecModePack) -> bool>>,
     ) {
         for func in &self.funcs_all {
-            if filter.is_some() && !filter.as_ref().unwrap()(&func.codec_mode_pack) {
+            if filter
+                .as_ref()
+                .is_some_and(|accept| !accept(&func.codec_mode_pack))
+            {
                 continue;
             }
             func.visit_types(f, self)
         }
 
         for extra_ty in &self.extra_types_all {
-            if filter.is_some() && !filter.as_ref().unwrap()(&extra_ty.codec_mode_pack) {
+            if filter
+                .as_ref()
+                .is_some_and(|accept| !accept(&extra_ty.codec_mode_pack))
+            {
                 continue;
             }
             extra_ty.ty.visit_types(f, self);
@@ -72,8 +78,13 @@ impl MirPack {
     }
 }
 
-/// Some information derivable from `MirPack`, but may be expensive to compute,
-/// so we compute once and cache them.
+/// One analysis per parse. Only diagnostics and trait filtering may change
+/// after indexing. Neither changes a function or an extra type root.
+pub(crate) struct MirAnalysis {
+    pub(crate) pack: MirPack,
+    pub(crate) cache: MirPackComputedCache,
+}
+
 pub(crate) struct MirPackComputedCache {
     pub(crate) distinct_types: Vec<MirType>,
     pub(crate) cst_types: Vec<MirType>,
@@ -91,38 +102,38 @@ impl MirPackComputedCache {
 }
 
 pub(crate) struct DistinctTypeGatherer {
-    seen_idents: HashMap<String, usize>,
-    ans: Vec<MirType>,
+    seen: HashMap<String, MirType>,
 }
 
 impl DistinctTypeGatherer {
     pub fn new() -> Self {
         Self {
-            seen_idents: HashMap::default(),
-            ans: vec![],
+            seen: HashMap::default(),
         }
     }
 
     pub(crate) fn add(&mut self, ty: &MirType) -> bool {
-        let ident = ty.safe_ident();
-        if let Some(&index) = self.seen_idents.get(&ident) {
-            // A type can be seen as a normal type (e.g. an argument) before it is seen as an error.
-            // It is an exception as long as any usage is an error, regardless of the visiting order.
-            if compute_ty_priority(ty) > compute_ty_priority(&self.ans[index]) {
-                self.ans[index] = ty.clone();
+        use std::collections::hash_map::Entry;
+        match self.seen.entry(ty.safe_ident()) {
+            Entry::Occupied(mut entry) => {
+                // An error use takes precedence over any ordinary use of the same type.
+                if compute_ty_priority(ty) > compute_ty_priority(entry.get()) {
+                    entry.insert(ty.clone());
+                }
+                true
             }
-            return true;
+            Entry::Vacant(entry) => {
+                entry.insert(ty.clone());
+                false
+            }
         }
-        self.seen_idents.insert(ident, self.ans.len());
-        self.ans.push(ty.clone());
-        false
     }
 
     pub(crate) fn gather(self) -> Vec<MirType> {
-        self.ans
+        self.seen
             .into_iter()
-            // make the output change less when input change
-            .sorted_by_cached_key(|ty| ty.safe_ident())
+            .sorted_unstable_by(|a, b| a.0.cmp(&b.0))
+            .map(|(_, ty)| ty)
             .collect()
     }
 }

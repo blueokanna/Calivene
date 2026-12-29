@@ -5,6 +5,29 @@ import 'package:calivene_internal/src/makefile_dart/integrate_apple_scaffold.dar
 import 'package:test/test.dart';
 
 void main() {
+  test('CargoKit adds optional CocoaPods settings exactly once', () {
+    final root = Directory.systemTemp.createTempSync('calivene_pods_');
+    addTearDown(() => root.deleteSync(recursive: true));
+    ensureMacosPodIncludes(root.path);
+    expect(root.listSync(), isEmpty);
+    final dir = Directory('${root.path}/macos/Flutter')
+      ..createSync(recursive: true);
+    const config = '#include "ephemeral/Flutter-Generated.xcconfig"\r\n';
+    const base = 'Pods/Target Support Files/Pods-Runner/Pods-Runner';
+    const release = '#include "$base.release.xcconfig"\n';
+    final debugFile = File('${dir.path}/Flutter-Debug.xcconfig')
+      ..writeAsStringSync(config);
+    final releaseFile = File('${dir.path}/Flutter-Release.xcconfig')
+      ..writeAsStringSync(release);
+    ensureMacosPodIncludes(root.path);
+    ensureMacosPodIncludes(root.path);
+    expect(
+      debugFile.readAsStringSync(),
+      '#include? "$base.debug.xcconfig"\r\n$config',
+    );
+    expect(releaseFile.readAsStringSync(), release);
+  });
+
   test('integrate apple scaffold packages are explicit', () {
     expect(integrateAppleScaffoldSourceOfTruthPackages(), [
       'examples/flutter_via_create',

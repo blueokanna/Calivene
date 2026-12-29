@@ -1,102 +1,79 @@
 use crate::codegen::ir::hir::flat::pack::HirFlatPack;
 use crate::codegen::ir::hir::flat::type_alias::HirFlatTypeAlias;
 use crate::codegen::parser::mir::parser::ty::misc::convert_ident_str;
-use itertools::Itertools;
 use std::collections::HashMap;
-use syn::Type;
+use syn::TypePath;
+use syn::visit::{self, Visit};
 use topological_sort::TopologicalSort;
 
 pub(crate) fn transform(mut pack: HirFlatPack) -> anyhow::Result<HirFlatPack> {
-    // Generic aliases (those with type parameters) are substituted lazily at the
-    // use site in the MIR parser, so their templates must be preserved verbatim.
-    // Only non-generic aliases participate in the eager topological resolution.
-    let (generic, non_generic): (Vec<_>, Vec<_>) =
-        (pack.types.into_iter()).partition(|x| !x.type_params.is_empty());
-
-    let map_raw = (non_generic.iter())
-        .map(|x| (x.ident.clone(), x.target.clone()))
-        .collect();
-    let map_transformed = resolve_type_aliases(map_raw);
-    let mut vec_transformed = (map_transformed.into_iter())
-        .map(|(ident, target)| HirFlatTypeAlias {
-            ident,
-            target,
-            type_params: vec![],
-        })
-        .collect_vec();
-    vec_transformed.extend(generic);
-
-    pack.types = vec_transformed;
-
+    resolve_type_aliases(&mut pack.types)?;
     Ok(pack)
 }
 
-// See upstream PR #929 for more details of the algorithm
-pub(crate) fn resolve_type_aliases(src: HashMap<String, Type>) -> HashMap<String, Type> {
-    // Some types that cannot be Handled.
-    // Filter something like `BareFn( TypeBareFn...`
-    // Filter something like `Ptr( TypePtr { star_token: Star,`
-    let mut ret: HashMap<String, Type> = src
+// Validate nested and generic references before MIR substitution. Resolving
+// only the outer identifier misses cycles such as `type A<T> = Vec<A<T>>`.
+fn resolve_type_aliases(aliases: &mut [HirFlatTypeAlias]) -> anyhow::Result<()> {
+    let indices: HashMap<_, _> = aliases
         .iter()
-        .filter_map(|(k, v)| match convert_ident_str(v) {
-            Some(_) => None,
-            None => Some((k.to_owned(), v.to_owned())),
-        })
+        .enumerate()
+        .map(|(index, alias)| (alias.ident.clone(), index))
         .collect();
-
-    let string_src = src
-        .iter()
-        // Filter some types that cannot be Handled.
-        .filter_map(|(k, v)| convert_ident_str(v).map(|v| (k, v)));
-
-    let mut ts = TopologicalSort::<String>::new();
-
-    string_src.for_each(|(k, v)| {
-        // k and v switch orders here
-        ts.add_dependency(v, k.clone());
-    });
-
-    // remove base type, like i32 in `type Id = i32`.
-    // You might worry about the type, which cannot be handled and isn't in ts.
-    // Case:
-    // ```
-    // type UnsafeAlias = unsafe{};
-    // type NestAlias = UnsafeAlias;
-    // ```
-    // 1. pop_base: ret = [{UnsafeAlias, unsafe}]
-    // 2. init_condition:
-    //    2.1. ("UnsafeAlias","NestAlias") in ts,
-    //    2.2. do pop_all, pop UnsafeAlias, only "NestAlias" in ts.
-    //    2.3. do pop, and then handle NestAlias.
-    //    src.get("NestAlias") => UnsafeAlias,
-    //    ret.insert("NestAlias") = ret.get("UnsafeAlias")
-    ts.pop_batch::<Vec<_>>();
-    // build init_condition
-    ts.pop_batch::<Vec<_>>().into_iter().for_each(|k| {
-        let v_src = src.get(&k).unwrap().to_owned();
-        let v_str = convert_ident_str(&v_src).unwrap();
-
-        ret.insert(
-            k,
-            if ret.contains_key(&v_str) {
-                // only happen if v_src cannot handle
-                ret.get(&v_str).unwrap().clone()
-            } else {
-                v_src
-            },
-        );
-    });
-
-    while let Some(k) = ts.pop() {
-        let v_src = src.get(&k).unwrap().to_owned();
-        let v_str = convert_ident_str(&v_src).unwrap();
-        let v_ret = ret
-            .get(&v_str)
-            .unwrap_or_else(|| panic!("{src:?},\n{ts:?},\n{ret:?},\n{k:?}"))
-            .to_owned();
-        ret.insert(k, v_ret);
+    let mut graph = TopologicalSort::<usize>::new();
+    for (index, alias) in aliases.iter().enumerate() {
+        AliasDependencies {
+            index,
+            params: &alias.type_params,
+            indices: &indices,
+            graph: &mut graph,
+        }
+        .visit_type(&alias.target);
     }
-    ret
+    for index in graph.pop_iter() {
+        // Substitution of generic arguments is deferred to each use site.
+        let alias = &aliases[index];
+        if alias.type_params.is_empty()
+            && let Some(key) = convert_ident_str(&alias.target)
+            && let Some(&target) = indices.get(&key)
+            && aliases[target].type_params.is_empty()
+        {
+            aliases[index].target = aliases[target].target.clone();
+        }
+    }
+    if !graph.is_empty() {
+        let mut names: Vec<_> = graph
+            .into_items()
+            .map(|i| aliases[i].ident.as_str())
+            .collect();
+        names.sort_unstable();
+        anyhow::bail!(
+            "cyclic type alias dependencies prevent resolving {}",
+            names.join(", ")
+        );
+    }
+    Ok(())
+}
+
+struct AliasDependencies<'a> {
+    index: usize,
+    params: &'a [String],
+    indices: &'a HashMap<String, usize>,
+    graph: &'a mut TopologicalSort<usize>,
+}
+
+impl<'ast> Visit<'ast> for AliasDependencies<'_> {
+    fn visit_type_path(&mut self, node: &'ast TypePath) {
+        let path = &node.path;
+        if node.qself.is_none() && path.leading_colon.is_none() && path.segments.len() == 1 {
+            let name = path.segments[0].ident.to_string();
+            if !self.params.contains(&name)
+                && let Some(&target) = self.indices.get(&name)
+            {
+                self.graph.add_dependency(target, self.index);
+            }
+        }
+        visit::visit_type_path(self, node);
+    }
 }
 
 #[cfg(test)]
@@ -104,6 +81,49 @@ mod tests {
     use super::*;
     use std::collections::HashMap;
     use syn::{Type, parse_str};
+
+    fn resolve(src: HashMap<String, Type>) -> HashMap<String, Type> {
+        let mut aliases: Vec<_> = src
+            .into_iter()
+            .map(|(ident, target)| HirFlatTypeAlias {
+                ident,
+                target,
+                type_params: vec![],
+            })
+            .collect();
+        resolve_type_aliases(&mut aliases).unwrap();
+        aliases
+            .into_iter()
+            .map(|alias| (alias.ident, alias.target))
+            .collect()
+    }
+
+    #[test]
+    fn detects_nested_cycles_and_respects_parameter_shadowing() {
+        let mut aliases = [
+            HirFlatTypeAlias {
+                ident: "A".into(),
+                target: parse_str("B<i32>").unwrap(),
+                type_params: vec![],
+            },
+            HirFlatTypeAlias {
+                ident: "B".into(),
+                target: parse_str("Vec<(A, T)>").unwrap(),
+                type_params: vec!["T".into()],
+            },
+        ];
+        assert!(
+            resolve_type_aliases(&mut aliases)
+                .unwrap_err()
+                .to_string()
+                .contains("A, B")
+        );
+        aliases[1].type_params = vec!["A".into()];
+        aliases[1].target = parse_str("Vec<(A, other::B)>").unwrap();
+        resolve_type_aliases(&mut aliases).unwrap();
+        aliases[0].target = parse_str("A").unwrap();
+        assert!(resolve_type_aliases(&mut aliases).is_err());
+    }
 
     /// Resolves an alias through a nested primary alias.
     #[test]
@@ -116,7 +136,7 @@ mod tests {
             ("id".to_string(), parse_str::<Type>("i32").unwrap()),
             ("UserId".to_string(), parse_str::<Type>("i32").unwrap()),
         ]);
-        let output = resolve_type_aliases(input);
+        let output = resolve(input);
         assert_eq!(output, expect);
     }
 
@@ -126,7 +146,7 @@ mod tests {
         let input = HashMap::from([("id".to_string(), parse_str::<Type>("i32").unwrap())]);
         let expect = HashMap::from([("id".to_string(), parse_str::<Type>("i32").unwrap())]);
 
-        let output = resolve_type_aliases(input);
+        let output = resolve(input);
         assert_eq!(output, expect);
     }
 
@@ -135,7 +155,7 @@ mod tests {
     fn test_topo_resolve3_unhandle_case() {
         let input = HashMap::from([("DartPostCObjectFnType".to_string(), parse_str::<Type>(r#"unsafe extern "C" fn(port_id: DartPort, message: *mut std::ffi::c_void) -> bool"#).unwrap())]);
         let expect = HashMap::from([("DartPostCObjectFnType".to_string(), parse_str::<Type>(r#"unsafe extern "C" fn(port_id: DartPort, message: *mut std::ffi::c_void) -> bool"#).unwrap())]);
-        let output = resolve_type_aliases(input);
+        let output = resolve(input);
         assert_eq!(output, expect);
     }
 
@@ -153,7 +173,7 @@ mod tests {
             ("DartPostCObjectFnType".to_string(), parse_str::<Type>(r#"unsafe extern "C" fn(port_id: DartPort, message: *mut std::ffi::c_void) -> bool"#).unwrap()),
             ("DartPostCObjectFnTypeAlias".to_string(), parse_str::<Type>(r#"unsafe extern "C" fn(port_id: DartPort, message: *mut std::ffi::c_void) -> bool"#).unwrap()),
         ]);
-        let output = resolve_type_aliases(input);
+        let output = resolve(input);
         assert_eq!(&output, &expect);
     }
 

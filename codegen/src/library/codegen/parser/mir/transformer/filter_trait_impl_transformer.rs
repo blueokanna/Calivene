@@ -1,16 +1,18 @@
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::MirAnalysis;
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 use std::collections::HashSet;
 
-pub(crate) fn transform(mut pack: MirPack) -> anyhow::Result<MirPack> {
-    let distinct_types = pack.distinct_types(None);
-    let distinct_type_safe_idents = (distinct_types.iter())
+pub(crate) fn transform(analysis: &mut MirAnalysis) {
+    let impls = &mut analysis.pack.trait_impls;
+    if impls.is_empty() {
+        return;
+    }
+    let distinct_type_safe_idents = analysis
+        .cache
+        .distinct_types
+        .iter()
         .map(|ty| ty.safe_ident())
         .collect::<HashSet<_>>();
 
-    pack.trait_impls = (pack.trait_impls.drain(..))
-        .filter(|item| distinct_type_safe_idents.contains(&item.impl_ty.safe_ident()))
-        .collect();
-
-    Ok(pack)
+    impls.retain(|item| distinct_type_safe_idents.contains(&item.impl_ty.safe_ident()));
 }

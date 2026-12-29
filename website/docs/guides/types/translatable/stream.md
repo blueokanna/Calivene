@@ -12,7 +12,13 @@ finds out a new piece of the full solution. In this case, it can immediately giv
 can render it to UI immediately. Therefore, users do not need to wait for the full algorithm to finish before he can see
 some partial results on the user interface.
 
-## How to use Streams?
+## Ordering across Web workers
+
+Each receive port tracks up to 1,024 producer IDs. The combined reorder queue admits 4,096 pending frames and 1,048,576 payload values, including containers. Typed backing stores and strings share 64 MiB. Each view counts its full backing store and each UTF-16 code unit costs two bytes. Payloads may nest up to 128 levels. Duplicate and stale sequence numbers are ignored. An in-order frame can fill a gap even when the queue is full. Older senders can still send unframed codec messages.
+
+Malformed indices and limit violations emit `FormatException` and close the stream. Cancellation releases pending frames without waiting for another Rust event. These limits apply to the reorder queue. Applications must separately bound work queued by the browser, paused subscriptions and their own consumers.
+
+## Declaring a stream
 
 Create a Rust function that asks for a `calivene_generated::StreamSink` as a parameter, like `fn f(sink: StreamSink<T>, ..) -> Result<()>`. This is translated to a
 Dart function `Stream<T> f(..)`. When `f()` is called on the Dart side it returns a Dart `Stream<T>` that is connected to the `sink` on the Rust side.

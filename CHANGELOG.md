@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
+
+- Encode and decode fixed-width numeric vectors in bulk. Validate the signed element count and payload size before allocation. Regenerate both sides of the bridge to use the new codecs.
+- Map `serde_json::Value` and `chrono::DateTime<chrono::Utc>` in application crates without adding either library to the runtime dependency graph.
+- Share the MIR type index across validation and generation, index custom serializers and trait implementations, and report malformed codec declarations during generation.
+- Detect recursive aliases and bound generic type expansion before cloning replacement subtrees.
+- Decode asynchronous responses in the caller's zone on the first port event and propagate decoder errors with their original stack traces.
+- Remove pending Dart callbacks on Rust cancellation or rejected delivery, skip active IDs on wraparound, and wake waiting tasks outside the registry lock.
+- Detach small typed fields from large asynchronous buffers and limit out-of-order Web stream storage.
+- Write scalar fields directly into the Dart serializer buffer. Reject writes after disposal or ownership transfer, including in release builds.
+- Preserve application exports when generating a `full_dep` C header before the Rust module declaration exists.
+- Update the third-party integration fixture to `rtrb` 0.3.5 to address [RUSTSEC-2026-0274](https://rustsec.org/advisories/RUSTSEC-2026-0274.html).
+
+### Workspace baseline carried forward from 1.0.0
 
 - Consolidate the Rust runtime, portable codecs, and optional `calivene_codegen` executable in the `calivene` crate.
 - Include Native Assets build hooks in the `calivene` Dart package at `package:calivene/native_assets.dart` and raise its minimum Dart SDK to 3.10.0. CargoKit requires Dart 3.11 or later on the build host.

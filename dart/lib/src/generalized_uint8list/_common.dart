@@ -1,5 +1,12 @@
 import 'dart:typed_data';
 
+/// Both native FFI and the Wasm bridge accept signed 32-bit byte counts.
+const maxWireBufferLength = 0x7fffffff;
+
+/// Check the full Dart integer before passing it to a narrowing FFI call.
+int checkedWireBufferLength(int length) =>
+    RangeError.checkValueInInterval(length, 0, maxWireBufferLength, 'length');
+
 /// {@macro calivene.internal}
 typedef BaseGeneralizedUint8ListRaw<PtrType> = ({PtrType ptr, int length});
 

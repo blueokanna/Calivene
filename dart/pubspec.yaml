@@ -1,6 +1,6 @@
 name: calivene
 description: Runtime and Native Assets build hooks for generated Dart and Flutter bindings to Rust libraries.
-version: 1.0.0
+version: 1.1.0
 repository: https://github.com/blueokanna/Calivene
 environment:
   sdk: ">=3.10.0 <4.0.0"

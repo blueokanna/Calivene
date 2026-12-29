@@ -2,7 +2,7 @@ use crate::codegen::ConfigDumpContent;
 use crate::codegen::ConfigDumpContent::Hir;
 use crate::codegen::dumper::Dumper;
 use crate::codegen::ir::hir::flat::pack::HirFlatPack;
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::MirAnalysis;
 use crate::codegen::misc::GeneratorProgressBarPack;
 use crate::codegen::parser::internal_config::ParserInternalConfig;
 use ConfigDumpContent::Mir;
@@ -16,7 +16,7 @@ pub(crate) fn parse(
     config: &ParserInternalConfig,
     dumper: &Dumper,
     progress_bar_pack: &GeneratorProgressBarPack,
-) -> anyhow::Result<MirPack> {
+) -> anyhow::Result<MirAnalysis> {
     parse_inner(config, dumper, progress_bar_pack, |_| Ok(()))
 }
 
@@ -25,7 +25,7 @@ fn parse_inner(
     dumper: &Dumper,
     progress_bar_pack: &GeneratorProgressBarPack,
     on_hir_flat: impl FnOnce(&HirFlatPack) -> anyhow::Result<()>,
-) -> anyhow::Result<MirPack> {
+) -> anyhow::Result<MirAnalysis> {
     let dumper_hir = dumper.with_content(Hir);
     let dumper_hir_tree = dumper_hir.with_add_name_prefix("hir_tree/");
     let dumper_hir_naive_flat = dumper_hir.with_add_name_prefix("hir_naive_flat/");
@@ -63,6 +63,7 @@ mod tests {
     use crate::codegen::config::internal_config_parser::compute_force_codec_mode_pack;
     use crate::codegen::dumper::Dumper;
     use crate::codegen::generator::codec::structs::CodecMode;
+    use crate::codegen::ir::mir::pack::MirPack;
     use crate::codegen::ir::mir::ty::rust_opaque::RustOpaqueCodecMode;
     use crate::codegen::misc::GeneratorProgressBarPack;
     use crate::codegen::parser::hir::internal_config::ParserHirInternalConfig;
@@ -70,7 +71,7 @@ mod tests {
     use crate::codegen::parser::mir::internal_config::{
         ParserMirInternalConfig, RustInputNamespacePack,
     };
-    use crate::codegen::parser::{MirPack, parse_inner};
+    use crate::codegen::parser::parse_inner;
     use crate::utils::logs::configure_opinionated_test_logging;
     use crate::utils::namespace::Namespace;
     use crate::utils::test_utils::{
@@ -229,6 +230,6 @@ mod tests {
             },
         )?;
 
-        Ok((pack, rust_crate_dir))
+        Ok((pack.pack, rust_crate_dir))
     }
 }

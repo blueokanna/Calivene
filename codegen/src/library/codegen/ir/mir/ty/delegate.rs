@@ -26,6 +26,7 @@ pub enum MirTypeDelegate {
     Uuid,
     // Uuids,// TODO avoid this special case?
     JsonValue,
+    SerdeJsonValue,
     Backtrace,
     AnyhowException,
     Map(MirTypeDelegateMap),
@@ -60,6 +61,7 @@ pub struct MirTypeDelegatePrimitiveEnum {
 
 #[derive(Copy, strum_macros::Display)]
 pub enum MirTypeDelegateTime {
+    ChronoUtc,
     Ticks,
     Date,
     CivilDateTime,
@@ -174,10 +176,12 @@ impl MirTypeTrait for MirTypeDelegate {
             //     "ZeroCopyBuffer_".to_owned() + &self.get_delegate().safe_ident()
             // }
             MirTypeDelegate::PrimitiveEnum(mir) => mir.mir.safe_ident(),
+            MirTypeDelegate::Time(MirTypeDelegateTime::ChronoUtc) => "ChronoUtc".to_owned(),
             MirTypeDelegate::Time(mir) => format!("Tzcraft_{mir}"),
             MirTypeDelegate::Uuid => "Uuid".to_owned(),
             // MirTypeDelegate::Uuids => "Uuids".to_owned(),
             MirTypeDelegate::JsonValue => "JsonValue".to_owned(),
+            MirTypeDelegate::SerdeJsonValue => "SerdeJsonValue".to_owned(),
             MirTypeDelegate::Backtrace => "Backtrace".to_owned(),
             MirTypeDelegate::AnyhowException => "AnyhowException".to_owned(),
             MirTypeDelegate::Map(mir) => {
@@ -248,10 +252,14 @@ impl MirTypeTrait for MirTypeDelegate {
             MirTypeDelegate::PrimitiveEnum(MirTypeDelegatePrimitiveEnum { mir, .. }) => {
                 mir.rust_api_type()
             }
+            MirTypeDelegate::Time(MirTypeDelegateTime::ChronoUtc) => {
+                "chrono::DateTime<chrono::Utc>".to_owned()
+            }
             MirTypeDelegate::Time(mir) => format!("calivene::tzcraft::{mir}"),
             MirTypeDelegate::Uuid => "uuid::Uuid".to_owned(),
             // MirTypeDelegate::Uuids => "Vec<uuid::Uuid>".to_owned(),
             MirTypeDelegate::JsonValue => "calivene::nextjson::Value".to_owned(),
+            MirTypeDelegate::SerdeJsonValue => "serde_json::Value".to_owned(),
             MirTypeDelegate::Backtrace => "backtrace::Backtrace".to_owned(),
             MirTypeDelegate::AnyhowException => "calivene::for_generated::anyhow::Error".to_owned(),
             MirTypeDelegate::Map(mir) => {
@@ -330,6 +338,7 @@ impl MirTypeTrait for MirTypeDelegate {
                 | MirTypeDelegate::PrimitiveEnum(_)
                 | MirTypeDelegate::BigPrimitive(_)
                 | MirTypeDelegate::JsonValue
+                | MirTypeDelegate::SerdeJsonValue
                 | MirTypeDelegate::CastedPrimitive(_)
                 | MirTypeDelegate::RustAutoOpaqueExplicit(_)
         )
@@ -337,6 +346,14 @@ impl MirTypeTrait for MirTypeDelegate {
 }
 
 impl MirTypeDelegate {
+    pub(crate) fn json_crate(&self) -> &'static str {
+        match self {
+            Self::JsonValue => "calivene::nextjson",
+            Self::SerdeJsonValue => "serde_json",
+            _ => unreachable!("expected a JSON delegate"),
+        }
+    }
+
     pub fn get_delegate(&self) -> MirType {
         match self {
             MirTypeDelegate::Array(array) => array.get_delegate(),
@@ -363,7 +380,9 @@ impl MirTypeDelegate {
             // MirTypeDelegate::Uuids => MirType::PrimitiveList(MirTypePrimitiveList {
             //     primitive: MirTypePrimitive::U8,
             // }),
-            MirTypeDelegate::JsonValue => MirType::Delegate(MirTypeDelegate::String),
+            MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => {
+                MirType::Delegate(MirTypeDelegate::String)
+            }
             MirTypeDelegate::Backtrace => MirType::Delegate(MirTypeDelegate::String),
             MirTypeDelegate::AnyhowException => MirType::Delegate(MirTypeDelegate::String),
             MirTypeDelegate::Map(mir) => {

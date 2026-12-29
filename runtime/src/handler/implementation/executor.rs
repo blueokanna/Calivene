@@ -1,20 +1,27 @@
 use crate::codec::BaseCodec;
-use crate::codec::Rust2DartMessageTrait;
-use crate::generalized_isolate::Channel;
 use crate::handler::error::Error;
 use crate::handler::error_listener::ErrorListener;
 use crate::handler::executor::Executor;
-use crate::handler::handler::{TaskContext, TaskInfo, TaskRetFutTrait};
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+use crate::handler::handler::TaskContext;
+use crate::handler::handler::TaskInfo;
+#[cfg(feature = "rust-async")]
+use crate::handler::handler::TaskRetFutTrait;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
 use crate::handler::implementation::error_listener::handle_non_sync_panic_error;
-use crate::misc::panic_backtrace::{CatchUnwindWithBacktrace, PanicBacktrace};
+#[cfg(feature = "rust-async")]
+use crate::misc::panic_backtrace::CatchUnwindWithBacktrace;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+use crate::misc::panic_backtrace::PanicBacktrace;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
 use crate::platform_types::MessagePort;
 use crate::rust_async::BaseAsyncRuntime;
-use crate::rust2dart::sender::Rust2DartSender;
 use crate::thread_pool::BaseThreadPool;
+#[cfg(feature = "thread-pool")]
 use crate::transfer;
 #[cfg(feature = "rust-async")]
 use futures::FutureExt;
-use std::future::Future;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
 use std::panic::AssertUnwindSafe;
 
 /// The default executor used.
@@ -56,28 +63,20 @@ impl<EL: ErrorListener + Sync, TP: BaseThreadPool, AR: BaseAsyncRuntime> Executo
             + 'static,
         Rust2DartCodec: BaseCodec,
     {
-        let el = self.error_listener;
-        let el2 = self.error_listener;
-
-        let TaskInfo { port, .. } = task_info;
-        let port: MessagePort = port.unwrap();
+        let listener = self.error_listener;
+        let port = task_info
+            .port
+            .expect("normal tasks require a response port");
 
         self.thread_pool
             .execute(transfer!(|port: crate::platform_types::MessagePort| {
-                #[allow(clippy::clone_on_copy)]
-                let port2 = port.clone();
                 let thread_result = PanicBacktrace::catch_unwind(AssertUnwindSafe(|| {
-                    #[allow(clippy::clone_on_copy)]
-                    let sender = Rust2DartSender::new(Channel::new(port2.clone()));
-                    let task_context = TaskContext::new();
-
-                    let ret = task(task_context);
-
-                    ExecuteNormalOrAsyncUtils::handle_result::<Rust2DartCodec, _>(ret, sender, el2);
+                    let result = task(TaskContext::new());
+                    send_result::<Rust2DartCodec>(result, &port, listener);
                 }));
 
                 if let Err(error) = thread_result {
-                    handle_non_sync_panic_error::<Rust2DartCodec>(el, port, error);
+                    handle_non_sync_panic_error::<Rust2DartCodec>(listener, port, error);
                 }
             }));
     }
@@ -108,56 +107,43 @@ impl<EL: ErrorListener + Sync, TP: BaseThreadPool, AR: BaseAsyncRuntime> Executo
             + TaskRetFutTrait,
         Rust2DartCodec: BaseCodec,
     {
-        let el = self.error_listener;
-        let el2 = self.error_listener;
+        let listener = self.error_listener;
+        let port = task_info.port.expect("async tasks require a response port");
 
         self.async_runtime.spawn(async move {
-            let TaskInfo { port, .. } = task_info;
-            let port = port.unwrap();
-            #[allow(clippy::clone_on_copy)]
-            let port2 = port.clone();
-
             let async_result = AssertUnwindSafe(async {
-                #[allow(clippy::clone_on_copy)]
-                let sender = Rust2DartSender::new(Channel::new(port2.clone()));
-                let task_context = TaskContext::new();
-
-                let ret = task(task_context).await;
-
-                ExecuteNormalOrAsyncUtils::handle_result::<Rust2DartCodec, _>(ret, sender, el2);
+                let result = task(TaskContext::new()).await;
+                send_result::<Rust2DartCodec>(result, &port, listener);
             })
             .catch_unwind()
             .await;
 
             if let Err(err) = async_result {
                 let err = CatchUnwindWithBacktrace::new(err, PanicBacktrace::take_last());
-                handle_non_sync_panic_error::<Rust2DartCodec>(el, port, err);
+                handle_non_sync_panic_error::<Rust2DartCodec>(listener, port, err);
             }
         });
     }
 }
 
-struct ExecuteNormalOrAsyncUtils;
+#[cfg(any(feature = "rust-async", feature = "thread-pool"))]
+fn send_result<C: BaseCodec>(
+    result: Result<C::Message, C::Message>,
+    port: &MessagePort,
+    listener: impl ErrorListener,
+) {
+    use crate::Rust2DartMessageTrait;
+    use crate::generalized_isolate::Channel;
+    use crate::rust2dart::sender::Rust2DartSender;
 
-impl ExecuteNormalOrAsyncUtils {
-    fn handle_result<Rust2DartCodec, EL>(
-        ret: Result<Rust2DartCodec::Message, Rust2DartCodec::Message>,
-        sender: Rust2DartSender,
-        el: EL,
-    ) where
-        EL: ErrorListener + Sync,
-        Rust2DartCodec: BaseCodec,
-    {
-        match ret {
-            Ok(result) => {
-                sender.send_or_warn(result.into_dart_abi());
-            }
-            Err(error) => {
-                el.on_error(Error::CustomError);
-                sender.send_or_warn(error.into_dart_abi());
-            }
-        };
-    }
+    let message = result.unwrap_or_else(|error| {
+        listener.on_error(Error::CustomError);
+        error
+    });
+    // Keep the original port available to report a panic during conversion or posting.
+    #[allow(clippy::clone_on_copy)]
+    let sender = Rust2DartSender::new(Channel::new(port.clone()));
+    sender.send_or_warn(message.into_dart_abi());
 }
 
 #[cfg(test)]

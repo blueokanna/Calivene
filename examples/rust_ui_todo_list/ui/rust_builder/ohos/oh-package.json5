@@ -1,6 +1,6 @@
 {
   "name": "rust_lib_calivene_example_rust_ui_todo_list",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Calivene FFI module for rust_lib_calivene_example_rust_ui_todo_list.",
   "main": "Index.ets",
   "author": "",

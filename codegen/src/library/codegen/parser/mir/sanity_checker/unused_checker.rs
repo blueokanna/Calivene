@@ -1,6 +1,5 @@
 use crate::codegen::ir::hir::flat::struct_or_enum::HirFlatEnum;
 use crate::codegen::ir::hir::flat::struct_or_enum::HirFlatStruct;
-use crate::codegen::ir::mir::pack::MirPack;
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::delegate::MirTypeDelegate;
 use crate::codegen::parser::mir::internal_config::RustInputNamespacePack;
@@ -12,7 +11,7 @@ use std::collections::{HashMap, HashSet};
 use syn::Type;
 
 pub(crate) fn get_unused_types(
-    pack: &MirPack,
+    types: &[MirType],
     src_structs: &HashMap<String, &HirFlatStruct>,
     src_enums: &HashMap<String, &HirFlatEnum>,
     rust_input_namespace_pack: &RustInputNamespacePack,
@@ -23,10 +22,9 @@ pub(crate) fn get_unused_types(
     ]
     .concat();
 
-    let used_types = pack
-        .distinct_types(None)
-        .into_iter()
-        .map(|ty| get_potential_struct_or_enum_names(&ty))
+    let used_types = types
+        .iter()
+        .map(get_potential_struct_or_enum_names)
         .flatten_ok()
         .collect::<anyhow::Result<HashSet<String>>>()?;
 

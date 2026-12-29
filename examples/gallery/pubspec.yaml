@@ -1,6 +1,6 @@
 name: calivene_example_gallery
 description: Calivene example
-version: 1.0.0
+version: 1.1.0+1
 publish_to: none
 environment:
   sdk: ">=3.11.0 <4.0.0"

@@ -4,7 +4,37 @@ import 'package:calivene_internal/src/makefile_dart/pubspec_normalizer.dart';
 import 'package:test/test.dart';
 
 void main() {
-  for (final version in ['3.12.0', '3.13.0', '3.14.0']) {
+  test('example versions cover plugin, app and native fallbacks', () {
+    final root = Directory.systemTemp.createTempSync('calivene_versions_');
+    addTearDown(() => root.deleteSync(recursive: true));
+    File fixture(String path, String text) => File('${root.path}/$path')
+      ..createSync(recursive: true)
+      ..writeAsStringSync(text);
+    final plugin = fixture('pubspec.yaml', 'version: 0.0.1\r\n');
+    final app = fixture('example/pubspec.yaml', 'version: 1.0.0+1\n');
+    final resource = fixture(
+      'example/windows/runner/Runner.rc',
+      '#define VERSION_AS_NUMBER 1,0,0,0\n#define VERSION_AS_STRING "1.0.0"',
+    );
+    final ohos = fixture(
+      'example/ohos/AppScope/app.json5',
+      '{"versionName": "1.0.0"}',
+    );
+    for (var pass = 0; pass < 2; pass++) {
+      synchronizeExampleVersions(
+        packageRoot: root.path,
+        isPlugin: true,
+        version: '1.1.0',
+      );
+    }
+    expect(plugin.readAsStringSync(), 'version: 1.1.0\r\n');
+    expect(app.readAsStringSync(), 'version: 1.1.0+1\n');
+    expect(resource.readAsStringSync(), contains('NUMBER 1,1,0,1'));
+    expect(resource.readAsStringSync(), contains('STRING "1.1.0+1"'));
+    expect(ohos.readAsStringSync(), '{"versionName": "1.1.0"}');
+  });
+
+  for (final version in ['3.12.0', '3.13.0', '3.14.0', '3.14.4']) {
     test(
       'pubspec yaml normalization keeps Dart $version template floor stable',
       () {

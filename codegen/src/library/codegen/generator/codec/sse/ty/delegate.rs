@@ -30,7 +30,8 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     generate_set_to_list(mir, self.context.as_api_dart_context(), "self")
                 }
                 MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::Ticks
+                    MirTypeDelegateTime::ChronoUtc
+                    | MirTypeDelegateTime::Ticks
                     | MirTypeDelegateTime::Date
                     | MirTypeDelegateTime::CivilDateTime => {
                         "PlatformInt64Util.from(self.microsecondsSinceEpoch)".to_owned()
@@ -40,7 +41,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     }
                 },
                 MirTypeDelegate::Uuid => "self.toBytes()".to_owned(),
-                MirTypeDelegate::JsonValue => "jsonEncode(self)".to_owned(),
+                MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => "jsonEncode(self)".to_owned(),
                 MirTypeDelegate::StreamSink(mir) => {
                     generate_stream_sink_setup_and_serialize(mir, "self")
                 }
@@ -71,7 +72,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 MirTypeDelegate::Array(_) => {
                     "{ let boxed: Box<[_]> = Box::new(self); boxed.into_vec() }".to_owned()
                 }
-                MirTypeDelegate::String => "self.into_bytes()".to_owned(),
+                MirTypeDelegate::String => return Some(r#"serializer.write_bytes(self.as_bytes()).expect("invalid SSE string");"#.to_owned()),
                 MirTypeDelegate::Char => "self.to_string()".to_owned(),
                 MirTypeDelegate::PrimitiveEnum(mir) => {
                     let src = mir.mir.get(self.context.mir_pack);
@@ -94,6 +95,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 MirTypeDelegate::Map(_) => "self.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Set(_) => "self.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Time(mir) => match mir {
+                    MirTypeDelegateTime::ChronoUtc => "self.timestamp_micros()".to_owned(),
                     MirTypeDelegateTime::Ticks => {
                         r#"self.timestamp_micros().expect("timestamp exceeds the bridge's microsecond range")"#.to_owned()
                     }
@@ -108,11 +110,9 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                             .to_owned()
                     }
                 },
-                MirTypeDelegate::Uuid => "self.as_bytes().to_vec()".to_owned(),
-                MirTypeDelegate::JsonValue => {
-                    "calivene::nextjson::to_string(&self).expect(\"Failed to serialize JSON value\")"
-                        .to_owned()
-                }
+                MirTypeDelegate::Uuid => return Some(r#"serializer.write_bytes(self.as_bytes()).expect("invalid SSE UUID");"#.to_owned()),
+                MirTypeDelegate::JsonValue => return Some(r#"serializer.write_json(&self).expect("failed to serialize JSON value");"#.to_owned()),
+                MirTypeDelegate::SerdeJsonValue => r#"serde_json::to_string(&self).expect("failed to serialize JSON value")"#.to_owned(),
                 MirTypeDelegate::StreamSink(_) => return Some(lang.throw_unimplemented("")),
                 MirTypeDelegate::BigPrimitive(_) => "self.to_string()".to_owned(),
                 MirTypeDelegate::RustAutoOpaqueExplicit(_ir) => {
@@ -164,7 +164,8 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     }
                     MirTypeDelegate::Set(_) => "Set.from(inner)".to_owned(),
                     MirTypeDelegate::Time(mir) => match mir {
-                        MirTypeDelegateTime::Ticks
+                        MirTypeDelegateTime::ChronoUtc
+                        | MirTypeDelegateTime::Ticks
                         | MirTypeDelegateTime::Date
                         | MirTypeDelegateTime::CivilDateTime => {
                             "DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: true)".to_owned()
@@ -174,7 +175,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                         }
                     },
                     MirTypeDelegate::Uuid => "UuidValue.fromByteList(inner)".to_owned(),
-                    MirTypeDelegate::JsonValue => "jsonDecode(inner)".to_owned(),
+                    MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => "jsonDecode(inner)".to_owned(),
                     MirTypeDelegate::StreamSink(_)
                     | MirTypeDelegate::ProxyVariant(_)
                     | MirTypeDelegate::ProxyEnum(_) => {
@@ -210,18 +211,16 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 MirTypeDelegate::Map(_) => "inner.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Set(_) => "inner.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Time(mir) => match mir {
+                    MirTypeDelegateTime::ChronoUtc => r#"chrono::DateTime::<chrono::Utc>::from_timestamp_micros(inner).expect("invalid UTC timestamp")"#.to_owned(),
                     MirTypeDelegateTime::Duration => "calivene::tzcraft::Duration::microseconds(inner)".to_owned(),
                     MirTypeDelegateTime::Date => r#"calivene::tzcraft::CivilDateTime::from_timestamp_micros(inner).expect("invalid date").date()"#.to_owned(),
                     MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
                         format!(r#"calivene::tzcraft::{mir}::from_timestamp_micros(inner).expect("invalid timestamp")"#)
                     }
                 },
-                MirTypeDelegate::Uuid => {
-                    r#"uuid::Uuid::from_slice(&inner).expect("fail to decode uuid")"#.to_owned()
-                }
-                MirTypeDelegate::JsonValue => {
-                    r#"calivene::nextjson::from_str(&inner).expect("Failed to deserialize JSON value")"#.to_owned()
-                }
+                MirTypeDelegate::Uuid => return Some(r#"uuid::Uuid::from_slice(deserializer.read_bytes().expect("invalid SSE UUID field")).expect("invalid UUID")"#.to_owned()),
+                MirTypeDelegate::JsonValue => return Some(r#"deserializer.read_json().expect("invalid SSE JSON")"#.to_owned()),
+                MirTypeDelegate::SerdeJsonValue => return Some(r#"serde_json::from_slice(deserializer.read_bytes().expect("invalid SSE JSON field")).expect("invalid SSE JSON")"#.to_owned()),
                 MirTypeDelegate::StreamSink(_) => "StreamSink::deserialize(inner)".to_owned(),
                 MirTypeDelegate::BigPrimitive(_) => "inner.parse().unwrap()".to_owned(),
                 MirTypeDelegate::RustAutoOpaqueExplicit(_ir) => {

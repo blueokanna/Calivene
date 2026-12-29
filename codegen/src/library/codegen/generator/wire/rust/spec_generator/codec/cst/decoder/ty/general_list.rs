@@ -66,6 +66,7 @@ fn general_list_maybe_extra_pointer_indirection(mir: &MirTypeGeneralList) -> &'s
             | Delegate(MirTypeDelegate::StreamSink(_))
             | Delegate(MirTypeDelegate::Uuid)
             | Delegate(MirTypeDelegate::JsonValue)
+            | Delegate(MirTypeDelegate::SerdeJsonValue)
             | MirType::PrimitiveList(_)
     ) {
         "*mut "

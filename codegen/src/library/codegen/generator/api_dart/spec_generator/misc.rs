@@ -74,13 +74,22 @@ pub(crate) fn generate_imports_which_types_and_funcs_use(
         gatherer.gather()
     };
 
-    let import = interest_types
-        .iter()
-        .map(|ty| generate_imports_from_ty(ty, current_file_namespace, context))
-        .collect::<anyhow::Result<Vec<_>>>()?
-        .iter()
-        .join("");
+    generate_imports_for_types(current_file_namespace, &interest_types, context)
+}
 
+pub(crate) fn generate_imports_for_types(
+    current_file_namespace: &Namespace,
+    types: &[MirType],
+    context: ApiDartGeneratorContext,
+) -> anyhow::Result<String> {
+    let mut import = String::new();
+    for ty in types {
+        import.push_str(&generate_imports_from_ty(
+            ty,
+            current_file_namespace,
+            context,
+        )?);
+    }
     Ok(import)
 }
 

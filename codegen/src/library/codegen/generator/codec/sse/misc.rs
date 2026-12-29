@@ -1,21 +1,15 @@
 use crate::codegen::ir::mir::ty::MirType;
 use crate::codegen::ir::mir::ty::primitive::MirTypePrimitive;
-use itertools::Itertools;
 
-pub(crate) fn with_sse_extra_types(raw: &[MirType]) -> Vec<MirType> {
-    [
-        raw.to_owned(),
-        vec![
-            // Many SSE codec needs these types to encode length, existence, etc
-            // So we unconditionally generate code for these
-            MirType::Primitive(MirTypePrimitive::I32),
-            MirType::Primitive(MirTypePrimitive::Bool),
-        ],
-    ]
-    .concat()
-    .into_iter()
-    .unique()
-    .collect_vec()
+/// The MIR index already contains distinct types. Borrow it in all four
+/// emitters, appending just the missing length and presence codecs.
+pub(crate) fn with_sse_extra_types(raw: &[MirType]) -> impl Iterator<Item = &MirType> {
+    const EXTRA: &[MirType] = &[
+        MirType::Primitive(MirTypePrimitive::I32),
+        MirType::Primitive(MirTypePrimitive::Bool),
+    ];
+    raw.iter()
+        .chain(EXTRA.iter().filter(|ty| !raw.contains(ty)))
 }
 
 #[cfg(test)]
@@ -29,7 +23,9 @@ mod tests {
             MirType::Primitive(MirTypePrimitive::Bool),
             MirType::Primitive(MirTypePrimitive::U8),
             MirType::Primitive(MirTypePrimitive::I32),
-        ]);
+        ])
+        .cloned()
+        .collect::<Vec<_>>();
 
         assert_eq!(
             output,

@@ -1,7 +1,7 @@
 use crate::codegen::config::internal_config::GeneratorInternalConfig;
 use crate::codegen::dumper::Dumper;
 use crate::codegen::generator::misc::path_texts::PathTexts;
-use crate::codegen::ir::mir::pack::MirPack;
+use crate::codegen::ir::mir::pack::MirAnalysis;
 use crate::codegen::misc::GeneratorProgressBarPack;
 
 pub(crate) mod acc;
@@ -17,14 +17,14 @@ pub(crate) struct GeneratorOutput {
 }
 
 pub(crate) fn generate(
-    mir_pack: &MirPack,
+    analysis: &MirAnalysis,
     config: &GeneratorInternalConfig,
     dumper: &Dumper,
     progress_bar_pack: &GeneratorProgressBarPack,
 ) -> anyhow::Result<GeneratorOutput> {
-    let api_dart_output = api_dart::generate(mir_pack, &config.api_dart, dumper)?;
+    let api_dart_output = api_dart::generate(analysis, &config.api_dart, dumper)?;
     let wire_output = wire::generate(
-        mir_pack,
+        analysis,
         &config.wire,
         &config.api_dart,
         &api_dart_output.output_texts.paths(),
