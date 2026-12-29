@@ -19,7 +19,7 @@
 
 ## 验证模板合并结果
 
-准备 Rust 1.88 或更高版本和 Cargo，在仓库根目录运行覆盖四种模板与后端组合的测试。
+准备 Rust 1.89 或更高版本和 Cargo，在仓库根目录运行覆盖四种模板与后端组合的测试。
 
 ```sh
 cargo test --workspace --all-features --lib --locked execute_overlay_templates_selects_each_backend_template_directory

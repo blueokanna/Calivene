@@ -19,8 +19,8 @@ impl BaseThreadPool for SimpleThreadPool {
 #[cfg(test)]
 mod tests {
     use super::{BaseThreadPool, SimpleThreadPool};
+    use core::time::Duration;
     use std::sync::mpsc;
-    use std::time::Duration;
 
     /// Executes a submitted job on the native thread pool.
     #[test]

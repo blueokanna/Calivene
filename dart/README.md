@@ -6,7 +6,7 @@ The package requires Dart 3.10.0 or later. CargoKit builds require Dart 3.11 or 
 
 ## Upgrading to 1.1.0
 
-Use `calivene_codegen` 1.1.0 to regenerate both sides of the bridge, then rebuild the Rust library. Applications with `serde_json::Value` or `chrono::DateTime<chrono::Utc>` in their Rust signatures receive `Object?` or UTC `DateTime` through the generated Dart API. These conversions use the application's existing Rust dependencies.
+Use Rust 1.89 or later and `calivene_codegen` 1.1.0 to regenerate both sides of the bridge, then rebuild the Rust library. Rust APIs use `calivene::tzcraft` for time values. `Ticks` is exposed as UTC `DateTime` and signed spans use Dart `Duration`. Existing `serde_json::Value` signatures map to `Object?` when the application provides that dependency. [Migration and precision](../runtime/WIRE.md)
 
 Asynchronous SSE lists can share the incoming message. The decoder copies unaligned fields and fields no larger than one sixteenth of a backing buffer of at least 64 KiB. Synchronous results own their data. Web streams terminate with `FormatException` if the reorder buffer exceeds its limits. [Wire contracts and resource limits](../runtime/WIRE.md)
 

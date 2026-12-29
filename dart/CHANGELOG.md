@@ -3,7 +3,10 @@
 ## 1.1.0
 
 - Encode and decode fixed-width numeric vectors in bulk. Validate the signed element count and payload size before allocation. Regenerate both sides of the bridge to use the new codecs.
-- Map `serde_json::Value` and `chrono::DateTime<chrono::Utc>` in application crates without adding either library to the runtime dependency graph.
+- Raise the minimum supported Rust version to 1.89 and refresh the runtime, generator, example and template lockfiles for that toolchain.
+- Use Tzcraft for generated time conversions and expose `wall-clock` for the native and browser clocks. SSE preserves epoch microseconds across Dart compilation targets and validates the Dart calendar range in both directions.
+- Keep Tzcraft and `TimeUnit` usable without a global allocator when default features are disabled. Enable `wire-codecs` for NextJson and RustBinary payloads on `no_std` targets with `alloc`.
+- Map qualified `serde_json::Value` in application crates without adding Serde JSON to the runtime dependency graph.
 - Share the MIR type index across validation and generation, index custom serializers and trait implementations, and report malformed codec declarations during generation.
 - Detect recursive aliases and bound generic type expansion before cloning replacement subtrees.
 - Decode asynchronous responses in the caller's zone on the first port event and propagate decoder errors with their original stack traces.

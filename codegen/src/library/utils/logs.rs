@@ -1,6 +1,7 @@
 //! Utilities related to logging
 
 use crate::utils::console::MULTI_PROGRESS;
+use crate::wire::utc_now;
 use fern::colors::{Color, ColoredLevelConfig};
 use log::LevelFilter;
 use std::fs::{File, OpenOptions};
@@ -66,7 +67,7 @@ fn daily_file_output(directory: PathBuf) -> fern::Output {
     let active = Mutex::new(None::<(Date, File)>);
     fern::Output::call(move |record| {
         let write_record = || -> io::Result<()> {
-            let date = Ticks::now()
+            let date = utc_now()
                 .and_then(Ticks::date_utc)
                 .map_err(io::Error::other)?;
             let mut active = active
@@ -127,7 +128,7 @@ fn log_format_simple(d: fern::Dispatch) -> fern::Dispatch {
 
     d.format(move |out, message, record| {
         let mut buffer = [0; 40];
-        let time = Ticks::now()
+        let time = utc_now()
             .and_then(|ticks| ticks.write_rfc3339(&mut buffer, FractionDigits::Milli))
             .ok()
             .and_then(|length| std::str::from_utf8(&buffer[..length]).ok())

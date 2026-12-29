@@ -2,7 +2,7 @@
 name = "calivene_config"
 version = "1.1.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.89"
 publish = false
 
 [workspace]

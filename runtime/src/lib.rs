@@ -1,5 +1,8 @@
 //! Main documentation is in <https://github.com/blueokanna/Calivene>
-#![cfg_attr(not(any(feature = "runtime", feature = "codegen")), no_std)]
+#![cfg_attr(
+    not(any(feature = "runtime", feature = "codegen", feature = "wall-clock")),
+    no_std
+)]
 
 #[cfg(feature = "codegen")]
 #[path = "../../codegen/src/library/mod.rs"]
@@ -12,7 +15,9 @@ pub use library::misc::{FvmInstallMode, IntegrationBackend, Template, ToolInstal
 pub use library::{build_web, codegen, integration, internal, utils};
 
 pub mod wire;
-pub use {nextjson, tzcraft};
+#[cfg(feature = "wire-codecs")]
+pub use nextjson;
+pub use tzcraft;
 
 #[cfg(feature = "runtime")]
 mod generalized_isolate;

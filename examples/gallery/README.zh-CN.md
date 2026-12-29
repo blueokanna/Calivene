@@ -6,7 +6,7 @@
 
 ## 运行与检查画面
 
-准备 Rust 1.88 或更高版本、Cargo 和目标平台的原生构建工具。[锁文件](pubspec.lock) 要求 Dart 3.11 至 4.0 之前的版本。构建 HarmonyOS 应用需要支持 OHOS 的 Flutter SDK。请在完整仓库的当前目录执行以下命令，选择支持 release 模式的原生设备，并将 `windows` 换成该设备的 ID。
+准备 Rust 1.89 或更高版本、Cargo 和目标平台的原生构建工具。[锁文件](pubspec.lock) 要求 Dart 3.11 至 4.0 之前的版本。构建 HarmonyOS 应用需要支持 OHOS 的 Flutter SDK。请在完整仓库的当前目录执行以下命令，选择支持 release 模式的原生设备，并将 `windows` 换成该设备的 ID。
 
 ```sh
 flutter pub get

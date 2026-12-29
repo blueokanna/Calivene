@@ -80,8 +80,7 @@ impl WireDartCodecCstGeneratorEncoderTrait for DelegateWireDartCodecCstGenerator
                 format!("return cst_encode_{}(raw.index);", repr.safe_ident()).into()
             }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::ChronoUtc
-                | MirTypeDelegateTime::Ticks
+                MirTypeDelegateTime::Ticks
                 | MirTypeDelegateTime::Date
                 | MirTypeDelegateTime::CivilDateTime => Acc {
                     io: Some("return cst_encode_i_64(raw.microsecondsSinceEpoch);".into()),

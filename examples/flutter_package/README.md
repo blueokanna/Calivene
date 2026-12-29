@@ -6,7 +6,7 @@ This package shows how to distribute a Rust API through a Flutter plugin. The [p
 
 ## Run the consumer app
 
-Use Rust 1.88 or later, Cargo and the native build tools for your target. The [package](pubspec.yaml) requires Dart `^3.11.0`. The [example lockfile](example/pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. Start in this package directory in the full checkout. Replace `windows` with a native device ID and quit the app before starting the test.
+Use Rust 1.89 or later, Cargo and the native build tools for your target. The [package](pubspec.yaml) requires Dart `^3.11.0`. The [example lockfile](example/pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. Start in this package directory in the full checkout. Replace `windows` with a native device ID and quit the app before starting the test.
 
 ```sh
 flutter pub get

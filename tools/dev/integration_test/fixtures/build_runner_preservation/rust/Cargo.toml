@@ -2,5 +2,6 @@
 name = "calivene_build_runner_preservation"
 version = "1.1.0"
 edition = "2021"
+rust-version = "1.89"
 
 [workspace]

@@ -4,6 +4,7 @@ import 'package:calivene/src/codec/base.dart';
 import 'package:calivene/src/codec/sse.dart';
 import 'package:calivene/src/exceptions.dart';
 import 'package:calivene/src/generalized_typed_data/generalized_typed_data.dart';
+import 'package:calivene/src/manual_impl/manual_impl.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -59,6 +60,33 @@ void main() {
       () => codec.decodeObject(bytes.buffer.asUint8List()),
       throwsA(isA<FormatException>()),
     );
+  });
+
+  test('SSE preserves signed epoch microseconds at Dart calendar edges', () {
+    const maxMillis = 8640000000000000;
+    for (final (millis, micros) in [
+      (-maxMillis, 0),
+      (-maxMillis, 1),
+      (-9007199254741, 8),
+      (-1, 999),
+      (0, 0),
+      (9007199254740, 993),
+      (maxMillis - 1, 999),
+      (maxMillis, 0),
+    ]) {
+      final original = DateTime.fromMillisecondsSinceEpoch(
+        millis,
+        isUtc: true,
+      ).add(Duration(microseconds: micros));
+      final exact =
+          BigInt.from(millis) * BigInt.from(1000) + BigInt.from(micros);
+      final wire = sseEncodeTimestamp(original);
+      expect(wire.toString(), exact.toString());
+      final decoded = sseDecodeTimestamp(wire);
+      expect(decoded.isUtc, isTrue);
+      expect(decoded.millisecondsSinceEpoch, millis);
+      expect(decoded.microsecond, micros);
+    }
   });
 
   test('SseCodec decodes only the window exposed by the input view', () {

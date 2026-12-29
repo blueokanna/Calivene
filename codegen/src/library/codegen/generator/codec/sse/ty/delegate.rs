@@ -30,18 +30,17 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     generate_set_to_list(mir, self.context.as_api_dart_context(), "self")
                 }
                 MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::ChronoUtc
-                    | MirTypeDelegateTime::Ticks
+                    MirTypeDelegateTime::Ticks
                     | MirTypeDelegateTime::Date
-                    | MirTypeDelegateTime::CivilDateTime => {
-                        "PlatformInt64Util.from(self.microsecondsSinceEpoch)".to_owned()
-                    }
+                    | MirTypeDelegateTime::CivilDateTime => "sseEncodeTimestamp(self)".to_owned(),
                     MirTypeDelegateTime::Duration => {
                         "PlatformInt64Util.from(self.inMicroseconds)".to_owned()
                     }
                 },
                 MirTypeDelegate::Uuid => "self.toBytes()".to_owned(),
-                MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => "jsonEncode(self)".to_owned(),
+                MirTypeDelegate::JsonValue | MirTypeDelegate::SerdeJsonValue => {
+                    "jsonEncode(self)".to_owned()
+                }
                 MirTypeDelegate::StreamSink(mir) => {
                     generate_stream_sink_setup_and_serialize(mir, "self")
                 }
@@ -68,66 +67,64 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     mir.info.dart2rust.dart_code.replace("{}", "self")
                 }
             },
-            Lang::RustLang(_) => match &self.mir {
-                MirTypeDelegate::Array(_) => {
-                    "{ let boxed: Box<[_]> = Box::new(self); boxed.into_vec() }".to_owned()
-                }
-                MirTypeDelegate::String => return Some(r#"serializer.write_bytes(self.as_bytes()).expect("invalid SSE string");"#.to_owned()),
-                MirTypeDelegate::Char => "self.to_string()".to_owned(),
-                MirTypeDelegate::PrimitiveEnum(mir) => {
-                    let src = mir.mir.get(self.context.mir_pack);
-                    let variants = (src.variants.iter().enumerate())
-                        .map(|(idx, variant)| {
-                            (
-                                format!("{}::{}", src.name.rust_style(), variant.name),
-                                format!("{idx}"),
-                            )
-                        })
-                        .collect_vec();
-                    lang.switch_expr(
-                        "self",
-                        &variants,
-                        Some(format!("{};", lang.throw_unimplemented(""))),
-                    )
-                }
-                MirTypeDelegate::Backtrace => r#"format!("{:?}", self)"#.to_owned(),
-                MirTypeDelegate::AnyhowException => r#"format!("{:?}", self)"#.to_owned(),
-                MirTypeDelegate::Map(_) => "self.into_iter().collect()".to_owned(),
-                MirTypeDelegate::Set(_) => "self.into_iter().collect()".to_owned(),
-                MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::ChronoUtc => "self.timestamp_micros()".to_owned(),
-                    MirTypeDelegateTime::Ticks => {
-                        r#"self.timestamp_micros().expect("timestamp exceeds the bridge's microsecond range")"#.to_owned()
+            Lang::RustLang(_) => {
+                match &self.mir {
+                    MirTypeDelegate::Array(_) => {
+                        "{ let boxed: Box<[_]> = Box::new(self); boxed.into_vec() }".to_owned()
                     }
-                    MirTypeDelegateTime::Date => {
-                        r#"self.and_hms(0, 0, 0).and_then(|date| date.to_ticks_utc()).and_then(|ticks| ticks.timestamp_micros()).expect("date exceeds the bridge's microsecond range")"#.to_owned()
+                    MirTypeDelegate::String => return Some(
+                        r#"serializer.write_bytes(self.as_bytes()).expect("invalid SSE string");"#
+                            .to_owned(),
+                    ),
+                    MirTypeDelegate::Char => "self.to_string()".to_owned(),
+                    MirTypeDelegate::PrimitiveEnum(mir) => {
+                        let src = mir.mir.get(self.context.mir_pack);
+                        let variants = (src.variants.iter().enumerate())
+                            .map(|(idx, variant)| {
+                                (
+                                    format!("{}::{}", src.name.rust_style(), variant.name),
+                                    format!("{idx}"),
+                                )
+                            })
+                            .collect_vec();
+                        lang.switch_expr(
+                            "self",
+                            &variants,
+                            Some(format!("{};", lang.throw_unimplemented(""))),
+                        )
                     }
-                    MirTypeDelegateTime::CivilDateTime => {
-                        r#"self.to_ticks_utc().and_then(|ticks| ticks.timestamp_micros()).expect("civil time exceeds the bridge's microsecond range")"#.to_owned()
-                    }
-                    MirTypeDelegateTime::Duration => {
-                        r#"self.num_microseconds().expect("duration exceeds the bridge's microsecond range")"#
+                    MirTypeDelegate::Backtrace => r#"format!("{:?}", self)"#.to_owned(),
+                    MirTypeDelegate::AnyhowException => r#"format!("{:?}", self)"#.to_owned(),
+                    MirTypeDelegate::Map(_) => "self.into_iter().collect()".to_owned(),
+                    MirTypeDelegate::Set(_) => "self.into_iter().collect()".to_owned(),
+                    MirTypeDelegate::Time(mir) => mir.rust_sse_encode(),
+                    MirTypeDelegate::Uuid => return Some(
+                        r#"serializer.write_bytes(self.as_bytes()).expect("invalid SSE UUID");"#
+                            .to_owned(),
+                    ),
+                    MirTypeDelegate::JsonValue => return Some(
+                        r#"serializer.write_json(&self).expect("failed to serialize JSON value");"#
+                            .to_owned(),
+                    ),
+                    MirTypeDelegate::SerdeJsonValue => {
+                        r#"serde_json::to_string(&self).expect("failed to serialize JSON value")"#
                             .to_owned()
                     }
-                },
-                MirTypeDelegate::Uuid => return Some(r#"serializer.write_bytes(self.as_bytes()).expect("invalid SSE UUID");"#.to_owned()),
-                MirTypeDelegate::JsonValue => return Some(r#"serializer.write_json(&self).expect("failed to serialize JSON value");"#.to_owned()),
-                MirTypeDelegate::SerdeJsonValue => r#"serde_json::to_string(&self).expect("failed to serialize JSON value")"#.to_owned(),
-                MirTypeDelegate::StreamSink(_) => return Some(lang.throw_unimplemented("")),
-                MirTypeDelegate::BigPrimitive(_) => "self.to_string()".to_owned(),
-                MirTypeDelegate::RustAutoOpaqueExplicit(_ir) => {
-                    "calivene::for_generated::rust_auto_opaque_explicit_encode(self)"
-                        .to_owned()
+                    MirTypeDelegate::StreamSink(_) => return Some(lang.throw_unimplemented("")),
+                    MirTypeDelegate::BigPrimitive(_) => "self.to_string()".to_owned(),
+                    MirTypeDelegate::RustAutoOpaqueExplicit(_ir) => {
+                        "calivene::for_generated::rust_auto_opaque_explicit_encode(self)".to_owned()
+                    }
+                    MirTypeDelegate::ProxyVariant(_)
+                    | MirTypeDelegate::ProxyEnum(_)
+                    | MirTypeDelegate::DynTrait(_)
+                    | MirTypeDelegate::CastedPrimitive(_)
+                    | MirTypeDelegate::Lifetimeable(_) => return None,
+                    MirTypeDelegate::CustomSerDes(mir) => {
+                        format!("{}(self)", mir.info.rust2dart.rust_function.rust_style())
+                    }
                 }
-                MirTypeDelegate::ProxyVariant(_)
-                | MirTypeDelegate::ProxyEnum(_)
-                | MirTypeDelegate::DynTrait(_)
-                | MirTypeDelegate::CastedPrimitive(_)
-                | MirTypeDelegate::Lifetimeable(_) => return None,
-                MirTypeDelegate::CustomSerDes(mir) => {
-                    format!("{}(self)", mir.info.rust2dart.rust_function.rust_style())
-                }
-            },
+            }
         };
         Some(simple_delegate_encode(
             lang,
@@ -164,11 +161,10 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                     }
                     MirTypeDelegate::Set(_) => "Set.from(inner)".to_owned(),
                     MirTypeDelegate::Time(mir) => match mir {
-                        MirTypeDelegateTime::ChronoUtc
-                        | MirTypeDelegateTime::Ticks
+                        MirTypeDelegateTime::Ticks
                         | MirTypeDelegateTime::Date
                         | MirTypeDelegateTime::CivilDateTime => {
-                            "DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: true)".to_owned()
+                            "sseDecodeTimestamp(inner)".to_owned()
                         }
                         MirTypeDelegateTime::Duration => {
                             "Duration(microseconds: inner.toInt())".to_owned()
@@ -210,14 +206,7 @@ impl CodecSseTyTrait for DelegateCodecSseTy<'_> {
                 }
                 MirTypeDelegate::Map(_) => "inner.into_iter().collect()".to_owned(),
                 MirTypeDelegate::Set(_) => "inner.into_iter().collect()".to_owned(),
-                MirTypeDelegate::Time(mir) => match mir {
-                    MirTypeDelegateTime::ChronoUtc => r#"chrono::DateTime::<chrono::Utc>::from_timestamp_micros(inner).expect("invalid UTC timestamp")"#.to_owned(),
-                    MirTypeDelegateTime::Duration => "calivene::tzcraft::Duration::microseconds(inner)".to_owned(),
-                    MirTypeDelegateTime::Date => r#"calivene::tzcraft::CivilDateTime::from_timestamp_micros(inner).expect("invalid date").date()"#.to_owned(),
-                    MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
-                        format!(r#"calivene::tzcraft::{mir}::from_timestamp_micros(inner).expect("invalid timestamp")"#)
-                    }
-                },
+                MirTypeDelegate::Time(mir) => mir.rust_decode("Microseconds", "inner"),
                 MirTypeDelegate::Uuid => return Some(r#"uuid::Uuid::from_slice(deserializer.read_bytes().expect("invalid SSE UUID field")).expect("invalid UUID")"#.to_owned()),
                 MirTypeDelegate::JsonValue => return Some(r#"deserializer.read_json().expect("invalid SSE JSON")"#.to_owned()),
                 MirTypeDelegate::SerdeJsonValue => return Some(r#"serde_json::from_slice(deserializer.read_bytes().expect("invalid SSE JSON field")).expect("invalid SSE JSON")"#.to_owned()),

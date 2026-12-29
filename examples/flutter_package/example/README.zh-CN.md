@@ -6,7 +6,7 @@
 
 ## 运行与测试
 
-使用完整仓库，并按[锁文件](pubspec.lock)选择包含 Dart 3.11 或更高 3.x 版本的 Flutter SDK。[插件清单](../pubspec.yaml) 将 Flutter 接入 CargoKit，由后者构建 [Rust 库](../rust/Cargo.toml)。请安装 Rust 1.88 或更高版本及 Cargo。配置目标平台的原生工具链。在当前 `example/` 目录执行以下命令，将 `windows` 换成设备 ID。退出应用后再运行测试。
+使用完整仓库，并按[锁文件](pubspec.lock)选择包含 Dart 3.11 或更高 3.x 版本的 Flutter SDK。[插件清单](../pubspec.yaml) 将 Flutter 接入 CargoKit，由后者构建 [Rust 库](../rust/Cargo.toml)。请安装 Rust 1.89 或更高版本及 Cargo。配置目标平台的原生工具链。在当前 `example/` 目录执行以下命令，将 `windows` 换成设备 ID。退出应用后再运行测试。
 
 ```sh
 flutter pub get

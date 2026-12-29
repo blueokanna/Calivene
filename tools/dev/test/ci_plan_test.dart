@@ -216,7 +216,7 @@ void main() {
 
     test('nested info dimensions can be filtered by image and version', () {
       final plan = buildCiPlan(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.88.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.89.0]',
         automaticCiDisabled: false,
       );
 
@@ -227,7 +227,7 @@ void main() {
             'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
           },
           {
-            'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
+            'info': {'image': 'ubuntu-latest', 'version': '1.89.0'},
           },
         ],
       });
@@ -331,7 +331,7 @@ void main() {
 
     test('repeated matrix job filters are unioned', () {
       final plan = buildCiPlan(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.88.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.89.0]',
         automaticCiDisabled: false,
       );
 
@@ -342,7 +342,7 @@ void main() {
             'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
           },
           {
-            'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
+            'info': {'image': 'ubuntu-latest', 'version': '1.89.0'},
           },
         ],
       });
@@ -487,7 +487,7 @@ void main() {
         },
       ),
       const _CiFilterExample(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.88.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly|1.89.0]',
         enabledJobs: {'test_rust'},
         matrixByJob: {
           'test_rust': {
@@ -496,14 +496,14 @@ void main() {
                 'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
               },
               {
-                'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
+                'info': {'image': 'ubuntu-latest', 'version': '1.89.0'},
               },
             ],
           },
         },
       ),
       const _CiFilterExample(
-        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.88.0]',
+        filter: 'test_rust[image=ubuntu-latest,version=nightly],test_rust[image=ubuntu-latest,version=1.89.0]',
         enabledJobs: {'test_rust'},
         matrixByJob: {
           'test_rust': {
@@ -512,7 +512,7 @@ void main() {
                 'info': {'image': 'ubuntu-latest', 'version': 'nightly'},
               },
               {
-                'info': {'image': 'ubuntu-latest', 'version': '1.88.0'},
+                'info': {'image': 'ubuntu-latest', 'version': '1.89.0'},
               },
             ],
           },

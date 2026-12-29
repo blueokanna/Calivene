@@ -6,7 +6,7 @@
 
 ## 运行和测试
 
-准备 Dart 3.13 或更高的 3.x 版本、Rust 1.88 或更高版本、Cargo、rustfmt、本机链接器和 `cargo-expand`。构建 Rust 时也要能通过 `PATH` 找到 Dart。请在 Calivene 仓库的当前示例目录中执行命令，以便解析[本地依赖](pubspec.yaml)。
+准备 Dart 3.13 或更高的 3.x 版本、Rust 1.89 或更高版本、Cargo、rustfmt、本机链接器和 `cargo-expand`。构建 Rust 时也要能通过 `PATH` 找到 Dart。请在 Calivene 仓库的当前示例目录中执行命令，以便解析[本地依赖](pubspec.yaml)。
 
 ```sh
 dart pub get

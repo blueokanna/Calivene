@@ -6,7 +6,7 @@ This package exercises Calivene from the Dart VM without a Flutter app. Start wi
 
 ## Run the native tests
 
-Use Dart 3.13 or later in the 3.x series, Rust 1.88 or later, Cargo and a native linker. Run from this directory in the full checkout. The [Dart package](pubspec.yaml) uses local dependencies and the [Rust crate](rust/Cargo.toml) links [a second bridge](../native_symbol_prefix/README.md) on native targets. Generated bindings are checked in.
+Use Dart 3.13 or later in the 3.x series, Rust 1.89 or later, Cargo and a native linker. Run from this directory in the full checkout. The [Dart package](pubspec.yaml) uses local dependencies and the [Rust crate](rust/Cargo.toml) links [a second bridge](../native_symbol_prefix/README.md) on native targets. Generated bindings are checked in.
 
 ```sh
 dart pub get

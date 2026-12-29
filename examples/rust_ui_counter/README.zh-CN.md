@@ -10,7 +10,7 @@
 
 ## 运行与界面验证
 
-当前目录是 [Rust crate](Cargo.toml) 的根目录，[Flutter 项目](ui/pubspec.yaml) 位于 `ui/`。准备 Rust 1.88 或更高版本、Cargo 和目标平台的原生工具链。[锁文件](ui/pubspec.lock) 要求 Dart 3.11 至 4.0 之前的版本。构建 HarmonyOS 应用需要支持 OHOS 的 Flutter SDK。从当前目录开始执行，将 `windows` 换成原生设备 ID。
+当前目录是 [Rust crate](Cargo.toml) 的根目录，[Flutter 项目](ui/pubspec.yaml) 位于 `ui/`。准备 Rust 1.89 或更高版本、Cargo 和目标平台的原生工具链。[锁文件](ui/pubspec.lock) 要求 Dart 3.11 至 4.0 之前的版本。构建 HarmonyOS 应用需要支持 OHOS 的 Flutter SDK。从当前目录开始执行，将 `windows` 换成原生设备 ID。
 
 ```sh
 cd ui

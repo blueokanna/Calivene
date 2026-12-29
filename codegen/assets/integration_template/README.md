@@ -19,7 +19,7 @@ The [Flutter command builder](../../src/library/commands/flutter.rs) selects `pl
 
 ## Check an overlay
 
-From the repository root, use Rust 1.88 or later and Cargo to run the test for all four template and backend combinations.
+From the repository root, use Rust 1.89 or later and Cargo to run the test for all four template and backend combinations.
 
 ```sh
 cargo test --workspace --all-features --lib --locked execute_overlay_templates_selects_each_backend_template_directory

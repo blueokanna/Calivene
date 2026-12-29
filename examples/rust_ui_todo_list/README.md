@@ -6,7 +6,7 @@ The [Rust model](src/app.rs) keeps items, the next ID, the input text and the ac
 
 ## Run and check the UI
 
-This directory is the [Rust crate](Cargo.toml). The [Flutter project](ui/pubspec.yaml) lives in `ui/`. Use Rust 1.88 or later, Cargo and the native tools for your platform. The [lockfile](ui/pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. Start here and replace `windows` with a native device ID.
+This directory is the [Rust crate](Cargo.toml). The [Flutter project](ui/pubspec.yaml) lives in `ui/`. Use Rust 1.89 or later, Cargo and the native tools for your platform. The [lockfile](ui/pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. Start here and replace `windows` with a native device ID.
 
 ```sh
 cd ui

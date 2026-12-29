@@ -6,7 +6,7 @@
 
 ## 运行原生测试
 
-准备 Dart 3.13 或更高的 3.x 版本、Rust 1.88 或更高版本、Cargo 和本机链接器。在完整仓库的当前示例目录中执行命令。[Dart 包](pubspec.yaml) 使用本地依赖，[Rust crate](rust/Cargo.toml) 在原生平台上还会链接[第二套绑定](../native_symbol_prefix/README.zh-CN.md)。仓库已包含生成的绑定。
+准备 Dart 3.13 或更高的 3.x 版本、Rust 1.89 或更高版本、Cargo 和本机链接器。在完整仓库的当前示例目录中执行命令。[Dart 包](pubspec.yaml) 使用本地依赖，[Rust crate](rust/Cargo.toml) 在原生平台上还会链接[第二套绑定](../native_symbol_prefix/README.zh-CN.md)。仓库已包含生成的绑定。
 
 ```sh
 dart pub get

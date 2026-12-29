@@ -1,5 +1,8 @@
 use tzcraft::{CivilDateTime, Date, Duration, Error, Result, Ticks};
 
+const DART_EPOCH_DAYS: i64 = 100_000_000;
+const SECONDS_PER_DAY: i64 = 86_400;
+
 /// Units of the signed 64-bit time field. SSE always uses microseconds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TimeUnit {
@@ -22,10 +25,18 @@ impl TimeUnit {
         }
     }
 
+    const fn per_day(self) -> i64 {
+        SECONDS_PER_DAY * self.per_second()
+    }
+
+    const fn nanos_per_unit(self) -> i64 {
+        1_000_000_000 / self.per_second()
+    }
+
     /// Splits even pre-epoch timestamps into whole seconds and nonnegative nanoseconds.
     pub const fn split_timestamp(self, value: i64) -> (i64, u32) {
         let scale = self.per_second();
-        let nanos = value.rem_euclid(scale) * (1_000_000_000 / scale);
+        let nanos = value.rem_euclid(scale) * self.nanos_per_unit();
         (value.div_euclid(scale), nanos as u32)
     }
 
@@ -35,11 +46,7 @@ impl TimeUnit {
             Self::Microseconds => ticks.timestamp_micros()?,
             Self::Milliseconds => ticks.timestamp_millis()?,
         };
-        let limit = 100_000_000 * 86_400 * self.per_second();
-        if !(-limit..=limit).contains(&value) {
-            return Err(Error::out_of_range("Dart DateTime"));
-        }
-        Ok(value)
+        self.check_timestamp(value)
     }
 
     /// Treats civil fields as UTC, without consulting a local time zone.
@@ -49,7 +56,11 @@ impl TimeUnit {
 
     /// Converts a date at UTC midnight.
     pub fn encode_date(self, date: Date) -> Result<i64> {
-        self.encode_civil(date.and_hms(0, 0, 0)?)
+        let days = i64::from(date.days_since_epoch());
+        if !(-DART_EPOCH_DAYS..=DART_EPOCH_DAYS).contains(&days) {
+            return Err(Error::out_of_range("Dart DateTime"));
+        }
+        Ok(days * self.per_day())
     }
 
     /// Truncates a signed span toward zero. The calendar range applies only to instants.
@@ -58,6 +69,60 @@ impl TimeUnit {
             Self::Microseconds => duration.num_microseconds(),
             Self::Milliseconds => duration.num_milliseconds(),
         }
+    }
+
+    /// Decodes a UTC instant and rejects values outside Dart's calendar range.
+    pub fn decode_ticks(self, value: i64) -> Result<Ticks> {
+        let units = self.check_timestamp(value)?;
+        Ok(Ticks::from_unix_nanos(self.to_nanos(units)))
+    }
+
+    /// Decodes calendar fields on the UTC timeline.
+    pub fn decode_civil(self, value: i64) -> Result<CivilDateTime> {
+        self.decode_ticks(value)?.to_civil_utc()
+    }
+
+    /// Takes the UTC calendar date, flooring pre-epoch values to the prior day.
+    pub fn decode_date(self, value: i64) -> Result<Date> {
+        let days = self.check_timestamp(value)?.div_euclid(self.per_day());
+        Ok(Date::from_days_since_epoch(days as i32))
+    }
+
+    /// Decodes a signed span. Every wire integer fits Tzcraft's nanosecond span.
+    pub const fn decode_duration(self, value: i64) -> Duration {
+        Duration::from_nanos(self.to_nanos(value))
+    }
+
+    const fn to_nanos(self, value: i64) -> i128 {
+        value as i128 * self.nanos_per_unit() as i128
+    }
+
+    fn check_timestamp(self, value: i64) -> Result<i64> {
+        let limit = DART_EPOCH_DAYS * self.per_day();
+        if (-limit..=limit).contains(&value) {
+            Ok(value)
+        } else {
+            Err(Error::out_of_range("Dart DateTime"))
+        }
+    }
+}
+
+/// Reads the platform wall clock as a Tzcraft instant.
+/// Browser clocks have millisecond precision. Bare-metal callers provide their own clock.
+#[cfg(feature = "wall-clock")]
+pub fn utc_now() -> Result<Ticks> {
+    #[cfg(not(target_family = "wasm"))]
+    {
+        Ticks::now()
+    }
+    #[cfg(target_family = "wasm")]
+    {
+        let value = js_sys::Date::now();
+        let millis = value as i64;
+        if millis as f64 != value {
+            return Err(Error::invalid("invalid platform clock reading"));
+        }
+        TimeUnit::Milliseconds.decode_ticks(millis)
     }
 }
 
@@ -77,7 +142,16 @@ mod tests {
                 let (s, ns) = unit.split_timestamp(value);
                 let ticks = Ticks::from_timestamp(s, ns).unwrap();
                 assert_eq!(ticks.as_unix_nanos(), i128::from(value) * nanos);
+                assert_eq!(
+                    unit.decode_duration(value).as_nanos(),
+                    i128::from(value) * nanos
+                );
+                assert_eq!(unit.encode_duration(unit.decode_duration(value)), Ok(value));
             }
+            let previous_day = Date::from_ymd(1969, 12, 31).unwrap();
+            assert_eq!(unit.decode_date(-1), Ok(previous_day));
+            assert_eq!(unit.decode_civil(-1).unwrap().date(), previous_day);
+            assert_eq!(unit.decode_ticks(-1), Ok(Ticks::from_unix_nanos(-nanos)));
         }
     }
 
@@ -90,6 +164,17 @@ mod tests {
             for sign in [-1, 1] {
                 let date = Date::from_days_since_epoch(sign * 100_000_000);
                 assert_eq!(unit.encode_date(date), Ok(i64::from(sign) * limit));
+                let edge = i64::from(sign) * limit;
+                assert_eq!(unit.decode_date(edge), Ok(date));
+                assert_eq!(unit.decode_civil(edge).unwrap().date(), date);
+                let outside = i64::from(sign) * (limit + 1);
+                assert!(unit.decode_ticks(outside).is_err());
+                assert!(unit.decode_civil(outside).is_err());
+                assert!(unit.decode_date(outside).is_err());
+                assert!(
+                    unit.encode_date(Date::from_days_since_epoch(sign * 100_000_001))
+                        .is_err()
+                );
                 let (s, ns) = unit.split_timestamp(i64::from(sign) * (limit + 1));
                 assert!(
                     unit.encode_ticks(Ticks::from_timestamp(s, ns).unwrap())

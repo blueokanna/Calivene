@@ -55,8 +55,7 @@ impl ApiDartGeneratorInfoTrait for DelegateApiDartGenerator<'_> {
                 ApiDartGenerator::new(MirType::EnumRef(mir.clone()), self.context).dart_api_type()
             }
             MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::ChronoUtc
-                | MirTypeDelegateTime::Ticks
+                MirTypeDelegateTime::Ticks
                 | MirTypeDelegateTime::Date
                 | MirTypeDelegateTime::CivilDateTime => "DateTime".to_string(),
                 MirTypeDelegateTime::Duration => "Duration".to_string(),

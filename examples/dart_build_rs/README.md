@@ -6,7 +6,7 @@ This example extends the [minimal Dart example](../dart_minimal/README.md) with 
 
 ## Run and test
 
-Use Dart 3.13 or later in the 3.x series, Rust 1.88 or later with Cargo and rustfmt, a native linker and `cargo-expand`. Keep Dart on `PATH` during the Rust build. Run from this directory in the Calivene checkout so the [local dependencies](pubspec.yaml) resolve.
+Use Dart 3.13 or later in the 3.x series, Rust 1.89 or later with Cargo and rustfmt, a native linker and `cargo-expand`. Keep Dart on `PATH` during the Rust build. Run from this directory in the Calivene checkout so the [local dependencies](pubspec.yaml) resolve.
 
 ```sh
 dart pub get

@@ -6,7 +6,7 @@
 
 ## Check the two control cases
 
-Use the full checkout with Rust 1.88 or later, Cargo and a native linker. For Dart, the [local tools dependency](../../tools/dev/pubspec.yaml) requires Dart 3.13 or later in the 3.x series. From this directory, run the two `Good` cases to check the entry points without triggering a deliberate fault.
+Use the full checkout with Rust 1.89 or later, Cargo and a native linker. For Dart, the [local tools dependency](../../tools/dev/pubspec.yaml) requires Dart 3.13 or later in the 3.x series. From this directory, run the two `Good` cases to check the entry points without triggering a deliberate fault.
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --bin calivene_example_deliberate_bad_bin -- RustOnly_Good

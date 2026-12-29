@@ -61,7 +61,6 @@ pub struct MirTypeDelegatePrimitiveEnum {
 
 #[derive(Copy, strum_macros::Display)]
 pub enum MirTypeDelegateTime {
-    ChronoUtc,
     Ticks,
     Date,
     CivilDateTime,
@@ -176,7 +175,6 @@ impl MirTypeTrait for MirTypeDelegate {
             //     "ZeroCopyBuffer_".to_owned() + &self.get_delegate().safe_ident()
             // }
             MirTypeDelegate::PrimitiveEnum(mir) => mir.mir.safe_ident(),
-            MirTypeDelegate::Time(MirTypeDelegateTime::ChronoUtc) => "ChronoUtc".to_owned(),
             MirTypeDelegate::Time(mir) => format!("Tzcraft_{mir}"),
             MirTypeDelegate::Uuid => "Uuid".to_owned(),
             // MirTypeDelegate::Uuids => "Uuids".to_owned(),
@@ -251,9 +249,6 @@ impl MirTypeTrait for MirTypeDelegate {
             // }
             MirTypeDelegate::PrimitiveEnum(MirTypeDelegatePrimitiveEnum { mir, .. }) => {
                 mir.rust_api_type()
-            }
-            MirTypeDelegate::Time(MirTypeDelegateTime::ChronoUtc) => {
-                "chrono::DateTime<chrono::Utc>".to_owned()
             }
             MirTypeDelegate::Time(mir) => format!("calivene::tzcraft::{mir}"),
             MirTypeDelegate::Uuid => "uuid::Uuid".to_owned(),

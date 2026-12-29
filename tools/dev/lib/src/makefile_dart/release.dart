@@ -168,11 +168,19 @@ Future<void> _updateVersionInText() async {
     CaliveneDartCodeVersionInfo.createCode(versionInfo.newVersion),
   );
 
-  _updateVersionMarker(
+  for (final lockfile in [
     releaseCargoLockTemplatePathForTesting(),
-    '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.oldVersion}"',
-    '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.newVersion}"',
-  );
+    path.join(
+      exec.pwd!,
+      'tools/dev/integration_test/fixtures/no_std_time/Cargo.lock',
+    ),
+  ]) {
+    _updateVersionMarker(
+      lockfile,
+      '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.oldVersion}"',
+      '[[package]]\nname = "$kRustPackageName"\nversion = "${versionInfo.newVersion}"',
+    );
+  }
 
   for (final relative in await _trackedFiles()) {
     if (!relative.startsWith('codegen/assets/integration_template/') &&

@@ -1,0 +1,15 @@
+[package]
+name = "calivene-no-std-time-check"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.89"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[dependencies]
+calivene = { path = "../../../../..", default-features = false }
+
+[profile.release]
+panic = "abort"

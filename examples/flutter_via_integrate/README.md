@@ -6,7 +6,7 @@
 
 ## Run and verify
 
-Use a Flutter SDK with Dart `^3.11.0` as specified in [pubspec.yaml](pubspec.yaml), Rust 1.88 or later, Cargo and the native toolchain for your target. Run from this directory in the full checkout. Replace `windows` with your native device ID from `flutter devices`. Quit the app before starting the test.
+Use a Flutter SDK with Dart `^3.11.0` as specified in [pubspec.yaml](pubspec.yaml), Rust 1.89 or later, Cargo and the native toolchain for your target. Run from this directory in the full checkout. Replace `windows` with your native device ID from `flutter devices`. Quit the app before starting the test.
 
 ```sh
 flutter pub get

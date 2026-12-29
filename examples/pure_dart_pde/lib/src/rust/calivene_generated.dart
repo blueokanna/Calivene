@@ -78462,14 +78462,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   DateTime sse_decode_Tzcraft_CivilDateTime(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_64(deserializer);
-    return DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: true);
+    return sseDecodeTimestamp(inner);
   }
 
   @protected
   DateTime sse_decode_Tzcraft_Date(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_64(deserializer);
-    return DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: true);
+    return sseDecodeTimestamp(inner);
   }
 
   @protected
@@ -78483,7 +78483,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   DateTime sse_decode_Tzcraft_Ticks(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_64(deserializer);
-    return DateTime.fromMicrosecondsSinceEpoch(inner.toInt(), isUtc: true);
+    return sseDecodeTimestamp(inner);
   }
 
   @protected
@@ -93650,19 +93650,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_64(
-      PlatformInt64Util.from(self.microsecondsSinceEpoch),
-      serializer,
-    );
+    sse_encode_i_64(sseEncodeTimestamp(self), serializer);
   }
 
   @protected
   void sse_encode_Tzcraft_Date(DateTime self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_64(
-      PlatformInt64Util.from(self.microsecondsSinceEpoch),
-      serializer,
-    );
+    sse_encode_i_64(sseEncodeTimestamp(self), serializer);
   }
 
   @protected
@@ -93674,10 +93668,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_Tzcraft_Ticks(DateTime self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_64(
-      PlatformInt64Util.from(self.microsecondsSinceEpoch),
-      serializer,
-    );
+    sse_encode_i_64(sseEncodeTimestamp(self), serializer);
   }
 
   @protected

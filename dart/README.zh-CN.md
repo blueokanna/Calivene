@@ -8,7 +8,7 @@
 
 ## 升级至 1.1.0
 
-使用 `calivene_codegen` 1.1.0 重新生成两端绑定，然后重新构建 Rust 库。Rust 函数签名中的 `serde_json::Value` 和 `chrono::DateTime<chrono::Utc>` 分别映射为 Dart 的 `Object?` 和 UTC `DateTime`。这些转换使用应用已有的 Rust 依赖。
+使用 Rust 1.89 或更高版本和 `calivene_codegen` 1.1.0 重新生成两端绑定，再构建 Rust 库。Rust 接口使用 `calivene::tzcraft` 时间类型。`Ticks` 映射为 UTC `DateTime`，有符号时间间隔映射为 Dart `Duration`。已有 `serde_json::Value` 接口仍映射为 `Object?`，依赖由应用提供。[迁移与精度](../runtime/WIRE.zh-CN.md)
 
 异步 SSE 列表可以共享接收消息的存储。解码器会复制未对齐的字段。底层缓冲区至少为 64 KiB 时，长度不超过缓冲区容量十六分之一的字段也会单独复制。同步结果拥有独立存储。Web 流的重排缓冲区超过限制时，流会报告 `FormatException` 并关闭。[传输约定和资源限制](../runtime/WIRE.zh-CN.md)
 

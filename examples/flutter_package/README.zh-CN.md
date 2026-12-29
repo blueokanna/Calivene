@@ -6,7 +6,7 @@
 
 ## 运行使用插件的应用
 
-准备 Rust 1.88 或更高版本、Cargo 和目标平台的原生构建工具。[插件](pubspec.yaml) 要求 Dart `^3.11.0`。[示例应用的锁文件](example/pubspec.lock) 要求 Dart 3.11 至 4.0 之前的版本。构建 HarmonyOS 应用需要支持 OHOS 的 Flutter SDK。在完整仓库的插件目录中开始执行，将 `windows` 换成原生设备 ID。退出应用后再运行测试。
+准备 Rust 1.89 或更高版本、Cargo 和目标平台的原生构建工具。[插件](pubspec.yaml) 要求 Dart `^3.11.0`。[示例应用的锁文件](example/pubspec.lock) 要求 Dart 3.11 至 4.0 之前的版本。构建 HarmonyOS 应用需要支持 OHOS 的 Flutter SDK。在完整仓库的插件目录中开始执行，将 `windows` 换成原生设备 ID。退出应用后再运行测试。
 
 ```sh
 flutter pub get

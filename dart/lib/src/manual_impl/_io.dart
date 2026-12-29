@@ -36,4 +36,11 @@ Uint64List dcoDecodeUint64List($data.Uint64List raw) => Uint64List.raw(raw);
 int sseEncodeCastedPrimitiveI64(int raw) => raw;
 
 /// {@macro calivene.only_for_generated_code}
+int sseEncodeTimestamp(DateTime value) => value.microsecondsSinceEpoch;
+
+/// {@macro calivene.only_for_generated_code}
+DateTime sseDecodeTimestamp(int value) =>
+    DateTime.fromMicrosecondsSinceEpoch(value, isUtc: true);
+
+/// {@macro calivene.only_for_generated_code}
 BigInt sseEncodeCastedPrimitiveU64(int raw) => BigInt.from(raw);

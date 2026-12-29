@@ -110,10 +110,10 @@ pub unsafe extern "C" fn calivene_create_shutdown_callback() -> unsafe extern "C
 #[cfg(test)]
 mod tests {
     use super::IsolateCount;
+    use core::time::Duration;
     use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
     use std::sync::{Arc, TryLockError, mpsc};
     use std::thread;
-    use std::time::Duration;
 
     #[test]
     fn isolate_count_runs_on_last_only_when_no_isolate_is_left() {

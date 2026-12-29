@@ -1,8 +1,8 @@
+use core::time::Duration;
 use indicatif::{MultiProgress, ProgressBar, ProgressState, ProgressStyle};
 use lazy_static::lazy_static;
 use std::fmt::Write;
 use std::sync::Mutex;
-use std::time::Duration;
 
 lazy_static! {
     pub(super) static ref MULTI_PROGRESS: MultiProgress = MultiProgress::new();

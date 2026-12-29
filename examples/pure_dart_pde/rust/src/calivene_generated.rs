@@ -34854,8 +34854,9 @@ impl SseDecode for calivene::tzcraft::CivilDateTime {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
         let mut inner = <i64>::sse_decode(deserializer);
-        return calivene::tzcraft::CivilDateTime::from_timestamp_micros(inner)
-            .expect("invalid timestamp");
+        return calivene::wire::TimeUnit::Microseconds
+            .decode_civil(inner)
+            .expect("timestamp outside the Dart DateTime range");
     }
 }
 
@@ -34863,9 +34864,9 @@ impl SseDecode for calivene::tzcraft::Date {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
         let mut inner = <i64>::sse_decode(deserializer);
-        return calivene::tzcraft::CivilDateTime::from_timestamp_micros(inner)
-            .expect("invalid date")
-            .date();
+        return calivene::wire::TimeUnit::Microseconds
+            .decode_date(inner)
+            .expect("timestamp outside the Dart DateTime range");
     }
 }
 
@@ -34873,7 +34874,7 @@ impl SseDecode for calivene::tzcraft::Duration {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
         let mut inner = <i64>::sse_decode(deserializer);
-        return calivene::tzcraft::Duration::microseconds(inner);
+        return calivene::wire::TimeUnit::Microseconds.decode_duration(inner);
     }
 }
 
@@ -34881,7 +34882,9 @@ impl SseDecode for calivene::tzcraft::Ticks {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut calivene::for_generated::SseDeserializer) -> Self {
         let mut inner = <i64>::sse_decode(deserializer);
-        return calivene::tzcraft::Ticks::from_timestamp_micros(inner).expect("invalid timestamp");
+        return calivene::wire::TimeUnit::Microseconds
+            .decode_ticks(inner)
+            .expect("timestamp outside the Dart DateTime range");
     }
 }
 
@@ -55603,9 +55606,9 @@ impl SseEncode for calivene::tzcraft::CivilDateTime {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
         <i64>::sse_encode(
-            self.to_ticks_utc()
-                .and_then(|ticks| ticks.timestamp_micros())
-                .expect("civil time exceeds the bridge's microsecond range"),
+            calivene::wire::TimeUnit::Microseconds
+                .encode_civil(self)
+                .expect("time exceeds the SSE range"),
             serializer,
         );
     }
@@ -55615,10 +55618,9 @@ impl SseEncode for calivene::tzcraft::Date {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
         <i64>::sse_encode(
-            self.and_hms(0, 0, 0)
-                .and_then(|date| date.to_ticks_utc())
-                .and_then(|ticks| ticks.timestamp_micros())
-                .expect("date exceeds the bridge's microsecond range"),
+            calivene::wire::TimeUnit::Microseconds
+                .encode_date(self)
+                .expect("time exceeds the SSE range"),
             serializer,
         );
     }
@@ -55628,8 +55630,9 @@ impl SseEncode for calivene::tzcraft::Duration {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
         <i64>::sse_encode(
-            self.num_microseconds()
-                .expect("duration exceeds the bridge's microsecond range"),
+            calivene::wire::TimeUnit::Microseconds
+                .encode_duration(self)
+                .expect("time exceeds the SSE range"),
             serializer,
         );
     }
@@ -55639,8 +55642,9 @@ impl SseEncode for calivene::tzcraft::Ticks {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut calivene::for_generated::SseSerializer) {
         <i64>::sse_encode(
-            self.timestamp_micros()
-                .expect("timestamp exceeds the bridge's microsecond range"),
+            calivene::wire::TimeUnit::Microseconds
+                .encode_ticks(self)
+                .expect("time exceeds the SSE range"),
             serializer,
         );
     }

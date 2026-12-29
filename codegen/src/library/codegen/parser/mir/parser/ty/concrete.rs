@@ -31,10 +31,6 @@ impl TypeParserWithContext<'_, '_, '_> {
             [(dep, [])] | [("calivene", []), (dep, [])] if *dep == name)
         };
 
-        if let Some(delegate) = external_delegate(prefix, last_segment) {
-            return Ok(Some(Delegate(delegate)));
-        }
-
         Ok(Some(match last_segment {
             ("Self", []) => self.parse_type_self()?,
 
@@ -56,6 +52,9 @@ impl TypeParserWithContext<'_, '_, '_> {
             }
             ("Value", []) if is_bridge_dependency("nextjson") => {
                 Delegate(MirTypeDelegate::JsonValue)
+            }
+            ("Value", []) if matches!(prefix, [("serde_json", [])]) => {
+                Delegate(MirTypeDelegate::SerdeJsonValue)
             }
             ("String", []) | ("str", []) => Delegate(MirTypeDelegate::String),
             ("char", []) => Delegate(MirTypeDelegate::Char),
@@ -159,27 +158,6 @@ impl TypeParserWithContext<'_, '_, '_> {
     }
 }
 
-// Never infer a JSON value or time zone solely from an unqualified type name.
-fn external_delegate(prefix: &[SplayedSegment], last: &SplayedSegment) -> Option<MirTypeDelegate> {
-    match (prefix, last) {
-        ([("serde_json", [])], ("Value", [])) => Some(MirTypeDelegate::SerdeJsonValue),
-        ([("chrono", [])], ("DateTime", [Type::Path(zone)])) if zone.qself.is_none() => {
-            let mut parts = zone.path.segments.iter();
-            let utc = parts.next_back()?;
-            if utc.ident != "Utc" || !utc.arguments.is_empty() {
-                return None;
-            }
-            if let Some(dep) = parts.next()
-                && (dep.ident != "chrono" || !dep.arguments.is_empty() || parts.next().is_some())
-            {
-                return None;
-            }
-            Some(MirTypeDelegate::Time(MirTypeDelegateTime::ChronoUtc))
-        }
-        _ => None,
-    }
-}
-
 fn parse_stream_sink_codec(codec: &Type) -> anyhow::Result<CodecMode> {
     let Type::Path(path) = codec else {
         bail!("StreamSink codec must be a type path")
@@ -201,36 +179,6 @@ pub(crate) const ERROR_MESSAGE_FORBID_TYPE_SELF: &str = "ERROR_MESSAGE_FORBID_TY
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::codegen::ir::mir::ty::MirTypeTrait;
-    use crate::codegen::parser::mir::parser::ty::unencodable::splay_segments;
-
-    fn mapped(name: &str) -> Option<String> {
-        let path = syn::parse_str(name).unwrap();
-        let segments = extract_path_data(&path).unwrap();
-        let parts = splay_segments(&segments);
-        let (last, prefix) = parts.split_last()?;
-        external_delegate(prefix, last).map(|ty| ty.rust_api_type())
-    }
-
-    #[test]
-    fn external_types_require_their_namespace_and_supported_zone() {
-        for name in ["serde_json::Value", "chrono::DateTime<chrono::Utc>"] {
-            assert_eq!(mapped(name).as_deref(), Some(name));
-        }
-        assert_eq!(
-            mapped("chrono::DateTime<Utc>"),
-            mapped("chrono::DateTime<chrono::Utc>")
-        );
-        for name in [
-            "Value",
-            "other::Value",
-            "DateTime<Utc>",
-            "chrono::DateTime<chrono::Local>",
-            "chrono::DateTime<other::Utc>",
-        ] {
-            assert_eq!(mapped(name), None);
-        }
-    }
 
     #[test]
     fn invalid_stream_codecs_are_diagnostics() {

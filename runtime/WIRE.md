@@ -2,7 +2,16 @@
 
 [简体中文](WIRE.zh-CN.md)
 
-`calivene::wire` provides payload codecs and time conversions. With default features disabled, `calivene::wire`, `calivene::nextjson`, and `calivene::tzcraft` are available with `no_std` and `alloc` on Rust 1.88 or later. Owned fields, escaped JSON strings and temporary encoder storage can require an allocator.
+The minimum compiler is Rust 1.89. Cargo features determine which capabilities are available.
+
+| Features with defaults disabled | Capabilities | Requirements |
+| --- | --- | --- |
+| None | Tzcraft time types, calendar arithmetic and `wire::TimeUnit` conversions | `core` |
+| `wire-codecs` | `BinaryCodec`, `JsonCodec` and the NextJson re-export | `core` and `alloc` |
+| `wall-clock` | `wire::utc_now` on native and browser targets | A platform clock and `std` |
+| `runtime` or `codegen` | FFI runtime or generator, including the payload codecs | `std` |
+
+Owned fields, escaped JSON strings and temporary encoder storage can allocate. On bare metal, construct `Ticks` from the time supplied by the board or application.
 
 ## Payload limits
 
@@ -12,7 +21,9 @@
 
 ## Time precision
 
-`TimeUnit` converts Tzcraft values to signed integers. Native CST, DCO and all SSE timestamps use microseconds. Web CST and DCO use milliseconds. Timestamps round down to the wire precision, including before the Unix epoch. Durations truncate toward zero. Civil fields are interpreted as UTC and a date maps to midnight UTC.
+`TimeUnit` converts Tzcraft values to signed integers. Native CST, DCO and all SSE timestamps use microseconds. Web CST and DCO use milliseconds. Timestamps round down to the wire precision, including before the Unix epoch. Durations truncate toward zero. Civil fields are interpreted as UTC and a date maps to midnight UTC. Calendar values outside Dart's inclusive range of ±100,000,000 days from the Unix epoch are rejected at wire precision. SSE preserves separate milliseconds and microsecond remainders on Dart2JS when an epoch's microseconds exceed the exact integer range of a JavaScript number.
+
+Use `Ticks` for UTC instants, `CivilDateTime` for calendar fields, `Date` for a calendar day and `Duration` for a signed elapsed span. Store named zone identifiers separately when the application needs to reconstruct a Tzcraft `Zoned` value. The Dart `DateTime` mapping carries the instant. OS scheduling APIs that take unsigned intervals accept `core::time::Duration` through `tzcraft::Duration::to_std()`. A wall-clock instant can move with system clock adjustments. Use the platform monotonic clock for deadlines and latency measurements.
 
 ## Generated bindings in 1.1.0
 
@@ -33,9 +44,9 @@ Dropping the Rust future for a Dart callback removes its pending response from t
 
 The generator diagnoses cycles in local type aliases. When resolving an alias, the parser limits substitution to 64 steps per path and 65,536 copied type nodes across the expansion. A copied subtree may contain at most 64 nested type levels. Replace deeply nested compositions with named records if they exceed these limits.
 
-Regenerate Rust and Dart bindings with the matching CLI and rebuild the application. Existing applications can use `serde_json::Value` alongside `calivene::nextjson::Value` and `chrono::DateTime<chrono::Utc>` alongside `calivene::tzcraft::Ticks`. The application supplies `serde_json` and `chrono` under their standard crate names. An imported `chrono::Utc` permits `chrono::DateTime<Utc>`. Bare `Value`, bare `DateTime` and other zones do not select these conversions. JSON `null` and an absent optional JSON value both map to Dart `null`.
+Migrate public Rust time signatures to qualified Tzcraft types before regenerating. To preserve subsecond precision when importing existing timestamps, use signed epoch seconds and a nonnegative nanosecond remainder with `Ticks::from_timestamp`. For portability with default features disabled, enable `wire-codecs` if the application uses `BinaryCodec`, `JsonCodec` or the NextJson re-export. Regenerate both sides with the matching CLI and rebuild the application.
 
-RustSec lists `chrono` as unmaintained in [RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html). The mapping supports migration of existing signatures. Check the application lockfile independently. The generated Rust code requires `DateTime::from_timestamp_micros` for SSE and `DateTime::from_timestamp` for CST. New APIs can use `calivene::tzcraft::Ticks` for UTC instants without adding `chrono`.
+Existing `serde_json::Value` signatures use the application's `serde_json` dependency. `calivene::nextjson::Value` remains available alongside it. JSON `null` and an absent optional JSON value both map to Dart `null`.
 
 For performance measurements, verify all returned bytes before timing, warm up the bridge and measure synchronous and asynchronous calls separately. Report batch size, number of independent processes, compiler versions and target. Track view length and backing storage separately. A decoder-only measurement omits transport and scheduling costs.
 
@@ -44,6 +55,7 @@ For performance measurements, verify all returned bytes before timing, warm up t
 Run from the workspace root with the target installed.
 
 ```sh
-cargo test --locked --no-default-features --lib
-cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+cargo +1.89.0 test --locked --no-default-features --features wire-codecs --lib
+cargo +1.89.0 build --locked --release --target thumbv6m-none-eabi --manifest-path tools/dev/integration_test/fixtures/no_std_time/Cargo.toml
+cargo +1.89.0 check --locked --no-default-features --features wire-codecs --target thumbv6m-none-eabi
 ```

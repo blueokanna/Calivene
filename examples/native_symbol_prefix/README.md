@@ -6,7 +6,7 @@ This package supplies a second Calivene bridge inside one native library. Its [R
 
 ## Run the integration tests
 
-Use the full checkout with Dart 3.10 or later in the 3.x series, Rust 1.88 or later, Cargo and a native linker. Start in this directory. Each host builds its own release library through its Dart hook. The tests import this package’s checked-in Dart bindings by relative path.
+Use the full checkout with Dart 3.10 or later in the 3.x series, Rust 1.89 or later, Cargo and a native linker. Start in this directory. Each host builds its own release library through its Dart hook. The tests import this package’s checked-in Dart bindings by relative path.
 
 ```sh
 cd ../pure_dart

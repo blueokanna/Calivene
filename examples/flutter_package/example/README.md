@@ -6,7 +6,7 @@ This Flutter app consumes [`flutter_package`](../lib/flutter_package.dart) via t
 
 ## Run and test
 
-Use the full checkout and a Flutter SDK with Dart 3.11 or later in the 3.x series to match the [lockfile](pubspec.lock). The [plugin manifest](../pubspec.yaml) connects Flutter to CargoKit, which builds the [Rust library](../rust/Cargo.toml). Install Rust 1.88 or later and Cargo. Configure the native tools for your target. From this `example/` directory, replace `windows` with the device ID and quit the app before running the test.
+Use the full checkout and a Flutter SDK with Dart 3.11 or later in the 3.x series to match the [lockfile](pubspec.lock). The [plugin manifest](../pubspec.yaml) connects Flutter to CargoKit, which builds the [Rust library](../rust/Cargo.toml). Install Rust 1.89 or later and Cargo. Configure the native tools for your target. From this `example/` directory, replace `windows` with the device ID and quit the app before running the test.
 
 ```sh
 flutter pub get

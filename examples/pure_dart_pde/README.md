@@ -8,7 +8,7 @@ This generated variant of [pure_dart](../pure_dart/README.md) runs Dart integrat
 
 ## Run on the Dart VM
 
-Use Dart 3.13 or later in the 3.x series, Rust 1.88 or later, Cargo and a native linker. Keep the full checkout for the local [Dart](pubspec.yaml) and [Rust](rust/Cargo.toml) dependencies. From this directory, use the checked-in bindings to test the adder and serializer cleanup.
+Use Dart 3.13 or later in the 3.x series, Rust 1.89 or later, Cargo and a native linker. Keep the full checkout for the local [Dart](pubspec.yaml) and [Rust](rust/Cargo.toml) dependencies. From this directory, use the checked-in bindings to test the adder and serializer cleanup.
 
 ```sh
 dart pub get

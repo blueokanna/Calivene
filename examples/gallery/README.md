@@ -6,7 +6,7 @@ This Flutter app uses an asynchronous Rust function to render a zoom into the Ma
 
 ## Run and inspect a frame
 
-Use Rust 1.88 or later, Cargo and the native build tools for your target. The [lockfile](pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. From this directory in the full checkout, choose a native device that supports release mode. Replace `windows` with its ID.
+Use Rust 1.89 or later, Cargo and the native build tools for your target. The [lockfile](pubspec.lock) requires Dart 3.11 or later in the 3.x series. For HarmonyOS, use a Flutter fork with OHOS support. From this directory in the full checkout, choose a native device that supports release mode. Replace `windows` with its ID.
 
 ```sh
 flutter pub get

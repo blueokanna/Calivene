@@ -80,5 +80,37 @@ extension type _JSBigUint64Array._(JSObject _) implements JSObject {
 /// {@macro calivene.only_for_generated_code}
 BigInt sseEncodeCastedPrimitiveI64(int raw) => BigInt.from(raw);
 
+const _maxExactInteger = 9007199254740991;
+final _maxExactTimestamp = BigInt.from(_maxExactInteger);
+final _minExactTimestamp = -_maxExactTimestamp;
+final _microsecondsPerMillisecond = BigInt.from(
+  Duration.microsecondsPerMillisecond,
+);
+
+/// {@macro calivene.only_for_generated_code}
+BigInt sseEncodeTimestamp(DateTime value) {
+  final micros = value.microsecondsSinceEpoch;
+  if (micros >= -_maxExactInteger && micros <= _maxExactInteger) {
+    return BigInt.from(micros);
+  }
+  // Dart2JS stores epoch milliseconds and the microsecond remainder separately.
+  return BigInt.from(value.millisecondsSinceEpoch) *
+          _microsecondsPerMillisecond +
+      BigInt.from(value.microsecond);
+}
+
+/// {@macro calivene.only_for_generated_code}
+DateTime sseDecodeTimestamp(BigInt value) {
+  if (value >= _minExactTimestamp && value <= _maxExactTimestamp) {
+    return DateTime.fromMicrosecondsSinceEpoch(value.toInt(), isUtc: true);
+  }
+  final remainder = value % _microsecondsPerMillisecond;
+  final millis = (value - remainder) ~/ _microsecondsPerMillisecond;
+  final base = DateTime.fromMillisecondsSinceEpoch(millis.toInt(), isUtc: true);
+  return remainder == BigInt.zero
+      ? base
+      : base.add(Duration(microseconds: remainder.toInt()));
+}
+
 /// {@macro calivene.only_for_generated_code}
 BigInt sseEncodeCastedPrimitiveU64(int raw) => BigInt.from(raw);

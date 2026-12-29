@@ -2,7 +2,16 @@
 
 [English](WIRE.md)
 
-`calivene::wire` 提供载荷编解码与时间转换功能。关闭 `calivene` 的默认 feature 后，`calivene::wire`、`calivene::nextjson` 和 `calivene::tzcraft` 仍可用于 `no_std` 与 `alloc` 环境，最低要求为 Rust 1.88。拥有所有权的字段、带转义的 JSON 字符串和编码临时存储仍可能需要分配器。
+最低支持 Rust 1.89。通过 Cargo 功能选择所需的接口。
+
+| 关闭默认功能后启用的功能 | 可用接口 | 环境要求 |
+| --- | --- | --- |
+| 无 | Tzcraft 类型、日历运算、`wire::TimeUnit` 时间转换 | `core` |
+| `wire-codecs` | `BinaryCodec`、`JsonCodec` 和 NextJson 重导出 | `core` 与 `alloc` |
+| `wall-clock` | 原生和浏览器平台的 `wire::utc_now` | 平台时钟与 `std` |
+| `runtime` 或 `codegen` | FFI 运行时或生成器，含载荷编解码器 | `std` |
+
+拥有所有权的字段、带转义的 JSON 字符串和临时编码存储可能分配内存。裸机程序通过板载时钟或应用提供的时间构造 `Ticks`。
 
 ## 载荷限制
 
@@ -12,7 +21,9 @@
 
 ## 时间精度
 
-`TimeUnit` 将 Tzcraft 类型转换为有符号整数。原生平台的 CST、DCO 及所有平台的 SSE 使用微秒，Web 的 CST 和 DCO 使用毫秒。时间戳向下取整到协议精度，Unix 纪元之前的时刻遵循同一规则。时间间隔向零截断。日历时间按 UTC 解释，日期对应 UTC 零时。
+`TimeUnit` 在 Tzcraft 类型与有符号整数间转换。原生 CST、DCO 以及所有平台的 SSE 时间戳使用微秒，Web CST 和 DCO 使用毫秒。时间戳向下取整到协议精度，Unix 纪元前同样适用。时间间隔向零截断。日历字段按 UTC 解释，日期对应 UTC 零时。编解码以各自的线精度检查距 Unix 纪元 ±100,000,000 天的闭区间。Dart2JS 的纪元微秒超过 JavaScript 数字的精确整数范围时，SSE 会分别处理毫秒和微秒余数。
+
+UTC 时刻使用 `Ticks`，民用日期时间使用 `CivilDateTime`，日历日期使用 `Date`，有符号时间间隔使用 `Duration`。需要重建 Tzcraft `Zoned` 值的应用应单独传输命名时区标识，Dart `DateTime` 记录时刻。调用要求无符号间隔的系统调度 API 时，可用 `tzcraft::Duration::to_std()` 转换为 `core::time::Duration`。系统壁钟可能被校准，截止时间和耗时统计使用平台单调时钟。
 
 ## 1.1.0 生成绑定的行为
 
@@ -33,9 +44,9 @@
 
 生成器会诊断本地类型别名的循环引用。展开别名时，每条路径最多替换 64 次，整个展开过程最多复制 65,536 个类型节点，单棵被复制子树的类型嵌套深度上限为 64。若超出限额，可将深层嵌套的组合类型改为具名结构体。
 
-使用同版本 CLI 重新生成 Rust 和 Dart 绑定，再重新构建应用。已有应用可以同时使用 `serde_json::Value` 与 `calivene::nextjson::Value`，以及 `chrono::DateTime<chrono::Utc>` 与 `calivene::tzcraft::Ticks`。应用须以标准 crate 名称声明所需的 `serde_json` 和 `chrono` 依赖。导入 `chrono::Utc` 后也可使用 `chrono::DateTime<Utc>`。未限定路径的 `Value`、`DateTime` 及其他时区不会触发这些转换。JSON `null` 和可选 JSON 值缺失均映射到 Dart `null`。
+生成绑定前，将 Rust 公开接口迁移至限定路径的 Tzcraft 类型。导入已有时间戳时，向 `Ticks::from_timestamp` 传入带符号的纪元秒和非负纳秒余数，以保留亚秒精度。关闭默认功能的项目如需 `BinaryCodec`、`JsonCodec` 或 NextJson 重导出，须启用 `wire-codecs`。使用同版本 CLI 重新生成两端绑定后再构建应用。
 
-RustSec 在 [RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html) 中将 `chrono` 标记为停止维护。此映射用于迁移现有接口，应用须单独审计自身锁文件。生成的 Rust 代码在 SSE 路径中使用 `DateTime::from_timestamp_micros`，在 CST 路径中使用 `DateTime::from_timestamp`。新接口可使用 `calivene::tzcraft::Ticks` 表示 UTC 时刻，无需引入 `chrono`。
+已有 `serde_json::Value` 接口使用应用声明的 `serde_json`，也可以同时使用 `calivene::nextjson::Value`。JSON `null` 和可选 JSON 值缺失均映射到 Dart `null`。
 
 性能测量时先验证返回数据的全部字节，再预热桥接层并分别测量同步和异步调用。报告每批调用次数、独立进程数、编译器版本与目标平台，分别记录视图长度和底层存储大小。仅测解码会排除传输和调度开销。
 
@@ -44,6 +55,7 @@ RustSec 在 [RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543
 安装目标平台后，在工作区根目录执行以下命令。
 
 ```sh
-cargo test --locked --no-default-features --lib
-cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+cargo +1.89.0 test --locked --no-default-features --features wire-codecs --lib
+cargo +1.89.0 build --locked --release --target thumbv6m-none-eabi --manifest-path tools/dev/integration_test/fixtures/no_std_time/Cargo.toml
+cargo +1.89.0 check --locked --no-default-features --features wire-codecs --target thumbv6m-none-eabi
 ```

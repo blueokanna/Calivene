@@ -11,7 +11,7 @@ Calivene generates typed Dart bindings from Rust APIs for Dart and Flutter appli
 
 ## Quickstart
 
-The CargoKit quickstart requires Git, Rust 1.88 or later, and a Flutter SDK with Dart 3.11 or later. Use `flutter doctor` to verify the toolchain and `flutter devices` to find a native target. The `calivene` Rust crate provides the `calivene_codegen` executable.
+The CargoKit quickstart requires Git, Rust 1.89 or later, and a Flutter SDK with Dart 3.11 or later. Use `flutter doctor` to verify the toolchain and `flutter devices` to find a native target. The `calivene` Rust crate provides the `calivene_codegen` executable.
 
 Install the CLI from source and create a Flutter app with CargoKit.
 
@@ -52,7 +52,7 @@ Add `--integration-backend native-assets` to `create` to use Native Assets. To a
 
 | Package | Role | Minimum SDK |
 | --- | --- | --- |
-| [`calivene` Rust crate](Cargo.toml) | The single production Rust crate. Default features include the `runtime` feature for FFI, task execution, streams, and platform transport. Enable `codegen` for the `calivene::codegen` API and `calivene_codegen` CLI. | Rust 1.88, Edition 2024 |
+| [`calivene` Rust crate](Cargo.toml) | The single production Rust crate. Default features include the `runtime` feature for FFI, task execution, streams, and platform transport. Enable `codegen` for the `calivene::codegen` API and `calivene_codegen` CLI. | Rust 1.89, Edition 2024 |
 | [`calivene` Dart package](dart/README.md) | Runtime for generated Dart bindings and the Native Assets builder at `package:calivene/native_assets.dart`. | Dart 3.10 |
 
 Keep the generator, Rust crate, and Dart runtime on the same Calivene release. The example projects use path dependencies to exercise the checkout directly. [Examples](examples/README.md)
@@ -99,29 +99,29 @@ Deploy the generated JavaScript and Rust WebAssembly artifacts from the same bui
 
 ## Data contracts
 
-- **Existing Rust APIs.** Qualified `serde_json::Value` and `chrono::DateTime<chrono::Utc>` signatures map to Dart `Object?` and UTC `DateTime`. The application supplies the corresponding Rust dependencies. Calivene also accepts `chrono::DateTime<Utc>` with `chrono::Utc` in scope. [Migration details](website/docs/guides/miscellaneous/upgrade/regular.md)
+- **Time.** Use `calivene::tzcraft::{Ticks, CivilDateTime, Date, Duration}` in Rust signatures. The bridge maps instants to UTC Dart `DateTime`, civil fields to the UTC timeline, dates to UTC midnight and spans to Dart `Duration`. SSE and native CST/DCO use microseconds. Web CST/DCO uses milliseconds. Enable `wall-clock` for `calivene::wire::utc_now`. [Time conversions](website/docs/guides/types/translatable/detailed/tzcraft.md)
 - **Buffer ownership.** Synchronous SSE results copy typed lists before the native allocation is released. Asynchronous results can share aligned storage. Fields occupying at most one sixteenth of a backing buffer of 64 KiB or larger are copied to release the larger allocation sooner. [Measuring performance](website/docs/guides/performance/overview.md)
-- **Time.** `calivene::tzcraft::{Ticks, Date, CivilDateTime}` map to Dart `DateTime` in UTC. `Date` maps to midnight UTC and `Duration` maps to Dart `Duration`. Use `toLocal()` for display. Native codecs and SSE use microseconds, while web CST and DCO use milliseconds. [Time conversions](website/docs/guides/types/translatable/detailed/tzcraft.md)
-- **JSON.** `calivene::nextjson::Value` maps to Dart `Object?`. The bridge transfers JSON text, and numbers are subject to Dart's JSON number representation. [JSON values](website/docs/guides/types/translatable/detailed/nextjson.md)
-- **Portable codecs.** With default features disabled, `calivene::wire` provides time conversions and bounded codecs for `no_std` targets with `alloc`. `BinaryCodec` supports caller-owned buffers and borrowed decoding, with limits on bytes, collections, nesting, value count, and decode work. `JsonCodec` limits document size and decode depth. [Wire contracts](runtime/WIRE.md)
+- **JSON.** `calivene::nextjson::Value` and qualified `serde_json::Value` map to Dart `Object?`. The application supplies `serde_json` when it uses that signature. Numbers in the serialized JSON are subject to Dart's JSON number representation. [JSON values](website/docs/guides/types/translatable/detailed/nextjson.md)
+- **`no_std`.** With default features disabled, `calivene::tzcraft` and `calivene::wire::TimeUnit` work without a global allocator. Enable `wire-codecs` to add bounded JSON and RustBinary payloads with `alloc`. The FFI runtime and generator require `std` and enable those codecs. [Wire contracts](runtime/WIRE.md)
 
 For binary generator diagnostics, run `calivene_codegen generate --dump mir,generator-spec --dump-format rustbinary` in a configured project. Structured dumps default to JSON and source artifacts use plain text. Dumps can include source code and local paths.
 
 ## Verify a checkout
 
-Run the Rust library tests and check the portable API on a bare-metal target from the repository root. The first command installs the `cbindgen` version used by CI for generator tests.
+From the repository root, test the full library, link the time layer without an allocator and compile the payload codecs on a bare-metal target. The generator tests use cbindgen 0.29.4.
 
 ```sh
 cargo install cbindgen --version 0.29.4 --locked
 cargo test --workspace --all-features --lib --locked
-rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
-cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+rustup target add --toolchain 1.89.0 thumbv6m-none-eabi
+cargo +1.89.0 build --locked --release --target thumbv6m-none-eabi --manifest-path tools/dev/integration_test/fixtures/no_std_time/Cargo.toml
+cargo +1.89.0 check --locked --no-default-features --features wire-codecs --target thumbv6m-none-eabi
 ```
 
-To verify a crates.io release archive, package the crate and compile its included sources with Rust 1.88.
+To verify a crates.io release archive, package the crate and compile its included sources with Rust 1.89.
 
 ```sh
-cargo +1.88.0 package --locked --all-features
+cargo +1.89.0 package --locked --all-features
 ```
 
 From the repository root, run the Dart runtime tests with a Dart SDK that meets the test dependencies' constraints.

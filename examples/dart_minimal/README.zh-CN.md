@@ -6,7 +6,7 @@
 
 ## 在 Dart VM 上运行
 
-使用 Dart 3.13 或更高的 3.x 版本、Rust 1.88 或更高版本、Cargo 和本机链接器。[Dart](pubspec.yaml) 和 [Rust](rust/Cargo.toml) 都通过相对路径依赖仓库内的包。请在 Calivene 仓库的当前示例目录中执行以下命令。
+使用 Dart 3.13 或更高的 3.x 版本、Rust 1.89 或更高版本、Cargo 和本机链接器。[Dart](pubspec.yaml) 和 [Rust](rust/Cargo.toml) 都通过相对路径依赖仓库内的包。请在 Calivene 仓库的当前示例目录中执行以下命令。
 
 ```sh
 dart pub get

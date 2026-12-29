@@ -6,7 +6,7 @@ Follow one call from [Dart](lib/main.dart) to [Rust](rust/src/api/minimal.rs). `
 
 ## Run on the Dart VM
 
-Use Dart 3.13 or later in the 3.x series, Rust 1.88 or later, Cargo and a native linker. Run from this directory in the Calivene checkout. Both [Dart](pubspec.yaml) and [Rust](rust/Cargo.toml) use local path dependencies.
+Use Dart 3.13 or later in the 3.x series, Rust 1.89 or later, Cargo and a native linker. Run from this directory in the Calivene checkout. Both [Dart](pubspec.yaml) and [Rust](rust/Cargo.toml) use local path dependencies.
 
 ```sh
 dart pub get

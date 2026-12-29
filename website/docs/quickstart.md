@@ -5,7 +5,7 @@ import TabItem from '@theme/TabItem';
 
 ## 1. Install
 
-Install Git, Rust 1.88 or later, and Flutter with Dart 3.11 or later for the default CargoKit backend. Use `flutter doctor` and `flutter devices` to check that a native target is ready. [Install Flutter](https://docs.flutter.dev/get-started/install) · [Install Rust](https://www.rust-lang.org/tools/install)
+Install Git, Rust 1.89 or later, and Flutter with Dart 3.11 or later for the default CargoKit backend. Use `flutter doctor` and `flutter devices` to check that a native target is ready. [Install Flutter](https://docs.flutter.dev/get-started/install) · [Install Rust](https://www.rust-lang.org/tools/install)
 
 Clone Calivene and install its `calivene_codegen` executable from the `calivene` Rust crate.
 

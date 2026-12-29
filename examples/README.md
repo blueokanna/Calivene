@@ -6,7 +6,7 @@ Start with [dart_minimal](dart_minimal/README.md) to follow a call across the Da
 
 ## Run the smallest example
 
-From `examples/`, use Dart 3.13 or later in the 3.x series for these fixtures, Rust 1.88 or later, Cargo and a native linker.
+From `examples/`, use Dart 3.13 or later in the 3.x series for these fixtures, Rust 1.89 or later, Cargo and a native linker.
 
 ```sh
 cd dart_minimal

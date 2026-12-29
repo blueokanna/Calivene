@@ -26,6 +26,7 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && format('CI ({0})', inp
 env:
   CARGO_TERM_COLOR: always
   CALIVENE_MAIN_RUST_VERSION: 1.93.1
+  CALIVENE_MIN_RUST_VERSION: 1.89.0
   CALIVENE_MAIN_DART_VERSION: 3.14.0
   CALIVENE_MAIN_FLUTTER_VERSION: 3.50.0
   CALIVENE_RUSTFMT_NIGHTLY_VERSION: nightly-2025-02-01
@@ -321,10 +322,21 @@ jobs:
       - run: |-
           rustup toolchain install ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }}
           rustup component add rustfmt --toolchain ${{ env.CALIVENE_RUSTFMT_NIGHTLY_VERSION }}-x86_64-unknown-linux-gnu
-          rustup target add wasm32-unknown-unknown thumbv6m-none-eabi
+          rustup target add wasm32-unknown-unknown
+          rustup toolchain install "$CALIVENE_MIN_RUST_VERSION" --profile minimal \
+            --target thumbv6m-none-eabi,riscv32imac-unknown-none-elf,aarch64-unknown-none-softfloat,aarch64-unknown-linux-ohos,x86_64-unknown-linux-ohos
 
       # execute
-      - run: cargo check --locked --no-default-features --target thumbv6m-none-eabi
+      - name: Link Tzcraft without an allocator and check portable payload codecs
+        run: |
+          for target in thumbv6m-none-eabi riscv32imac-unknown-none-elf aarch64-unknown-none-softfloat; do
+            cargo "+$CALIVENE_MIN_RUST_VERSION" build --locked --release --target "$target" \
+              --manifest-path tools/dev/integration_test/fixtures/no_std_time/Cargo.toml
+          done
+          for target in thumbv6m-none-eabi riscv32imac-unknown-none-elf aarch64-unknown-none-softfloat aarch64-unknown-linux-ohos x86_64-unknown-linux-ohos; do
+            cargo "+$CALIVENE_MIN_RUST_VERSION" check --locked --no-default-features --features wire-codecs --target "$target"
+          done
+          cargo "+$CALIVENE_MIN_RUST_VERSION" test --locked --no-default-features --features wire-codecs --lib
       - run: ./calivene_dev lint-rust-feature-flag
 
   # ----------------------------------- codegen -----------------------------------
@@ -799,7 +811,7 @@ jobs:
 
       # execute
       - name: Verify crates.io package on the minimum Rust version
-        if: runner.os == 'Linux' && matrix.info.version == '1.88.0'
+        if: runner.os == 'Linux' && matrix.info.version == env.CALIVENE_MIN_RUST_VERSION
         run: cargo package --locked --all-features
       - run: cargo install cbindgen --version 0.29.4 --locked
       - run: ./calivene_dev test-rust --coverage

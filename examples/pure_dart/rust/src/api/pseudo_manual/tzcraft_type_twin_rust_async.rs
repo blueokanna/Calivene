@@ -85,14 +85,7 @@ pub struct FeatureTzcraftTwinRustAsync {
 pub async fn how_long_does_it_take_twin_rust_async(
     mine: FeatureTzcraftTwinRustAsync,
 ) -> anyhow::Result<tzcraft::Duration> {
-    #[cfg(not(target_family = "wasm"))]
-    let now = tzcraft::Ticks::from_timestamp_nanos(
-        std::time::UNIX_EPOCH.elapsed()?.as_nanos().try_into()?,
-    );
-    #[cfg(target_family = "wasm")]
-    let now =
-        tzcraft::Ticks::from_timestamp_millis(calivene::for_generated::js_sys::Date::now() as i64)
-            .unwrap();
+    let now = calivene::wire::utc_now()?;
     assert_eq!(mine.duration.num_hours().unwrap(), 4);
     assert_sample_date(mine.naive_date);
     assert_sample_date(mine.naive_date_time.date());

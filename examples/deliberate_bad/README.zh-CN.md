@@ -6,7 +6,7 @@
 
 ## 检查两个正常用例
 
-使用完整仓库，准备 Rust 1.88 或更高版本、Cargo 和本机链接器。[本地工具依赖](../../tools/dev/pubspec.yaml) 要求 Dart 3.13 或更高的 3.x 版本。在当前示例目录中运行两个 `Good` 用例，即可检查入口并避开故意设置的错误。
+使用完整仓库，准备 Rust 1.89 或更高版本、Cargo 和本机链接器。[本地工具依赖](../../tools/dev/pubspec.yaml) 要求 Dart 3.13 或更高的 3.x 版本。在当前示例目录中运行两个 `Good` 用例，即可检查入口并避开故意设置的错误。
 
 ```sh
 cargo run --manifest-path rust/Cargo.toml --bin calivene_example_deliberate_bad_bin -- RustOnly_Good

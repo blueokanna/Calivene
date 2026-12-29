@@ -6,7 +6,7 @@
 
 ## 检查绑定
 
-使用完整仓库，准备 Rust 1.88 或更高版本、Cargo 和目标平台的原生工具链。CargoKit 构建工具要求 Flutter SDK 包含 Dart 3.11 或更高版本。在当前目录执行以下命令，将 `windows` 换成原生设备 ID。
+使用完整仓库，准备 Rust 1.89 或更高版本、Cargo 和目标平台的原生工具链。CargoKit 构建工具要求 Flutter SDK 包含 Dart 3.11 或更高版本。在当前目录执行以下命令，将 `windows` 换成原生设备 ID。
 
 ```sh
 flutter pub get

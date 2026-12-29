@@ -8,11 +8,8 @@ Use qualified types from `calivene::tzcraft` in bridge signatures.
 | `tzcraft::CivilDateTime` | `DateTime` using UTC for the civil fields |
 | `tzcraft::Date` | `DateTime` at midnight UTC |
 | `tzcraft::Duration` | `Duration` |
-| `chrono::DateTime<chrono::Utc>` | `DateTime` in UTC |
 
-The Chrono conversion uses the application's dependency on `chrono`. With `chrono::Utc` imported, `chrono::DateTime<Utc>` is also supported. Use the fully qualified form to avoid ambiguity. The mapping does not preserve a named time zone or a sub-microsecond remainder.
-
-RustSec lists `chrono` as unmaintained in [RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html). Audit the application lockfile when retaining this signature. For new APIs, `calivene::tzcraft::Ticks` represents UTC instants without adding `chrono`.
+Use `Ticks::from_timestamp(seconds, nanos)` when importing timestamps from an existing API. Pass signed Unix seconds and a nanosecond remainder between 0 and 999,999,999. Preserve a zone identifier separately when the application needs the original zone's rules. An offset alone identifies the local time for that instant.
 
 ```rust
 use calivene::tzcraft;
@@ -22,4 +19,6 @@ pub fn echo_time(value: Option<tzcraft::Ticks>) -> Option<tzcraft::Ticks> {
 }
 ```
 
-Convert returned instants to local time with Dart's `toLocal()`. Include an explicit offset field if the API needs to preserve an input offset. Native codecs and SSE transfer microseconds. CST and DCO use milliseconds on Web.
+Convert returned instants for display with Dart's `toLocal()`. SSE and native CST/DCO transfer microseconds. Web CST/DCO transfers milliseconds. Timestamps round down and durations truncate toward zero at the selected wire precision. Dart2JS SSE transports the microsecond remainder even outside the exact integer range of a JavaScript number.
+
+With default features disabled, Tzcraft's core operations and Calivene's wire time conversions require no global allocator. Enable `wall-clock` to call `calivene::wire::utc_now()` on native platforms and in browsers. Embedded callers provide time from their own clock. Pass unsigned intervals to OS scheduling APIs using `tzcraft::Duration::to_std()`.

@@ -6,7 +6,7 @@
 
 ## 运行与验证
 
-按 [pubspec.yaml](pubspec.yaml) 的要求，使用包含 Dart `^3.11.0` 的 Flutter SDK，并准备 Rust 1.88 或更高版本、Cargo 和目标平台的原生工具链。请在完整仓库的当前目录执行以下命令。将 `windows` 换成 `flutter devices` 列出的原生设备 ID，退出应用后再运行测试。
+按 [pubspec.yaml](pubspec.yaml) 的要求，使用包含 Dart `^3.11.0` 的 Flutter SDK，并准备 Rust 1.89 或更高版本、Cargo 和目标平台的原生工具链。请在完整仓库的当前目录执行以下命令。将 `windows` 换成 `flutter devices` 列出的原生设备 ID，退出应用后再运行测试。
 
 ```sh
 flutter pub get

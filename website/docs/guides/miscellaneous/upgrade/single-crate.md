@@ -6,7 +6,7 @@ Calivene's production Rust package is `calivene`, defined by the repository's ro
 
 - For an ordinary Dart–Rust bridge, depend on `calivene`. Its defaults enable `runtime` and the existing default runtime features.
 - If your bridge already uses `default-features = false`, add `runtime` to its feature list and keep any other features your project enables.
-- For portable data code, replace `calivene_core` with `calivene` and set `default-features = false`. Import codecs from `calivene::wire` and use `calivene::nextjson` and `calivene::tzcraft`. These APIs support `no_std` with `alloc`.
+- For portable data code, replace `calivene_core` with `calivene` and set `default-features = false`. Use `calivene::tzcraft` and `calivene::wire::TimeUnit` with `core`. Add `features = ["wire-codecs"]` to use the payload codecs and the NextJson re-export with `alloc`.
 - Replace the `calivene_codegen` build dependency with `calivene` and enable `codegen`. Import the API from `calivene::codegen` and logging helpers from `calivene::utils::logs`.
 - Remove the old procedural macro dependency and its attribute imports when you migrate the annotations. Update any local Rust dependency paths to point to the checkout root.
 
@@ -71,6 +71,6 @@ Use these commands from the repository root. Install `cbindgen` for tests that e
 
 ```sh
 cargo test --workspace --all-features --lib --locked
-rustup target add --toolchain 1.88.0 thumbv6m-none-eabi
-cargo +1.88.0 check --locked --no-default-features --target thumbv6m-none-eabi
+rustup target add --toolchain 1.89.0 thumbv6m-none-eabi
+cargo +1.89.0 check --locked --no-default-features --features wire-codecs --target thumbv6m-none-eabi
 ```

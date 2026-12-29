@@ -6,7 +6,7 @@ This fixture generates Dart bindings for `web-audio-api` alongside a local Rust 
 
 ## Check the bindings
 
-Use the full checkout, Rust 1.88 or later, Cargo and the native tools for the chosen target. Use a Flutter SDK with Dart 3.11 or later for the CargoKit build tool. Run from this directory and replace `windows` with a native device ID.
+Use the full checkout, Rust 1.89 or later, Cargo and the native tools for the chosen target. Use a Flutter SDK with Dart 3.11 or later for the CargoKit build tool. Run from this directory and replace `windows` with a native device ID.
 
 ```sh
 flutter pub get

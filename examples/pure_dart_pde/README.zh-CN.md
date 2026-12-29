@@ -8,7 +8,7 @@
 
 ## 在 Dart VM 上运行
 
-准备 Dart 3.13 或更高的 3.x 版本、Rust 1.88 或更高版本、Cargo 和本机链接器。请保留完整仓库，以便解析 [Dart](pubspec.yaml) 和 [Rust](rust/Cargo.toml) 的本地依赖。在当前目录使用仓库已有的绑定测试加法和序列化器的资源释放。
+准备 Dart 3.13 或更高的 3.x 版本、Rust 1.89 或更高版本、Cargo 和本机链接器。请保留完整仓库，以便解析 [Dart](pubspec.yaml) 和 [Rust](rust/Cargo.toml) 的本地依赖。在当前目录使用仓库已有的绑定测试加法和序列化器的资源释放。
 
 ```sh
 dart pub get

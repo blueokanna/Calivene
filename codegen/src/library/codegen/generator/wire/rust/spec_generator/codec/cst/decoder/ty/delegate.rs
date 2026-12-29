@@ -7,7 +7,7 @@ use crate::codegen::generator::wire::rust::spec_generator::codec::cst::decoder::
 use crate::codegen::generator::wire::rust::spec_generator::output_code::WireRustOutputCode;
 use crate::codegen::ir::mir::ty::delegate::{
     MirTypeDelegate, MirTypeDelegateArray, MirTypeDelegateMap, MirTypeDelegatePrimitiveEnum,
-    MirTypeDelegateSet, MirTypeDelegateTime,
+    MirTypeDelegateSet,
 };
 use crate::library::codegen::ir::mir::ty::MirTypeTrait;
 
@@ -33,29 +33,9 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
                 }
             },
             MirTypeDelegate::PrimitiveEnum (inner) => rust_decode_primitive_enum(inner, self.context.mir_pack, "self").into(),
-            MirTypeDelegate::Time(mir) => {
-                if mir == &MirTypeDelegateTime::Duration {
-                    return Acc {
-                        io: Some("calivene::tzcraft::Duration::microseconds(self)".into()),
-                        web: None,
-                        ..Default::default()
-                    };
-                }
-                let codegen_timestamp = "let calivene::for_generated::Timestamp { s, ns } = calivene::for_generated::decode_timestamp(self);";
-                let codegen_conversion = match mir {
-                    MirTypeDelegateTime::ChronoUtc => r#"chrono::DateTime::<chrono::Utc>::from_timestamp(s, ns).expect("invalid UTC timestamp")"#.to_owned(),
-                    MirTypeDelegateTime::Date => r#"calivene::tzcraft::CivilDateTime::from_timestamp(s, ns).expect("invalid date").date()"#.to_owned(),
-                    MirTypeDelegateTime::Ticks | MirTypeDelegateTime::CivilDateTime => {
-                        format!(r#"calivene::tzcraft::{mir}::from_timestamp(s, ns).expect("invalid timestamp")"#)
-                    }
-                    // calivene-coverage:ignore-start
-                    MirTypeDelegateTime::Duration => unreachable!(),
-                    // calivene-coverage:ignore-end
-                };
-                Acc {
-                    common: Some(format!("{codegen_timestamp}{codegen_conversion}")),
-                    ..Default::default()
-                }
+            MirTypeDelegate::Time(mir) => Acc {
+                common: Some(mir.rust_decode("CST_DCO", "self")),
+                ..Default::default()
             },
             // MirTypeDelegate::TimeList(_) => {
             //     Acc::distribute(
@@ -128,10 +108,7 @@ impl WireRustCodecCstGeneratorDecoderTrait for DelegateWireRustCodecCstGenerator
             // MirTypeDelegate::ZeroCopyBufferVecPrimitive(_) => {
             //     "calivene::ZeroCopyBuffer(self.cst_decode())".into()
             // }
-            MirTypeDelegate::Time(mir) => match mir {
-                MirTypeDelegateTime::Duration => "calivene::tzcraft::Duration::milliseconds(CstDecode::<i64>::cst_decode(self))".into(),
-                _ => "CstDecode::<i64>::cst_decode(self).cst_decode()".into(),
-            },
+            MirTypeDelegate::Time(_) => "CstDecode::<i64>::cst_decode(self).cst_decode()".into(),
             // MirTypeDelegate::TimeList(_) =>
             //     "self.unchecked_into::<calivene::for_generated::js_sys::BigInt64Array>().to_vec().into_iter().map(CstDecode::cst_decode).collect()".into(),
             MirTypeDelegate::Uuid /*| MirTypeDelegate::Uuids*/ => {

@@ -6,7 +6,7 @@
 
 ## 运行最小示例
 
-准备 Dart 3.13 或更高的 3.x 版本、Rust 1.88 或更高版本、Cargo 和本机链接器。从 `examples/` 目录开始执行。
+准备 Dart 3.13 或更高的 3.x 版本、Rust 1.89 或更高版本、Cargo 和本机链接器。从 `examples/` 目录开始执行。
 
 ```sh
 cd dart_minimal
