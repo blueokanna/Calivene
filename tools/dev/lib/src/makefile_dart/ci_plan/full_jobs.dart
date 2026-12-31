@@ -1,3 +1,4 @@
+import '../consts.dart';
 import 'structs.dart';
 
 const _githubHostedDesktopImages = [
@@ -53,7 +54,11 @@ final kCiJobs = [
             image: image,
             package: package,
           ))
-            {'image': image, 'package': package},
+            {
+              'image': image,
+              'package': package,
+              'sdk': kDartModeOfPackage[package.replaceAll('--', '/')]!.name,
+            },
     ]),
   ),
   const CiJob('generate_run_calivene_codegen_command_generate_from_scratch'),

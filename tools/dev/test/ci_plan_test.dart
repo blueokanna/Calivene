@@ -565,14 +565,22 @@ void main() {
         },
       ),
       const _CiFilterExample(
-        filter: 'generate_run_calivene_codegen_command_generate[image=ubuntu-24.04,package=examples--integrate_third_party]',
+        filter:
+            'generate_run_calivene_codegen_command_generate[image=macos-15-intel,package=examples--dart_build_rs],'
+            'generate_run_calivene_codegen_command_generate[image=ubuntu-24.04,package=examples--integrate_third_party]',
         enabledJobs: {'generate_run_calivene_codegen_command_generate'},
         matrixByJob: {
           'generate_run_calivene_codegen_command_generate': {
             'include': [
               {
+                'image': 'macos-15-intel',
+                'package': 'examples--dart_build_rs',
+                'sdk': 'dart',
+              },
+              {
                 'image': 'ubuntu-24.04',
                 'package': 'examples--integrate_third_party',
+                'sdk': 'flutter',
               },
             ],
           },

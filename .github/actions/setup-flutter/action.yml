@@ -11,30 +11,14 @@ inputs:
 runs:
   using: "composite"
   steps:
-    # Git for Windows 2.56.1 no longer ships `unzip`, which the setup action needs on Windows.
-    - if: ${{ runner.os == 'Windows' }}
-      name: Provide unzip on Windows
-      shell: bash
-      run: |
-        set -euo pipefail
-        if command -v unzip > /dev/null 2>&1; then
-          exit 0
-        fi
-        shim_dir="${RUNNER_TEMP}/unzip-shim"
-        mkdir -p "${shim_dir}"
-        cat > "${shim_dir}/unzip" <<'EOF'
-        #!/bin/sh
-        set -e
-        if [ "$#" -ne 3 ] || [ "$2" != "-d" ]; then
-          echo "unzip shim: only 'unzip ARCHIVE -d DIR' is supported, got: $*" >&2
-          exit 2
-        fi
-        mkdir -p "$3"
-        exec "$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe" -xf "$1" -C "$3"
-        EOF
-        chmod +x "${shim_dir}/unzip"
-        echo "${shim_dir}" >> "${GITHUB_PATH}"
-    - uses: flutter-actions/setup-flutter@v4.3
+    - if: ${{ inputs.cache == 'true' }}
+      name: Cache pub dependencies
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        version: ${{ inputs.version }}
-        cache: ${{ inputs.cache }}
+        path: ${{ runner.temp }}/flutter/pub-cache
+        key: flutter-action-setup-flutter-${{ github.base_ref || github.ref_name }}-pub-cache-${{ runner.os }}-${{ inputs.version }}-${{ runner.arch }}-stable
+    - name: Install Flutter SDK
+      shell: bash
+      env:
+        FLUTTER_VERSION: ${{ inputs.version }}
+      run: bash "$GITHUB_ACTION_PATH/install.sh" "$FLUTTER_VERSION"

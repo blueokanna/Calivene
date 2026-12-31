@@ -20,139 +20,173 @@
       "matrix": [
         {
           "image": "windows-2025",
-          "package": "examples--dart_minimal"
+          "package": "examples--dart_minimal",
+          "sdk": "dart"
         },
         {
           "image": "windows-2025",
-          "package": "examples--pure_dart"
+          "package": "examples--pure_dart",
+          "sdk": "dart"
         },
         {
           "image": "windows-2025",
-          "package": "examples--pure_dart_pde"
+          "package": "examples--pure_dart_pde",
+          "sdk": "dart"
         },
         {
           "image": "windows-2025",
-          "package": "examples--dart_build_rs"
+          "package": "examples--dart_build_rs",
+          "sdk": "dart"
         },
         {
           "image": "windows-2025",
-          "package": "examples--flutter_via_create"
+          "package": "examples--flutter_via_create",
+          "sdk": "flutter"
         },
         {
           "image": "windows-2025",
-          "package": "examples--flutter_package"
+          "package": "examples--flutter_package",
+          "sdk": "flutter"
         },
         {
           "image": "windows-2025",
-          "package": "examples--flutter_via_create_native_assets"
+          "package": "examples--flutter_via_create_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "windows-2025",
-          "package": "examples--flutter_package_native_assets"
+          "package": "examples--flutter_package_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "windows-2025",
-          "package": "examples--rust_ui_counter--ui"
+          "package": "examples--rust_ui_counter--ui",
+          "sdk": "flutter"
         },
         {
           "image": "windows-2025",
-          "package": "examples--rust_ui_todo_list--ui"
+          "package": "examples--rust_ui_todo_list--ui",
+          "sdk": "flutter"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--dart_minimal"
+          "package": "examples--dart_minimal",
+          "sdk": "dart"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--pure_dart"
+          "package": "examples--pure_dart",
+          "sdk": "dart"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--pure_dart_pde"
+          "package": "examples--pure_dart_pde",
+          "sdk": "dart"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--dart_build_rs"
+          "package": "examples--dart_build_rs",
+          "sdk": "dart"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--flutter_via_create"
+          "package": "examples--flutter_via_create",
+          "sdk": "flutter"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--flutter_package"
+          "package": "examples--flutter_package",
+          "sdk": "flutter"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--flutter_via_create_native_assets"
+          "package": "examples--flutter_via_create_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--flutter_package_native_assets"
+          "package": "examples--flutter_package_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--rust_ui_counter--ui"
+          "package": "examples--rust_ui_counter--ui",
+          "sdk": "flutter"
         },
         {
           "image": "macos-15-intel",
-          "package": "examples--rust_ui_todo_list--ui"
+          "package": "examples--rust_ui_todo_list--ui",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--dart_minimal"
+          "package": "examples--dart_minimal",
+          "sdk": "dart"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--pure_dart"
+          "package": "examples--pure_dart",
+          "sdk": "dart"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--pure_dart_pde"
+          "package": "examples--pure_dart_pde",
+          "sdk": "dart"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--dart_build_rs"
+          "package": "examples--dart_build_rs",
+          "sdk": "dart"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--deliberate_bad"
+          "package": "examples--deliberate_bad",
+          "sdk": "dart"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--integrate_third_party"
+          "package": "examples--integrate_third_party",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--flutter_via_create"
+          "package": "examples--flutter_via_create",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--flutter_via_integrate"
+          "package": "examples--flutter_via_integrate",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--flutter_package"
+          "package": "examples--flutter_package",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--flutter_via_create_native_assets"
+          "package": "examples--flutter_via_create_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--flutter_via_integrate_native_assets"
+          "package": "examples--flutter_via_integrate_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--flutter_package_native_assets"
+          "package": "examples--flutter_package_native_assets",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--rust_ui_counter--ui"
+          "package": "examples--rust_ui_counter--ui",
+          "sdk": "flutter"
         },
         {
           "image": "ubuntu-24.04",
-          "package": "examples--rust_ui_todo_list--ui"
+          "package": "examples--rust_ui_todo_list--ui",
+          "sdk": "flutter"
         }
       ]
     },
